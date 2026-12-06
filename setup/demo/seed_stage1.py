@@ -1,8 +1,9 @@
-"""Stage 1: reference data, and the second project's contract.
+"""Stage 1: reference data, and the second project - also from a quotation.
 
-Project two is the one left mid-flight, so it needs an open contract rather
-than a quotation. Its schedule is the without-basement template's, read
-from the template rather than retyped.
+Its contract used to be created directly, which left it with no task board:
+nothing had planned one. So it starts where the first one does, at an
+opportunity, and is simply left mid-flight instead of being carried to
+closure.
 """
 
 from datetime import timedelta
@@ -50,10 +51,23 @@ def reference_data(env):
 
 def run(env):
     print("=" * 110)
-    print("STAGE 1 - reference data and the second project")
+    print("STAGE 1 - reference data, and the second project from a quotation")
     print("=" * 110)
     d = reference_data(env)
     template = env.ref(TEMPLATE)
+    estimator = env['res.users'].search([('login', '=', 'demo.estimator')],
+                                        limit=1)
+    director = env['res.users'].search([('login', '=', 'demo.director')],
+                                       limit=1)
+    cycle = env['construction.cycle'].search(
+        [('name', '=', "DEMO تسليم فيلا سكنية")], limit=1)
+
+    contract = env['construction.contract'].search(
+        [('name', '=', 'DEMO/CON/002')], limit=1)
+    if contract:
+        log(f"{contract.name} already built")
+        env.cr.commit()
+        return
 
     project = env['project.project'].search(
         [('name', '=', "DEMO فيلا الرميثية - جارية")], limit=1)
@@ -68,43 +82,53 @@ def run(env):
             'name': project.name, 'plan_id': plan.id,
             'company_id': env.company.id}).id
 
-    contract = env['construction.contract'].search(
-        [('project_id', '=', project.id)], limit=1)
-    if not contract:
-        # the schedule is the template's, read from it rather than retyped
-        items = template.sale_order_template_line_ids.filtered(
-            lambda l: not l.display_type)
-        boq = []
-        for i, line in enumerate(items, start=1):
-            boq.append(Command.create({
-                'sequence': i * 10,
-                'code': line.product_id.default_code or '',
-                'name': line.name or line.product_id.name,
-                'uom_id': line.product_uom_id.id,
-                'quantity': line.product_uom_qty,
-                'rate': line.product_id.list_price,
-            }))
-        value = sum(l.product_uom_qty * l.product_id.list_price
-                    for l in items)
-        contract = env['construction.contract'].create({
-            'name': 'DEMO/CON/002',
-            'project_id': project.id,
+    lead = env['crm.lead'].search(
+        [('name', 'like', 'DEMO فيلا الرميثية')], limit=1)
+    if not lead:
+        lead = env['crm.lead'].with_user(estimator or env.user).create({
+            'name': "DEMO فيلا الرميثية - 3 أدوار بدون سرداب",
+            'type': 'opportunity', 'partner_id': d['client'].id,
+            'cycle_id': cycle.id if cycle else False,
+            'expected_revenue': 360000.0, 'probability': 70.0,
+            'description': ASSUMPTION})
+
+    order = env['sale.order'].with_user(estimator or env.user).with_context(
+        **lead.action_new_quotation().get('context', {})).create({
             'partner_id': d['client'].id,
-            'contract_value': value,
-            'estimated_cost': value * 0.85,
-            'date_start': fields.Date.today() - timedelta(days=150),
-            'date_end': fields.Date.today() + timedelta(days=210),
-            'retention_percent': 10.0, 'advance_percent': 10.0,
-            'recovery_percent': 10.0,
-            'terms': ASSUMPTION + "<p>عقد مقطوع، مقاول رئيسي.</p>",
-            'boq_line_ids': boq,
-        })
-        contract.action_open()
-        contract.message_post(body=ASSUMPTION)
-    log(f"contract {contract.name} on {template.name}")
+            'project_id': project.id,
+            'sale_order_template_id': template.id,
+            'date_order': fields.Datetime.now() - timedelta(days=170),
+            'note': ASSUMPTION + "<p>عقد مقطوع، مقاول رئيسي.</p>"})
+    order._onchange_sale_order_template_id()
+    for line in order.order_line:
+        if not line.display_type and line.product_id.default_code:
+            line.boq_code = line.product_id.default_code
+    order.with_user(director or env.user).action_internal_approval()
+    order.with_user(estimator or env.user).write({
+        'acceptance_mode': 'document',
+        'acceptance_reference': 'DEMO/LOA/2026/091',
+        'acceptance_date': fields.Date.today() - timedelta(days=165)})
+    order.with_user(estimator or env.user).action_record_acceptance()
+    if not order.project_id:
+        order.sudo().project_id = project.id
+    order.with_user(estimator or env.user).action_confirm()
+    order.invalidate_recordset()
+    contract = order.construction_contract_id
+    contract.sudo().write({
+        'name': 'DEMO/CON/002',
+        'retention_percent': 10.0, 'advance_percent': 10.0,
+        'recovery_percent': 10.0,
+        'date_start': fields.Date.today() - timedelta(days=150),
+        'date_end': fields.Date.today() + timedelta(days=210),
+        'estimated_cost': contract.contract_value * 0.85})
+    contract.sudo().message_post(body=ASSUMPTION)
+    lead.with_user(estimator or env.user).action_set_won()
+
+    tasks = env['project.task'].search_count([('project_id', '=', project.id)])
+    log(f"contract {contract.name} from {order.name} on {template.name}")
     log(f"  {len(contract.boq_line_ids)} BoQ items, "
-        f"{contract.contract_value:,.3f}, BoQ total "
-        f"{contract.boq_total:,.3f}")
+        f"{contract.contract_value:,.3f}, BoQ total {contract.boq_total:,.3f}")
+    log(f"  board planned: {tasks} tasks")
     env.cr.commit()
     print("\nstage 1 committed.")
 

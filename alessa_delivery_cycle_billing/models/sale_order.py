@@ -1,4 +1,4 @@
-from odoo import _, fields, models
+from odoo import SUPERUSER_ID, _, fields, models
 from odoo.exceptions import UserError
 
 
@@ -49,7 +49,13 @@ class SaleOrder(models.Model):
         # person would mean nobody could close the step. The data all comes
         # from the quotation, and the acceptance was permission-checked
         # above, so there is nothing here the user is deciding unchecked.
-        contract = self.env['construction.contract'].sudo().create({
+        # with_user(SUPERUSER_ID), not sudo(): sudo leaves uid as the
+        # salesperson, and the tracking note Odoo writes when the contract
+        # opens is authored by that uid, which the mail layer then refuses
+        # on a document they do not own. Authoring it as the system is what
+        # makes the step completable at all.
+        contract = self.env['construction.contract'].with_user(
+            SUPERUSER_ID).create({
             'name': _("New"),
             'project_id': project.id,
             'partner_id': self.partner_id.id,
@@ -60,7 +66,11 @@ class SaleOrder(models.Model):
         })
         contract.action_open()
         self.sudo().construction_contract_id = contract.id
-        return contract.with_env(self.env)
+        # stays in the system environment it was made in: handing it back
+        # in the salesperson's put every later write and tracking message on
+        # it under a user who holds no rights on contracts, and the
+        # confirmation failed on a chatter note
+        return contract
 
     def _cycle_boq_values(self):
         """The priced lines of the quotation, as the contract's schedule.

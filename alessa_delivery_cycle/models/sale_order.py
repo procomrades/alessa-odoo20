@@ -1,4 +1,4 @@
-from odoo import _, api, fields, models
+from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -290,7 +290,13 @@ class SaleOrder(models.Model):
         # company installs: a kitchen fit-out is planned the same way and
         # billed differently. The bridge module fills this in where it applies.
         self._write_cycle_milestones(project)
-        contract = self._write_delivery_contract(project)
+        # the whole contract step runs as the system, not just its create:
+        # a tracked field written anywhere inside it makes Odoo author a
+        # chatter note as the current user, and the salesperson confirming
+        # the order holds no rights on contracts, so that note was refused
+        # and the confirmation failed
+        contract = self.with_user(SUPERUSER_ID)._write_delivery_contract(
+            project)
         self.message_post(body=_(
             "Delivery plan written from %(cycle)s: %(stages)s stages.",
             cycle=cycle.name, stages=len(cycle.stage_ids)))

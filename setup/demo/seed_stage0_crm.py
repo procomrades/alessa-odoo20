@@ -205,7 +205,7 @@ def run(env):
         'date_start': fields.Date.today() - timedelta(days=620),
         'date_end': fields.Date.today() - timedelta(days=200),
         'estimated_cost': contract.contract_value * 0.85})
-    contract.message_post(body=ASSUMPTION)
+    contract.sudo().message_post(body=ASSUMPTION)
     log("\nconfirmed. The system wrote:")
     log(f"  project  {rev3.project_id.name}")
     log(f"  tasks    "
