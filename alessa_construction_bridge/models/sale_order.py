@@ -156,6 +156,20 @@ class SaleOrder(models.Model):
                 'responsible_id': self.user_id.id or self.env.uid,
                 'user_id': self.user_id.id or self.env.uid,
             })
+            # The module makes a project of its own on every create - named
+            # "<name>'s Project" - and overwrites whatever project_id was
+            # passed with it. So the villa ended up with two projects: the
+            # one the quotation planned, carrying the work, and an empty
+            # one the Construction app pointed at instead. Point it back
+            # and take the stray away.
+            stray = con_project.project_id
+            if stray and stray != project:
+                con_project.project_id = project.id
+                tasks = self.env['project.task'].search(
+                    [('project_id', '=', stray.id)])
+                if not tasks.filtered('sale_line_id'):
+                    tasks.unlink()
+                    stray.unlink()
         else:
             # a project written before this module gave it a store or a due
             # date has neither, and the phases below measure themselves
