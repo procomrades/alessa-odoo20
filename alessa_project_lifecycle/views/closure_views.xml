@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="closure_view_list" model="ir.ui.view">
+        <field name="name">construction.project.closure.list</field>
+        <field name="model">construction.project.closure</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'closed'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="contract_id"/>
+                <field name="original_value"/>
+                <field name="variations_value"/>
+                <field name="final_value"/>
+                <field name="certified_to_date"/>
+                <field name="actual_cost"/>
+                <field name="margin"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="closure_view_form" model="ir.ui.view">
+        <field name="name">construction.project.closure.form</field>
+        <field name="model">construction.project.closure</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_close" type="object"
+                            string="Close the Project" class="btn-primary"
+                            invisible="state == 'closed'"/>
+                    <button name="action_reopen" type="object" string="Reopen"
+                            invisible="state != 'closed'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Closed"
+                            invisible="state != 'closed'"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Closure reference"/></h1>
+                    </div>
+                    <group>
+                        <group string="The project">
+                            <field name="contract_id"/>
+                            <field name="project_id"/>
+                            <field name="date"/>
+                            <field name="closed_uid" readonly="1"
+                                   invisible="not closed_uid"/>
+                            <field name="closed_on" readonly="1"
+                                   invisible="not closed_on"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Final account">
+                            <field name="original_value"/>
+                            <field name="variations_value"/>
+                            <field name="final_value"
+                                   class="oe_subtotal_footer_separator"/>
+                            <field name="certified_to_date"/>
+                            <field name="retention_outstanding"/>
+                            <field name="actual_cost"/>
+                            <field name="margin"/>
+                            <field name="margin_percent" widget="percentage"/>
+                        </group>
+                    </group>
+                    <group string="What is still open" name="blockers"
+                           invisible="state == 'closed'">
+                        <field name="blocker_summary" nolabel="1" readonly="1"/>
+                    </group>
+                    <group string="Reopening" name="reopen"
+                           invisible="state == 'draft'">
+                        <field name="reopen_reason"
+                               placeholder="Why a closed project is being reopened"/>
+                        <field name="reopened_uid" readonly="1"
+                               invisible="not reopened_uid"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="closure_action" model="ir.actions.act_window">
+        <field name="name">Project Closure</field>
+        <field name="res_model">construction.project.closure</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

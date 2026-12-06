@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_view_list_owner" model="ir.ui.view">
+        <field name="name">stock.picking.list.owner.material</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="is_owner_material" optional="show"
+                       string="Client material"/>
+            </field>
+        </field>
+    </record>
+</odoo>

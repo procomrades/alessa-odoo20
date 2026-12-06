@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="change_order_view_list" model="ir.ui.view">
+        <field name="name">construction.change.order.list</field>
+        <field name="model">construction.change.order</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'approved'"
+                  decoration-danger="state == 'rejected'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="contract_id"/>
+                <field name="origin"/>
+                <field name="reference" optional="show"/>
+                <field name="amount" sum="Variations"/>
+                <field name="time_extension_days" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="change_order_view_form" model="ir.ui.view">
+        <field name="name">construction.change.order.form</field>
+        <field name="model">construction.change.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-primary" invisible="state != 'submitted'"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state not in ('draft', 'submitted')"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('cancel', 'approved')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Variation number"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="contract_id"/>
+                            <field name="project_id"/>
+                            <field name="partner_id"/>
+                            <field name="date"/>
+                            <field name="origin"/>
+                            <field name="reference"
+                                   placeholder="Site instruction or letter number"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="time_extension_days"/>
+                            <field name="contract_value_before" readonly="1"
+                                   invisible="state != 'approved'"/>
+                            <field name="contract_value_after" readonly="1"
+                                   invisible="state != 'approved'"/>
+                            <field name="submitted_uid" readonly="1"
+                                   invisible="not submitted_uid"/>
+                            <field name="approved_uid" readonly="1"
+                                   invisible="not approved_uid"/>
+                            <field name="approved_on" readonly="1"
+                                   invisible="not approved_on"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Variation Items" name="items">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="boq_line_id"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="uom_id"/>
+                                    <field name="quantity"/>
+                                    <field name="rate"/>
+                                    <field name="amount" readonly="1" sum="Total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Reason" name="reason">
+                            <field name="reason"
+                                   placeholder="What changed, and why the contract has to move"/>
+                        </page>
+                        <page string="Rejection" name="rejection"
+                              invisible="state != 'rejected'">
+                            <field name="rejection_reason"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="change_order_action" model="ir.actions.act_window">
+        <field name="name">Variations</field>
+        <field name="res_model">construction.change.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

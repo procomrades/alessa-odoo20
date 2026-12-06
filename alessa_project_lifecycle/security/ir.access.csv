@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_change_order_user,Change order create,construction.change.order,base.group_user,cru,
+access_change_order_manager,Change order full,construction.change.order,account.group_account_manager,crud,
+access_change_order_line_user,Change order line create,construction.change.order.line,base.group_user,cru,
+access_change_order_line_manager,Change order line full,construction.change.order.line,account.group_account_manager,crud,
+access_handover_user,Handover create,construction.handover,base.group_user,cru,
+access_handover_manager,Handover full,construction.handover,account.group_account_manager,crud,
+access_snag_user,Snag create,construction.snag,base.group_user,cru,
+access_snag_manager,Snag full,construction.snag,account.group_account_manager,crud,
+access_closure_user,Closure read,construction.project.closure,base.group_user,r,
+access_closure_manager,Closure full,construction.project.closure,account.group_account_manager,crud,

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_change_order" model="ir.sequence">
+        <field name="name">Change Order</field>
+        <field name="code">construction.change.order</field>
+        <field name="prefix">VO/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_handover" model="ir.sequence">
+        <field name="name">Handover</field>
+        <field name="code">construction.handover</field>
+        <field name="prefix">HO/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_closure" model="ir.sequence">
+        <field name="name">Project Closure</field>
+        <field name="code">construction.project.closure</field>
+        <field name="prefix">CLS/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

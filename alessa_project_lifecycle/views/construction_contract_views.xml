@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="contract_view_form_lifecycle" model="ir.ui.view">
+        <field name="name">construction.contract.form.lifecycle</field>
+        <field name="model">construction.contract</field>
+        <field name="inherit_id"
+                ref="alessa_contracting_billing.construction_contract_view_form"/>
+        <field name="arch" type="xml">
+            <!-- the contract form carries no button box, so one is added
+                 before the title rather than assumed -->
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                <button name="action_view_variations" type="object"
+                        class="oe_stat_button" icon="fa-exchange">
+                    <div class="o_stat_info">
+                        <field name="variations_value" widget="monetary"
+                               class="o_stat_value"/>
+                        <span class="o_stat_text">Variations</span>
+                    </div>
+                </button>
+                <button name="action_view_handovers" type="object"
+                        class="oe_stat_button" icon="fa-handshake-o">
+                    <div class="o_stat_info">
+                        <field name="open_snag_count" class="o_stat_value"/>
+                        <span class="o_stat_text">Open Snags</span>
+                    </div>
+                </button>
+                <button name="action_open_closure" type="object"
+                        class="oe_stat_button" icon="fa-flag-checkered">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Closure</span>
+                        <span class="o_stat_text">File</span>
+                    </div>
+                </button>
+                </div>
+            </xpath>
+
+            <xpath expr="//field[@name='contract_value']" position="before">
+                <field name="lifecycle_stage" readonly="1"/>
+                <field name="original_value" readonly="1"
+                       invisible="not original_value"/>
+            </xpath>
+
+            <xpath expr="//field[@name='contract_value']" position="after">
+                <field name="variations_value" readonly="1"
+                       invisible="not variations_value"/>
+                <field name="variations_pending" readonly="1"
+                       invisible="not variations_pending"/>
+                <field name="warranty_end" readonly="1"
+                       invisible="not warranty_end"/>
+                <field name="is_warranty_elapsed" readonly="1"
+                       invisible="not warranty_end"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

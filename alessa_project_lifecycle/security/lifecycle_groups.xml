@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="res_groups_privilege_lifecycle" model="res.groups.privilege">
+            <field name="name">Project Lifecycle</field>
+            <field name="category_id" ref="base.module_category_services"/>
+        </record>
+        <!-- raising a variation and approving one are different rights, as
+             are closing a project's books and working on it -->
+        <record id="group_change_order_approver" model="res.groups">
+            <field name="name">Approve Variations</field>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="res_groups_privilege_lifecycle"/>
+        </record>
+        <record id="group_project_closer" model="res.groups">
+            <field name="name">Close and Reopen Projects</field>
+            <field name="sequence">30</field>
+            <field name="privilege_id" ref="res_groups_privilege_lifecycle"/>
+        </record>
+    </data>
+</odoo>

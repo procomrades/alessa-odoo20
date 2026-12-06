@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="handover_view_list" model="ir.ui.view">
+        <field name="name">construction.handover.list</field>
+        <field name="model">construction.handover</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'accepted'"
+                  decoration-warning="open_snag_count &gt; 0">
+                <field name="name"/>
+                <field name="handover_type"/>
+                <field name="date"/>
+                <field name="contract_id"/>
+                <field name="consultant_id" optional="show"/>
+                <field name="snag_count"/>
+                <field name="open_snag_count"/>
+                <field name="warranty_end" optional="show"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="handover_view_form" model="ir.ui.view">
+        <field name="name">construction.handover.form</field>
+        <field name="model">construction.handover</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_inspect" type="object" string="Inspected"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_accept" type="object" string="Accept"
+                            class="btn-primary" invisible="state != 'inspected'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('cancel', 'accepted')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Accepted"
+                            invisible="state != 'accepted'"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Certificate number"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="contract_id"/>
+                            <field name="project_id"/>
+                            <field name="partner_id"/>
+                            <field name="handover_type"/>
+                            <field name="date"/>
+                            <field name="consultant_id"/>
+                            <field name="reference"/>
+                        </group>
+                        <group>
+                            <field name="warranty_months"
+                                   invisible="handover_type != 'provisional'"/>
+                            <field name="warranty_end" readonly="1"
+                                   invisible="not warranty_end"/>
+                            <field name="is_warranty_elapsed" readonly="1"
+                                   invisible="not warranty_end"/>
+                            <field name="snag_count" readonly="1"/>
+                            <field name="open_snag_count" readonly="1"/>
+                            <field name="accepted_uid" readonly="1"
+                                   invisible="not accepted_uid"/>
+                            <field name="accepted_on" readonly="1"
+                                   invisible="not accepted_on"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Snag List" name="snags">
+                            <field name="snag_ids">
+                                <list editable="bottom"
+                                      decoration-danger="state == 'open'"
+                                      decoration-muted="state in ('closed', 'waived')">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="location"/>
+                                    <field name="raised_by"/>
+                                    <field name="responsible_uid"/>
+                                    <field name="subcontract_id" optional="show"/>
+                                    <field name="deadline"/>
+                                    <field name="state" widget="badge"/>
+                                    <button name="action_close" type="object"
+                                            icon="fa-check" title="Close"
+                                            invisible="state in ('closed', 'waived')"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Works Handed Over" name="scope">
+                            <field name="scope"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="handover_action" model="ir.actions.act_window">
+        <field name="name">Handovers</field>
+        <field name="res_model">construction.handover</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="snag_view_list" model="ir.ui.view">
+        <field name="name">construction.snag.list</field>
+        <field name="model">construction.snag</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'open'">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="handover_id"/>
+                <field name="location"/>
+                <field name="raised_by"/>
+                <field name="responsible_uid"/>
+                <field name="deadline"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="snag_view_form" model="ir.ui.view">
+        <field name="name">construction.snag.form</field>
+        <field name="model">construction.snag</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="Start"
+                            invisible="state != 'open'"/>
+                    <button name="action_close" type="object" string="Close"
+                            class="btn-primary"
+                            invisible="state in ('closed', 'waived')"/>
+                    <button name="action_waive" type="object" string="Waive"
+                            invisible="state in ('closed', 'waived')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="handover_id"/>
+                            <field name="project_id"/>
+                            <field name="location"/>
+                            <field name="raised_by"/>
+                        </group>
+                        <group>
+                            <field name="responsible_uid"/>
+                            <field name="subcontract_id"/>
+                            <field name="deadline"/>
+                            <field name="closed_uid" readonly="1"
+                                   invisible="not closed_uid"/>
+                            <field name="closed_on" readonly="1"
+                                   invisible="not closed_on"/>
+                        </group>
+                        <group string="Waiver" name="waiver"
+                               invisible="state != 'waived'">
+                            <field name="waiver_reason"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="snag_action" model="ir.actions.act_window">
+        <field name="name">Snags</field>
+        <field name="res_model">construction.snag</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

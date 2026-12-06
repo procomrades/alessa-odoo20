@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_view_form_control" model="ir.ui.view">
+        <field name="name">project.project.form.control</field>
+        <field name="model">project.project</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Project Control" create="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <h3><field name="contract_id" readonly="1"/></h3>
+                    </div>
+                    <group>
+                        <group string="Where it stands" name="stage">
+                            <field name="currency_id" invisible="1"/>
+                            <label for="contract_id" string="Lifecycle"/>
+                            <div>
+                                <field name="contract_id" invisible="1"/>
+                            </div>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Purchase commitment" name="commitment">
+                            <field name="commitment_remaining"/>
+                            <field name="received_not_invoiced"/>
+                            <field name="purchase_invoiced"/>
+                        </group>
+                        <group string="Cost" name="cost">
+                            <field name="recognised_cost"/>
+                            <field name="recognised_revenue"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="status">
+                        These three are deliberately separate. Adding the
+                        remaining commitment to the goods received and not
+                        invoiced would count the same money twice: ordered
+                        less <b>received</b> is the commitment, and what has
+                        been received but not billed stands on its own. A
+                        negative figure means billed ahead of receipt - an
+                        adjustment owed, shown rather than hidden.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="project_view_form_commitment" model="ir.ui.view">
+        <field name="name">project.project.form.commitment</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Cost Control" name="cost_control">
+                    <group>
+                        <group string="Purchase commitment">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="commitment_remaining" readonly="1"/>
+                            <field name="received_not_invoiced" readonly="1"/>
+                            <field name="purchase_invoiced" readonly="1"/>
+                        </group>
+                        <group string="Cost and contract">
+                            <field name="recognised_cost" readonly="1"/>
+                            <field name="recognised_revenue" readonly="1"/>
+                            <field name="contract_id" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

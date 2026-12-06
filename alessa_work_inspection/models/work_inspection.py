@@ -215,9 +215,10 @@ class ConstructionWorkInspection(models.Model):
                 "waive the rejection with a reason.</p>",
                 ref=rec.name, qty=rec.quantity, item=rec.boq_line_id.name,
                 certified=certified, finding=rec.finding or '')
-            rec.contract_id.message_post(body=body)
+            # see above: the system logs, the inspector does not edit
+            rec.contract_id.sudo().message_post(body=body)
             rec.message_post(body=body)
-            rec.contract_id.activity_schedule(
+            rec.contract_id.sudo().activity_schedule(
                 'mail.mail_activity_data_todo',
                 summary=_("Rejected work already certified: %s", rec.name),
                 note=body,
