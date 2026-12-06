@@ -17,6 +17,22 @@ class SaleOrder(models.Model):
     # a delivery cycle for an ordinary sale of nothing in particular, and a
     # contract with it.
 
+    @api.onchange('cycle_id')
+    def _onchange_cycle_loads_its_template(self):
+        """Choosing the cycle brings the schedule its jobs are priced from.
+
+        Only onto a quotation that has no lines yet: loading a template
+        over work somebody has already priced would throw it away.
+        """
+        for order in self:
+            template = order.cycle_id.sale_order_template_id
+            if not template or order.order_line:
+                continue
+            if order.sale_order_template_id == template:
+                continue
+            order.sale_order_template_id = template
+            order._onchange_sale_order_template_id()
+
     opportunity_cycle_id = fields.Many2one(
         related='opportunity_id.cycle_id', string="Opportunity's Cycle")
 

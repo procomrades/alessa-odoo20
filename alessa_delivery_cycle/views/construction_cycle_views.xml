@@ -29,6 +29,7 @@
                         <field name="payment_percent_total"/>
                         <field name="active" invisible="1"/>
                         <field name="is_default"/>
+                            <field name="sale_order_template_id"/>
                     </group>
                     <notebook>
                         <page string="Stages" name="stages">

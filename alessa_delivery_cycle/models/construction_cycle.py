@@ -30,6 +30,12 @@ class ConstructionCycle(models.Model):
         string="Reach when tasks close", default=True,
         help="A stage reaches itself once every task in it is closed.")
     company_id = fields.Many2one('res.company', default=lambda s: s.env.company)
+    sale_order_template_id = fields.Many2one(
+        'sale.order.template', string="Quotation Template",
+        help="The bill of quantities a job of this kind is priced from. A "
+             "quotation raised from an opportunity carrying this cycle "
+             "opens with it already loaded, so the estimator prices the "
+             "items instead of typing them.")
     is_default = fields.Boolean(
         string="Default cycle", copy=False,
         help="The cycle a new opportunity and a new quotation start with. "

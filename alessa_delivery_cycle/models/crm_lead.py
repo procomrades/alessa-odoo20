@@ -22,4 +22,10 @@ class CrmLead(models.Model):
         context = super()._prepare_opportunity_quotation_context()
         if self.cycle_id:
             context['default_cycle_id'] = self.cycle_id.id
+            # and the schedule it is priced from: a quotation that opens
+            # empty is a quotation somebody retypes, and the whole point of
+            # the template is that nobody does
+            if self.cycle_id.sale_order_template_id:
+                context['default_sale_order_template_id'] = \
+                    self.cycle_id.sale_order_template_id.id
         return context

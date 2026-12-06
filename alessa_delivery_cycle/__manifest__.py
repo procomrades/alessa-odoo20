@@ -10,11 +10,11 @@ Payment stages are what release billing. Reaching one raises the payment
 certificate for its percentage of the contract, and only a project manager
 may mark one reached, because marking it is what bills the customer.
     """,
-    'version': '20.0.5.0.0',
+    'version': '20.0.6.0.0',
     'author': "Pro Comrades",
     'category': 'Services/Project',
     'license': 'LGPL-3',
-    'depends': ['project', 'sale_project', 'sale_crm'],
+    'depends': ['project', 'sale_project', 'sale_crm', 'sale_management'],
     'data': [
         'security/ir.access.csv',
         'views/construction_cycle_views.xml',

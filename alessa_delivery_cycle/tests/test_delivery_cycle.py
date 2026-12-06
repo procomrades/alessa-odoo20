@@ -639,6 +639,56 @@ class TestDeliveryCycle(TransactionCase):
         self.assertFalse(lead.cycle_id,
                          "nothing is invented when nobody has chosen one")
 
+
+    def test_a_quotation_from_an_opportunity_opens_with_its_schedule(self):
+        """A quotation that opens empty is a quotation somebody retypes,
+        and the whole point of the template is that nobody does."""
+        template = self.env['sale.order.template'].create({
+            'name': 'Villa schedule',
+            'sale_order_template_line_ids': [Command.create({
+                'product_id': self.product.id, 'product_uom_qty': 3.0})],
+        })
+        self.cycle.sale_order_template_id = template.id
+        lead = self._lead()
+        context = lead._prepare_opportunity_quotation_context()
+        self.assertEqual(context.get('default_cycle_id'), self.cycle.id)
+        self.assertEqual(context.get('default_sale_order_template_id'),
+                         template.id)
+        order = self.env['sale.order'].with_context(**context).create(
+            {'partner_id': self.partner.id})
+        order._onchange_sale_order_template_id()
+        self.assertEqual(len(order.order_line), 1)
+        self.assertEqual(order.order_line.product_uom_qty, 3.0)
+
+    def test_choosing_a_cycle_by_hand_loads_its_schedule(self):
+        template = self.env['sale.order.template'].create({
+            'name': 'Villa schedule',
+            'sale_order_template_line_ids': [Command.create({
+                'product_id': self.product.id, 'product_uom_qty': 2.0})]})
+        self.cycle.sale_order_template_id = template.id
+        order = self.env['sale.order'].new({'partner_id': self.partner.id})
+        order.cycle_id = self.cycle
+        order._onchange_cycle_loads_its_template()
+        self.assertEqual(order.sale_order_template_id, template)
+
+    def test_a_priced_quotation_is_not_overwritten_by_a_cycle(self):
+        """Loading a template over work somebody already priced would
+        throw it away."""
+        template = self.env['sale.order.template'].create({
+            'name': 'Villa schedule',
+            'sale_order_template_line_ids': [Command.create({
+                'product_id': self.product.id, 'product_uom_qty': 9.0})]})
+        self.cycle.sale_order_template_id = template.id
+        order = self.env['sale.order'].new({
+            'partner_id': self.partner.id,
+            'order_line': [Command.create({
+                'product_id': self.product.id, 'product_uom_qty': 1.0,
+                'price_unit': 5.0})]})
+        order.cycle_id = self.cycle
+        order._onchange_cycle_loads_its_template()
+        self.assertEqual(len(order.order_line), 1)
+        self.assertEqual(order.order_line.price_unit, 5.0)
+
     def test_an_ordinary_line_still_behaves_as_odoo_does(self):
         order = self.env['sale.order'].create({
             'partner_id': self.partner.id,
