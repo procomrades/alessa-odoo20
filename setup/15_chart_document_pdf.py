@@ -33,7 +33,10 @@ from reportlab.platypus import (KeepTogether, Paragraph, SimpleDocTemplate,
 ROOT = Path(__file__).resolve().parents[1]
 CHART = ROOT / 'alessa_kw_base' / 'data' / 'template' / 'account.account-kw_contracting.csv'
 LETTERHEAD = Path('/Users/loaielbon/Odoo/V19/V19-addons/Empty Letter Head.pdf')
-OUT = Path.home() / 'Downloads' / 'أوشن هوم - دليل الحسابات المحدّث.pdf'
+# the addressee is supplied at run time, so the client is not named in the
+# source: CHART_DOC_CLIENT="<company>" python3 15_chart_document_pdf.py
+CLIENT = os.environ.get('CHART_DOC_CLIENT', 'إدارة الشركة')
+OUT = Path.home() / 'Downloads' / f'دليل الحسابات المحدّث - {CLIENT}.pdf'
 FONT_DIR = Path.home() / 'Library' / 'Fonts'
 
 NAVY = HexColor('#1F4E66')
@@ -125,7 +128,7 @@ MAPPING_COLUMNS = ["الحساب", "إعداد النظام"]
 SECTION_TITLES = ["١. التغيير", "٢. الأثر", "٣. دليل الحسابات الكامل",
                   "٤. ربط الحسابات بإعدادات النظام", "٥. ملاحظات"]
 DOC_TITLE = "تحديث دليل الحسابات"
-DOC_SUBTITLE = "مقدَّم إلى إدارة شركة أوشن هوم"
+DOC_SUBTITLE = f"مقدَّم إلى {CLIENT}"
 
 
 def meta_rows(count):

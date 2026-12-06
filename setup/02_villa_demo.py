@@ -1,5 +1,9 @@
-"""Seed the Ocean Home audit scenario on the contracting demo database and
+"""Seed the audited-contract scenario on the contracting demo database and
 print the resulting account balances.
+
+The figures come from a review of a comparable Kuwaiti contracting
+implementation. They are kept because they are the counter-example: this
+system must not reproduce them.
 
 Contract 8,125 / estimated cost 6,500 / 10% advance / 10% retention, 30% complete.
 The audited system finished with 11,050 in revenue; the correct figure is 2,437.50.

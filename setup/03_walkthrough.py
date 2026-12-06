@@ -1,7 +1,7 @@
 """Seed the 28-step contracting walkthrough on the demo database.
 
-The step list is the operational test from the Ocean Home review, so the demo
-follows the same cycle the audit already proved end to end.
+The step list is the operational test from a contracting review, so the demo
+follows a cycle already proved end to end against a live system.
 
 Idempotent: re-running reuses what already exists.
 """
