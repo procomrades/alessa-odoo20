@@ -23,6 +23,52 @@
                         string="Build Payment Schedule"
                         invisible="not cycle_id or state not in ('draft', 'sent')"/>
             </xpath>
+            <!-- the item reference the customer reads. Added inside the
+                 list rather than before a named column: the description is
+                 rendered by a widget, so there is no 'name' field to anchor
+                 on. -->
+            <xpath expr="//field[@name='order_line']/list" position="inside">
+                <field name="boq_code" optional="show"
+                       column_invisible="not parent.cycle_id"/>
+            </xpath>
+
+            <xpath expr="//button[@name='action_confirm'][1]" position="before">
+                <button name="action_internal_approval" type="object"
+                        string="Approve Internally"
+                        invisible="state not in ('draft','sent') or internal_approval_uid"/>
+                <button name="action_new_revision" type="object"
+                        string="New Revision"
+                        invisible="state not in ('draft','sent')"/>
+            </xpath>
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_revisions" type="object"
+                        class="oe_stat_button" icon="fa-files-o"
+                        invisible="revision_count &lt; 2">
+                    <field name="revision_count" widget="statinfo"
+                           string="Revisions"/>
+                </button>
+            </xpath>
+
+            <field name="validity_date" position="after">
+                <field name="revision_number" readonly="1"
+                       invisible="not revision_number"/>
+                <field name="previous_revision_id" readonly="1"
+                       invisible="not previous_revision_id"/>
+                <field name="internal_approval_uid" readonly="1"
+                       invisible="not internal_approval_uid"/>
+                <field name="internal_approval_on" readonly="1"
+                       invisible="not internal_approval_on"/>
+            </field>
+
+            <xpath expr="//page[@name='other_information']//group[@name='sales_person']"
+                   position="after">
+                <group string="Revision" name="revision"
+                       invisible="not revision_number and not previous_revision_id">
+                    <field name="revision_reason"
+                           placeholder="Why this revision replaces the one before it"/>
+                </group>
+            </xpath>
         </field>
     </record>
 </odoo>
