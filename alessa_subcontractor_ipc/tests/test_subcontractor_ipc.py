@@ -287,3 +287,30 @@ class TestSubcontractorIpc(TransactionCase):
             'partner_id': self.partner.id})
         with self.assertRaises(UserError):
             empty.action_open()
+
+    def test_submit_needs_something_measured(self):
+        """Loading the BoQ is not measuring it.
+
+        action_submit checked only that lines existed, but Load BoQ creates a
+        line per item with nothing measured, so a certificate worth 0.00 went
+        through to the quantity surveyor for signature.
+        """
+        cert = self._certificate([(self.blockwork, 0.0)], prepared_by=self.clerk)
+        self.assertTrue(cert.line_ids, "the BoQ line should exist")
+        self.assertEqual(cert.gross_amount, 0.0)
+        with self.assertRaises(UserError):
+            cert.with_user(self.clerk).action_submit()
+        self.assertEqual(cert.state, 'draft')
+
+    def test_submit_passes_once_a_quantity_is_measured(self):
+        cert = self._certificate([(self.blockwork, 0.0)], prepared_by=self.clerk)
+        cert.line_ids.cumulative_qty = 100.0
+        cert.with_user(self.clerk).action_submit()
+        self.assertEqual(cert.state, 'qs')
+
+    def test_materials_on_site_alone_can_be_submitted(self):
+        """Material delivered but not yet built in is a real certificate."""
+        cert = self._certificate([(self.blockwork, 0.0)], materials=500.0,
+                                 prepared_by=self.clerk)
+        cert.with_user(self.clerk).action_submit()
+        self.assertEqual(cert.state, 'qs')

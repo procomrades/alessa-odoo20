@@ -172,6 +172,16 @@ class ConstructionSubcontractCertificate(models.Model):
                 raise UserError(_("Only a draft certificate can be submitted."))
             if not cert.line_ids:
                 raise UserError(_("Measure at least one bill of quantities item."))
+            # Load BoQ creates a line per item with nothing measured, so the
+            # check above passes on a certificate worth nothing. Value is what
+            # makes it a certificate: work measured this period, or material
+            # delivered to site and not yet built in.
+            if cert.currency_id.is_zero(cert.gross_amount):
+                # the sequence is only drawn below, so the certificate has no
+                # number yet to name here
+                raise UserError(_(
+                    "This certificate certifies nothing. Measure a quantity "
+                    "for this period, or record material delivered to site."))
             if not cert.name or cert.name == _("New"):
                 cert.name = self.env['ir.sequence'].next_by_code(
                     'construction.subcontract.certificate') or _("New")
