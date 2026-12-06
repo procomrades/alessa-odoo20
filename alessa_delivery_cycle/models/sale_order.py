@@ -133,21 +133,55 @@ class SaleOrder(models.Model):
                                  for l in wrong)))
 
     def _plan_project(self):
-        """The project the plan is written onto.
+        """The project the plan is written onto, made if there is none.
 
-        sale_project creates one when a line's product tracks a project. A
-        cycle without one has nothing to plan, and saying so here beats a
-        confusing failure three steps later.
+        A contracting job always needs one: it carries the task board, the
+        analytic account the cost lands on, and the contract. Refusing to
+        confirm until somebody adds a line whose product happens to create
+        a project put that burden on the estimator for no reason - the
+        system knows the customer, the job and the cycle, which is
+        everything a project needs.
         """
         self.ensure_one()
         project = self.project_id or self.order_line.mapped('project_id')[:1]
-        if not project:
-            raise UserError(_(
-                "%(order)s carries the cycle %(cycle)s but created no project, "
-                "so there is nothing to plan. Put a line on it whose product "
-                "creates a project.",
-                order=self.name, cycle=self.cycle_id.name))
+        if project:
+            return project
+        project = self.env['project.project'].sudo().create({
+            'name': self._cycle_project_name(),
+            'partner_id': self.partner_id.id,
+            'company_id': self.company_id.id,
+            'allow_billable': True,
+            'user_id': self.user_id.id or self.env.uid,
+        })
+        if not project.account_id:
+            plan = self.env['account.analytic.plan'].sudo().search(
+                [('parent_id', '=', False)], limit=1)
+            if plan:
+                project.account_id = self.env[
+                    'account.analytic.account'].sudo().create({
+                        'name': project.name,
+                        'plan_id': plan.id,
+                        'company_id': self.company_id.id,
+                    }).id
+        self.sudo().project_id = project.id
+        self.message_post(body=_(
+            "Project %(project)s opened for this job: a cycle plans onto a "
+            "project, and this order had none.", project=project.name))
         return project
+
+    def _cycle_project_name(self):
+        """Name it after the job, not after the order number.
+
+        A board called S01712 tells a site engineer nothing. The
+        opportunity's name is what the job is called in conversation.
+        """
+        self.ensure_one()
+        if self.opportunity_id:
+            return self.opportunity_id.name
+        if self.partner_id:
+            return _("%(customer)s - %(ref)s",
+                     customer=self.partner_id.name, ref=self.name)
+        return self.name
 
     def _cycle_items_by_stage(self, cycle):
         """Put the quotation's own items under the stage that builds them.

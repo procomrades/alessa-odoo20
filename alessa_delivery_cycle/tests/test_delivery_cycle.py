@@ -53,6 +53,8 @@ class TestDeliveryCycle(TransactionCase):
             'name': 'Villa works', 'type': 'service',
             'service_tracking': 'project_only', 'list_price': 100000.0,
         })
+        cls.plain_product = cls.env['product.product'].create({
+            'name': 'Plain works', 'type': 'service', 'list_price': 100.0})
         cls.manager = cls.env['res.users'].create({
             'name': 'PM', 'login': 'cycle.pm.test',
             'group_ids': [Command.set([
@@ -739,6 +741,33 @@ class TestDeliveryCycle(TransactionCase):
             {'cycle_id': empty.id})
         with self.assertRaises(UserError):
             wizard.action_create_quotation()
+
+
+    def test_a_job_with_no_project_gets_one(self):
+        """Refusing to confirm until somebody adds a line whose product
+        happens to create a project put that burden on the estimator for no
+        reason: the system knows the customer, the job and the cycle."""
+        lead = self._lead()
+        order = self.env['sale.order'].with_context(
+            skip_cycle_chooser=True).with_context(
+            **lead.with_context(
+                skip_cycle_chooser=True).action_new_quotation()['context']
+        ).create({
+            'order_line': [Command.create({
+                'name': 'Blockwork', 'boq_code': 'A1',
+                'product_id': self.plain_product.id,
+                'product_uom_qty': 10.0, 'price_unit': 100.0})]})
+        self.assertFalse(order.project_id)
+        self._accept(order, 'LOA/NOPROJ')
+        order.action_confirm()
+        order.invalidate_recordset()
+        self.assertTrue(order.project_id, "a job needs a project to plan onto")
+        self.assertEqual(order.project_id.name, lead.name,
+                         "named after the job, not the order number")
+        self.assertTrue(order.project_id.account_id,
+                        "and it carries the account the cost lands on")
+        self.assertEqual(
+            len(self._tasks(order)), len(self.cycle.stage_ids))
 
     def test_an_ordinary_line_still_behaves_as_odoo_does(self):
         order = self.env['sale.order'].create({
