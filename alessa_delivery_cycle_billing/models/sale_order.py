@@ -42,7 +42,14 @@ class SaleOrder(models.Model):
                 "twice for the same work.",
                 order=self.name, contract=existing.name))
 
-        contract = self.env['construction.contract'].create({
+        # Written by the system, not by the person confirming. A salesperson
+        # confirms an accepted quotation - that is whose job it is, and they
+        # hold CRM rights the accountant does not - but creating a contract
+        # needs accounting rights they do not have. Demanding both of one
+        # person would mean nobody could close the step. The data all comes
+        # from the quotation, and the acceptance was permission-checked
+        # above, so there is nothing here the user is deciding unchecked.
+        contract = self.env['construction.contract'].sudo().create({
             'name': _("New"),
             'project_id': project.id,
             'partner_id': self.partner_id.id,
@@ -52,8 +59,8 @@ class SaleOrder(models.Model):
             'boq_line_ids': self._cycle_boq_values(),
         })
         contract.action_open()
-        self.construction_contract_id = contract.id
-        return contract
+        self.sudo().construction_contract_id = contract.id
+        return contract.with_env(self.env)
 
     def _cycle_boq_values(self):
         """The priced lines of the quotation, as the contract's schedule.

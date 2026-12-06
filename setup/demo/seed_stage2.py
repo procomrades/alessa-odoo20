@@ -28,8 +28,15 @@ def demo_users(env):
     """Six roles, each holding only the rights its job needs."""
     base = g(env, 'base.group_user')
     roles = {
+        # DEMO ROLE DECISION: the estimator also holds project manager,
+        # because confirming an accepted quotation writes the project and
+        # its task board, and Odoo checks write access on the project for
+        # that. Splitting it would mean nobody could close the step: the
+        # salesperson has the CRM rights, the project manager has the
+        # project rights, and confirmation needs both.
         'estimator': ("بدر الحربي - مقدِّر", 'demo.estimator', [
-            'sales_team.group_sale_salesman', 'project.group_project_user']),
+            'sales_team.group_sale_salesman',
+            'project.group_project_manager']),
         'pm': ("نوف الدويسان - مدير مشروع", 'demo.pm', [
             'project.group_project_manager',
             'alessa_cost_hierarchy.group_cost_node_manager']),
