@@ -81,6 +81,12 @@ class ConstructionBudgetVersion(models.Model):
         when, not from fields a user can fill in: an approval nobody made is
         worse than no approval at all.
         """
+        if not self.env.user.has_group(
+                'alessa_cost_hierarchy.group_budget_approver'):
+            raise UserError(_(
+                "Approving a budget fixes what the project is agreed to cost, "
+                "so it needs the budget approver right. Editing the project "
+                "is not the same permission."))
         for version in self:
             if version.state != 'draft':
                 raise UserError(_("Only a draft version can be approved."))
@@ -149,6 +155,28 @@ class ConstructionBudgetVersion(models.Model):
                               'amount_total', 'write_date', 'write_uid'}
 
     def write(self, vals):
+        """Guard the state transitions as well as the fields.
+
+        'state' has to stay writable so a version can be superseded, which
+        left a way back to draft. Only the transitions the workflow makes are
+        allowed.
+        """
+        new_state = vals.get('state')
+        if new_state:
+            allowed = {
+                'draft': {'approved', 'cancel'},
+                'approved': {'superseded'},
+                'superseded': set(),
+                'cancel': {'draft'},
+            }
+            for version in self:
+                if new_state != version.state and \
+                        new_state not in allowed.get(version.state, set()):
+                    raise UserError(_(
+                        "%(name)s cannot go from %(old)s to %(new)s. An "
+                        "approved budget is not un-approved: approve a new "
+                        "version instead.",
+                        name=version.name, old=version.state, new=new_state))
         """Refuse to change an approved version, from anywhere.
 
         Not a readonly attribute on a form: readonly stops the form and

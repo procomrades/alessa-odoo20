@@ -54,6 +54,15 @@ class ProjectProject(models.Model):
         if not target or target == self:
             return False
         Node = self.env['construction.cost.node']
+        # Check before reading anything: a user who may copy a project but
+        # not keep a cost hierarchy cannot even read the source nodes, and an
+        # ordinary project duplication must not fail because of this module.
+        if not (Node.has_access('read') and Node.has_access('create')):
+            target.message_post(body=_(
+                "The cost structure and budget were not copied: you do not "
+                "have the right to keep a cost hierarchy. Ask someone who "
+                "does to copy them onto this project."))
+            return False
         source_nodes = Node.search([('project_id', '=', self.id)],
                                    order='parent_path')
         if not source_nodes:

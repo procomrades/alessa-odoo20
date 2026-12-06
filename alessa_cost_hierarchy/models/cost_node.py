@@ -90,18 +90,36 @@ class ConstructionCostNode(models.Model):
         plan = self._buildings_plan()
         return plan.root_id._column_name()
 
+    def _budget_lines_in_force(self):
+        """The lines that make up this node's budget right now.
+
+        The version in force if the project has one, otherwise the lines that
+        predate versions. Never both: that is what double counted.
+        """
+        self.ensure_one()
+        effective = self.env['construction.budget.version'].sudo().search(
+            [('project_id', '=', self.project_id.id),
+             ('state', '=', 'approved')], limit=1)
+        if effective:
+            return self.budget_line_ids.filtered(
+                lambda l: l.version_id == effective)
+        return self.budget_line_ids.filtered(lambda l: not l.version_id)
+
     @api.depends('budget_line_ids.amount', 'budget_line_ids.version_id.state', 'analytic_account_id',
                  'child_ids.budget_total', 'child_ids.actual_total')
     def _compute_figures(self):
         AL = self.env['account.analytic.line'].sudo()
         column = self._analytic_column()
         for node in self:
-            # the version in force, plus the lines that predate versions.
-            # Those carry no approval and none has been invented for them:
-            # they are the budget as it stood, and dropping them would make
-            # every existing project's budget read zero.
-            counted = node.budget_line_ids.filtered(
-                lambda l: not l.version_id or l.version_id.state == 'approved')
+            # A version restates the whole budget; it is not an increment.
+            # So once a project has one in force, that version IS the budget,
+            # and the lines that predate versions stop counting - adding both
+            # turned a revision from 226,000 to 230,000 into 456,000.
+            #
+            # A project with no version in force still reads its pre-version
+            # lines, so nothing existing changed and no approval was invented
+            # for them.
+            counted = node._budget_lines_in_force()
             node.budget_own = sum(counted.mapped('amount'))
             if node.analytic_account_id:
                 amounts = AL.search([

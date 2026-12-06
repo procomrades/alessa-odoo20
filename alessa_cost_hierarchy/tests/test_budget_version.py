@@ -28,6 +28,9 @@ class TestBudgetVersion(TransactionCase):
             'project_id': cls.other_project.id})
         cls.account = cls.env['account.account'].search(
             [('account_type', '=', 'expense_direct_cost')], limit=1)
+        # approving needs its own right, which these tests exercise
+        cls.env.user.group_ids = [Command.link(
+            cls.env.ref('alessa_cost_hierarchy.group_budget_approver').id)]
 
     def _version(self, amount=10000.0, approve=False, reason=None):
         version = self.env['construction.budget.version'].create({
@@ -251,3 +254,183 @@ class TestTemplateCarriesBudget(TransactionCase):
         self._from_template()
         self.child_node.invalidate_recordset()
         self.assertEqual(self.child_node.budget_own, before)
+
+
+@tagged('post_install', '-at_install')
+class TestBudgetIsNotDoubleCounted(TransactionCase):
+    """A version restates the budget. It is never added to what came before."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        plan = cls.env['account.analytic.plan'].search(
+            [('parent_id', '=', False)], limit=1)
+        cls.project = cls.env['project.project'].create({
+            'name': 'Restated project',
+            'account_id': cls.env['account.analytic.account'].create(
+                {'name': 'Restated project', 'plan_id': plan.id}).id,
+        })
+        cls.node = cls.env['construction.cost.node'].create({
+            'name': 'Works', 'node_type': 'phase',
+            'project_id': cls.project.id})
+        cls.account = cls.env['account.account'].search(
+            [('account_type', '=', 'expense_direct_cost')], limit=1)
+        cls.env.user.group_ids = [Command.link(
+            cls.env.ref('alessa_cost_hierarchy.group_budget_approver').id)]
+
+    def _legacy(self, amount):
+        """A budget line as they existed before versions."""
+        return self.env['construction.cost.node.budget'].create({
+            'node_id': self.node.id, 'account_id': self.account.id,
+            'amount': amount})
+
+    def _version(self, amount, reason=None):
+        version = self.env['construction.budget.version'].create({
+            'project_id': self.project.id,
+            'date': fields.Date.context_today(self.env.user),
+            'reason': reason,
+            'line_ids': [Command.create({
+                'node_id': self.node.id, 'account_id': self.account.id,
+                'amount': amount})],
+        })
+        version.action_approve()
+        return version
+
+    def test_a_revision_replaces_the_old_budget_and_does_not_add_to_it(self):
+        """226,000 revised to 230,000 is 230,000, not 456,000."""
+        legacy = self._legacy(226000.0)
+        self.node.invalidate_recordset()
+        self.assertEqual(self.node.budget_own, 226000.0)
+
+        self._version(230000.0)
+        self.node.invalidate_recordset()
+        self.assertEqual(self.node.budget_own, 230000.0)
+        self.assertTrue(legacy.exists(), "the old line is kept, not deleted")
+        self.assertEqual(legacy.amount, 226000.0, "and keeps its own figure")
+
+    def test_a_superseded_version_stops_counting(self):
+        first = self._version(230000.0)
+        revision = self.env['construction.budget.version'].browse(
+            first.action_new_revision()['res_id'])
+        revision.line_ids.amount = 240000.0
+        revision.reason = 'Variation 2'
+        revision.action_approve()
+        self.node.invalidate_recordset()
+        self.assertEqual(self.node.budget_own, 240000.0)
+        self.assertEqual(first.state, 'superseded')
+        self.assertEqual(first.amount_total, 230000.0)
+
+    def test_a_project_with_no_version_still_reads_its_old_lines(self):
+        self._legacy(5000.0)
+        self.node.invalidate_recordset()
+        self.assertEqual(self.node.budget_own, 5000.0)
+
+    # --- the ways around the approval ------------------------------------
+    def test_an_approved_version_cannot_be_returned_to_draft(self):
+        version = self._version(1000.0)
+        with self.assertRaises(UserError):
+            version.write({'state': 'draft'})
+
+    def test_a_line_cannot_be_moved_into_an_approved_version(self):
+        approved = self._version(1000.0)
+        draft = self.env['construction.budget.version'].create({
+            'project_id': self.project.id,
+            'line_ids': [Command.create({
+                'node_id': self.node.id, 'account_id': self.account.id,
+                'amount': 50.0})],
+        })
+        with self.assertRaises(UserError):
+            draft.line_ids.write({'version_id': approved.id})
+
+    def test_a_line_cannot_be_created_inside_an_approved_version(self):
+        approved = self._version(1000.0)
+        other_account = self.env['account.account'].search(
+            [('account_type', '=', 'expense_direct_cost')], limit=2)[-1]
+        with self.assertRaises(UserError):
+            self.env['construction.cost.node.budget'].create({
+                'node_id': self.node.id, 'account_id': other_account.id,
+                'amount': 10.0, 'version_id': approved.id})
+
+    def test_approving_needs_its_own_right(self):
+        """Editing the project is not permission to commit the company."""
+        user = self.env['res.users'].create({
+            'name': 'Preparer', 'login': 'budget.preparer.test',
+            'group_ids': [Command.set([
+                self.env.ref('alessa_cost_hierarchy.group_cost_node_manager').id,
+                self.env.ref('project.group_project_manager').id,
+                self.env.ref('base.group_user').id])],
+        })
+        version = self.env['construction.budget.version'].with_user(user).create({
+            'project_id': self.project.id,
+            'line_ids': [Command.create({
+                'node_id': self.node.id, 'account_id': self.account.id,
+                'amount': 100.0})],
+        })
+        with self.assertRaises(UserError):
+            version.action_approve()
+        self.assertEqual(version.state, 'draft')
+
+    def test_only_one_version_is_in_force_in_the_database(self):
+        """Enforced by the database, so two approvals at once cannot both win."""
+        self._version(1000.0)
+        constraints = self.env.cr.execute(
+            "SELECT conname FROM pg_constraint "
+            "WHERE conrelid = 'construction_budget_version'::regclass")
+        names = [row[0] for row in self.env.cr.fetchall()]
+        self.assertIn('construction_budget_version_one_effective', names)
+
+    def test_a_copy_carries_no_operational_data(self):
+        """Structure and planned figures only: nothing that has happened."""
+        approver = self.env.ref('alessa_cost_hierarchy.group_budget_approver')
+        self.env.user.group_ids = [Command.link(approver.id)]
+        self._legacy(226000.0)
+        copy = self.project.copy({'name': 'Copied project'})
+
+        nodes = self.env['construction.cost.node'].search(
+            [('project_id', '=', copy.id)])
+        version = self.env['construction.budget.version'].search(
+            [('project_id', '=', copy.id)])
+        self.assertTrue(nodes)
+        self.assertEqual(version.state, 'draft')
+        self.assertFalse(version.approved_uid)
+        self.assertEqual(sum(nodes.mapped('actual_own')), 0.0)
+        source_analytics = self.env['construction.cost.node'].search(
+            [('project_id', '=', self.project.id)]).mapped('analytic_account_id')
+        self.assertFalse(
+            nodes.filtered(lambda n: n.analytic_account_id in source_analytics),
+            "no analytic account may be shared with the source")
+
+    def test_running_the_copy_again_on_the_same_target_adds_nothing(self):
+        self._legacy(1000.0)
+        copy = self.project.copy({'name': 'Copied once'})
+        before = self.env['construction.cost.node'].search_count(
+            [('project_id', '=', copy.id)])
+        self.project._copy_cost_structure(copy)
+        self.assertEqual(
+            self.env['construction.cost.node'].search_count(
+                [('project_id', '=', copy.id)]), before)
+
+    def test_a_second_copy_is_independent(self):
+        self._legacy(1000.0)
+        first = self.project.copy({'name': 'Copy one'})
+        second = self.project.copy({'name': 'Copy two'})
+        self.assertNotEqual(first, second)
+        for project in (first, second):
+            self.assertTrue(self.env['construction.cost.node'].search_count(
+                [('project_id', '=', project.id)]))
+
+    def test_copying_without_cost_rights_still_copies_the_project(self):
+        """Our module must not break an ordinary project duplication."""
+        self._legacy(1000.0)
+        user = self.env['res.users'].create({
+            'name': 'Project manager only', 'login': 'pm.no.cost.test',
+            'group_ids': [Command.set([
+                self.env.ref('project.group_project_manager').id,
+                self.env.ref('base.group_user').id])],
+        })
+        copy = self.project.with_user(user).copy({'name': 'Copied by a PM'})
+        self.assertTrue(copy.exists())
+        self.assertEqual(
+            self.env['construction.cost.node'].sudo().search_count(
+                [('project_id', '=', copy.id)]), 0,
+            "and must not create nodes the user may not create")

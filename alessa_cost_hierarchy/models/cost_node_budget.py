@@ -63,11 +63,36 @@ class ConstructionCostNodeBudget(models.Model):
             lambda l: l.version_id and l.version_id.state in ('approved', 'superseded'))
 
     def write(self, vals):
+        """Refuse to change a frozen line, and to move one into a frozen version.
+
+        Checking only where a line is now left a way in: a line on a draft
+        could be re-pointed at an approved version, adding to a budget that
+        was already agreed. Where it is going has to be checked too.
+        """
         if self._frozen():
             raise UserError(_(
                 "These budget lines belong to an approved version and cannot "
                 "be changed. Approve a new version instead."))
+        target = vals.get('version_id')
+        if target:
+            version = self.env['construction.budget.version'].browse(target)
+            if version.state in ('approved', 'superseded'):
+                raise UserError(_(
+                    "%s was approved, so no line can be added to it. Approve "
+                    "a new version instead.", version.name))
         return super().write(vals)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """And a line cannot be created straight into an approved version."""
+        versions = self.env['construction.budget.version'].browse(
+            [v['version_id'] for v in vals_list if v.get('version_id')])
+        frozen = versions.filtered(lambda v: v.state in ('approved', 'superseded'))
+        if frozen:
+            raise UserError(_(
+                "%s was approved, so no line can be added to it.",
+                ", ".join(frozen.mapped('name'))))
+        return super().create(vals_list)
 
     def unlink(self):
         if self._frozen():

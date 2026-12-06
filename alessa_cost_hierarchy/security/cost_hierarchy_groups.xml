@@ -17,5 +17,14 @@
             <field name="privilege_id" ref="res_groups_privilege_cost_hierarchy"/>
             <field name="implied_ids" eval="[(4, ref('group_cost_node_user'))]"/>
         </record>
+        <record id="group_budget_approver" model="res.groups">
+            <field name="name">Approve Project Budgets</field>
+            <field name="sequence">30</field>
+            <field name="privilege_id" ref="res_groups_privilege_cost_hierarchy"/>
+            <field name="implied_ids" eval="[(4, ref('group_cost_node_manager'))]"/>
+            <field name="comment">Approving a budget fixes what a project is
+                agreed to cost. Preparing one is a different job from
+                committing the company to it.</field>
+        </record>
     </data>
 </odoo>
