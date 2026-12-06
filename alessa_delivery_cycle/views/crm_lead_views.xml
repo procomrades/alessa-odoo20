@@ -5,9 +5,16 @@
         <field name="model">crm.lead</field>
         <field name="inherit_id" ref="crm.crm_lead_view_form"/>
         <field name="arch" type="xml">
-            <field name="expected_revenue" position="after">
+            <!--
+                Extra Info > Ownership, beside the sales team. The opportunity
+                form has no Sales group of its own; Ownership is where the
+                team lives, which matches the quotation, where the cycle sits
+                beside the salesperson and the team.
+            -->
+            <xpath expr="//page[@name='extra']//field[@name='team_id']"
+                   position="after">
                 <field name="cycle_id"/>
-            </field>
+            </xpath>
         </field>
     </record>
 </odoo>
