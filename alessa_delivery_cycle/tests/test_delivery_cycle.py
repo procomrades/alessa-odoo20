@@ -154,3 +154,65 @@ class TestDeliveryCycle(TransactionCase):
         with self.assertRaises(UserError):
             task.with_user(self.manager).action_stage_reached()
 
+
+    # --- the chain starts at the opportunity ------------------------------
+    def _lead(self, cycle=None):
+        return self.env['crm.lead'].create({
+            'name': 'Villa opportunity', 'type': 'opportunity',
+            'partner_id': self.partner.id,
+            'cycle_id': (cycle or self.cycle).id,
+        })
+
+    def test_the_opportunity_hands_its_cycle_to_the_quotation(self):
+        """The button on the opportunity carries the cycle in its context."""
+        lead = self._lead()
+        context = lead.action_new_quotation()['context']
+        self.assertEqual(context.get('default_cycle_id'), self.cycle.id)
+
+    def test_a_quotation_made_from_the_opportunity_inherits_the_cycle(self):
+        lead = self._lead()
+        context = lead.action_new_quotation()['context']
+        order = self.env['sale.order'].with_context(**context).create({
+            'order_line': [Command.create({
+                'product_id': self.product.id, 'product_uom_qty': 1,
+                'price_unit': 90000.0})]})
+        self.assertEqual(order.cycle_id, self.cycle)
+        self.assertEqual(order.opportunity_id, lead)
+
+    def test_a_quotation_linked_to_an_opportunity_any_other_way_inherits_it(self):
+        """Not every quotation is made with the button."""
+        lead = self._lead()
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id,
+            'opportunity_id': lead.id,
+            'order_line': [Command.create({
+                'product_id': self.product.id, 'product_uom_qty': 1,
+                'price_unit': 90000.0})]})
+        self.assertEqual(order.cycle_id, self.cycle,
+                         "the cycle must come down from the opportunity")
+
+    def test_a_cycle_set_on_the_quotation_is_not_overwritten(self):
+        other = self.env['construction.cycle'].create({
+            'name': 'Other cycle', 'stage_ids': [Command.create({'name': 'One'})]})
+        lead = self._lead()
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id,
+            'opportunity_id': lead.id,
+            'cycle_id': other.id,
+            'order_line': [Command.create({
+                'product_id': self.product.id, 'product_uom_qty': 1,
+                'price_unit': 90000.0})]})
+        self.assertEqual(order.cycle_id, other)
+
+    def test_the_whole_chain_from_opportunity_to_plan(self):
+        lead = self._lead()
+        context = lead.action_new_quotation()['context']
+        order = self.env['sale.order'].with_context(**context).create({
+            'order_line': [Command.create({
+                'product_id': self.product.id, 'product_uom_qty': 1,
+                'price_unit': 150000.0})]})
+        order.action_confirm()
+        tasks = self._tasks(order)
+        self.assertEqual(len(tasks), len(self.cycle.stage_ids))
+        self.assertEqual(len(order.project_id.type_ids), len(self.cycle.stage_ids))
+        self.assertEqual(order.opportunity_id, lead)

@@ -1,4 +1,4 @@
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -11,6 +11,24 @@ class SaleOrder(models.Model):
         'construction.cycle', string="Delivery Cycle",
         help="Confirming the order writes this cycle's stages, their tasks "
              "and the contract.")
+
+    opportunity_cycle_id = fields.Many2one(
+        related='opportunity_id.cycle_id', string="Opportunity's Cycle")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """Carry the cycle down from the opportunity.
+
+        The button that makes a quotation from an opportunity passes the cycle
+        in the context, but a quotation linked to an opportunity any other way
+        would otherwise lose it and plan nothing on confirmation.
+        """
+        for values in vals_list:
+            if values.get('opportunity_id') and not values.get('cycle_id'):
+                lead = self.env['crm.lead'].browse(values['opportunity_id'])
+                if lead.cycle_id:
+                    values['cycle_id'] = lead.cycle_id.id
+        return super().create(vals_list)
 
     def action_confirm(self):
         # confirm first: the project the plan hangs on is created there
