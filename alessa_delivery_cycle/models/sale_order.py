@@ -82,6 +82,15 @@ class SaleOrder(models.Model):
             raise UserError(_(
                 "%s has no payment stages, so there is no schedule to build.",
                 self.cycle_id.name))
+
+        # A quotation arranged as a bill of quantities already IS the
+        # schedule: its items are what the customer priced and what the
+        # contract will carry. Replacing them with six percentage lines
+        # threw that away - the schedule of works vanished and every line
+        # came back carrying the first item's description.
+        if self.order_line.filtered('boq_code'):
+            return self._assign_items_to_payment_stages(stages)
+
         if self.order_line.filtered('cycle_stage_id'):
             raise UserError(_(
                 "%s already has a payment schedule. Remove its stage lines to "
@@ -109,6 +118,59 @@ class SaleOrder(models.Model):
                 'sequence': 500 + index,
             })
         work.unlink()
+        return True
+
+    def _assign_items_to_payment_stages(self, stages):
+        """Point the bill of quantities at the stages it is paid on.
+
+        Nothing is created and nothing is removed: the customer's schedule
+        stays exactly as priced, and each item simply says which stage its
+        money falls due on. The stage's value is then the sum of its own
+        items - measured work, not a percentage of a total - so the
+        certificate and the schedule cannot disagree.
+        """
+        self.ensure_one()
+        grouped = self._cycle_items_by_stage(self.cycle_id)
+        if not grouped:
+            # a flat bill of quantities with no sections: the items are
+            # spread over the paying stages in the order they were priced
+            items = self.order_line.filtered(
+                lambda l: not l.display_type and l.boq_code)
+            grouped = {}
+            if items and stages:
+                per = max(len(items) // len(stages), 1)
+                for index, stage in enumerate(stages):
+                    chunk = items[index * per:(index + 1) * per] \
+                        if index < len(stages) - 1 else items[index * per:]
+                    if chunk:
+                        grouped[stage.id] = list(chunk)
+
+        paying = {stage.id for stage in stages}
+        summary = []
+        for stage in self.cycle_id.stage_ids:
+            lines = grouped.get(stage.id) or []
+            if not lines:
+                continue
+            target = stage if stage.id in paying else stages[-1]
+            for line in lines:
+                line.cycle_stage_id = target.id
+            summary.append((target, sum(l.price_subtotal for l in lines)))
+
+        if not summary:
+            raise UserError(_(
+                "No item on %s could be matched to a payment stage. Arrange "
+                "the quotation in sections, one per stage, and build it "
+                "again.", self.name))
+
+        merged = {}
+        for stage, amount in summary:
+            merged[stage] = merged.get(stage, 0.0) + amount
+        self.message_post(body=_(
+            "<p>Payment schedule set on the bill of quantities. Nothing was "
+            "added or removed: each item now says which stage it is paid "
+            "on.</p><ul>%s</ul>",
+            "".join("<li>%s: %s</li>" % (stage.name, f"{amount:,.3f}")
+                    for stage, amount in merged.items())))
         return True
 
     def _check_payment_schedule(self):

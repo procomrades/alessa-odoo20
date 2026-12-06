@@ -769,6 +769,73 @@ class TestDeliveryCycle(TransactionCase):
         self.assertEqual(
             len(self._tasks(order)), len(self.cycle.stage_ids))
 
+
+    # --- the schedule points at the work, it does not replace it ----------
+    def _boq_quotation(self):
+        return self.env['sale.order'].create({
+            'partner_id': self.partner.id, 'cycle_id': self.cycle.id,
+            'order_line': [
+                Command.create({'display_type': 'line_section',
+                                'name': 'Design phase'}),
+                Command.create({'product_id': self.product.id,
+                                'boq_code': 'A1', 'name': 'Drawings',
+                                'product_uom_qty': 2.0, 'price_unit': 500.0}),
+                Command.create({'display_type': 'line_section',
+                                'name': 'Foundations phase'}),
+                Command.create({'product_id': self.product.id,
+                                'boq_code': 'B1', 'name': 'Excavation',
+                                'product_uom_qty': 30.0, 'price_unit': 100.0}),
+            ]})
+
+    def test_a_bill_of_quantities_is_not_replaced_by_percentages(self):
+        """Replacing the items with six percentage lines threw the
+        customer's schedule of works away, and every line came back
+        carrying the first item's description."""
+        order = self._boq_quotation()
+        before = order.amount_untaxed
+        codes = order.order_line.mapped('boq_code')
+        order.action_build_payment_schedule()
+        order.invalidate_recordset()
+        self.assertEqual(order.order_line.mapped('boq_code'), codes,
+                         "every priced item is still there, unchanged")
+        self.assertEqual(order.amount_untaxed, before)
+
+    def test_each_item_says_which_stage_pays_for_it(self):
+        order = self._boq_quotation()
+        order.action_build_payment_schedule()
+        drawings = order.order_line.filtered(lambda l: l.boq_code == 'A1')
+        excavation = order.order_line.filtered(lambda l: l.boq_code == 'B1')
+        self.assertTrue(drawings.cycle_stage_id)
+        self.assertTrue(excavation.cycle_stage_id)
+        self.assertNotEqual(drawings.cycle_stage_id,
+                            excavation.cycle_stage_id,
+                            "a section is a stage, so the two differ")
+
+    def test_the_stages_total_the_contract_exactly(self):
+        order = self._boq_quotation()
+        order.action_build_payment_schedule()
+        order.invalidate_recordset()
+        on_stages = sum(order.order_line.filtered('cycle_stage_id').mapped(
+            'price_subtotal'))
+        self.assertAlmostEqual(on_stages, order.amount_untaxed, places=3,
+                               msg="measured work, not a percentage of a "
+                                   "total, so the two cannot disagree")
+
+    def test_a_flat_order_is_still_divided_into_stages(self):
+        """The old behaviour is right where there is no schedule of works:
+        one priced line becomes one line per paying stage."""
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id, 'cycle_id': self.cycle.id,
+            'order_line': [Command.create({
+                'product_id': self.product.id,
+                'product_uom_qty': 1.0, 'price_unit': 100000.0})]})
+        order.action_build_payment_schedule()
+        order.invalidate_recordset()
+        paying = self.cycle.stage_ids.filtered('is_payment_stage')
+        self.assertEqual(len(order.order_line), len(paying))
+        self.assertAlmostEqual(order.amount_untaxed, 100000.0, places=2,
+                               msg="it divides, it does not add")
+
     def test_an_ordinary_line_still_behaves_as_odoo_does(self):
         order = self.env['sale.order'].create({
             'partner_id': self.partner.id,
