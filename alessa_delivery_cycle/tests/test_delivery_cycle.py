@@ -216,3 +216,72 @@ class TestDeliveryCycle(TransactionCase):
         self.assertEqual(len(tasks), len(self.cycle.stage_ids))
         self.assertEqual(len(order.project_id.type_ids), len(self.cycle.stage_ids))
         self.assertEqual(order.opportunity_id, lead)
+
+    # --- quotation revisions ------------------------------------------------
+    def _priced(self, qty=400.0, rate=50.0, code='A1'):
+        return self.env['sale.order'].create({
+            'partner_id': self.partner.id, 'cycle_id': self.cycle.id,
+            'order_line': [Command.create({
+                'product_id': self.product.id, 'boq_code': code,
+                'name': 'Excavation', 'product_uom_qty': qty,
+                'price_unit': rate})],
+        })
+
+    def test_a_revision_leaves_the_previous_one_as_it_was_quoted(self):
+        first = self._priced()
+        quoted = first.amount_untaxed
+        second = self.env['sale.order'].browse(
+            first.action_new_revision()['res_id'])
+        second.order_line.product_uom_qty = 450.0
+        self.assertEqual(first.amount_untaxed, quoted,
+                         "the figures the customer was shown must not move")
+        self.assertEqual(second.previous_revision_id, first)
+        self.assertEqual(second.revision_number, 1)
+
+    def test_the_replaced_revision_cannot_also_be_accepted(self):
+        first = self._priced()
+        self.env['sale.order'].browse(first.action_new_revision()['res_id'])
+        self.assertEqual(first.state, 'cancel')
+
+    def test_a_revision_after_acceptance_is_refused(self):
+        order = self._priced()
+        order.action_confirm()
+        with self.assertRaises(UserError):
+            order.action_new_revision()
+
+    def test_internal_approval_is_not_customer_acceptance(self):
+        order = self._priced()
+        order.action_internal_approval()
+        self.assertEqual(order.internal_approval_uid, self.env.user)
+        self.assertNotEqual(order.state, 'sale',
+                            "the company approving a price is not the "
+                            "customer accepting it")
+
+    def test_the_whole_chain_is_reachable_from_any_revision(self):
+        first = self._priced()
+        second = self.env['sale.order'].browse(
+            first.action_new_revision()['res_id'])
+        third = self.env['sale.order'].browse(
+            second.action_new_revision()['res_id'])
+        for order in (first, second, third):
+            self.assertEqual(len(order._revision_chain()), 3)
+
+    # --- the rate is agreed, not re-read -----------------------------------
+    def test_changing_a_measured_quantity_keeps_the_agreed_rate(self):
+        """Re-pricing a bill of quantities item on a quantity change is a
+        money defect: 400 at 50 became 450 at the product's list price."""
+        order = self._priced(qty=400.0, rate=50.0)
+        self.assertEqual(order.amount_untaxed, 20000.0)
+        order.order_line.product_uom_qty = 450.0
+        self.assertEqual(order.amount_untaxed, 22500.0)
+
+    def test_an_ordinary_line_still_behaves_as_odoo_does(self):
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id,
+            'order_line': [Command.create({
+                'product_id': self.product.id,
+                'product_uom_qty': 1.0, 'price_unit': 50.0})],
+        })
+        order.order_line.product_uom_qty = 2.0
+        self.assertNotEqual(order.amount_untaxed, 100.0,
+                            "a line with no item reference is Odoo's to price")

@@ -48,6 +48,11 @@ class ConstructionContract(models.Model):
     certificate_ids = fields.One2many('construction.payment.certificate', 'contract_id')
     boq_line_ids = fields.One2many('construction.contract.boq', 'contract_id',
                                    string="Bill of Quantities")
+    terms = fields.Html(
+        string="Contract Terms", copy=False,
+        help="The terms this contract was agreed on, copied from the accepted "
+             "quotation. Changing the company's terms template afterwards "
+             "does not change an agreement already made.")
     boq_total = fields.Monetary(compute='_compute_boq_total', store=True,
                                 string="BoQ Total")
     recognition_ids = fields.One2many('construction.revenue.recognition', 'contract_id')
@@ -189,6 +194,22 @@ class ConstructionContract(models.Model):
                 "Set it in Accounting ‣ Configuration ‣ Settings ‣ Contracting.",
                 label=label, company=self.company_id.display_name))
         return account
+
+    def write(self, vals):
+        """The terms of an open contract are the agreement, not a draft.
+
+        A revision of the quotation after the contract is open is a change to
+        the contract, and goes through whatever path the company approves for
+        that. It does not reach back and rewrite what was signed.
+        """
+        if 'terms' in vals:
+            agreed = self.filtered(lambda c: c.state in ('open', 'closed'))
+            if agreed:
+                raise UserError(_(
+                    "%s is already agreed, so its terms cannot be changed "
+                    "here. A change to an agreed contract needs its own "
+                    "approved route.", ", ".join(agreed.mapped('name'))))
+        return super().write(vals)
 
     def action_open(self):
         for contract in self:

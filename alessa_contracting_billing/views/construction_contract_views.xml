@@ -81,6 +81,10 @@
                         </group>
                     </group>
                     <notebook>
+                        <page string="Terms" name="terms"
+                              invisible="not terms">
+                            <field name="terms" readonly="state != 'draft'"/>
+                        </page>
                         <page string="Bill of Quantities" name="boq">
                             <field name="boq_line_ids">
                                 <list editable="bottom">

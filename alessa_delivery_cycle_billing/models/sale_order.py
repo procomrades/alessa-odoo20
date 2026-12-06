@@ -1,4 +1,5 @@
 from odoo import _, fields, models
+from odoo.exceptions import UserError
 
 
 class SaleOrder(models.Model):
@@ -8,15 +9,63 @@ class SaleOrder(models.Model):
         'construction.contract', readonly=True, copy=False)
 
     def _write_delivery_contract(self, project):
-        """Open the contract the plan will be certified against."""
+        """Open the contract the plan will be certified against.
+
+        The accepted quotation's own lines become the contract's bill of
+        quantities, and its terms are copied as they stood. Nothing is typed
+        again, and nothing afterwards changes the contract if the quotation
+        is edited: the contract carries its own copy.
+        """
         self.ensure_one()
+        # take the order row before reading whether a contract exists, so two
+        # requests cannot each decide there is none and make one
+        self.env.cr.execute(
+            "SELECT id FROM sale_order WHERE id = %s FOR UPDATE", [self.id])
+        self.env.invalidate_all()
+        existing = self.env['construction.contract'].search(
+            [('sale_order_id', '=', self.id)], limit=1)
+        if existing:
+            raise UserError(_(
+                "%(order)s already has the contract %(contract)s. A second "
+                "contract from one accepted quotation would bill the customer "
+                "twice for the same work.",
+                order=self.name, contract=existing.name))
+
         contract = self.env['construction.contract'].create({
             'name': _("New"),
             'project_id': project.id,
             'partner_id': self.partner_id.id,
             'contract_value': self.amount_untaxed,
             'sale_order_id': self.id,
+            'terms': self.note,
+            'boq_line_ids': self._cycle_boq_values(),
         })
         contract.action_open()
         self.construction_contract_id = contract.id
         return contract
+
+    def _cycle_boq_values(self):
+        """The priced lines of the quotation, as the contract's schedule.
+
+        Sections and notes carry no money and are not items: they are what
+        the customer reads, not what is measured. The rate is the line's own
+        unit price after its discount, so the schedule totals the untaxed
+        amount the customer agreed to, on the same basis as the contract
+        value it is checked against.
+        """
+        self.ensure_one()
+        values = []
+        for line in self.order_line.filtered(lambda l: not l.display_type):
+            quantity = line.product_uom_qty or 1.0
+            values.append(fields.Command.create({
+                'sequence': line.sequence,
+                'code': line.boq_code,
+                'name': line.name,
+                'uom_id': line.product_uom_id.id if 'product_uom_id' in line._fields
+                          else False,
+                'quantity': quantity,
+                # price_subtotal is after discount and before tax, which is
+                # the basis the lump sum check compares against
+                'rate': line.price_subtotal / quantity if quantity else 0.0,
+            }))
+        return values

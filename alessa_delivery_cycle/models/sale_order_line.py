@@ -17,6 +17,28 @@ class SaleOrderLine(models.Model):
         help="The delivery stage this line is paid on. Reaching that stage "
              "bills the line.")
     cycle_id = fields.Many2one(related='order_id.cycle_id')
+    boq_code = fields.Char(
+        string="Item", copy=True,
+        help="The bill of quantities reference the customer sees, such as A1 "
+             "or 2.3. The quantity, unit, rate and amount are the order "
+             "line's own: there is no second price table to disagree with "
+             "the total.")
+
+    def _compute_price_unit(self):
+        """A bill of quantities rate is agreed; it is not re-priced.
+
+        Odoo re-reads the price from the pricelist when the quantity changes,
+        unless the price was set by hand - and a price given at creation does
+        not count as set by hand. On a bill of quantities that is a money
+        defect: raising a measured quantity from 400 to 450 silently repriced
+        the item from 50 to the product's list price of 8,125, turning a
+        20,000 quotation into 3,656,250.
+
+        Only lines carrying an item reference are held: an ordinary sale
+        order behaves exactly as it did.
+        """
+        priced = self.filtered(lambda l: l.boq_code)
+        return super(SaleOrderLine, self - priced)._compute_price_unit()
 
     @api.model
     def _cycle_stage_label(self, stage):

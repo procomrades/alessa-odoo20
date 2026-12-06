@@ -106,3 +106,79 @@ class TestDeliveryCycleBilling(TransactionCase):
         plain.with_user(self.manager).action_stage_reached()
         self.assertTrue(plain.stage_reached)
         self.assertFalse(plain.certificate_id)
+
+    # --- the accepted quotation becomes the contract -----------------------
+    def _quoted(self, qty=400.0, rate=50.0):
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id, 'cycle_id': self.cycle.id,
+            'note': '<p>Terms of this quotation</p>',
+            'order_line': [Command.create({
+                'product_id': self.product.id, 'boq_code': 'A1',
+                'name': 'Excavation', 'product_uom_qty': qty,
+                'price_unit': rate})],
+        })
+        return order
+
+    def test_the_accepted_quotation_becomes_the_schedule_of_values(self):
+        order = self._quoted()
+        order.action_confirm()
+        contract = order.construction_contract_id
+        self.assertTrue(contract.boq_line_ids)
+        line = contract.boq_line_ids[0]
+        self.assertEqual(line.code, 'A1')
+        self.assertEqual(line.quantity, 400.0)
+        self.assertAlmostEqual(line.rate, 50.0, 3)
+        self.assertAlmostEqual(contract.boq_total, order.amount_untaxed, 3)
+        self.assertAlmostEqual(contract.contract_value, order.amount_untaxed, 3)
+
+    def test_sections_and_notes_are_not_billed_items(self):
+        order = self._quoted()
+        order.order_line = [Command.create({
+            'display_type': 'line_section', 'name': 'Earthworks'})]
+        order.action_confirm()
+        contract = order.construction_contract_id
+        self.assertEqual(len(contract.boq_line_ids), 1,
+                         "a section carries no money and is not an item")
+
+    def test_the_terms_travel_with_the_contract(self):
+        order = self._quoted()
+        order.action_confirm()
+        self.assertIn('Terms of this quotation',
+                      order.construction_contract_id.terms or '')
+
+    def test_changing_the_template_afterwards_changes_nothing(self):
+        order = self._quoted()
+        order.action_confirm()
+        contract = order.construction_contract_id
+        self.env.company.invoice_terms = '<p>A completely new template</p>'
+        order.invalidate_recordset(['note'])
+        contract.invalidate_recordset(['terms'])
+        self.assertIn('Terms of this quotation', order.note or '')
+        self.assertIn('Terms of this quotation', contract.terms or '')
+
+    def test_an_agreed_contract_will_not_take_new_terms(self):
+        order = self._quoted()
+        order.action_confirm()
+        with self.assertRaises(UserError):
+            order.construction_contract_id.write({'terms': '<p>Swapped</p>'})
+
+    def test_one_accepted_quotation_makes_one_contract(self):
+        order = self._quoted()
+        order.action_confirm()
+        with self.assertRaises(UserError):
+            order._write_delivery_contract(order.project_id)
+        self.assertEqual(
+            self.env['construction.contract'].search_count(
+                [('sale_order_id', '=', order.id)]), 1)
+
+    def test_the_contract_is_independent_of_a_later_quotation_edit(self):
+        order = self._quoted()
+        order.action_confirm()
+        contract = order.construction_contract_id
+        before = contract.boq_total
+        order.order_line[0].with_context(
+            sale_write_from_compute=True).name = 'Renamed after the fact'
+        contract.invalidate_recordset()
+        self.assertAlmostEqual(contract.boq_total, before, 3)
+        self.assertNotEqual(contract.boq_line_ids[0].name,
+                            'Renamed after the fact')
