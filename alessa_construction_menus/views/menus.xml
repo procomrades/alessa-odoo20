@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================================================================
+         Budgets: the app's menu opens the governed versions. Its own
+         boq.budget is a per-sub-project figure that nothing approves or
+         supersedes; the version is the one that was agreed.
+         ================================================================ -->
+    <record id="tk_construction_management.menu_sub_project_budget"
+            model="ir.ui.menu">
+        <field name="name">Budgets</field>
+        <field name="action"
+               ref="alessa_cost_hierarchy.budget_version_action"/>
+    </record>
+
+    <menuitem id="menu_app_budget_nodes"
+              name="Cost Nodes"
+              parent="tk_construction_management.menu_sub_project_budget"
+              action="alessa_cost_hierarchy.cost_node_action"
+              sequence="20"/>
+    <menuitem id="menu_app_budget_by_building"
+              name="Cost by Building"
+              parent="tk_construction_management.menu_sub_project_budget"
+              action="alessa_cost_hierarchy.cost_node_report_action"
+              sequence="30"/>
+
+    <!-- ================================================================
+         Quality: a work inspection holds a measured quantity, which is
+         what a certificate is blocked on. The app's own checks sit on
+         resource lines, so they stay beside it rather than under it.
+         ================================================================ -->
+    <menuitem id="menu_app_work_inspections"
+              name="Work Inspections"
+              parent="tk_construction_management.menu_con_qc_check"
+              action="alessa_work_inspection.work_inspection_action"
+              sequence="0"/>
+
+    <!-- ================================================================
+         Contracts: the agreement with the client, and everything billed
+         against it.
+         ================================================================ -->
+    <menuitem id="menu_app_main_contracts"
+              name="Main Contracts"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="alessa_contracting_billing.construction_contract_action"
+              sequence="0"/>
+    <menuitem id="menu_app_certificates"
+              name="Payment Certificates"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="alessa_contracting_billing.payment_certificate_action"
+              sequence="1"/>
+    <menuitem id="menu_app_variations"
+              name="Variations"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="alessa_project_lifecycle.change_order_action"
+              sequence="2"/>
+    <menuitem id="menu_app_advances"
+              name="Customer Advances"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="alessa_contracting_billing.customer_advance_action"
+              sequence="3"/>
+    <menuitem id="menu_app_retentions"
+              name="Retention Releases"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="alessa_contracting_billing.retention_release_action"
+              sequence="4"/>
+
+    <!-- subcontractors, under the same heading as the rest of the
+         agreements, with their own four-stage certificates -->
+    <menuitem id="menu_app_subcontracts"
+              name="Subcontractor Agreements"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="alessa_subcontractor_ipc.subcontract_action"
+              sequence="5"/>
+    <menuitem id="menu_app_sub_certificates"
+              name="Subcontractor Certificates"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="alessa_subcontractor_ipc.certificate_action"
+              sequence="6"/>
+
+    <menuitem id="menu_app_revenue"
+              name="Revenue Recognition"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="alessa_contracting_billing.revenue_recognition_action"
+              sequence="7"/>
+
+    <!-- the module's own resource subcontracts move below ours, so the
+         heading reads client agreement first, then what it is built from -->
+    <record id="tk_construction_management.menu_equipment_subcontract"
+            model="ir.ui.menu">
+        <field name="sequence">30</field>
+        <field name="name">Equipment Subcontracts</field>
+    </record>
+    <record id="tk_construction_management.menu_labour_subcontract"
+            model="ir.ui.menu">
+        <field name="sequence">31</field>
+        <field name="name">Labour Subcontracts</field>
+    </record>
+    <record id="tk_construction_management.menu_overhead_subcontract"
+            model="ir.ui.menu">
+        <field name="sequence">32</field>
+        <field name="name">Overhead Subcontracts</field>
+    </record>
+
+    <!-- the delivery cycles, which decide what every job above is planned
+         from, belong in the app that runs the jobs -->
+    <menuitem id="menu_app_cycles"
+              name="Delivery Cycles"
+              parent="tk_construction_management.configuration_root"
+              action="alessa_delivery_cycle.cycle_action"
+              sequence="5"/>
+
+    <!-- ================================================================
+         Handover and closure: the end of the job belongs in the app that
+         runs the job.
+         ================================================================ -->
+    <menuitem id="menu_app_handover_root"
+              name="Handover &amp; Closure"
+              parent="tk_construction_management.menu_advance_construction_root"
+              sequence="11"/>
+    <menuitem id="menu_app_handovers" name="Handovers"
+              parent="menu_app_handover_root"
+              action="alessa_project_lifecycle.handover_action"
+              sequence="1"/>
+    <menuitem id="menu_app_snags" name="Snags"
+              parent="menu_app_handover_root"
+              action="alessa_project_lifecycle.snag_action"
+              sequence="2"/>
+    <menuitem id="menu_app_closure" name="Project Closure"
+              parent="menu_app_handover_root"
+              action="alessa_project_lifecycle.closure_action"
+              sequence="3"/>
+
+    <!-- ================================================================
+         One way in: the separate roots are retired now that everything
+         they held is reachable from the Construction app.
+         ================================================================ -->
+    <record id="alessa_contracting_billing.menu_contracting_root"
+            model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="alessa_subcontractor_ipc.menu_subcontract_root"
+            model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="alessa_cost_hierarchy.menu_cost_hierarchy_root"
+            model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+</odoo>
