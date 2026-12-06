@@ -85,11 +85,27 @@ def visit(name, vtype, offset_days, stage, template=None):
     return task
 
 
-visit('تركيب واجهة — الدور الأرضي', 'installation', -6, 'done')
-visit('زيارة صيانة — ضبط المفصلات', 'repair', -1, 'progress', SERVICE_TMPL)
-visit('فحص دوري — الواجهة الشمالية', 'inspection', 2, 'dispatched', SERVICE_TMPL)
-visit('تركيب واجهة — الدور الأول', 'installation', 5, 'scheduled')
-visit('زيارة ضمان — تسريب', 'warranty', 9, 'draft', SERVICE_TMPL)
+# the visits are named for the trade of the company being seeded, so each
+# demo reads as its own business rather than a generic one
+VISITS = {
+    'default': [
+        ('تركيب واجهة — الدور الأرضي', 'installation', -6, 'done', None),
+        ('زيارة صيانة — ضبط المفصلات', 'repair', -1, 'progress', SERVICE_TMPL),
+        ('فحص دوري — الواجهة الشمالية', 'inspection', 2, 'dispatched', SERVICE_TMPL),
+        ('تركيب واجهة — الدور الأول', 'installation', 5, 'scheduled', None),
+        ('زيارة ضمان — تسريب', 'warranty', 9, 'draft', SERVICE_TMPL),
+    ],
+    'مطابخ': [
+        ('تركيب مطبخ — الوحدات السفلية', 'installation', -6, 'done', None),
+        ('زيارة صيانة — ضبط أبواب الخزائن', 'repair', -1, 'progress', SERVICE_TMPL),
+        ('فحص دوري — أسطح الكوريان', 'inspection', 2, 'dispatched', SERVICE_TMPL),
+        ('تركيب مطبخ — الوحدات العلوية', 'installation', 5, 'scheduled', None),
+        ('زيارة ضمان — تسريب حوض الجلي', 'warranty', 9, 'draft', SERVICE_TMPL),
+    ],
+}
+trade = next((k for k in VISITS if k != 'default' and k in company.name), 'default')
+for name, vtype, offset, stage, template in VISITS[trade]:
+    visit(name, vtype, offset, stage, template)
 
 env.cr.commit()
 
