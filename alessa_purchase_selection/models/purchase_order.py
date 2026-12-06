@@ -37,7 +37,19 @@ class PurchaseOrder(models.Model):
     @api.depends('alternative_po_ids')
     def _compute_alternative_count(self):
         for order in self:
-            order.alternative_count = len(order.alternative_po_ids)
+            order.alternative_count = len(order._other_quotations())
+
+    def _other_quotations(self):
+        """The alternatives, genuinely excluding this order.
+
+        alternative_po_ids is a related One2many onto the group's orders
+        with a domain that excludes self. A domain on a related field
+        filters the view, not the value read in Python, so in code the
+        field includes this order - which made choosing a quotation zero
+        its own quantity and leave the chosen order worth nothing.
+        """
+        self.ensure_one()
+        return self.alternative_po_ids - self
 
     def action_select_quotation(self):
         """Record the decision, then let Odoo clear the alternatives.
@@ -48,7 +60,7 @@ class PurchaseOrder(models.Model):
         method never calls button_confirm.
         """
         self.ensure_one()
-        if not self.alternative_po_ids:
+        if not self._other_quotations():
             raise UserError(_(
                 "%s has nothing to compare against. A choice between one "
                 "quotation and nothing is not a comparison: create the "
@@ -71,7 +83,7 @@ class PurchaseOrder(models.Model):
                 "choose.", name=self.name, state=self.state))
         # never cancel or override a live order: if one of the alternatives
         # is already committed, that is a situation for a person to resolve
-        live = self.alternative_po_ids.filtered(
+        live = self._other_quotations().filtered(
             lambda o: o.state == 'purchase')
         if live:
             raise UserError(_(
@@ -85,7 +97,7 @@ class PurchaseOrder(models.Model):
                     'selected_on': fields.Datetime.now()})
         # Odoo's own clearing: it zeroes the other alternatives' quantities
         # and leaves every line in state purchase or cancel untouched
-        others = self.alternative_po_ids.order_line.filtered(
+        others = self._other_quotations().order_line.filtered(
             lambda l: l.product_qty and not l.display_type)
         if others:
             others.action_clear_quantities()
@@ -93,7 +105,7 @@ class PurchaseOrder(models.Model):
             "<p>Chosen over %(count)s alternative(s) by %(user)s.</p>"
             "<p>Reason: %(reason)s</p>"
             "<p>This records the choice. The order is not confirmed by it.</p>",
-            count=len(self.alternative_po_ids),
+            count=len(self._other_quotations()),
             user=self.env.user.display_name, reason=self.selection_reason))
         return True
 
@@ -110,5 +122,6 @@ class PurchaseOrder(models.Model):
                     "%(name)s is one of %(count)s quotations being compared "
                     "and none has been chosen yet. Record the choice and its "
                     "reason first; confirming is a separate step.",
-                    name=order.name, count=len(order.alternative_po_ids) + 1))
+                    name=order.name,
+                    count=len(order._other_quotations()) + 1))
         return super().button_confirm()

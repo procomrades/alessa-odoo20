@@ -59,6 +59,15 @@ class TestPurchaseSelection(TransactionCase):
         return a, b, c
 
     # --- the decision is recorded ------------------------------------------
+    def test_the_alternatives_exclude_the_order_itself(self):
+        """A domain on a related field filters the view, not the value."""
+        a, b, c = self._three_quotations()
+        self.assertIn(a.id, a.alternative_po_ids.ids,
+                      "standard Odoo's field does include self in Python")
+        self.assertEqual(a.alternative_count, 2,
+                         "two others, not three")
+        self.assertNotIn(a.id, a._other_quotations().ids)
+
     def test_a_choice_needs_a_reason(self):
         a, b, c = self._three_quotations()
         with self.assertRaises(UserError):
@@ -97,6 +106,11 @@ class TestPurchaseSelection(TransactionCase):
         a, b, c = self._three_quotations()
         a.selection_reason = "Best terms"
         a.action_select_quotation()
+        a.invalidate_recordset()
+        self.assertEqual(sum(a.order_line.mapped('product_qty')), 100.0,
+                         "the CHOSEN quotation keeps its quantity: clearing "
+                         "its own lines left the chosen order worth nothing, "
+                         "because alternative_po_ids includes self in Python")
         self.assertEqual(sum((b | c).order_line.mapped('product_qty')), 0.0,
                          "the alternatives are cleared")
         for other in (b, c):
