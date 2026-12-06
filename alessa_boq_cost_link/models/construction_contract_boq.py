@@ -7,13 +7,15 @@ class ConstructionContractBoq(models.Model):
 
     Many items to one node, which is what the works actually look like: a
     floor or a phase carries several billed items. The reverse - one item
-    split across several nodes - is possible in principle and is deliberately
-    not built, because nothing in the work seen so far needs it. Building a
-    distribution would mean every item carrying percentages that are almost
-    always 100% on one node.
+    split across several nodes - is deliberately not built, because nothing
+    in the work seen so far needs it, and a distribution would put
+    percentages on every item that are almost always 100% on one node.
 
-    If an item ever does span nodes, the honest fix is to split the item,
-    which is also what the customer's bill of quantities would show.
+    If an item ever does span nodes, the bill of quantities is not what
+    changes: it is the contract, as the customer approved it, and splitting a
+    billed item to suit an internal cost structure would alter what the
+    customer agreed to. The distribution would be added internally, on this
+    link, once the need is shown.
     """
     _inherit = 'construction.contract.boq'
 

@@ -90,13 +90,19 @@ class ConstructionCostNode(models.Model):
         plan = self._buildings_plan()
         return plan.root_id._column_name()
 
-    @api.depends('budget_line_ids.amount', 'analytic_account_id',
+    @api.depends('budget_line_ids.amount', 'budget_line_ids.version_id.state', 'analytic_account_id',
                  'child_ids.budget_total', 'child_ids.actual_total')
     def _compute_figures(self):
         AL = self.env['account.analytic.line'].sudo()
         column = self._analytic_column()
         for node in self:
-            node.budget_own = sum(node.budget_line_ids.mapped('amount'))
+            # the version in force, plus the lines that predate versions.
+            # Those carry no approval and none has been invented for them:
+            # they are the budget as it stood, and dropping them would make
+            # every existing project's budget read zero.
+            counted = node.budget_line_ids.filtered(
+                lambda l: not l.version_id or l.version_id.state == 'approved')
+            node.budget_own = sum(counted.mapped('amount'))
             if node.analytic_account_id:
                 amounts = AL.search([
                     (column, '=', node.analytic_account_id.id),

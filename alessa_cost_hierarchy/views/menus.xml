@@ -10,4 +10,7 @@
     <menuitem id="menu_cost_node_budgets" name="Node Budgets"
               parent="menu_cost_hierarchy_root" action="cost_node_budget_action"
               sequence="30"/>
+    <menuitem id="menu_budget_versions" name="Budget Versions"
+              parent="menu_cost_hierarchy_root"
+              action="budget_version_action" sequence="30"/>
 </odoo>

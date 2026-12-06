@@ -5,11 +5,16 @@ the whole amount. Measured on the demo: a single item produced two lines of
 -1,800 each. So summing every analytic line double counts, and any figure
 built that way is meaningless.
 
-No third plan was added for cost codes. The chart already answers "what kind
-of cost" by account - 510201 materials, 510202 labour, 510203 equipment,
-510207 subcontracting, 510209 indirect - and a plan repeating that would be
-the duplication these tests exist to prevent. The two plans answer the two
-questions the account cannot: which project, and which part of the works.
+No third plan was added for cost codes. In the chart as it stands, "what kind
+of cost" is already answered by the account - 510201 materials, 510202
+labour, 510203 equipment, 510207 subcontracting, 510209 indirect - so a plan
+repeating it would duplicate. That reading is of this chart, not a rule about
+contracting companies in general: another chart might not separate cost types
+by account, and would need the dimension elsewhere.
+
+What these tests protect is the arithmetic, not the vocabulary: that a figure
+comes from the right column, that nothing is summed across plans, and that
+renaming a plan changes no number.
 """
 
 from odoo import Command
@@ -57,18 +62,25 @@ class TestAnalyticPlans(TransactionCase):
                 contract.actual_cost, global_total,
                 "actual cost must not be the sum of every analytic line")
 
-    def test_no_plan_repeats_the_account_dimension(self):
-        """Cost type belongs to the chart, not to a plan.
+    def test_report_figures_survive_renaming_a_plan(self):
+        """Correctness must rest on the column, not on what a plan is called.
 
-        A plan named for materials, labour, equipment or subcontracting would
-        be saying what account 510201 to 510209 already says, and the two
-        would drift.
+        An earlier version of this test forbade a plan from being named for
+        materials or labour. That policed names rather than numbers: a plan
+        may be called anything, and the reports still have to be right.
         """
-        forbidden = ('material', 'labour', 'equipment', 'subcontract',
-                     'overhead', 'cost code', 'cost type')
-        for plan in self.plans:
-            name = (plan.name or '').lower()
-            for word in forbidden:
-                self.assertNotIn(
-                    word, name,
-                    f"plan '{plan.name}' repeats what the account already says")
+        contract = self.env['construction.contract'].search(
+            [('analytic_account_id', '!=', False)], limit=1)
+        if not contract:
+            self.skipTest("no contract with an analytic account on this database")
+        before = contract.actual_cost
+
+        plan = contract.analytic_account_id.plan_id
+        original = plan.name
+        try:
+            plan.name = 'Materials and labour'
+            contract.invalidate_recordset(['actual_cost'])
+            self.assertAlmostEqual(contract.actual_cost, before, 3,
+                                   "renaming a plan must not move a figure")
+        finally:
+            plan.name = original

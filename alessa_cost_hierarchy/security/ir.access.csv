@@ -4,3 +4,5 @@ acc_node_mgr,Cost node manage,construction.cost.node,alessa_cost_hierarchy.group
 acc_node_budget_user,Cost node budget read,construction.cost.node.budget,alessa_cost_hierarchy.group_cost_node_user,r,
 acc_node_budget_mgr,Cost node budget manage,construction.cost.node.budget,alessa_cost_hierarchy.group_cost_node_manager,crud,
 acc_node_report,Cost node actuals read,construction.cost.node.report,base.group_user,r,
+access_budget_version_manager,Budget version full,construction.budget.version,alessa_cost_hierarchy.group_cost_node_manager,crud,
+access_budget_version_user,Budget version read,construction.budget.version,base.group_user,r,
