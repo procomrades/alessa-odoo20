@@ -42,16 +42,16 @@ def get_or_create(model, domain, values):
 
 
 # ----------------------------------------------------------------- masters
-partner = get_or_create('res.partner', [('name', '=', 'عميل فيلا سكنية — ديمو')],
-                        {'name': 'عميل فيلا سكنية — ديمو'})
+partner = get_or_create('res.partner', [('name', '=', 'عميل فيلا سكنية — تجريبي')],
+                        {'name': 'عميل فيلا سكنية — تجريبي'})
 partner.with_company(company).property_account_receivable_id = acc('110301')
 
-vendor = get_or_create('res.partner', [('name', '=', 'مورد مواد البناء — ديمو')],
-                       {'name': 'مورد مواد البناء — ديمو', 'supplier_rank': 1})
+vendor = get_or_create('res.partner', [('name', '=', 'شركة الصفاة لمواد البناء')],
+                       {'name': 'شركة الصفاة لمواد البناء', 'supplier_rank': 1})
 vendor.with_company(company).property_account_payable_id = acc('210101')
 
-subcontractor = get_or_create('res.partner', [('name', '=', 'مقاول باطن — ديمو')],
-                              {'name': 'مقاول باطن — ديمو', 'supplier_rank': 1})
+subcontractor = get_or_create('res.partner', [('name', '=', 'مؤسسة الديرة للمقاولات العامة')],
+                              {'name': 'مؤسسة الديرة للمقاولات العامة', 'supplier_rank': 1})
 subcontractor.with_company(company).property_account_payable_id = acc('210102')
 
 steel = get_or_create('product.product', [('default_code', '=', 'DEMO-STEEL')], {
@@ -109,12 +109,12 @@ def _s2():
     if so.state in ('draft', 'sent'):
         so.action_confirm()
     project = env['project.project'].search(
-        [('name', '=', 'فيلا سكنية 400م² — ديمو')], limit=1)
+        [('name', '=', 'فيلا سكنية 400م² — الفنيطيس')], limit=1)
     if not project:
         analytic = env['account.analytic.account'].create(
-            {'name': 'فيلا سكنية 400م² — ديمو', 'plan_id': plan.id})
+            {'name': 'فيلا سكنية 400م² — الفنيطيس', 'plan_id': plan.id})
         project = env['project.project'].create(
-            {'name': 'فيلا سكنية 400م² — ديمو', 'account_id': analytic.id})
+            {'name': 'فيلا سكنية 400م² — الفنيطيس', 'account_id': analytic.id})
     STATE['project'] = project
     STATE['analytic'] = project.account_id
     return f"{so.name} مؤكد، المشروع {project.name} ومركز التكلفة {project.account_id.name}"
@@ -205,7 +205,7 @@ def _s7():
         journal = Journal.search([('type', '=', 'general')], limit=1)
         mv = env['account.move'].create({
             'move_type': 'entry', 'journal_id': journal.id, 'date': today,
-            'ref': 'صرف مواد للموقع — ديمو',
+            'ref': 'صرف مواد للموقع — تجريبي',
             'line_ids': [
                 (0, 0, {'name': 'صرف مواد للموقع', 'account_id': acc('510201').id,
                         'debit': 1630.0, 'credit': 0.0,
@@ -323,12 +323,12 @@ def _s12():
 
 @step(13, "مصروف مباشر")
 def _s13():
-    move = env['account.move'].search([('ref', '=', 'مصروف مباشر — ديمو')], limit=1)
+    move = env['account.move'].search([('ref', '=', 'مصروف مباشر — تجريبي')], limit=1)
     if not move:
         journal = Journal.search([('type', '=', 'general')], limit=1)
         move = env['account.move'].create({
             'move_type': 'entry', 'journal_id': journal.id, 'date': today,
-            'ref': 'مصروف مباشر — ديمو',
+            'ref': 'مصروف مباشر — تجريبي',
             'line_ids': [
                 (0, 0, {'name': 'مصروف مباشر على المشروع',
                         'account_id': acc('510206').id, 'debit': 200.0, 'credit': 0.0,
@@ -343,15 +343,15 @@ def _s13():
 
 @step(14, "طلب مصروفات ⇐ اعتماد ⇐ فاتورة")
 def _s14():
-    exp = env['hr.expense'].search([('name', '=', 'بدل انتقال موقع — ديمو')], limit=1)
+    exp = env['hr.expense'].search([('name', '=', 'بدل انتقال موقع — تجريبي')], limit=1)
     employee = env['hr.employee'].search(
         [('user_id', '=', env.ref('base.user_admin').id)], limit=1)
     if not employee:
         employee = env['hr.employee'].create(
-            {'name': 'مدير المشروع — ديمو', 'user_id': env.ref('base.user_admin').id})
+            {'name': 'مدير المشروع — تجريبي', 'user_id': env.ref('base.user_admin').id})
     if not exp:
         exp = env['hr.expense'].create({
-            'name': 'بدل انتقال موقع — ديمو',
+            'name': 'بدل انتقال موقع — تجريبي',
             'employee_id': employee.id,
             'total_amount': 45.0,
             'date': today,
@@ -391,8 +391,8 @@ def _s28():
 # -------------------------------------------------------------- 16 - 22, 24 - 27
 @step(16, "طلب مواد باعتماد متعدد المستويات")
 def _s16():
-    site = get_or_create('tk.construction.site', [('name', '=', 'موقع فيلا 400م² — ديمو')],
-                         {'name': 'موقع فيلا 400م² — ديمو'})
+    site = get_or_create('tk.construction.site', [('name', '=', 'موقع فيلا 400م² — الفنيطيس')],
+                         {'name': 'موقع فيلا 400م² — الفنيطيس'})
     sub = get_or_create('tk.construction.project',
                         [('name', '=', 'فيلا 400م² — مشروع فرعي')],
                         {'name': 'فيلا 400م² — مشروع فرعي',
@@ -479,7 +479,7 @@ def _s20():
 @step(21, "دفعة مقدمة للمورد")
 def _s21():
     pay = env['account.payment'].search(
-        [('partner_id', '=', vendor.id), ('memo', '=', 'دفعة مقدمة للمورد — ديمو')], limit=1)
+        [('partner_id', '=', vendor.id), ('memo', '=', 'دفعة مقدمة للمورد — تجريبي')], limit=1)
     if not pay:
         pay = env['account.payment'].create({
             'payment_type': 'outbound',
@@ -488,7 +488,7 @@ def _s21():
             'amount': 500.0,
             'date': today,
             'journal_id': bank.id,
-            'memo': 'دفعة مقدمة للمورد — ديمو',
+            'memo': 'دفعة مقدمة للمورد — تجريبي',
         })
         pay.action_post()
     return f"{pay.name} — {pay.amount:,.2f} د.ك — {pay.state}"
@@ -554,12 +554,12 @@ def _s27():
         })
     if so.state in ('draft', 'sent'):
         so.action_confirm()
-    sub = env['project.project'].search([('name', '=', 'ملحق خارجي — ديمو')], limit=1)
+    sub = env['project.project'].search([('name', '=', 'ملحق خارجي — تجريبي')], limit=1)
     if not sub:
         an = env['account.analytic.account'].create(
-            {'name': 'ملحق خارجي — ديمو', 'plan_id': plan.id})
+            {'name': 'ملحق خارجي — تجريبي', 'plan_id': plan.id})
         sub = env['project.project'].create(
-            {'name': 'ملحق خارجي — ديمو', 'account_id': an.id})
+            {'name': 'ملحق خارجي — تجريبي', 'account_id': an.id})
     return f"{so.name} — {so.amount_total:,.2f} د.ك، المشروع {sub.name}"
 
 

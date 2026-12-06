@@ -21,19 +21,19 @@ company.write({
     'contract_revenue_account_id': acc('410101').id,
 })
 
-partner = env['res.partner'].search([('name', '=', 'عميل فيلا سكنية — ديمو')], limit=1)
+partner = env['res.partner'].search([('name', '=', 'عميل فيلا سكنية — تجريبي')], limit=1)
 if not partner:
-    partner = env['res.partner'].create({'name': 'عميل فيلا سكنية — ديمو'})
+    partner = env['res.partner'].create({'name': 'عميل فيلا سكنية — تجريبي'})
 partner.with_company(company).property_account_receivable_id = acc('110301')
 
 plan = env['account.analytic.plan'].search([], limit=1) or \
     env['account.analytic.plan'].create({'name': 'Projects'})
-project = env['project.project'].search([('name', '=', 'فيلا سكنية 400م² — ديمو')], limit=1)
+project = env['project.project'].search([('name', '=', 'فيلا سكنية 400م² — الفنيطيس')], limit=1)
 if not project:
     analytic = env['account.analytic.account'].create(
-        {'name': 'فيلا سكنية 400م² — ديمو', 'plan_id': plan.id})
+        {'name': 'فيلا سكنية 400م² — الفنيطيس', 'plan_id': plan.id})
     project = env['project.project'].create(
-        {'name': 'فيلا سكنية 400م² — ديمو', 'account_id': analytic.id})
+        {'name': 'فيلا سكنية 400م² — الفنيطيس', 'account_id': analytic.id})
 analytic = project.account_id
 
 contract = env['construction.contract'].search([('project_id', '=', project.id)], limit=1)

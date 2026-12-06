@@ -1,10 +1,10 @@
 """Seed a drawing register on the demo villa project. Idempotent."""
 from datetime import timedelta
 
-project = env['project.project'].search([('name', '=', 'فيلا سكنية 400م² — ديمو')], limit=1)
-consultant = env['res.partner'].search([('name', '=', 'المكتب الاستشاري — ديمو')], limit=1)
+project = env['project.project'].search([('name', '=', 'فيلا سكنية 400م² — الفنيطيس')], limit=1)
+consultant = env['res.partner'].search([('name', '=', 'مكتب الفيحاء للاستشارات الهندسية')], limit=1)
 if not consultant:
-    consultant = env['res.partner'].create({'name': 'المكتب الاستشاري — ديمو'})
+    consultant = env['res.partner'].create({'name': 'مكتب الفيحاء للاستشارات الهندسية'})
 
 D = env['construction.drawing']
 R = env['construction.drawing.revision']

@@ -21,9 +21,9 @@ def goc(model, domain, values):
 PROFILES = {
     'aluminium': {
         'project': 'واجهة زجاجية — برج السالمية',
-        'customer': 'شركة تطوير السالمية — ديمو',
-        'vendor': 'مورد قطاعات الألمنيوم — ديمو',
-        'consultant': 'المكتب الاستشاري — ديمو',
+        'customer': 'شركة تطوير السالمية — تجريبي',
+        'vendor': 'شركة الخليج لقطاعات الألمنيوم',
+        'consultant': 'مكتب الفيحاء للاستشارات الهندسية',
         'contract_value': 58000.0,
         'estimated_cost': 43000.0,
         'products': [
@@ -42,10 +42,10 @@ PROFILES = {
         ],
     },
     'kitchens': {
-        'project': 'مطبخ فيلا — ضاحية عبدالله السالم',
-        'customer': 'عميل فيلا خاصة — ديمو',
-        'vendor': 'مورد ألواح وإكسسوارات — ديمو',
-        'consultant': 'المصمم الداخلي — ديمو',
+        'project': 'مطبخ فيلا — ضاحية مشرف',
+        'customer': 'عميل فيلا خاصة — تجريبي',
+        'vendor': 'مؤسسة الرميثية لألواح المطابخ',
+        'consultant': 'مكتب كيفان للتصميم الداخلي',
         'contract_value': 14500.0,
         'estimated_cost': 9800.0,
         'products': [

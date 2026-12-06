@@ -10,7 +10,7 @@ MR = env['material.request']
 
 vendor = env['res.partner'].search([('supplier_rank', '>', 0)], limit=1)
 if not vendor:
-    vendor = env['res.partner'].create({'name': 'مورد مواد — ديمو', 'supplier_rank': 1})
+    vendor = env['res.partner'].create({'name': 'مؤسسة السالمية للتجارة العامة', 'supplier_rank': 1})
 
 prods = env['product.product'].search(
     [('is_storable', '=', True), ('default_code', '!=', False)], limit=2)
@@ -18,11 +18,11 @@ if len(prods) < 2:
     raise SystemExit("need two storable products in this database")
 
 site_loc = env['stock.location'].search(
-    [('name', '=', 'مخزن الموقع — ديمو')], limit=1)
+    [('name', '=', 'مخزن الموقع — تجريبي')], limit=1)
 if not site_loc:
     wh = env['stock.warehouse'].search([('company_id', '=', company.id)], limit=1)
     site_loc = env['stock.location'].create({
-        'name': 'مخزن الموقع — ديمو', 'location_id': wh.lot_stock_id.id,
+        'name': 'مخزن الموقع — تجريبي', 'location_id': wh.lot_stock_id.id,
         'usage': 'internal'})
 
 

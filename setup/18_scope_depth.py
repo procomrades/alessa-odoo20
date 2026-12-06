@@ -25,7 +25,7 @@ T = env['construction.transmittal']
 
 consultant = env['res.partner'].search([('name', 'like', 'استشاري')], limit=1)
 if not consultant:
-    consultant = env['res.partner'].create({'name': 'المكتب الاستشاري — ديمو'})
+    consultant = env['res.partner'].create({'name': 'مكتب الفيحاء للاستشارات الهندسية'})
 
 project = env['project.project'].search(
     [('is_fsm', '=', False), ('name', 'not like', 'Internal')], limit=1)
@@ -121,7 +121,7 @@ if contract:
             vendor = env['res.partner'].search([('supplier_rank', '>', 0)], limit=1)
             if not vendor:
                 vendor = env['res.partner'].create({
-                    'name': 'مورد البروفايل والزجاج — ديمو', 'supplier_rank': 1})
+                    'name': 'شركة بيان للألمنيوم والزجاج', 'supplier_rank': 1})
             journal = env['account.journal'].search([('type', '=', 'purchase')], limit=1)
             cost_account = env['account.account'].search([('code', '=', '510101')], limit=1)
             bill = env['account.move'].create({

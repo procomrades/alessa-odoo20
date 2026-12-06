@@ -21,10 +21,10 @@ NAME = 'مجمع فلل سكنية — القيروان'
 CONTRACT_VALUE = 185000.0
 ESTIMATED_COST = 148000.0
 
-customer = env['res.partner'].search([('name', '=', 'شركة القيروان العقارية — ديمو')],
+customer = env['res.partner'].search([('name', '=', 'شركة القيروان العقارية — تجريبي')],
                                      limit=1)
 if not customer:
-    customer = env['res.partner'].create({'name': 'شركة القيروان العقارية — ديمو'})
+    customer = env['res.partner'].create({'name': 'شركة القيروان العقارية — تجريبي'})
 customer.with_company(company).property_account_receivable_id = acc('110301')
 
 plan = env['account.analytic.plan'].search([], limit=1) or \

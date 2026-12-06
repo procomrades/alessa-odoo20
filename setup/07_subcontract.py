@@ -17,10 +17,10 @@ company.write({
 project = (env['project.project'].search([('name', 'like', 'مجمع فلل')], limit=1)
            or env['project.project'].search([('name', 'like', 'فيلا سكنية')], limit=1)
            or env['project.project'].search([], order='id', limit=1))
-partner = env['res.partner'].search([('name', '=', 'مقاول باطن — ديمو')], limit=1)
+partner = env['res.partner'].search([('name', '=', 'مؤسسة الديرة للمقاولات العامة')], limit=1)
 if not partner:
     partner = env['res.partner'].create(
-        {'name': 'مقاول باطن — ديمو', 'supplier_rank': 1})
+        {'name': 'مؤسسة الديرة للمقاولات العامة', 'supplier_rank': 1})
 partner.with_company(company).property_account_payable_id = acc('210102')
 bank = env['account.journal'].search([('code', '=', 'BNK1')], limit=1)
 

@@ -13,9 +13,9 @@ plan = env['account.analytic.plan'].search([('parent_id', '=', False)], limit=1)
 project = env['project.project'].search([('is_fsm', '=', True)], limit=1)
 if not project:
     analytic = env['account.analytic.account'].create(
-        {'name': 'الخدمة الميدانية — ديمو', 'plan_id': plan.id})
+        {'name': 'الخدمة الميدانية — تجريبي', 'plan_id': plan.id})
     project = env['project.project'].create({
-        'name': 'الخدمة الميدانية — ديمو',
+        'name': 'الخدمة الميدانية — تجريبي',
         'is_fsm': True,
         'account_id': analytic.id,
         'fsm_worksheet_template_id': env.ref(
@@ -23,16 +23,16 @@ if not project:
     })
 
 customer = env['res.partner'].search([('customer_rank', '>=', 0)], limit=1)
-site = env['res.partner'].search([('name', '=', 'موقع العميل — ديمو')], limit=1)
+site = env['res.partner'].search([('name', '=', 'موقع العميل — قسيمة 12، بيان')], limit=1)
 if not site:
     site = env['res.partner'].create({
-        'name': 'موقع العميل — ديمو', 'street': 'قطعة 5، شارع 366',
+        'name': 'موقع العميل — قسيمة 12، بيان', 'street': 'قطعة 5، شارع 366، قسيمة 8',
         'city': 'حولي'})
 
 tech = env['res.users'].search([('login', '=', 'fsm.tech.demo')], limit=1)
 if not tech:
     tech = env['res.users'].create({
-        'name': 'فني التركيب — ديمو', 'login': 'fsm.tech.demo',
+        'name': 'فني التركيب — تجريبي', 'login': 'fsm.tech.demo',
         'group_ids': [Command.set([env.ref('base.group_user').id])]})
 
 material = env['product.product'].search(

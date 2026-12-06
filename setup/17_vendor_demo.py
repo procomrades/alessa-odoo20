@@ -53,7 +53,7 @@ departments = {d: one('construction.department', [('name', '=', d)],
 
 for risk in ['حريق', 'إصابة عمل', 'تأخر التوريد']:
     one('insurance.risk', [('name', '=', risk)], {'name': risk})
-for doc in ['رخصة بناء', 'شهادة إتمام', 'موافقة البلدية']:
+for doc in ['إجازة بناء', 'شهادة إتمام', 'موافقة البلدية']:
     one('site.document.type', [('name', '=', doc)], {'name': doc})
 
 # ------------------------------------------------------------------- products
@@ -91,7 +91,7 @@ site = env['tk.construction.site'].search([], limit=1)
 site.write({
     'warehouse_id': warehouse.id,
     'start_date': day(-120), 'end_date': day(240),
-    'street': 'قطعة 3، شارع 12', 'city': 'الفنيطيس', 'zip': '47000',
+    'street': 'قطعة 3، شارع 12، قسيمة 15', 'city': 'الفنيطيس', 'zip': '47000',
     'country_id': env.ref('base.kw').id,
     'phone': '+965 2228 2999', 'email': 'projects@alessa-demo.test',
     'longitude': '48.0892', 'latitude': '29.2538',
@@ -103,8 +103,8 @@ if not site.stakeholder_ids:
     owner = one('res.partner', [('name', '=', 'المالك — عبدالعزيز راشد')],
                 {'name': 'المالك — عبدالعزيز راشد', 'stack_holder': True,
                  'phone': '+965 9900 1122'})
-    consultant = one('res.partner', [('name', '=', 'الاستشاري — مكتب البناء الحديث')],
-                     {'name': 'الاستشاري — مكتب البناء الحديث', 'stack_holder': True})
+    consultant = one('res.partner', [('name', '=', 'مكتب الفيحاء للاستشارات الهندسية')],
+                     {'name': 'مكتب الفيحاء للاستشارات الهندسية', 'stack_holder': True})
     site.stakeholder_ids = [
         Command.create({'stakeholder_id': owner.id, 'percentage': 100.0}),
         Command.create({'stakeholder_id': consultant.id, 'percentage': 0.0}),
@@ -261,8 +261,8 @@ for phase in phases:
     print(f"  {phase.name:<22}{phase.title[:30]:<32}{phase.status:<14}{total:>11,.2f}")
 
 # ------------------------------------------------ operations: work orders, MRQ
-vendor = one('res.partner', [('name', '=', 'مورد مواد البناء — ديمو')], {
-    'name': 'مورد مواد البناء — ديمو', 'supplier_rank': 1,
+vendor = one('res.partner', [('name', '=', 'شركة الصفاة لمواد البناء')], {
+    'name': 'شركة الصفاة لمواد البناء', 'supplier_rank': 1,
     'phone': '+965 2233 4455',
 })
 ORDERS = [

@@ -24,7 +24,7 @@ period_from = period_to.replace(day=1)
 for code, label, amount in (('610101', 'رواتب إدارية', 4500.0),
                             ('610103', 'إيجار المكتب الرئيسي', 1800.0),
                             ('610105', 'اتصالات وإنترنت', 300.0)):
-    ref = f'مصروف مركز رئيسي — {code} — ديمو'
+    ref = f'مصروف مركز رئيسي — {code} — تجريبي'
     if env['account.move'].search(
             [('ref', '=', ref), ('state', '=', 'posted')], limit=1):
         continue
@@ -39,7 +39,7 @@ for code, label, amount in (('610101', 'رواتب إدارية', 4500.0),
         ]})
     mv.action_post()
 
-annex = env['project.project'].search([('name', '=', 'ملحق خارجي — ديمو')], limit=1)
+annex = env['project.project'].search([('name', '=', 'ملحق خارجي — تجريبي')], limit=1)
 if annex and annex.account_id:
     existing = env['account.analytic.line'].search(
         [('account_id', '=', annex.account_id.id)])
