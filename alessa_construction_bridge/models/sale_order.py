@@ -243,6 +243,12 @@ class SaleOrder(models.Model):
             if not order:
                 order = JobOrder.create({
                     'title': stage.name,
+                    # the module spawns a task for every work order from
+                    # this field. Left empty it produced a card called
+                    # "Untitled to-do" in each column - six of them, saying
+                    # nothing the column heading did not already say.
+                    'task_name': _("Work order - %s", stage.name),
+                    'task_desc': stage.checklist or '',
                     'project_id': con_project.id,
                     'site_id': site.id,
                     'start_date': starts,
@@ -256,11 +262,23 @@ class SaleOrder(models.Model):
             # the same work seen twice, not two sets of it
             tasks = tasks_by_stage.get(stage)
             if tasks:
-                self.env['project.task'].browse(
-                    [t.id for t in tasks]).write({
-                        'job_order_id': order.id,
-                        'con_project_id': con_project.id,
+                values = {
+                    'job_order_id': order.id,
+                    'con_project_id': con_project.id,
+                }
+                # the work order's own task becomes the phase, and the
+                # items built in that phase become its children: the board
+                # then shows the work under its order instead of a card
+                # that repeats the column heading
+                if order.task_id and order.task_id not in tasks:
+                    values['parent_id'] = order.task_id.id
+                    order.task_id.write({
+                        'project_id': project.id,
+                        'cycle_stage_id': stage.id,
+                        'stage_id': tasks[0].stage_id.id,
                     })
+                self.env['project.task'].browse(
+                    [t.id for t in tasks]).write(values)
 
         project.construction_project_id = con_project.id
         self.message_post(body=_(
