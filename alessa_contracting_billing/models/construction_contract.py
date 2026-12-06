@@ -192,6 +192,7 @@ class ConstructionContract(models.Model):
 
     def action_open(self):
         for contract in self:
+            contract._check_boq_totals_the_contract()
             if not contract.name or contract.name == _("New"):
                 contract.name = self.env['ir.sequence'].next_by_code(
                     'construction.contract') or _("New")
@@ -209,23 +210,31 @@ class ConstructionContract(models.Model):
         for contract in self:
             contract.boq_total = sum(contract.boq_line_ids.mapped('amount'))
 
-    @api.constrains('boq_line_ids', 'contract_value')
     def _check_boq_totals_the_contract(self):
-        """A lump sum contract's schedule of values must add up to the sum.
+        """The schedule of values must add up to the lump sum, at approval.
 
-        The company is a main contractor on lump sum: the price is fixed, and
-        the bill of quantities is how that fixed price is divided for
-        measurement. A schedule that totals less leaves work that can never be
-        certified; one that totals more certifies past the contract.
+        Checked when the contract is opened, not on every keystroke: a draft
+        being typed is legitimately incomplete, and refusing to save it would
+        make the schedule impossible to enter.
+
+        A tolerance of one rounding unit per line is allowed, because that is
+        the most that rounding each line can leave behind - a 100,000 contract
+        split three ways is 99,999.999, and no entry error is involved.
         """
         for contract in self:
             if not contract.boq_line_ids:
                 continue
-            if contract.currency_id.compare_amounts(
-                    contract.boq_total, contract.contract_value) != 0:
-                raise ValidationError(_(
+            rounding = contract.currency_id.rounding or 0.001
+            tolerance = rounding * len(contract.boq_line_ids)
+            # read the lines rather than the stored total, which may not have
+            # been recomputed yet, and compare the way money is compared:
+            # abs(diff) > tolerance is true for 0.001 > 0.001 in binary floats
+            total = sum(contract.boq_line_ids.mapped('amount'))
+            if float_compare(abs(total - contract.contract_value), tolerance,
+                             precision_rounding=rounding) > 0:
+                raise UserError(_(
                     "The bill of quantities of %(name)s totals %(boq)s against "
                     "a contract value of %(value)s. On a lump sum contract the "
                     "schedule of values must equal the contract.",
-                    name=contract.name, boq=contract.boq_total,
+                    name=contract.name, boq=total,
                     value=contract.contract_value))

@@ -7,7 +7,7 @@ than typed.
 """
 
 from odoo import Command
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -59,12 +59,20 @@ class TestContractBoq(TransactionCase):
         })
 
     # --- the schedule of values -------------------------------------------
-    def test_the_boq_must_total_the_contract(self):
-        contract = self._contract(boq=False)
-        with self.assertRaises(ValidationError):
-            contract.boq_line_ids = [Command.create(
-                {'name': 'Part only', 'quantity': 1.0, 'rate': 100.0})]
-            contract.flush_recordset()
+    def test_the_boq_must_total_the_contract_at_approval(self):
+        """Checked when the contract opens, not while it is being typed."""
+        contract = self.env['construction.contract'].create({
+            'name': 'Draft contract', 'project_id': self.project.id,
+            'partner_id': self.partner.id, 'contract_value': 100000.0,
+            'estimated_cost': 80000.0,
+        })
+        # an incomplete draft saves without complaint
+        contract.boq_line_ids = [Command.create(
+            {'name': 'Part only', 'quantity': 1.0, 'rate': 100.0})]
+        contract.flush_recordset()
+        self.assertEqual(contract.state, 'draft')
+        with self.assertRaises(UserError):
+            contract.action_open()
 
     def test_a_contract_with_no_boq_is_still_allowed(self):
         """Contracts certified before the schedule existed must keep working."""

@@ -57,8 +57,13 @@ class ConstructionContractBoq(models.Model):
         for line in self:
             posted = line.contract_id.certificate_ids.filtered(
                 lambda c: c.state == 'posted')
-            lines = posted.line_ids.filtered(lambda l: l.boq_line_id == line)
-            qty = max(lines.mapped('cumulative_qty') or [0.0])
+            measured = posted.line_ids.filtered(lambda l: l.boq_line_id == line)
+            # the latest measure, not the largest: a correction reduces the
+            # cumulative figure, and taking the maximum would hide it, leaving
+            # the item claiming work that was credited back
+            latest = measured.sorted(
+                key=lambda l: l.certificate_id._sort_key())[-1:]
+            qty = latest.cumulative_qty if latest else 0.0
             line.certified_qty = qty
             line.certified_amount = float_round(
                 qty * line.rate, precision_rounding=line.currency_id.rounding or 0.001)

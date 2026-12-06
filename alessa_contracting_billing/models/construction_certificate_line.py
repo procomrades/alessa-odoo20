@@ -47,12 +47,20 @@ class ConstructionPaymentCertificateLine(models.Model):
                 # a certified document does not re-value itself
                 continue
             rounding = line.currency_id.rounding or 0.001
+            # only certificates that come before this one: one raised for an
+            # earlier period after a later period was certified must not read
+            # the later measure as its own history
+            earlier_certs = cert._earlier_posted()
             earlier = self.search([
                 ('boq_line_id', '=', line.boq_line_id.id),
-                ('certificate_id.state', '=', 'posted'),
-                ('certificate_id', '!=', cert._origin.id),
+                ('certificate_id', 'in', earlier_certs.ids),
             ])
-            previous = max(earlier.mapped('cumulative_qty') or [0.0])
+            # the latest of them, not the largest: after a correction the
+            # standing measure is lower than it once was, and the next
+            # certificate has to carry on from the corrected figure
+            latest = earlier.sorted(
+                key=lambda l: l.certificate_id._sort_key())[-1:]
+            previous = latest.cumulative_qty if latest else 0.0
             line.previous_qty = previous
             line.period_qty = line.cumulative_qty - previous
             line.cumulative_amount = float_round(
@@ -81,12 +89,22 @@ class ConstructionPaymentCertificateLine(models.Model):
 
     @api.constrains('cumulative_qty')
     def _check_not_going_backwards(self):
+        """An ordinary certificate may not reduce a measure; a correction may.
+
+        An over-measure on a posted certificate is a real event and has to be
+        expressible. It is expressed by a correction certificate, which may
+        carry a lower cumulative and bills the difference back as a credit
+        note - the posted certificate it corrects is never edited.
+        """
         for line in self:
+            if line.certificate_id.is_correction:
+                continue
             if float_compare(line.cumulative_qty, line.previous_qty,
                              precision_digits=3) < 0:
                 raise ValidationError(_(
                     "%(item)s: %(qty)s is less than the %(prev)s already "
-                    "certified. A cumulative measure cannot go backwards; "
-                    "issue a credit instead.",
+                    "certified. An ordinary certificate cannot go backwards: "
+                    "raise a correction certificate, which credits the "
+                    "difference and leaves the posted one untouched.",
                     item=line.boq_line_id.name, qty=line.cumulative_qty,
                     prev=line.previous_qty))
