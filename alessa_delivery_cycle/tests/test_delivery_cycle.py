@@ -17,7 +17,28 @@ class TestDeliveryCycle(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.cycle = cls.env.ref('alessa_delivery_cycle.cycle_villa')
+        cls.cycle = cls.env['construction.cycle'].create({
+            'name': 'Test villa cycle',
+            'stage_ids': [
+                Command.create({'sequence': 10, 'name': 'Design',
+                                'checklist': 'Approve drawings\nObtain permit'}),
+                Command.create({'sequence': 20, 'name': 'Foundations',
+                                'checklist': 'Excavate\nPour footings',
+                                'is_payment_stage': True, 'payment_percent': 20.0}),
+                Command.create({'sequence': 30, 'name': 'Structure',
+                                'checklist': 'Columns\nSlabs',
+                                'is_payment_stage': True, 'payment_percent': 30.0}),
+                Command.create({'sequence': 40, 'name': 'Blockwork',
+                                'checklist': 'Blocks\nPlaster',
+                                'is_payment_stage': True, 'payment_percent': 20.0}),
+                Command.create({'sequence': 50, 'name': 'Services',
+                                'checklist': 'Electrical\nPlumbing',
+                                'is_payment_stage': True, 'payment_percent': 15.0}),
+                Command.create({'sequence': 60, 'name': 'Finishes',
+                                'checklist': 'Paint\nHandover',
+                                'is_payment_stage': True, 'payment_percent': 15.0}),
+            ],
+        })
         cls.partner = cls.env['res.partner'].create({'name': 'Cycle customer'})
         cls.product = cls.env['product.product'].create({
             'name': 'Villa works', 'type': 'service',
@@ -106,7 +127,7 @@ class TestDeliveryCycle(TransactionCase):
                 'name': 'No pct', 'stage_ids': [Command.create(
                     {'name': 'A', 'is_payment_stage': True})]})
 
-    def test_the_seeded_villa_cycle_totals_one_hundred(self):
+    def test_a_cycle_totals_one_hundred(self):
         self.assertEqual(self.cycle.payment_percent_total, 100.0)
 
     # --- payment stages gate the billing -----------------------------------

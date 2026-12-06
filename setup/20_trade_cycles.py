@@ -14,6 +14,33 @@ Run:  odoo shell -d <db> < 20_trade_cycles.py
 from odoo import Command
 
 CYCLES = {
+    'مقاولات': ("دورة تنفيذ فيلا سكنية", [
+        ("التصميم واعتماد المخططات", 0, """اعتماد المخططات المعمارية
+اعتماد المخططات الإنشائية
+إصدار إجازة البناء من البلدية
+تسليم الموقع للمقاول"""),
+        ("الحفر والردم والأساسات", 20, """الحفر حتى منسوب التأسيس
+صب القواعد
+العزل تحت الأرضيات
+الردم والدك على طبقات"""),
+        ("الهيكل الخرساني", 30, """تسليح وصب الأعمدة
+تسليح وصب السقف الأرضي
+تسليح وصب السقف الأول
+فحص الخرسانة واعتماد المكعبات"""),
+        ("البلوك واللياسة", 20, """بناء البلوك الداخلي والخارجي
+تأسيس الكهرباء والصحي داخل الجدران
+اللياسة الداخلية
+اللياسة الخارجية"""),
+        ("الأعمال الكهربائية والصحية", 15, """تمديد الكهرباء وتأسيس اللوحات
+تمديدات الصرف الصحي والتغذية
+تأسيس التكييف
+اختبار الضغط والتسريب"""),
+        ("التشطيبات والتسليم", 15, """الأرضيات والسيراميك
+الدهانات
+الأبواب والنوافذ
+التنظيف النهائي وتسليم المفتاح
+تسليم مخططات ما بعد التنفيذ"""),
+    ]),
     'ألمنيوم': ("دورة تنفيذ واجهات الألمنيوم", [
         ("رفع المقاسات والمخططات التنفيذية", 0, """رفع المقاسات بالموقع
 إعداد مخططات التصنيع
@@ -55,6 +82,15 @@ CYCLES = {
     ]),
 }
 
+
+# the plan hangs on a project, and the project comes from a line whose product
+# creates one: without this, confirming the order plans nothing
+WORKS = {
+    'مقاولات': ("أعمال إنشائية — عقد مقاولات", 8125.0),
+    'ألمنيوم': ("توريد وتركيب واجهات ألمنيوم", 17400.0),
+    'مطابخ': ("تصنيع وتركيب مطبخ", 4500.0),
+}
+
 Cycle = env['construction.cycle']
 trade = next((k for k in CYCLES if k in env.company.name), None)
 if not trade:
@@ -78,5 +114,20 @@ else:
         print(f"  {stage.name[:34]:<36}{pay}   "
               f"{len((stage.checklist or '').splitlines())} works")
     print(f"  {'payment stages total':<36}{cycle.payment_percent_total:>5.0f}%")
+
+    name, price = WORKS[trade]
+    Product = env['product.template']
+    works = Product.search([('name', '=', name)], limit=1)
+    values = {
+        'name': name, 'type': 'service',
+        'service_tracking': 'project_only',
+        'list_price': price, 'invoice_policy': 'order',
+    }
+    if works:
+        works.write(values)
+    else:
+        works = Product.create(values)
+    print(f"  works product: {works.name} ({works.list_price:,.3f}) "
+          f"creates a project: {works.service_tracking == 'project_only'}")
 
 env.cr.commit()

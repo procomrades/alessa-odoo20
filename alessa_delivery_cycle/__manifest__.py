@@ -20,7 +20,6 @@ may mark one reached, because marking it is what bills the customer.
         'views/construction_cycle_views.xml',
         'views/sale_order_views.xml',
         'views/project_task_views.xml',
-        'data/cycle_villa.xml',
     ],
     'installable': True,
     'application': False,
