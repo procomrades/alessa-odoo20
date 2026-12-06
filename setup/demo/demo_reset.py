@@ -69,6 +69,31 @@ def run(env):
     contracts.sudo().write({'state': 'draft'})
     contracts.sudo().unlink()
 
+    # --- the Construction app's own records for these projects ---
+    con_projects = env['tk.construction.project'].sudo().search(
+        [('project_id', 'in', projects.ids)])
+    if con_projects:
+        sites = env['tk.construction.site'].sudo().search(
+            [('con_project_id', 'in', con_projects.ids)])
+        env['job.order'].sudo().search(
+            [('project_id', 'in', con_projects.ids)]).unlink()
+        env['project.wbs'].sudo().search(
+            [('sub_project_id', 'in', con_projects.ids)]).unlink()
+        warehouses = con_projects.mapped('warehouse_id') | sites.mapped(
+            'warehouse_id')
+        con_projects.write({'warehouse_id': False})
+        sites.write({'warehouse_id': False})
+        sites.unlink()
+        con_projects.unlink()
+        # archived, never deleted: a warehouse that has seen a single move
+        # cannot be removed, and the failed delete rolls back far enough to
+        # take the rest of this reset with it
+        for wh in warehouses:
+            if wh.code != 'WH':
+                wh.sudo().active = False
+        print(f"  {len(con_projects)} construction projects, their sites, "
+              f"phases, work orders and job warehouses removed")
+
     # --- the CRM chain: quotations first, then the opportunities ---
     leads = env['crm.lead'].sudo().with_context(active_test=False).search(
         [('name', 'like', 'DEMO ')])
