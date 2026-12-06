@@ -23,4 +23,25 @@
             </field>
         </field>
     </record>
+
+    <record id="payment_certificate_form_board" model="ir.ui.view">
+        <field name="name">construction.payment.certificate.form.board</field>
+        <field name="model">construction.payment.certificate</field>
+        <field name="inherit_id"
+                ref="alessa_contracting_billing.payment_certificate_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_submit']" position="before">
+                <button name="action_measure_from_board" type="object"
+                        string="Measure from the Board"
+                        invisible="state != 'draft'"
+                        help="Take each item's quantity from the task the site
+                              updates, instead of typing the same measurement
+                              a second time."/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='cumulative_qty']"
+                   position="after">
+                <field name="task_id" readonly="1" optional="show"/>
+            </xpath>
+        </field>
+    </record>
 </odoo>

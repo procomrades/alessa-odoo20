@@ -3,3 +3,4 @@ access_cycle_manager,Delivery cycle full,construction.cycle,project.group_projec
 access_cycle_user,Delivery cycle read,construction.cycle,base.group_user,r,
 access_cycle_stage_manager,Cycle stage full,construction.cycle.stage,project.group_project_manager,crud,
 access_cycle_stage_user,Cycle stage read,construction.cycle.stage,base.group_user,r,
+access_task_check_user,Task check,construction.task.check,base.group_user,crud,

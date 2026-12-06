@@ -485,6 +485,111 @@ class TestDeliveryCycle(TransactionCase):
         tail = tasks.filtered(lambda t: t.stage_id.name == last)
         self.assertEqual(len(tail), 3, "the overflow lands in the last column")
 
+
+    # --- the checks, borrowed from the production MEP cycle ---------------
+    def _sectioned(self, reference='LOA/CHK'):
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id, 'cycle_id': self.cycle.id,
+            'order_line': [
+                Command.create({'display_type': 'line_section',
+                                'name': 'Design phase'}),
+                Command.create({'product_id': self.product.id,
+                                'boq_code': 'A1', 'name': 'Drawings',
+                                'product_uom_qty': 400.0,
+                                'price_unit': 10.0})],
+        })
+        self._accept(order, reference)
+        order.action_confirm()
+        return order
+
+    def test_the_checklist_becomes_lines_somebody_ticks(self):
+        """Text in a description is a note, not a record: nobody can tell
+        which of five checks were made, by whom, or on what evidence."""
+        order = self._sectioned()
+        task = self._tasks(order).filtered(lambda t: t.name.startswith('A1'))
+        stage = self.cycle.stage_ids[0]
+        expected = [c.strip() for c in stage.checklist.splitlines() if c.strip()]
+        self.assertEqual(task.check_ids.mapped('name'), expected)
+        self.assertEqual(task.check_open, len(expected))
+        self.assertEqual(task.check_done, 0)
+
+    def test_ticking_records_who_and_when(self):
+        order = self._sectioned('LOA/TICK')
+        task = self._tasks(order).filtered(lambda t: t.name.startswith('A1'))
+        check = task.check_ids[0]
+        check.action_tick()
+        self.assertTrue(check.is_done)
+        self.assertEqual(check.done_uid, self.env.user)
+        self.assertTrue(check.done_on)
+        check.is_done = False
+        self.assertFalse(check.done_uid, "unticking clears the claim too")
+
+    def _site(self):
+        """A real user: the gate is deliberately skipped for the superuser,
+        which is who a TransactionCase runs as, so testing as self.env.user
+        would have tested nothing."""
+        existing = self.env['res.users'].search(
+            [('login', '=', 'cycle.site')], limit=1)
+        return existing or self.env['res.users'].create({
+            'name': 'Site Engineer', 'login': 'cycle.site',
+            'group_ids': [Command.set([
+                self.env.ref('base.group_user').id,
+                self.env.ref('project.group_project_manager').id])]})
+
+    def test_a_task_will_not_close_with_blank_checks(self):
+        order = self._sectioned('LOA/GATE')
+        task = self._tasks(order).filtered(lambda t: t.name.startswith('A1'))
+        site = self._site()
+        with self.assertRaises(UserError):
+            task.with_user(site).state = '1_done'
+        task.check_ids.action_tick()
+        task.with_user(site).state = '1_done'
+        task.invalidate_recordset()
+        self.assertEqual(task.state, '1_done')
+
+    def test_the_superuser_is_deliberately_not_gated(self):
+        """A migration or a seed script is not a supervisor claiming the
+        work was inspected, and blocking it would block the fix."""
+        order = self._sectioned('LOA/SU')
+        task = self._tasks(order).filtered(lambda t: t.name.startswith('A1'))
+        task.sudo().state = '1_done'
+        self.assertEqual(task.state, '1_done')
+
+    def test_the_gate_sees_a_form_save_too(self):
+        """A form save sends state and column in ONE write, so reading the
+        column alone let a task close with its checks unticked."""
+        order = self._sectioned('LOA/FORM')
+        task = self._tasks(order).filtered(lambda t: t.name.startswith('A1'))
+        done_stage = self.env['project.task.type'].create({
+            'name': 'Closed', 'fold': True,
+            'project_ids': [Command.link(task.project_id.id)]})
+        with self.assertRaises(UserError):
+            task.with_user(self._site()).write({
+                'state': '1_done', 'stage_id': done_stage.id})
+
+    def test_cancelling_is_not_claiming_it_was_inspected(self):
+        order = self._sectioned('LOA/CANCEL')
+        task = self._tasks(order).filtered(lambda t: t.name.startswith('A1'))
+        task.with_user(self._site()).state = '1_canceled'
+        task.invalidate_recordset()
+        self.assertEqual(task.state, '1_canceled')
+
+    # --- the quantity built, recorded once ---------------------------------
+    def test_the_task_carries_the_agreed_quantity(self):
+        order = self._sectioned('LOA/QTY2')
+        task = self._tasks(order).filtered(lambda t: t.name.startswith('A1'))
+        self.assertEqual(task.qty_agreed, 400.0)
+        self.assertEqual(task.qty_executed, 0.0)
+        task.qty_executed = 150.0
+        self.assertEqual(task.qty_remaining, 250.0)
+        self.assertEqual(task.progress_percent, 37.5)
+
+    def test_more_built_than_agreed_is_a_variation(self):
+        order = self._sectioned('LOA/OVER')
+        task = self._tasks(order).filtered(lambda t: t.name.startswith('A1'))
+        with self.assertRaises(UserError):
+            task.qty_executed = 401.0
+
     def test_an_ordinary_line_still_behaves_as_odoo_does(self):
         order = self.env['sale.order'].create({
             'partner_id': self.partner.id,

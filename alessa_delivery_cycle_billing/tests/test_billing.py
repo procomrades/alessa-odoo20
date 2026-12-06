@@ -207,3 +207,81 @@ class TestDeliveryCycleBilling(TransactionCase):
         self.assertAlmostEqual(contract.boq_total, before, 3)
         self.assertNotEqual(contract.boq_line_ids[0].name,
                             'Renamed after the fact')
+
+    # --- the certificate measures what the board already recorded --------
+    def _boq_order(self):
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id, 'cycle_id': self.cycle.id,
+            'order_line': [
+                Command.create({'display_type': 'line_section',
+                                'name': 'Phase one'}),
+                Command.create({'product_id': self.product.id,
+                                'boq_code': 'A1', 'name': 'Excavation',
+                                'product_uom_qty': 400.0,
+                                'price_unit': 50.0}),
+                Command.create({'product_id': self.product.id,
+                                'boq_code': 'A2', 'name': 'Blinding',
+                                'product_uom_qty': 300.0,
+                                'price_unit': 9.0})],
+        })
+        self._accept(order, 'LOA/BOARD')
+        order.action_confirm()
+        return order
+
+    def test_the_certificate_measures_from_the_board(self):
+        """The quantity built was recorded twice - once by the people doing
+        the work and again by the surveyor typing it in."""
+        order = self._boq_order()
+        tasks = self.env['project.task'].search(
+            [('project_id', '=', order.project_id.id)])
+        tasks.filtered(lambda t: t.name.startswith('A1')).qty_executed = 250.0
+        tasks.filtered(lambda t: t.name.startswith('A2')).qty_executed = 180.0
+        cert = self.env['construction.payment.certificate'].create({
+            'contract_id': order.construction_contract_id.id})
+        cert.action_measure_from_board()
+        measured = {l.boq_line_id.code: l.cumulative_qty for l in cert.line_ids}
+        self.assertEqual(measured, {'A1': 250.0, 'A2': 180.0})
+        self.assertEqual(cert.gross_amount, 250.0 * 50.0 + 180.0 * 9.0)
+
+    def test_an_unmeasured_item_is_left_alone_not_zeroed(self):
+        """Certifying it at zero would read as a deliberate measurement of
+        nothing, which is a different statement from 'not measured yet'."""
+        order = self._boq_order()
+        tasks = self.env['project.task'].search(
+            [('project_id', '=', order.project_id.id)])
+        tasks.filtered(lambda t: t.name.startswith('A1')).qty_executed = 250.0
+        cert = self.env['construction.payment.certificate'].create({
+            'contract_id': order.construction_contract_id.id})
+        cert.action_measure_from_board()
+        self.assertEqual(cert.line_ids.boq_line_id.mapped('code'), ['A1'])
+
+    def test_measuring_a_posted_certificate_is_refused(self):
+        order = self._boq_order()
+        tasks = self.env['project.task'].search(
+            [('project_id', '=', order.project_id.id)])
+        tasks.filtered(lambda t: t.name.startswith('A1')).qty_executed = 250.0
+        cert = self.env['construction.payment.certificate'].create({
+            'contract_id': order.construction_contract_id.id})
+        cert.action_measure_from_board()
+        cert.action_submit()
+        with self.assertRaises(UserError):
+            cert.action_measure_from_board()
+
+    def test_a_board_with_nothing_measured_says_so(self):
+        order = self._boq_order()
+        cert = self.env['construction.payment.certificate'].create({
+            'contract_id': order.construction_contract_id.id})
+        with self.assertRaises(UserError):
+            cert.action_measure_from_board()
+
+    def test_the_certificate_line_points_back_at_its_task(self):
+        order = self._boq_order()
+        tasks = self.env['project.task'].search(
+            [('project_id', '=', order.project_id.id)])
+        tasks.filtered(lambda t: t.name.startswith('A1')).qty_executed = 250.0
+        cert = self.env['construction.payment.certificate'].create({
+            'contract_id': order.construction_contract_id.id})
+        cert.action_measure_from_board()
+        line = cert.line_ids[0]
+        self.assertTrue(line.task_id)
+        self.assertEqual(line.task_id.sale_line_id.boq_code, 'A1')

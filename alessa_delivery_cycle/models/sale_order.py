@@ -179,6 +179,20 @@ class SaleOrder(models.Model):
         return by_stage
 
     @api.model
+    def _cycle_check_values(self, cycle_stage):
+        """The stage's checklist, as lines somebody ticks.
+
+        The checklist was text in the description, which is a note and not a
+        record: nobody can tell afterwards which of five checks were made,
+        by whom, or on what evidence. One line per check, and the task
+        refuses to close while any is blank.
+        """
+        checks = [c.strip() for c in (cycle_stage.checklist or '').splitlines()
+                  if c.strip()]
+        return [fields.Command.create({'name': check, 'sequence': i * 10})
+                for i, check in enumerate(checks, start=1)]
+
+    @api.model
     def _cycle_task_name(self, line):
         """The item's own reference and description, so the card says the work."""
         label = (line.name or line.product_id.display_name or '').strip()
@@ -249,6 +263,7 @@ class SaleOrder(models.Model):
                     'description': description,
                     'cycle_stage_id': cycle_stage.id,
                     'partner_id': self.partner_id.id,
+                    'check_ids': self._cycle_check_values(cycle_stage),
                 })
                 continue
             for sequence, line in enumerate(items, start=1):
@@ -262,6 +277,13 @@ class SaleOrder(models.Model):
                     'cycle_stage_id': cycle_stage.id,
                     'sale_line_id': line.id,
                     'partner_id': self.partner_id.id,
+                    # the agreed quantity comes from the line the customer
+                    # accepted, so the board and the money start from one
+                    # figure instead of two that drift
+                    'qty_agreed': line.product_uom_qty,
+                    'boq_uom_id': line.product_uom_id.id
+                    if 'product_uom_id' in line._fields else False,
+                    'check_ids': self._cycle_check_values(cycle_stage),
                 })
 
         # the contract belongs to contracting billing, which not every

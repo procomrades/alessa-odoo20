@@ -25,6 +25,15 @@
                         <span class="o_stat_text">Open Snags</span>
                     </div>
                 </button>
+                <button name="action_view_board" type="object"
+                        class="oe_stat_button" icon="fa-tasks"
+                        invisible="not project_id">
+                    <div class="o_stat_info">
+                        <field name="board_progress" widget="percentage"
+                               class="o_stat_value"/>
+                        <span class="o_stat_text">Built on site</span>
+                    </div>
+                </button>
                 <button name="action_open_closure" type="object"
                         class="oe_stat_button" icon="fa-flag-checkered">
                     <div class="o_stat_info">
@@ -46,6 +55,12 @@
                        invisible="not variations_value"/>
                 <field name="variations_pending" readonly="1"
                        invisible="not variations_pending"/>
+                <field name="task_done" readonly="1"
+                       invisible="not task_total"/>
+                <field name="task_total" readonly="1"
+                       invisible="not task_total"/>
+                <field name="open_check_count" readonly="1"
+                       invisible="not open_check_count"/>
                 <field name="warranty_end" readonly="1"
                        invisible="not warranty_end"/>
                 <field name="is_warranty_elapsed" readonly="1"

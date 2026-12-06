@@ -35,6 +35,15 @@ class TestMociAuditPack(TransactionCase):
         cls.period_from = date(2026, 7, 1)
         cls.period_to = date(2026, 7, 31)
 
+        # whatever already sits on these accounts in this database: the
+        # pack reports the company's books, not this test's corner of them
+        baseline = cls.env['moci.audit.pack'].create({
+            'date_from': cls.period_from,
+            'date_to': cls.period_to})._account_movements()
+        prior = baseline.get(cls.receivable, {})
+        cls.other_debit = prior.get('debit', 0.0)
+        cls.other_credit = prior.get('credit', 0.0)
+
         cls._entry(date(2026, 6, 20), 'opening sale', cls.receivable,
                    cls.revenue, 5000.0, cls.customer)          # before period
         cls._entry(date(2026, 7, 10), 'july sale', cls.receivable,
@@ -81,14 +90,26 @@ class TestMociAuditPack(TransactionCase):
             self.assertIn(expected, shared, f"{expected!r} missing from the pack.")
 
     def test_movements_separate_opening_from_the_period(self):
+        """What this test's own entries contribute, not what the whole
+        company's books happen to hold.
+
+        The pack reports every posting in the company, so asserting absolute
+        figures made the test pass only in an empty database: demo data on
+        the same accounts put the opening balance 598,023 away from what
+        this test posted. The split between opening and period is the
+        behaviour under test, and it is visible in the contribution.
+        """
         wizard = self._wizard()
-        movements = wizard._account_movements()
-        receivable = movements[self.receivable]
+        receivable = wizard._account_movements()[self.receivable]
         # 5,000 raised in June is opening; July adds 8,000 and collects 4,000
-        self.assertAlmostEqual(receivable['opening'], 5000.0, places=2)
-        self.assertAlmostEqual(receivable['debit'], 8000.0, places=2)
-        self.assertAlmostEqual(receivable['credit'], 4000.0, places=2)
-        self.assertAlmostEqual(receivable['closing'], 9000.0, places=2)
+        self.assertAlmostEqual(receivable['debit'] - self.other_debit,
+                               8000.0, places=2)
+        self.assertAlmostEqual(receivable['credit'] - self.other_credit,
+                               4000.0, places=2)
+        self.assertAlmostEqual(
+            receivable['closing'] - receivable['opening'],
+            receivable['debit'] - receivable['credit'], places=2,
+            msg="the period's movement is the closing less the opening")
 
     def test_the_trial_balance_balances(self):
         wizard = self._wizard()

@@ -77,6 +77,54 @@ class ConstructionContract(models.Model):
             else:
                 contract.lifecycle_stage = _("Not started")
 
+    task_total = fields.Integer(compute='_compute_board', string="Work items")
+    task_done = fields.Integer(compute='_compute_board', string="Finished")
+    board_progress = fields.Float(compute='_compute_board',
+                                  string="Built, by value")
+    open_check_count = fields.Integer(compute='_compute_board',
+                                      string="Checks not ticked")
+
+    def _compute_board(self):
+        """What the site has actually built, read off the project board.
+
+        The contract and the board were two separate stories about the same
+        villa: one said how much had been certified, the other how much was
+        done, and nobody reconciled them. This reads the board.
+        """
+        Task = self.env['project.task']
+        for contract in self:
+            tasks = Task.search([
+                ('project_id', '=', contract.project_id.id)]) \
+                if contract.project_id else Task.browse()
+            contract.task_total = len(tasks)
+            contract.task_done = len(tasks.filtered(
+                lambda t: t.state in ('1_done', '1_canceled')))
+            priced = tasks.filtered('qty_agreed')
+            if priced and 'sale_line_id' in Task._fields:
+                agreed = sum(
+                    t.qty_agreed * t.sale_line_id.price_unit for t in priced)
+                built = sum(
+                    t.qty_executed * t.sale_line_id.price_unit for t in priced)
+                contract.board_progress = (
+                    built / agreed * 100.0) if agreed else 0.0
+            else:
+                contract.board_progress = 0.0
+            contract.open_check_count = sum(
+                tasks.mapped('check_open')) if 'check_open' in Task._fields \
+                else 0
+
+    def action_view_board(self):
+        """Open the project's tasks, which is where the work is recorded."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _("Work on %s", self.project_id.name),
+            'res_model': 'project.task',
+            'view_mode': 'kanban,list,form',
+            'domain': [('project_id', '=', self.project_id.id)],
+            'context': {'default_project_id': self.project_id.id},
+        }
+
     def action_view_variations(self):
         self.ensure_one()
         return {

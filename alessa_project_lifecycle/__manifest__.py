@@ -23,7 +23,7 @@ are three separate states and none is derived from another.
     'author': 'Pro Comrades',
     'website': 'https://procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.2.0.0',
+    'version': '20.0.3.0.0',
     'depends': ['alessa_contracting_billing', 'alessa_subcontractor_ipc',
                 'purchase'],
     'data': [

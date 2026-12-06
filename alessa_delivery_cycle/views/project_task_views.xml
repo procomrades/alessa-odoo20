@@ -18,7 +18,97 @@
                        invisible="not is_payment_stage"/>
                 <field name="stage_reached" readonly="1"
                        invisible="not cycle_stage_id"/>
+                <!-- the work itself: what was agreed, and what is built -->
+                <field name="boq_uom_id" invisible="1"/>
+                <field name="qty_agreed" readonly="1"
+                       invisible="not qty_agreed"/>
+                <field name="qty_executed" invisible="not qty_agreed"/>
+                <field name="qty_remaining" readonly="1"
+                       invisible="not qty_agreed"/>
+                <field name="progress_percent" widget="percentage"
+                       readonly="1" invisible="not qty_agreed"/>
+            </field>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Checks" name="cycle_checks"
+                      invisible="not check_ids">
+                    <div class="alert alert-info" role="status"
+                         invisible="not check_open">
+                        <field name="check_open" class="oe_inline"/>
+                        of
+                        <field name="check_total" class="oe_inline"/>
+                        checks are not ticked. The task will not close until
+                        they are: a task finished with blank checks says a
+                        supervisor accepted work nobody looked at.
+                    </div>
+                    <field name="check_ids">
+                        <list editable="bottom"
+                              decoration-success="is_done"
+                              decoration-danger="not is_done">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="is_done" widget="boolean_toggle"/>
+                            <field name="note"
+                                   placeholder="What was found"/>
+                            <field name="attachment_ids"
+                                   widget="many2many_binary"
+                                   string="Evidence"/>
+                            <field name="done_uid" readonly="1" optional="show"/>
+                            <field name="done_on" readonly="1" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_task_list_cycle" model="ir.ui.view">
+        <field name="name">project.task.list.cycle</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="qty_agreed" optional="show"/>
+                <field name="qty_executed" optional="show"/>
+                <field name="progress_percent" widget="percentage"
+                       optional="show"/>
+                <field name="check_open" optional="show"
+                       string="Open checks"/>
             </field>
         </field>
     </record>
+
+    <record id="project_task_card_cycle" model="ir.ui.view">
+        <field name="name">project.task.card.cycle</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_card"/>
+        <field name="arch" type="xml">
+            <!-- the card answers what somebody scanning the board asks:
+                 how much of this item is built, and is anything unticked.
+                 The kanban itself delegates the card to this view in
+                 Odoo 20, so inheriting the kanban would find nothing. -->
+            <xpath expr="//field[@name='displayed_image_id']" position="before">
+                <div t-if="record.qty_agreed.raw_value"
+                     class="d-flex gap-1 align-items-baseline text-muted">
+                    <i class="oi" data-icon="assignment"
+                       title="Measured" data-tooltip="Built to date"/>
+                    <field name="qty_executed"/>
+                    <span>/</span>
+                    <field name="qty_agreed"/>
+                    <field name="boq_uom_id"/>
+                    <span class="badge rounded-pill text-bg-light ms-1">
+                        <field name="progress_percent" widget="percentage"/>
+                    </span>
+                </div>
+                <div t-if="record.check_open.raw_value"
+                     class="d-flex gap-1 align-items-baseline text-danger">
+                    <i class="oi" data-icon="check_box_outline_blank"
+                       title="Checks" data-tooltip="Checks not ticked"/>
+                    <field name="check_open"/>
+                    <span>unticked</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
 </odoo>

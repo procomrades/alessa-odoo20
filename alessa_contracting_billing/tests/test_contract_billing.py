@@ -8,7 +8,7 @@ retention. There, the revenue account finished at 11,050 when the correct
 figure was 2,437.50.
 """
 
-from odoo import Command
+from odoo import Command, fields
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
@@ -216,7 +216,26 @@ class TestContractBilling(TransactionCase):
     # ------------------------------------------------------------------
     # the missing caps
     # ------------------------------------------------------------------
+    def _allow_retention_release(self):
+        """Satisfy the handover gate where alessa_project_lifecycle is on.
+
+        That module refuses a release before the defects period has run, and
+        rightly: this test is about collecting the same retention twice, not
+        about skipping the gate in front of it.
+        """
+        if 'construction.handover' not in self.env:
+            return
+        from datetime import timedelta
+        handover = self.env['construction.handover'].create({
+            'contract_id': self.contract.id,
+            'handover_type': 'provisional',
+            'date': fields.Date.today() - timedelta(days=400),
+            'warranty_months': 12})
+        handover.action_inspect()
+        handover.action_accept()
+
     def test_retention_cannot_be_collected_twice(self):
+        self._allow_retention_release()
         self._book_cost(1950.0)
         self._certify(2437.50)
         release = self.env['construction.retention.release'].create({
