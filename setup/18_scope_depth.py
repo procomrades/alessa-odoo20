@@ -103,11 +103,68 @@ if contract:
         cert.action_submit()
         cert.action_approve()
         cert.action_post()
+    # --- cost, then revenue, in that order --------------------------------
+    # progress_percent is a NON-STORED computed field: on a cost contract it is
+    # actual_cost / estimated_cost. Writing to it does nothing to the database,
+    # but the written value sits in the cache long enough for
+    # revenue_to_recognise to be computed from it — which posts revenue against
+    # a completion that never existed. That is precisely the defect the Ocean
+    # Home audit reported, so it must never be written. Progress moves only
+    # when cost is genuinely incurred.
+    if contract.poc_method == 'cost' and contract.estimated_cost:
+        target = contract.contract_value and (
+            contract.certified_to_date / contract.contract_value)
+        top_up = contract.estimated_cost * target - contract.actual_cost
+        ref = 'توريد بروفايل وزجاج — الدفعة الثانية'
+        bill = env['account.move'].search([('ref', '=', ref)], limit=1)
+        if top_up > 0.01 and not bill:
+            vendor = env['res.partner'].search([('supplier_rank', '>', 0)], limit=1)
+            if not vendor:
+                vendor = env['res.partner'].create({
+                    'name': 'مورد البروفايل والزجاج — ديمو', 'supplier_rank': 1})
+            journal = env['account.journal'].search([('type', '=', 'purchase')], limit=1)
+            cost_account = env['account.account'].search([('code', '=', '510101')], limit=1)
+            bill = env['account.move'].create({
+                'move_type': 'in_invoice', 'partner_id': vendor.id,
+                'journal_id': journal.id, 'invoice_date': today, 'date': today,
+                'ref': ref,
+                'invoice_line_ids': [Command.create({
+                    'name': 'بروفايل ألمنيوم وزجاج مزدوج',
+                    'account_id': cost_account.id, 'quantity': 1.0,
+                    'price_unit': round(top_up, 3),
+                    'tax_ids': [Command.clear()],
+                    'analytic_distribution': (
+                        {str(contract.analytic_account_id.id): 100.0}
+                        if contract.analytic_account_id else False),
+                })],
+            })
+            bill.action_post()
+            contract.invalidate_recordset()
+
+    # revenue follows the work, never the billing: the recognition computes its
+    # own amount from revenue_to_recognise, so it can never run ahead of earned
+    if contract.revenue_to_recognise > 0.01:
+        recognition = env['construction.revenue.recognition'].create({
+            'contract_id': contract.id, 'date': today})
+        recognition.action_post()
+        contract.invalidate_recordset()
+
     certs = C.search([('contract_id', '=', contract.id)], order='date')
     print(f"  contract {contract.name[:34]:<36}{contract.contract_value:>12,.3f}")
     for cert in certs:
         print(f"    {cert.name:<18}{cert.state:<10}gross {cert.gross_amount:>10,.3f} "
               f"net {cert.net_payable:>10,.3f}  invoice "
               f"{cert.move_id.name or '-'}")
+    print(f"    cost {contract.actual_cost:,.3f} / {contract.estimated_cost:,.3f} "
+          f"= {contract.progress_percent:.2f}% complete")
+    print(f"    certified {contract.certified_to_date:,.3f} | earned "
+          f"{contract.revenue_earned:,.3f} | recognised "
+          f"{contract.revenue_recognised:,.3f} | position "
+          f"{contract.contract_position:,.3f}")
+    earned = contract.contract_value * contract.progress_percent / 100
+    assert abs(contract.revenue_recognised - earned) < 0.01, (
+        f"revenue recognised {contract.revenue_recognised:,.3f} does not equal "
+        f"completion x contract value {earned:,.3f}")
+    print("    revenue recognised == completion x contract value")
 
 env.cr.commit()
