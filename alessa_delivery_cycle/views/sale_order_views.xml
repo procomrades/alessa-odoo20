@@ -5,9 +5,15 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
-            <field name="payment_term_id" position="after">
+            <!--
+                Other Info > Sales. Which cycle delivers the job is a sales
+                decision taken with the customer, not an invoicing setting,
+                and it was sitting under Invoicing beside the payment terms.
+            -->
+            <xpath expr="//page[@name='other_information']//group[@name='sales_person']"
+                   position="inside">
                 <field name="cycle_id"/>
-            </field>
+            </xpath>
         </field>
     </record>
 </odoo>
