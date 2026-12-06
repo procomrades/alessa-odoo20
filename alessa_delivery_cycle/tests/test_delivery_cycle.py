@@ -398,6 +398,93 @@ class TestDeliveryCycle(TransactionCase):
                             "revising must not cancel what the customer "
                             "already accepted")
 
+
+    # --- the board carries the work, not the column headings -------------
+    def test_the_board_carries_the_items_not_the_stage_names(self):
+        """Six columns each holding one card named after the column tells a
+        site engineer nothing it did not already say in the heading."""
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id, 'cycle_id': self.cycle.id,
+            'order_line': [
+                Command.create({'display_type': 'line_section',
+                                'name': 'Design phase'}),
+                Command.create({'product_id': self.product.id,
+                                'boq_code': 'A1', 'name': 'Drawings',
+                                'product_uom_qty': 2.0, 'price_unit': 100.0}),
+                Command.create({'product_id': self.product.id,
+                                'boq_code': 'A2', 'name': 'Permit',
+                                'product_uom_qty': 1.0, 'price_unit': 50.0}),
+                Command.create({'display_type': 'line_section',
+                                'name': 'Foundations phase'}),
+                Command.create({'product_id': self.product.id,
+                                'boq_code': 'B1', 'name': 'Excavation',
+                                'product_uom_qty': 30.0, 'price_unit': 10.0}),
+            ],
+        })
+        self._accept(order, 'LOA/BOARD')
+        order.action_confirm()
+        tasks = self._tasks(order)
+        names = tasks.mapped('name')
+        self.assertIn('A1 — Drawings', names)
+        self.assertIn('B1 — Excavation', names)
+        self.assertNotIn('Design', ' '.join(
+            t.name for t in tasks if t.name.startswith('A')),
+            "a task is the work, not the heading above it")
+        design = tasks.filtered(lambda t: t.name.startswith(('A1', 'A2')))
+        self.assertEqual(len(design), 2)
+        self.assertEqual(len(set(design.mapped('stage_id'))), 1,
+                         "both items sit in the column their section opened")
+        self.assertEqual(design[0].stage_id.name, self.cycle.stage_ids[0].name)
+
+    def test_an_item_task_carries_its_quantity(self):
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id, 'cycle_id': self.cycle.id,
+            'order_line': [
+                Command.create({'display_type': 'line_section',
+                                'name': 'Design phase'}),
+                Command.create({'product_id': self.product.id,
+                                'boq_code': 'A1', 'name': 'Blockwork',
+                                'product_uom_qty': 1250.0,
+                                'price_unit': 4.0})],
+        })
+        self._accept(order, 'LOA/QTY')
+        order.action_confirm()
+        task = self._tasks(order).filtered(lambda t: t.name.startswith('A1'))
+        self.assertIn('1,250.00', task.description)
+        self.assertEqual(task.sale_line_id.boq_code, 'A1',
+                         "the card points back at the line it was priced on")
+
+    def test_a_flat_order_plans_by_stage_as_it_always_did(self):
+        """A kitchen fit-out is one line and six stages. Spreading that one
+        line across six columns would say less, not more."""
+        order = self._order()
+        tasks = self._tasks(order)
+        self.assertEqual(len(tasks), len(self.cycle.stage_ids))
+        self.assertEqual(sorted(tasks.mapped('name')),
+                         sorted(self.cycle.stage_ids.mapped('name')))
+
+    def test_extra_sections_fall_into_the_last_stage(self):
+        """More sections than stages must not lose work off the end."""
+        lines = []
+        for i in range(len(self.cycle.stage_ids) + 2):
+            lines.append(Command.create({'display_type': 'line_section',
+                                         'name': f'Phase {i}'}))
+            lines.append(Command.create({
+                'product_id': self.product.id, 'boq_code': f'X{i}',
+                'name': f'Work {i}', 'product_uom_qty': 1.0,
+                'price_unit': 10.0}))
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id, 'cycle_id': self.cycle.id,
+            'order_line': lines})
+        self._accept(order, 'LOA/EXTRA')
+        order.action_confirm()
+        tasks = self._tasks(order)
+        self.assertEqual(len(tasks), len(self.cycle.stage_ids) + 2,
+                         "every item became a task, none was dropped")
+        last = self.cycle.stage_ids[-1].name
+        tail = tasks.filtered(lambda t: t.stage_id.name == last)
+        self.assertEqual(len(tail), 3, "the overflow lands in the last column")
+
     def test_an_ordinary_line_still_behaves_as_odoo_does(self):
         order = self.env['sale.order'].create({
             'partner_id': self.partner.id,

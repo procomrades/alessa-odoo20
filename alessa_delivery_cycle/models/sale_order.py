@@ -128,6 +128,78 @@ class SaleOrder(models.Model):
                 order=self.name, cycle=self.cycle_id.name))
         return project
 
+    def _cycle_items_by_stage(self, cycle):
+        """Put the quotation's own items under the stage that builds them.
+
+        A board whose every column holds one card named after the column is
+        a board nobody can work from: it says the villa has six phases,
+        which the column headings already said, and nothing about what has
+        to be built. The work is the quotation's items, so those become the
+        tasks and the stages become the columns they sit in.
+
+        The grouping is the quotation's own: a section heading opens a group
+        and the priced lines under it belong to it, which is how the
+        estimator already arranged them. Sections map onto stages in order,
+        because a template's phases and a cycle's stages describe the same
+        sequence. Where the counts disagree, the extra items fall into the
+        last stage rather than disappearing.
+        """
+        self.ensure_one()
+        stages = cycle.stage_ids
+        if not stages:
+            return {}
+        # Only a quotation arranged as a bill of quantities plans this way.
+        # A flat order - one line for a kitchen fit-out, say - is planned by
+        # its stages as it always was: its single line is not a schedule of
+        # works, and spreading it across six columns would say less, not
+        # more.
+        if not self.order_line.filtered(
+                lambda l: l.display_type == 'line_section'):
+            return {}
+        groups = []
+        current = None
+        for line in self.order_line.sorted(lambda l: (l.sequence, l.id)):
+            if line.display_type == 'line_section':
+                current = []
+                groups.append(current)
+            elif not line.display_type:
+                if current is None:
+                    # priced work above the first heading still belongs
+                    # somewhere, so it opens the first group
+                    current = []
+                    groups.append(current)
+                current.append(line)
+        groups = [g for g in groups if g]
+        if not groups:
+            return {}
+        by_stage = {}
+        for index, group in enumerate(groups):
+            stage = stages[index] if index < len(stages) else stages[-1]
+            by_stage.setdefault(stage.id, []).extend(group)
+        return by_stage
+
+    @api.model
+    def _cycle_task_name(self, line):
+        """The item's own reference and description, so the card says the work."""
+        label = (line.name or line.product_id.display_name or '').strip()
+        label = label.splitlines()[0] if label else _("Item")
+        code = line.boq_code or line.product_id.default_code
+        return f"{code} — {label}" if code else label
+
+    @api.model
+    def _cycle_task_description(self, line, stage_description):
+        """What has to be built, in the quantity the customer agreed to."""
+        uom = line.product_uom_id.name if 'product_uom_id' in line._fields \
+            else ''
+        parts = [_(
+            "<p><b>%(qty)s %(uom)s</b> of %(name)s</p>",
+            qty=f"{line.product_uom_qty:,.2f}", uom=uom,
+            name=line.name or line.product_id.display_name)]
+        if stage_description:
+            parts.append("<p>%s</p>" % stage_description.replace(
+                "\n", "<br/>"))
+        return "".join(parts)
+
     def _write_delivery_plan(self):
         """Write the whole plan at confirmation: stages, tasks, contract.
 
@@ -151,6 +223,7 @@ class SaleOrder(models.Model):
         # beside the cycle's and the columns would not be the delivery plan
         project.type_ids = [fields.Command.clear()]
 
+        grouped = self._cycle_items_by_stage(cycle)
         for index, cycle_stage in enumerate(cycle.stage_ids):
             stage = Stage.create({
                 'name': cycle_stage.name,
@@ -165,14 +238,31 @@ class SaleOrder(models.Model):
                     "Payment stage: %(pct).2f%% of the contract is certified "
                     "when this stage is marked reached.\n\n",
                     pct=cycle_stage.payment_percent) + description
-            Task.create({
-                'name': cycle_stage.name,
-                'project_id': project.id,
-                'stage_id': stage.id,
-                'description': description,
-                'cycle_stage_id': cycle_stage.id,
-                'partner_id': self.partner_id.id,
-            })
+            items = grouped.get(cycle_stage.id)
+            if not items:
+                # no priced work under this heading, so the stage itself is
+                # the thing to track
+                Task.create({
+                    'name': cycle_stage.name,
+                    'project_id': project.id,
+                    'stage_id': stage.id,
+                    'description': description,
+                    'cycle_stage_id': cycle_stage.id,
+                    'partner_id': self.partner_id.id,
+                })
+                continue
+            for sequence, line in enumerate(items, start=1):
+                Task.create({
+                    'name': self._cycle_task_name(line),
+                    'project_id': project.id,
+                    'stage_id': stage.id,
+                    'sequence': sequence * 10,
+                    'description': self._cycle_task_description(
+                        line, description),
+                    'cycle_stage_id': cycle_stage.id,
+                    'sale_line_id': line.id,
+                    'partner_id': self.partner_id.id,
+                })
 
         # the contract belongs to contracting billing, which not every
         # company installs: a kitchen fit-out is planned the same way and
