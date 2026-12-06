@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_form_contract" model="ir.ui.view">
+        <field name="name">sale.order.form.cycle.contract</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="alessa_delivery_cycle.sale_order_form_cycle"/>
+        <field name="arch" type="xml">
+            <field name="cycle_id" position="after">
+                <field name="construction_contract_id" readonly="1"
+                       invisible="not construction_contract_id"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="project_task_form_certificate" model="ir.ui.view">
+        <field name="name">project.task.form.cycle.certificate</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="alessa_delivery_cycle.project_task_form_cycle"/>
+        <field name="arch" type="xml">
+            <field name="stage_reached" position="after">
+                <field name="certificate_id" readonly="1"
+                       invisible="not certificate_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

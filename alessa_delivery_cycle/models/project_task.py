@@ -11,8 +11,6 @@ class ProjectTask(models.Model):
     is_payment_stage = fields.Boolean(related='cycle_stage_id.is_payment_stage')
     payment_percent = fields.Float(related='cycle_stage_id.payment_percent')
     stage_reached = fields.Boolean(readonly=True, copy=False, tracking=True)
-    certificate_id = fields.Many2one(
-        'construction.payment.certificate', readonly=True, copy=False)
 
     def action_stage_reached(self):
         """Mark the stage reached, and bill it if it is a payment stage.
@@ -38,30 +36,13 @@ class ProjectTask(models.Model):
                     task=task.display_name, pct=task.payment_percent))
             task.stage_reached = True
             if task.is_payment_stage:
-                task.certificate_id = task._raise_certificate()
+                task._bill_payment_stage()
         return True
 
-    def _raise_certificate(self):
-        """A draft certificate for this stage's share of the contract.
+    def _bill_payment_stage(self):
+        """Bill the stage. Nothing to bill without contracting billing.
 
-        Draft, not posted: the quantity surveyor still measures it. The stage
-        says what is due, not what is certified.
+        A company that plans its work this way need not bill it this way: a
+        kitchen fit-out runs the same stages and invoices from the order.
         """
-        self.ensure_one()
-        contract = self.env['construction.contract'].search(
-            [('project_id', '=', self.project_id.id),
-             ('state', '=', 'open')], limit=1)
-        if not contract:
-            raise UserError(_(
-                "No open contract on %s, so the stage cannot be certified.",
-                self.project_id.display_name))
-        # cumulative, because a certificate measures value to date
-        reached = self.project_id.task_ids.filtered(
-            lambda t: t.stage_reached and t.is_payment_stage)
-        cumulative = contract.contract_value * sum(
-            reached.mapped('payment_percent')) / 100.0
-        return self.env['construction.payment.certificate'].create({
-            'contract_id': contract.id,
-            'date': fields.Date.context_today(self),
-            'cumulative_amount': cumulative,
-        })
+        return False

@@ -14,7 +14,7 @@ may mark one reached, because marking it is what bills the customer.
     'author': "Pro Comrades",
     'category': 'Services/Project',
     'license': 'LGPL-3',
-    'depends': ['alessa_contracting_billing', 'project', 'sale_project'],
+    'depends': ['project', 'sale_project'],
     'data': [
         'security/ir.access.csv',
         'views/construction_cycle_views.xml',

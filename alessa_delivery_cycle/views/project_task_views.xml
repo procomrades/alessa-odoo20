@@ -18,8 +18,6 @@
                        invisible="not is_payment_stage"/>
                 <field name="stage_reached" readonly="1"
                        invisible="not cycle_stage_id"/>
-                <field name="certificate_id" readonly="1"
-                       invisible="not certificate_id"/>
             </field>
         </field>
     </record>

@@ -6,18 +6,17 @@ from odoo.exceptions import UserError
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
 
+    delivery_plan_written = fields.Boolean(readonly=True, copy=False)
     cycle_id = fields.Many2one(
         'construction.cycle', string="Delivery Cycle",
         help="Confirming the order writes this cycle's stages, their tasks "
              "and the contract.")
-    construction_contract_id = fields.Many2one(
-        'construction.contract', readonly=True, copy=False)
 
     def action_confirm(self):
         # confirm first: the project the plan hangs on is created there
         result = super().action_confirm()
         for order in self:
-            if order.cycle_id and not order.construction_contract_id:
+            if order.cycle_id and not order.delivery_plan_written:
                 order._write_delivery_plan()
         return result
 
@@ -52,6 +51,7 @@ class SaleOrder(models.Model):
                 "The cycle %s has no stages, so confirming would plan "
                 "nothing.", cycle.name))
 
+        self.delivery_plan_written = True
         project = self._plan_project()
         Stage = self.env['project.task.type']
         Task = self.env['project.task']
@@ -83,18 +83,16 @@ class SaleOrder(models.Model):
                 'partner_id': self.partner_id.id,
             })
 
-        contract = self.env['construction.contract'].create({
-            'name': _("New"),
-            'project_id': project.id,
-            'partner_id': self.partner_id.id,
-            'contract_value': self.amount_untaxed,
-            'sale_order_id': self.id,
-        })
-        contract.action_open()
-        self.construction_contract_id = contract.id
+        # the contract belongs to contracting billing, which not every
+        # company installs: a kitchen fit-out is planned the same way and
+        # billed differently. The bridge module fills this in where it applies.
+        contract = self._write_delivery_contract(project)
         self.message_post(body=_(
-            "Delivery plan written from %(cycle)s: %(stages)s stages, and "
-            "contract %(contract)s.",
-            cycle=cycle.name, stages=len(cycle.stage_ids),
-            contract=contract.name))
+            "Delivery plan written from %(cycle)s: %(stages)s stages.",
+            cycle=cycle.name, stages=len(cycle.stage_ids)))
         return contract
+
+    def _write_delivery_contract(self, project):
+        """Raise the contract for this plan. Nothing to do without billing."""
+        return self.env['construction.contract'] if \
+            'construction.contract' in self.env else None

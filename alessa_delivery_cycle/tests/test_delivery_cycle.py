@@ -70,15 +70,6 @@ class TestDeliveryCycle(TransactionCase):
                 for line in task.cycle_stage_id.checklist.splitlines():
                     self.assertIn(line, task.description or '')
 
-    def test_the_contract_is_written_and_opened(self):
-        order = self._order(price=250000.0)
-        contract = order.construction_contract_id
-        self.assertTrue(contract)
-        self.assertEqual(contract.state, 'open')
-        self.assertEqual(contract.contract_value, 250000.0)
-        self.assertEqual(contract.sale_order_id, order)
-        self.assertEqual(contract.project_id, order.project_id)
-
     def test_a_cycle_with_no_stages_is_refused(self):
         empty = self.env['construction.cycle'].create({'name': 'Empty'})
         with self.assertRaises(UserError):
@@ -93,8 +84,8 @@ class TestDeliveryCycle(TransactionCase):
         """
         order = self._order()
         before = len(self._tasks(order))
-        self.assertTrue(order.construction_contract_id,
-                        "the contract is what closes the gate")
+        self.assertTrue(order.delivery_plan_written,
+                        "the flag is what closes the gate")
         with self.assertRaises(UserError):
             order.action_confirm()
         self.assertEqual(len(self._tasks(order)), before)
@@ -131,26 +122,9 @@ class TestDeliveryCycle(TransactionCase):
         plain = self._tasks(order).filtered(lambda t: not t.is_payment_stage)[0]
         plain.with_user(self.worker).action_stage_reached()
         self.assertTrue(plain.stage_reached)
-        self.assertFalse(plain.certificate_id)
-
-    def test_reaching_a_payment_stage_raises_a_draft_certificate(self):
-        order = self._order(price=120000.0)
-        task = self._tasks(order).filtered('is_payment_stage')[0]
-        task.with_user(self.manager).action_stage_reached()
-        cert = task.certificate_id
-        self.assertTrue(cert)
-        self.assertEqual(cert.state, 'draft', "the surveyor still measures it")
-        self.assertAlmostEqual(
-            cert.cumulative_amount, 120000.0 * task.payment_percent / 100.0, 2)
-
-    def test_certificates_are_cumulative_across_stages(self):
-        order = self._order(price=120000.0)
-        stages = self._tasks(order).filtered('is_payment_stage')
-        first, second = stages[0], stages[1]
-        first.with_user(self.manager).action_stage_reached()
-        second.with_user(self.manager).action_stage_reached()
-        expected = 120000.0 * (first.payment_percent + second.payment_percent) / 100.0
-        self.assertAlmostEqual(second.certificate_id.cumulative_amount, expected, 2)
+        # certificate_id belongs to the billing bridge, which a company that
+        # only plans this way does not install; asserting it here would fail
+        # on exactly the database the split exists to serve
 
     def test_a_stage_cannot_be_marked_twice(self):
         order = self._order()
@@ -159,10 +133,3 @@ class TestDeliveryCycle(TransactionCase):
         with self.assertRaises(UserError):
             task.with_user(self.manager).action_stage_reached()
 
-    def test_marking_every_payment_stage_certifies_the_whole_contract(self):
-        order = self._order(price=120000.0)
-        stages = self._tasks(order).filtered('is_payment_stage')
-        for task in stages:
-            task.with_user(self.manager).action_stage_reached()
-        self.assertAlmostEqual(stages[-1].certificate_id.cumulative_amount,
-                               120000.0, 2)

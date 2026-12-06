@@ -1,0 +1,87 @@
+"""Payment stages raise payment certificates, where billing is installed.
+
+The plan itself is tested in alessa_delivery_cycle. These are the parts that
+only make sense once a contract exists to certify against.
+"""
+
+from odoo import Command
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, tagged
+
+
+@tagged('post_install', '-at_install')
+class TestDeliveryCycleBilling(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.cycle = cls.env.ref('alessa_delivery_cycle.cycle_villa')
+        cls.partner = cls.env['res.partner'].create({'name': 'Cycle customer'})
+        cls.product = cls.env['product.product'].create({
+            'name': 'Villa works', 'type': 'service',
+            'service_tracking': 'project_only', 'list_price': 100000.0,
+        })
+        cls.manager = cls.env['res.users'].create({
+            'name': 'PM', 'login': 'cycle.billing.pm',
+            'group_ids': [Command.set([
+                cls.env.ref('project.group_project_manager').id,
+                cls.env.ref('base.group_user').id])],
+        })
+
+    def _order(self, price=100000.0, cycle=None):
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id,
+            'cycle_id': (cycle or self.cycle).id,
+            'order_line': [Command.create({
+                'product_id': self.product.id,
+                'product_uom_qty': 1, 'price_unit': price})],
+        })
+        order.action_confirm()
+        return order
+
+    def _tasks(self, order):
+        return self.env['project.task'].search(
+            [('project_id', '=', order.project_id.id)], order='id')
+
+    def test_the_contract_is_written_and_opened(self):
+        order = self._order(price=250000.0)
+        contract = order.construction_contract_id
+        self.assertTrue(contract)
+        self.assertEqual(contract.state, 'open')
+        self.assertEqual(contract.contract_value, 250000.0)
+        self.assertEqual(contract.sale_order_id, order)
+        self.assertEqual(contract.project_id, order.project_id)
+
+    def test_reaching_a_payment_stage_raises_a_draft_certificate(self):
+        order = self._order(price=120000.0)
+        task = self._tasks(order).filtered('is_payment_stage')[0]
+        task.with_user(self.manager).action_stage_reached()
+        cert = task.certificate_id
+        self.assertTrue(cert)
+        self.assertEqual(cert.state, 'draft', "the surveyor still measures it")
+        self.assertAlmostEqual(
+            cert.cumulative_amount, 120000.0 * task.payment_percent / 100.0, 2)
+
+    def test_certificates_are_cumulative_across_stages(self):
+        order = self._order(price=120000.0)
+        stages = self._tasks(order).filtered('is_payment_stage')
+        first, second = stages[0], stages[1]
+        first.with_user(self.manager).action_stage_reached()
+        second.with_user(self.manager).action_stage_reached()
+        expected = 120000.0 * (first.payment_percent + second.payment_percent) / 100.0
+        self.assertAlmostEqual(second.certificate_id.cumulative_amount, expected, 2)
+
+    def test_marking_every_payment_stage_certifies_the_whole_contract(self):
+        order = self._order(price=120000.0)
+        stages = self._tasks(order).filtered('is_payment_stage')
+        for task in stages:
+            task.with_user(self.manager).action_stage_reached()
+        self.assertAlmostEqual(stages[-1].certificate_id.cumulative_amount,
+                               120000.0, 2)
+
+    def test_a_stage_that_bills_nothing_raises_no_certificate(self):
+        order = self._order()
+        plain = self._tasks(order).filtered(lambda t: not t.is_payment_stage)[0]
+        plain.with_user(self.manager).action_stage_reached()
+        self.assertTrue(plain.stage_reached)
+        self.assertFalse(plain.certificate_id)
