@@ -25,8 +25,16 @@ from pathlib import Path
 import openpyxl
 
 from odoo import Command, _
+from odoo.modules.module import get_module_path
 
-BOOK = Path.home() / 'Downloads' / 'Odoo_Kuwait_Villa_WBS_Budget.xlsx'
+# The workbook travels with the loader, so the project can be rebuilt on any
+# machine; a copy in Downloads still wins, for working on a newer sheet.
+# The repo copy is found through the addons path rather than __file__, which
+# does not exist when a script is piped into odoo shell.
+NAME = 'Odoo_Kuwait_Villa_WBS_Budget.xlsx'
+DOWNLOADED = Path.home() / 'Downloads' / NAME
+REPO = Path(get_module_path('alessa_kw_base')).parent / 'setup' / 'data' / NAME
+BOOK = DOWNLOADED if DOWNLOADED.exists() else REPO
 SHEET = 'Odoo Tasks Import'
 START = datetime.date(2026, 1, 11)   # the villa starts after the demo's others
 
