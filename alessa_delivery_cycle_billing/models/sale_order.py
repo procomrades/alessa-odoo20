@@ -17,6 +17,17 @@ class SaleOrder(models.Model):
         is edited: the contract carries its own copy.
         """
         self.ensure_one()
+        # a confirmed state is not the customer's acceptance: it was measured
+        # that a colleague can confirm an order whose require_signature is set
+        # and which carries no signature at all. A contract is what the
+        # customer is billed against, so it waits for evidence they accepted.
+        if 'is_customer_accepted' in self._fields and not self.is_customer_accepted:
+            raise UserError(_(
+                "%(order)s has no record of the customer accepting it. "
+                "Confirming an order is something we do; accepting it is "
+                "something they do. Record the signature, or the letter or "
+                "email they accepted on, before opening a contract.",
+                order=self.name))
         # take the order row before reading whether a contract exists, so two
         # requests cannot each decide there is none and make one
         self.env.cr.execute(

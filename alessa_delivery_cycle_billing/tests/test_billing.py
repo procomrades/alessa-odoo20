@@ -57,7 +57,15 @@ class TestDeliveryCycleBilling(TransactionCase):
                 'product_id': self.product.id,
                 'product_uom_qty': 1, 'price_unit': price})],
         })
+        self._accept(order)
         order.action_confirm()
+        return order
+
+    def _accept(self, order, reference='LOA/TEST'):
+        """Record the customer's acceptance, which the contract now waits for."""
+        order.write({'acceptance_mode': 'document',
+                     'acceptance_reference': reference})
+        order.action_record_acceptance()
         return order
 
     def _tasks(self, order):
@@ -117,7 +125,24 @@ class TestDeliveryCycleBilling(TransactionCase):
                 'name': 'Excavation', 'product_uom_qty': qty,
                 'price_unit': rate})],
         })
-        return order
+        return self._accept(order)
+
+    def test_a_contract_waits_for_the_customer_to_accept(self):
+        """Confirming is ours; accepting is theirs.
+
+        It was measured that a colleague can confirm an order with
+        require_signature set and no signature at all, and a contract was
+        opened from it.
+        """
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id, 'cycle_id': self.cycle.id,
+            'order_line': [Command.create({
+                'product_id': self.product.id,
+                'product_uom_qty': 1, 'price_unit': 1000.0})],
+        })
+        with self.assertRaises(UserError):
+            order.action_confirm()
+        self.assertFalse(order.construction_contract_id)
 
     def test_the_accepted_quotation_becomes_the_schedule_of_values(self):
         order = self._quoted()

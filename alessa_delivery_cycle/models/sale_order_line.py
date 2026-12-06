@@ -25,20 +25,56 @@ class SaleOrderLine(models.Model):
              "the total.")
 
     def _compute_price_unit(self):
-        """A bill of quantities rate is agreed; it is not re-priced.
+        """Hold an agreed rate against a quantity change, and only that.
 
         Odoo re-reads the price from the pricelist when the quantity changes,
         unless the price was set by hand - and a price given at creation does
         not count as set by hand. On a bill of quantities that is a money
         defect: raising a measured quantity from 400 to 450 silently repriced
-        the item from 50 to the product's list price of 8,125, turning a
-        20,000 quotation into 3,656,250.
+        the item from the agreed 50 to the product's list price of 8,125,
+        turning a 20,000 quotation into 3,656,250.
 
-        Only lines carrying an item reference are held: an ordinary sale
-        order behaves exactly as it did.
+        But holding it against everything is the opposite mistake. Changing
+        the product or the unit changes what is being priced, and keeping the
+        old number there would leave a rate that belongs to something else -
+        50 a unit still showing after the line became a different product
+        altogether. Those re-price as Odoo prices them.
+
+        Only lines carrying an item reference are held at all, so an ordinary
+        sale order is untouched.
         """
-        priced = self.filtered(lambda l: l.boq_code)
-        return super(SaleOrderLine, self - priced)._compute_price_unit()
+        if self.env.context.get('force_price_recomputation'):
+            return super()._compute_price_unit()
+        held = self.filtered(lambda l: l.boq_code and l.price_unit)
+        return super(SaleOrderLine, self - held)._compute_price_unit()
+
+    def write(self, vals):
+        """Re-price an item whose product or unit changed.
+
+        The hold is against a quantity change. Changing the product or the
+        unit changes what is being priced, and the old rate would be left
+        pointing at something else - 50 a unit still showing after the line
+        became a different product. Comparing the record against itself in
+        the compute could not see this, because a saved record's origin is
+        the record: the change is only visible here, where the new values
+        arrive.
+
+        The lines to re-price are chosen after the write, not before: adding
+        an item reference in the same write as the product would otherwise
+        leave the line out of the selection and then hold its old rate at
+        compute time, which is a way of keeping a rate that belongs to a
+        different product.
+        """
+        changes_what_is_priced = (
+            ('product_id' in vals or 'product_uom_id' in vals)
+            and 'price_unit' not in vals)
+        result = super().write(vals)
+        reprice = self.filtered('boq_code') if changes_what_is_priced \
+            else self.env['sale.order.line']
+        if reprice:
+            reprice.with_context(
+                force_price_recomputation=True)._compute_price_unit()
+        return result
 
     @api.model
     def _cycle_stage_label(self, stage):

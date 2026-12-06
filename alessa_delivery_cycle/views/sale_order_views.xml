@@ -39,6 +39,9 @@
                 <button name="action_new_revision" type="object"
                         string="New Revision"
                         invisible="state not in ('draft','sent')"/>
+                <button name="action_record_acceptance" type="object"
+                        string="Record Customer Acceptance"
+                        invisible="is_customer_accepted"/>
             </xpath>
 
             <xpath expr="//div[@name='button_box']" position="inside">
@@ -67,6 +70,18 @@
                        invisible="not revision_number and not previous_revision_id">
                     <field name="revision_reason"
                            placeholder="Why this revision replaces the one before it"/>
+                </group>
+                <group string="Customer Acceptance" name="customer_acceptance">
+                    <field name="is_customer_accepted" readonly="1"/>
+                    <field name="acceptance_mode"
+                           readonly="acceptance_uid != False"/>
+                    <field name="acceptance_reference"
+                           placeholder="The letter, email or order number"
+                           readonly="acceptance_uid != False"/>
+                    <field name="acceptance_date"
+                           readonly="acceptance_uid != False"/>
+                    <field name="acceptance_uid" readonly="1"
+                           invisible="not acceptance_uid"/>
                 </group>
             </xpath>
         </field>

@@ -6,9 +6,18 @@ planned differently; and reaching a payment stage is what bills the customer,
 so marking one is a project manager's to mark.
 """
 
+import base64
+
 from odoo import Command
+from odoo.tools import BinaryBytes
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
+
+
+ONE_PIXEL_PNG = (
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGP6zwAAAgUBAK'
+    '4nQswAAAAASUVORK5CYII='
+)
 
 
 @tagged('post_install', '-at_install')
@@ -65,7 +74,20 @@ class TestDeliveryCycle(TransactionCase):
                 'product_id': self.product.id,
                 'product_uom_qty': 1, 'price_unit': price})],
         })
+        self._accept(order)
         order.action_confirm()
+        return order
+
+    def _accept(self, order, reference='LOA/TEST'):
+        """Record the customer's acceptance.
+
+        A contract is opened only against evidence the customer accepted, so
+        a test that wants the plan written records that evidence the way the
+        salesperson does.
+        """
+        order.write({'acceptance_mode': 'document',
+                     'acceptance_reference': reference})
+        order.action_record_acceptance()
         return order
 
     def _tasks(self, order):
@@ -211,6 +233,7 @@ class TestDeliveryCycle(TransactionCase):
             'order_line': [Command.create({
                 'product_id': self.product.id, 'product_uom_qty': 1,
                 'price_unit': 150000.0})]})
+        self._accept(order)
         order.action_confirm()
         tasks = self._tasks(order)
         self.assertEqual(len(tasks), len(self.cycle.stage_ids))
@@ -245,6 +268,7 @@ class TestDeliveryCycle(TransactionCase):
 
     def test_a_revision_after_acceptance_is_refused(self):
         order = self._priced()
+        self._accept(order, 'LOA/REV')
         order.action_confirm()
         with self.assertRaises(UserError):
             order.action_new_revision()
@@ -274,6 +298,105 @@ class TestDeliveryCycle(TransactionCase):
         self.assertEqual(order.amount_untaxed, 20000.0)
         order.order_line.product_uom_qty = 450.0
         self.assertEqual(order.amount_untaxed, 22500.0)
+
+    def test_changing_the_product_re_prices_the_item(self):
+        """The hold is against a quantity change, and only that.
+
+        Holding the rate against everything left a stale 50.00 on a line
+        whose product had been changed to one listed at 1.00.
+        """
+        order = self._priced(qty=1.0, rate=50.0)
+        other = self.env['product.product'].create({
+            'name': 'Blockwork', 'type': 'service', 'list_price': 1.0})
+        order.order_line.product_id = other
+        self.assertEqual(order.order_line.price_unit, 1.0,
+                         "a different product is a different rate")
+
+    def test_an_item_reference_cannot_be_added_to_dodge_re_pricing(self):
+        """Adding boq_code in the same write as the product still re-prices."""
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id,
+            'order_line': [Command.create({
+                'product_id': self.product.id,
+                'product_uom_qty': 1.0, 'price_unit': 50.0})],
+        })
+        other = self.env['product.product'].create({
+            'name': 'Steel fixing', 'type': 'service', 'list_price': 2.0})
+        order.order_line.write({'product_id': other.id, 'boq_code': 'A9'})
+        self.assertEqual(order.order_line.price_unit, 2.0)
+
+    # --- the customer accepting, and the company confirming -----------------
+    def test_confirming_is_not_the_customer_accepting(self):
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id,
+            'order_line': [Command.create({
+                'product_id': self.product.id,
+                'product_uom_qty': 1, 'price_unit': 1000.0})],
+        })
+        order.action_confirm()
+        self.assertEqual(order.state, 'sale')
+        self.assertFalse(order.is_customer_accepted,
+                         "a colleague pressing Confirm is not evidence the "
+                         "customer accepted")
+
+    def test_recorded_acceptance_needs_how_and_a_reference(self):
+        order = self._priced()
+        with self.assertRaises(UserError):
+            order.action_record_acceptance()
+        order.acceptance_mode = 'document'
+        with self.assertRaises(UserError):
+            order.action_record_acceptance()
+        order.acceptance_reference = 'LOA 2026/114'
+        order.action_record_acceptance()
+        self.assertTrue(order.is_customer_accepted)
+        self.assertEqual(order.acceptance_uid, self.env.user)
+        self.assertTrue(order.acceptance_date)
+
+    def test_a_signature_is_acceptance_on_its_own(self):
+        order = self._priced()
+        # the signature is an image field, so it takes an image
+        order.signature = BinaryBytes(base64.b64decode(ONE_PIXEL_PNG))
+        self.assertTrue(order.is_customer_accepted)
+
+    def test_typed_evidence_is_not_acceptance_until_recorded(self):
+        order = self._priced()
+        order.acceptance_mode = 'document'
+        order.acceptance_reference = 'LOA 2026/115'
+        self.assertFalse(order.is_customer_accepted,
+                         "filling the boxes is not the same as a named person "
+                         "standing behind them")
+
+    def test_recorded_acceptance_is_not_edited_afterwards(self):
+        order = self._priced()
+        order.write({'acceptance_mode': 'document',
+                     'acceptance_reference': 'LOA 2026/116'})
+        order.action_record_acceptance()
+        with self.assertRaises(UserError):
+            order.acceptance_reference = 'LOA 2026/999'
+
+    def test_only_one_revision_of_a_chain_is_accepted(self):
+        first = self._priced()
+        second = self.env['sale.order'].browse(
+            first.action_new_revision()['res_id'])
+        second.write({'acceptance_mode': 'document',
+                      'acceptance_reference': 'LOA 2026/117'})
+        second.action_record_acceptance()
+        first.write({'acceptance_mode': 'document',
+                     'acceptance_reference': 'LOA 2026/118'})
+        with self.assertRaises(UserError):
+            first.action_record_acceptance()
+
+    # --- a revision does not cancel work already under way -----------------
+    def test_an_accepted_quotation_is_not_replaced_by_a_revision(self):
+        order = self._priced()
+        order.write({'acceptance_mode': 'document',
+                     'acceptance_reference': 'LOA 2026/119'})
+        order.action_record_acceptance()
+        with self.assertRaises(UserError):
+            order.action_new_revision()
+        self.assertNotEqual(order.state, 'cancel',
+                            "revising must not cancel what the customer "
+                            "already accepted")
 
     def test_an_ordinary_line_still_behaves_as_odoo_does(self):
         order = self.env['sale.order'].create({
