@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_work_inspections" name="Work Inspections"
+              parent="alessa_contracting_billing.menu_contracting_root"
+              action="work_inspection_action" sequence="25"/>
+</odoo>

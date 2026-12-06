@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_work_inspection_user,Work inspection create,construction.work.inspection,base.group_user,cru,
+access_work_inspection_manager,Work inspection full,construction.work.inspection,account.group_account_manager,crud,

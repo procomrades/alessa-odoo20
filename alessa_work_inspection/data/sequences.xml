@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_work_inspection" model="ir.sequence">
+        <field name="name">Work Inspection</field>
+        <field name="code">construction.work.inspection</field>
+        <field name="prefix">INSP/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

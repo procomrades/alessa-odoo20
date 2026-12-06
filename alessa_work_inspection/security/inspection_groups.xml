@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="res_groups_privilege_work_inspection" model="res.groups.privilege">
+            <field name="name">Work Inspection</field>
+            <field name="category_id" ref="base.module_category_services"/>
+        </record>
+        <!-- inspecting work and letting rejected work through are
+             deliberately not the same right -->
+        <record id="group_inspection_waiver" model="res.groups">
+            <field name="name">Waive Work Inspections</field>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="res_groups_privilege_work_inspection"/>
+        </record>
+    </data>
+</odoo>
