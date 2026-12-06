@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cycle_chooser_view_form" model="ir.ui.view">
+        <field name="name">construction.cycle.chooser.form</field>
+        <field name="model">construction.cycle.chooser</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="lead_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="partner_id"/>
+                    <field name="cycle_id"
+                           options="{'no_create_edit': True}"/>
+                </group>
+                <group string="What this cycle brings" name="preview"
+                       invisible="not cycle_id">
+                    <field name="sale_order_template_id"/>
+                    <field name="stage_count"/>
+                    <field name="item_count"
+                           invisible="not sale_order_template_id"/>
+                    <field name="amount_preview"
+                           invisible="not sale_order_template_id"/>
+                </group>
+                <div class="alert alert-warning" role="status"
+                     invisible="sale_order_template_id">
+                    This cycle has no quotation template, so the quotation
+                    opens empty and its items are entered by hand.
+                </div>
+                <footer>
+                    <button name="action_create_quotation" type="object"
+                            string="Create the Quotation"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

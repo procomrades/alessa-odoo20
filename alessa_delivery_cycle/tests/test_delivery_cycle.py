@@ -194,12 +194,14 @@ class TestDeliveryCycle(TransactionCase):
     def test_the_opportunity_hands_its_cycle_to_the_quotation(self):
         """The button on the opportunity carries the cycle in its context."""
         lead = self._lead()
-        context = lead.action_new_quotation()['context']
+        context = lead.with_context(
+            skip_cycle_chooser=True).action_new_quotation()['context']
         self.assertEqual(context.get('default_cycle_id'), self.cycle.id)
 
     def test_a_quotation_made_from_the_opportunity_inherits_the_cycle(self):
         lead = self._lead()
-        context = lead.action_new_quotation()['context']
+        context = lead.with_context(
+            skip_cycle_chooser=True).action_new_quotation()['context']
         order = self.env['sale.order'].with_context(**context).create({
             'order_line': [Command.create({
                 'product_id': self.product.id, 'product_uom_qty': 1,
@@ -234,7 +236,8 @@ class TestDeliveryCycle(TransactionCase):
 
     def test_the_whole_chain_from_opportunity_to_plan(self):
         lead = self._lead()
-        context = lead.action_new_quotation()['context']
+        context = lead.with_context(
+            skip_cycle_chooser=True).action_new_quotation()['context']
         order = self.env['sale.order'].with_context(**context).create({
             'order_line': [Command.create({
                 'product_id': self.product.id, 'product_uom_qty': 1,
@@ -688,6 +691,54 @@ class TestDeliveryCycle(TransactionCase):
         order._onchange_cycle_loads_its_template()
         self.assertEqual(len(order.order_line), 1)
         self.assertEqual(order.order_line.price_unit, 5.0)
+
+
+    # --- the cycle is asked for, not assumed --------------------------------
+    def test_new_quotation_asks_which_kind_of_job(self):
+        """The cycle sets the schedule to price, the board to build and the
+        points the customer is billed on. A villa with a basement is not the
+        same job as one without, so it is asked before the quotation exists
+        rather than changed on a document somebody has started."""
+        lead = self._lead()
+        action = lead.action_new_quotation()
+        self.assertEqual(action['res_model'], 'construction.cycle.chooser')
+
+    def test_the_chooser_arrives_with_the_usual_answer_filled_in(self):
+        self.cycle.action_make_default()
+        lead = self._lead()
+        action = lead.action_new_quotation()
+        wizard = self.env['construction.cycle.chooser'].with_context(
+            **action['context']).create({})
+        self.assertEqual(wizard.cycle_id, self.cycle)
+        self.assertEqual(wizard.stage_count, len(self.cycle.stage_ids))
+
+    def test_choosing_carries_the_cycle_onto_the_quotation(self):
+        template = self.env['sale.order.template'].create({
+            'name': 'Villa schedule',
+            'sale_order_template_line_ids': [Command.create({
+                'product_id': self.product.id, 'product_uom_qty': 4.0})]})
+        self.cycle.sale_order_template_id = template.id
+        lead = self._lead()
+        wizard = self.env['construction.cycle.chooser'].with_context(
+            **lead.action_new_quotation()['context']).create({})
+        self.assertEqual(wizard.item_count, 1)
+        action = wizard.action_create_quotation()
+        self.assertEqual(action['res_model'], 'sale.order')
+        self.assertEqual(action['context']['default_cycle_id'], self.cycle.id)
+        self.assertEqual(
+            action['context']['default_sale_order_template_id'], template.id)
+        self.assertEqual(lead.cycle_id, self.cycle,
+                         "the choice belongs to the job, not to one "
+                         "quotation of it")
+
+    def test_a_cycle_with_no_stages_is_refused_by_the_chooser(self):
+        empty = self.env['construction.cycle'].create({'name': 'Empty cycle'})
+        lead = self._lead()
+        wizard = self.env['construction.cycle.chooser'].with_context(
+            **lead.action_new_quotation()['context']).create(
+            {'cycle_id': empty.id})
+        with self.assertRaises(UserError):
+            wizard.action_create_quotation()
 
     def test_an_ordinary_line_still_behaves_as_odoo_does(self):
         order = self.env['sale.order'].create({
