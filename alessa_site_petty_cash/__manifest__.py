@@ -21,7 +21,7 @@ implementation showed they matter:
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.2.0',
     'depends': ['account', 'project', 'analytic', 'hr'],
     'data': [
         'security/ir.access.csv',

@@ -235,10 +235,11 @@ class ConstructionPettyCashVoucher(models.Model):
             if rec.state != 'settled':
                 raise UserError(_("Only a settled voucher can be un-settled."))
             if rec.move_id and rec.move_id.state == 'posted':
-                reversal = rec.move_id._reverse_moves(
+                # cancel=True posts the reversal and reconciles it against the
+                # original; posting it again raises "must be in draft"
+                rec.move_id._reverse_moves(
                     [{'date': rec.date,
                       'ref': _("Reversal of %s", rec.move_id.name)}], cancel=True)
-                reversal.action_post()
             rec.write({'state': 'draft', 'move_id': False})
 
     def action_cancel(self):
