@@ -250,27 +250,33 @@ def run(env):
 
     # --------------------------------------------- 8. project two, parked
     print("\n--- 8. project two, left at the points worth driving ---")
+    # the contract's own codes, whatever template it came from
     boq = {b.code: b for b in c2.boq_line_ids}
+    excavation = boq.get('SRV-105') or c2.boq_line_ids[0]
+    blinding = boq.get('SRV-106') or c2.boq_line_ids[1]
+    structure = boq.get('SRV-204') or c2.boq_line_ids[2]
     insp = env['construction.work.inspection'].with_user(U['surveyor']).create({
-        'contract_id': c2.id, 'boq_line_id': boq['B1'].id,
+        'contract_id': c2.id, 'boq_line_id': structure.id,
         'quantity': 150.0, 'is_mandatory': True,
         'batch_reference': 'صبّات 1-4',
         'document_reference': 'DEMO/INSP/REQ/51'})
     draft_cert = env['construction.payment.certificate'].with_user(U['surveyor']).create({
         'contract_id': c2.id, 'date': fields.Date.today(),
         'line_ids': [Command.create({
-            'boq_line_id': boq['A1'].id, 'cumulative_qty': 2400.0}),
+            'boq_line_id': excavation.id,
+            'cumulative_qty': excavation.quantity}),
             Command.create({
-                'boq_line_id': boq['A2'].id, 'cumulative_qty': 300.0})],
+                'boq_line_id': blinding.id,
+                'cumulative_qty': blinding.quantity * 0.6})],
     })
     vo2 = env['construction.change.order'].with_user(U['pm']).create({
         'contract_id': c2.id, 'origin': 'site',
         'reference': 'DEMO/SI/022',
         'reason': "ظرف موقعي: تربة ضعيفة تحتاج إحلال إضافي بعمق ٥٠ سم.",
         'line_ids': [Command.create({
-            'boq_line_id': boq['A1'].id, 'name': "إحلال إضافي",
-            'uom_id': boq['A1'].uom_id.id,
-            'quantity': 300.0, 'rate': boq['A1'].rate})],
+            'boq_line_id': excavation.id, 'name': "إحلال إضافي",
+            'uom_id': excavation.uom_id.id,
+            'quantity': 120.0, 'rate': excavation.rate})],
     })
     vo2.with_user(U['pm']).action_submit()
     ho2 = env['construction.handover'].with_user(U['pm']).create({

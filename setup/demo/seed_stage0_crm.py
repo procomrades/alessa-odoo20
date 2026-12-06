@@ -1,109 +1,115 @@
-"""Stage 0: the half of the cycle that comes before the contract.
+"""Stage 0: opportunity to contract, priced from the real villa template.
 
-Opportunity -> quotation -> three revisions -> internal price approval ->
-the customer's recorded acceptance -> confirmation, which writes the
-project, its task board, and the contract with the quotation's own bill of
-quantities. Nothing is typed twice.
+The quotation is raised from the Kuwait villa template - 6 phases, 38 items
+coded SRV-101 to SRV-608 - so the bill of quantities the customer signs,
+the contract's schedule and every later measurement all speak about the
+same items. Nothing is retyped.
 
-Run after demo_reset.py and before seed_full_cycle.py.
+Run after demo_reset.py and seed_users.py.
 """
 
 from datetime import timedelta
 from odoo import Command, fields
 
 ASSUMPTION = "<p><b>DEMO ASSUMPTION - not approved company policy.</b></p>"
+TEMPLATE = 'alessa_kw_villa_templates.template_with_basement'
 
 
 def log(m):
     print(f"  {m}")
 
 
-def boq(env):
-    unit = env.ref('uom.product_uom_unit')
-    return [
-        ('A1', "أعمال الحفر والردم", unit, 2400.0, 3.500),
-        ('A2', "خرسانة الأساسات C35", unit, 480.0, 46.000),
-        ('B1', "خرسانة الهيكل والأسقف", unit, 620.0, 52.000),
-        ('B2', "حديد التسليح", unit, 78.0, 390.000),
-        ('C1', "أعمال البلوك والمباني", unit, 3100.0, 4.250),
-        ('D1', "الأعمال الكهربائية", unit, 1.0, 18500.000),
-        ('D2', "الأعمال الصحية والميكانيكية", unit, 1.0, 16200.000),
-        ('E1', "التشطيبات والدهانات", unit, 1.0, 24000.000),
-    ]
+def _stamp_codes(order):
+    """The item reference the customer reads is the product's own code.
+
+    One code from the quotation line through the contract's schedule to the
+    measured certificate, so nobody has to map between three numbering
+    systems that drift apart.
+    """
+    for line in order.order_line:
+        if line.display_type:
+            continue
+        code = line.product_id.default_code
+        if code:
+            line.boq_code = code
+
+
+def _cycle(env):
+    cycle = env['construction.cycle'].search(
+        [('name', '=', "DEMO تسليم فيلا سكنية")], limit=1)
+    if cycle:
+        return cycle
+    # the six stages mirror the template's own six phases, so the task board
+    # and the bill of quantities tell the same story
+    return env['construction.cycle'].create({
+        'name': "DEMO تسليم فيلا سكنية",
+        'stage_ids': [
+            Command.create({
+                'sequence': 10, 'name': "التجهيز والحفر والأساسات",
+                'checklist': "تجهيز الموقع\nفحص التربة\nتدعيم الجوانب\nاللبشة",
+                'is_payment_stage': True, 'payment_percent': 15.0}),
+            Command.create({
+                'sequence': 20, 'name': "الهيكل الإنشائي",
+                'checklist': "حوائط السرداب\nالعزل والدفان\nالأعمدة والأسقف\n"
+                             "الطابوق",
+                'is_payment_stage': True, 'payment_percent': 35.0}),
+            Command.create({
+                'sequence': 30, 'name': "التأسيسات الكهروميكانيكية",
+                'checklist': "الصرف\nالتغذية\nالكهرباء\nالتكييف",
+                'is_payment_stage': True, 'payment_percent': 15.0}),
+            Command.create({
+                'sequence': 40, 'name': "العزل واللياسة",
+                'checklist': "عزل الحمامات\nطربال السطح\nاللياسة",
+                'is_payment_stage': True, 'payment_percent': 10.0}),
+            Command.create({
+                'sequence': 50, 'name': "التشطيبات المعمارية",
+                'checklist': "السيراميك\nالجبس\nالألمنيوم\nالصبغ",
+                'is_payment_stage': True, 'payment_percent': 20.0}),
+            Command.create({
+                'sequence': 60, 'name': "التشطيبات النهائية والتسليم",
+                'checklist': "المصعد\nالأبواب\nالواجهة\nملف التسليم",
+                'is_payment_stage': True, 'payment_percent': 5.0}),
+        ],
+    })
 
 
 def run(env):
     print("=" * 110)
-    print("STAGE 0 - opportunity to contract")
+    print("STAGE 0 - opportunity to contract, on the villa template")
     print("=" * 110)
 
     estimator = env['res.users'].search([('login', '=', 'demo.estimator')],
                                         limit=1)
     director = env['res.users'].search([('login', '=', 'demo.director')],
                                        limit=1)
-    if not estimator:
-        print("  demo users are missing: run seed_stage2.py's user block "
-              "first, or just run stage 2 after this one")
     client = env['res.partner'].search(
         [('name', '=', "شركة مشاريع الخيران العقارية")], limit=1)
     if not client:
         client = env['res.partner'].create({
             'name': "شركة مشاريع الخيران العقارية", 'customer_rank': 1,
             'country_id': env.ref('base.kw').id})
+    template = env.ref(TEMPLATE)
+    log(f"template: {template.name}")
+    log(f"  {len(template.sale_order_template_line_ids)} lines, validity "
+        f"{template.number_of_days} days")
 
-    # ------------------------------------------------- the delivery cycle
-    cycle = env['construction.cycle'].search(
-        [('name', '=', "DEMO تسليم فيلا سكنية")], limit=1)
-    if not cycle:
-        cycle = env['construction.cycle'].create({
-            'name': "DEMO تسليم فيلا سكنية",
-            'stage_ids': [
-                Command.create({'sequence': 10, 'name': "التصميم والتراخيص",
-                                'checklist': "اعتماد المخططات\nرخصة البناء"}),
-                Command.create({'sequence': 20, 'name': "الحفر والأساسات",
-                                'checklist': "حفر\nخرسانة عادية\nأساسات",
-                                'is_payment_stage': True,
-                                'payment_percent': 20.0}),
-                Command.create({'sequence': 30, 'name': "الهيكل والأسقف",
-                                'checklist': "أعمدة\nأسقف\nسلالم",
-                                'is_payment_stage': True,
-                                'payment_percent': 35.0}),
-                Command.create({'sequence': 40, 'name': "المباني والتمديدات",
-                                'checklist': "بلوك\nكهرباء\nصحي",
-                                'is_payment_stage': True,
-                                'payment_percent': 25.0}),
-                Command.create({'sequence': 50, 'name': "التشطيبات",
-                                'checklist': "دهانات\nأرضيات\nأبواب",
-                                'is_payment_stage': True,
-                                'payment_percent': 20.0}),
-                Command.create({'sequence': 60, 'name': "التسليم والضمان",
-                                'checklist': "محضر تسليم\nقائمة ملاحظات"}),
-            ],
-        })
-    log(f"cycle {cycle.name}: {len(cycle.stage_ids)} stages, payment "
-        f"percentages total {sum(cycle.stage_ids.mapped('payment_percent')):.0f}%")
+    cycle = _cycle(env)
+    log(f"cycle: {len(cycle.stage_ids)} stages, payment percentages total "
+        f"{sum(cycle.stage_ids.mapped('payment_percent')):.0f}%")
 
-    # ------------------------------------------------------ the opportunity
     lead = env['crm.lead'].search(
         [('name', 'like', 'DEMO فيلا الخيران')], limit=1)
     if not lead:
         lead = env['crm.lead'].with_user(estimator or env.user).create({
-            'name': "DEMO فيلا الخيران - مناقصة خاصة",
-            'type': 'opportunity',
-            'partner_id': client.id,
-            'cycle_id': cycle.id,
-            'expected_revenue': 170000.0,
+            'name': "DEMO فيلا الخيران - سرداب و3 أدوار",
+            'type': 'opportunity', 'partner_id': client.id,
+            'cycle_id': cycle.id, 'expected_revenue': 460000.0,
             'probability': 60.0,
             'date_deadline': fields.Date.today() - timedelta(days=600),
-            'description': ASSUMPTION + "<p>فيلا سكنية بمساحة ٧٥٠ م٢، "
-                           "دعوة خاصة من المالك بعد زيارة الموقع.</p>",
-        })
-    log(f"opportunity {lead.name}")
-    log(f"  cycle on the opportunity: {lead.cycle_id.name}")
-    log(f"  expected {lead.expected_revenue:,.3f}, "
-        f"probability {lead.probability:.0f}%")
+            'description': ASSUMPTION + "<p>قسيمة ٤٠٠ م٢، سرداب وثلاثة "
+                           "أدوار، دعوة خاصة من المالك.</p>"})
+    log(f"opportunity: {lead.name} | expected {lead.expected_revenue:,.3f}")
 
-    # ------------------------------------------- the project the plan goes on
     project = env['project.project'].search(
         [('name', '=', "DEMO فيلا الخيران - مكتملة")], limit=1)
     if not project:
@@ -117,58 +123,62 @@ def run(env):
             'name': project.name, 'plan_id': plan.id,
             'company_id': env.company.id}).id
 
-    # ------------------------------------------------- quotation, revision 1
-    ctx = lead.action_new_quotation().get('context', {})
+    # ---------------------------------------- quotation from the template
     rev1 = env['sale.order'].with_user(estimator or env.user).with_context(
-        **ctx).create({
+        **lead.action_new_quotation().get('context', {})).create({
             'partner_id': client.id,
             'project_id': project.id,
+            'sale_order_template_id': template.id,
             'date_order': fields.Datetime.now() - timedelta(days=640),
             'note': ASSUMPTION + "<p>عقد مقطوع، مقاول رئيسي. محتجزات ١٠٪ "
                     "تُطلق بعد انقضاء فترة الضمان. دفعة مقدمة ١٠٪ تُستردّ "
-                    "بنسبة ١٠٪ من كل مستخلص.</p>",
-            'order_line': [Command.create({
-                'name': name, 'boq_code': code,
-                'product_uom_qty': qty, 'price_unit': rate,
-            }) for code, name, _u, qty, rate in boq(env)],
-        })
-    log(f"\nquotation {rev1.name} raised from the opportunity")
-    log(f"  cycle inherited: {rev1.cycle_id.name}")
-    log(f"  opportunity link: {rev1.opportunity_id.name}")
-    log(f"  {len(rev1.order_line)} BoQ items, {rev1.amount_untaxed:,.3f}")
+                    "بنسبة ١٠٪ من كل مستخلص.</p>"})
+    rev1._onchange_sale_order_template_id()
+    _stamp_codes(rev1)
+    log(f"\nquotation {rev1.name} from the template")
+    log(f"  cycle inherited: {rev1.cycle_id.name or '-'}")
+    log(f"  {len(rev1.order_line)} lines: "
+        f"{len(rev1.order_line.filtered('boq_code'))} priced items, "
+        f"{len(rev1.order_line.filtered('display_type'))} section headings")
+    log(f"  value {rev1.amount_untaxed:,.3f}")
 
-    # ------------------------------------------------------ internal approval
     rev1.with_user(director or env.user).action_internal_approval()
-    log(f"  internally approved by {rev1.internal_approval_uid.name} - "
-        f"which is not the customer accepting")
+    log(f"  internally approved by {rev1.internal_approval_uid.name} - which "
+        f"is not the customer accepting")
 
-    # -------------------------------------------- revision 2: client pushback
+    # -------------------------------------------- revision 1: client pushback
     rev2 = env['sale.order'].browse(
         rev1.with_user(estimator or env.user).action_new_revision()['res_id'])
     rev2.with_user(estimator or env.user).write({
-        'revision_reason': "المالك طلب تخفيض بند التشطيبات وتثبيت "
-                           "سعر الحديد.",
+        'revision_reason': "المالك طلب تخفيض بند الصبغ الداخلي والشتر "
+                           "الكهربائي، وتثبيت سعر الحديد.",
         'date_order': fields.Datetime.now() - timedelta(days=630)})
-    finishes = rev2.order_line.filtered(lambda l: l.boq_code == 'E1')
-    finishes.price_unit = 21500.0
+    for code, rate in (('SRV-507', 3.900), ('SRV-506', 46.000)):
+        rev2.order_line.filtered(
+            lambda l, c=code: l.boq_code == c).price_unit = rate
     log(f"\nrevision {rev2.name} (#{rev2.revision_number}): "
         f"{rev2.amount_untaxed:,.3f}")
-    log(f"  {rev1.name} is now {rev1.state}, and its figures are frozen at "
+    log(f"  {rev1.name} is {rev1.state}, its figures frozen at "
         f"{rev1.amount_untaxed:,.3f}")
 
-    # ------------------------------------------- revision 3: the agreed one
+    # ---------------------------------------- revision 2: the agreed one
     rev3 = env['sale.order'].browse(
         rev2.with_user(estimator or env.user).action_new_revision()['res_id'])
     rev3.with_user(estimator or env.user).write({
-        'revision_reason': "إعادة التشطيبات لمواصفتها الأصلية مقابل "
-                           "تثبيت سعر الحديد لمدة ٦ أشهر.",
+        'revision_reason': "إعادة الصبغ لمواصفته الأصلية، وحذف الشتر "
+                           "الكهربائي من النطاق مقابل تثبيت سعر الحديد "
+                           "لمدة ٦ أشهر.",
         'date_order': fields.Datetime.now() - timedelta(days=625)})
-    rev3.order_line.filtered(lambda l: l.boq_code == 'E1').price_unit = 24000.0
+    rev3.order_line.filtered(lambda l: l.boq_code == 'SRV-507').price_unit = 4.5
+    dropped = rev3.order_line.filtered(lambda l: l.boq_code == 'SRV-506')
+    dropped_value = sum(dropped.mapped('price_subtotal'))
+    dropped.unlink()
     rev3.with_user(director or env.user).action_internal_approval()
     log(f"revision {rev3.name} (#{rev3.revision_number}): "
-        f"{rev3.amount_untaxed:,.3f}, approved internally")
-    log(f"  the chain is {len(rev3._revision_chain())} revisions, reachable "
-        f"from any of them")
+        f"{rev3.amount_untaxed:,.3f}")
+    log(f"  the electric shutters ({dropped_value:,.3f}) were taken out of "
+        f"scope, so the item leaves the schedule entirely")
+    log(f"  chain of {len(rev3._revision_chain())}, reachable from any")
 
     # ---------------------------------------- the customer actually accepts
     rev3.with_user(estimator or env.user).write({
@@ -176,53 +186,94 @@ def run(env):
         'acceptance_reference': 'DEMO/LOA/2025/118',
         'acceptance_date': fields.Date.today() - timedelta(days=622)})
     rev3.with_user(estimator or env.user).action_record_acceptance()
-    log(f"\ncustomer acceptance recorded: "
+    log(f"\nacceptance recorded: "
         f"{dict(rev3._fields['acceptance_mode'].selection)[rev3.acceptance_mode]}"
-        f", reference {rev3.acceptance_reference}, "
-        f"by {rev3.acceptance_uid.name}")
-    log(f"  is_customer_accepted = {rev3.is_customer_accepted}")
+        f", reference {rev3.acceptance_reference}, by {rev3.acceptance_uid.name}")
 
-    # ------------------------------------------------ confirm: the plan lands
-    # project_id does not survive the copy a revision is made by, so the
-    # accepted revision is pointed at the project before it is confirmed
     if not rev3.project_id:
         rev3.sudo().project_id = project.id
         log("  project re-attached: a revision is a copy, and project_id "
             "does not copy")
 
-    # the salesperson confirms, because the customer accepted: that is
-    # whose job it is, and the contract is written by the system
     rev3.with_user(estimator or env.user).action_confirm()
     rev3.invalidate_recordset()
     contract = rev3.construction_contract_id
-    contract.sudo().write({'name': 'DEMO/CON/001'})
-    log(f"\nconfirmed. The system wrote:")
-    log(f"  project  {rev3.project_id.name}")
-    log(f"  tasks    {env['project.task'].search_count([('project_id', '=', project.id)])} "
-        f"from the cycle's stages")
-    log(f"  contract {contract.name}, value {contract.contract_value:,.3f}, "
-        f"{len(contract.boq_line_ids)} BoQ items")
-    log(f"  terms copied onto the contract: "
-        f"{'yes' if contract.terms else 'no'}")
     contract.sudo().write({
+        'name': 'DEMO/CON/001',
         'retention_percent': 10.0, 'advance_percent': 10.0,
         'recovery_percent': 10.0,
         'date_start': fields.Date.today() - timedelta(days=620),
         'date_end': fields.Date.today() - timedelta(days=200),
         'estimated_cost': contract.contract_value * 0.85})
     contract.message_post(body=ASSUMPTION)
-    log(f"  lifecycle stage: {contract.lifecycle_stage}")
-    # the opportunity is won once the customer has accepted and the order is
-    # confirmed. Odoo does not mark it won on its own, so a demo that leaves
-    # it open would show a funnel that never closes.
+    log("\nconfirmed. The system wrote:")
+    log(f"  project  {rev3.project_id.name}")
+    log(f"  tasks    "
+        f"{env['project.task'].search_count([('project_id', '=', project.id)])}"
+        f" from the cycle's six stages")
+    log(f"  contract {contract.name} at {contract.contract_value:,.3f}, "
+        f"{len(contract.boq_line_ids)} BoQ items, terms "
+        f"{'copied' if contract.terms else 'missing'}")
+    log(f"  BoQ total {contract.boq_total:,.3f} - it has to agree with the "
+        f"contract value or the contract refuses to open")
+
     lead.with_user(estimator or env.user).action_set_won()
     lead.invalidate_recordset()
-    log(f"  opportunity now {lead.stage_id.name}, won={lead.stage_id.is_won}, "
+    log(f"  opportunity now {lead.stage_id.name}, "
         f"probability {lead.probability:.0f}%")
 
+    # ------------------------------------------------------------------
+    # a third project, left one click short of confirmation
+    # ------------------------------------------------------------------
+    print("\n--- a third opportunity, accepted and awaiting confirmation ---")
+    other = env.ref('alessa_kw_villa_templates.template_without_basement')
+    p3 = env['project.project'].search(
+        [('name', '=', "DEMO فيلا الفنطاس - عرض مقبول")], limit=1)
+    if not p3:
+        p3 = env['project.project'].create({
+            'name': "DEMO فيلا الفنطاس - عرض مقبول",
+            'partner_id': client.id, 'allow_billable': True})
+    if not p3.account_id:
+        plan = env['account.analytic.plan'].search(
+            [('parent_id', '=', False)], limit=1)
+        p3.account_id = env['account.analytic.account'].create({
+            'name': p3.name, 'plan_id': plan.id,
+            'company_id': env.company.id}).id
+    lead3 = env['crm.lead'].search(
+        [('name', 'like', 'DEMO فيلا الفنطاس')], limit=1)
+    if not lead3:
+        lead3 = env['crm.lead'].with_user(estimator or env.user).create({
+            'name': "DEMO فيلا الفنطاس - 3 أدوار بدون سرداب",
+            'type': 'opportunity', 'partner_id': client.id,
+            'cycle_id': cycle.id, 'expected_revenue': 360000.0,
+            'probability': 80.0,
+            'description': ASSUMPTION + "<p>قسيمة ٤٠٠ م٢ بدون سرداب.</p>"})
+    q3 = env['sale.order'].search(
+        [('opportunity_id', '=', lead3.id), ('state', '!=', 'cancel')], limit=1)
+    if not q3:
+        q3 = env['sale.order'].with_user(estimator or env.user).with_context(
+            **lead3.action_new_quotation().get('context', {})).create({
+                'partner_id': client.id, 'project_id': p3.id,
+                'sale_order_template_id': other.id,
+                'note': ASSUMPTION + "<p>عقد مقطوع، مقاول رئيسي.</p>"})
+        q3._onchange_sale_order_template_id()
+        _stamp_codes(q3)
+        q3.with_user(director or env.user).action_internal_approval()
+        q3.with_user(estimator or env.user).write({
+            'acceptance_mode': 'document',
+            'acceptance_reference': 'DEMO/LOA/2026/204',
+            'acceptance_date': fields.Date.today()})
+        q3.with_user(estimator or env.user).action_record_acceptance()
+    log(f"{q3.name} on {other.name}")
+    log(f"  {len(q3.order_line)} lines, {q3.amount_untaxed:,.3f}, "
+        f"state {q3.state}")
+    log(f"  accepted: {q3.is_customer_accepted} "
+        f"({q3.acceptance_reference}), approved internally by "
+        f"{q3.internal_approval_uid.name}")
+    log("  PRESS CONFIRM ON IT YOURSELF: the project, its task board and the "
+        "contract with this BoQ are written by that one click")
     env.cr.commit()
-    print("\nstage 0 committed: opportunity -> 3 revisions -> recorded "
-          "acceptance -> project, task board and contract.")
+    print("\nstage 0 committed.")
 
 
 run(env)

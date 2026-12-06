@@ -69,6 +69,26 @@ def run(env):
     contracts.sudo().write({'state': 'draft'})
     contracts.sudo().unlink()
 
+    # --- the CRM chain: quotations first, then the opportunities ---
+    leads = env['crm.lead'].sudo().with_context(active_test=False).search(
+        [('name', 'like', 'DEMO ')])
+    quotes = env['sale.order'].sudo().search(
+        ['|', ('opportunity_id', 'in', leads.ids),
+         ('project_id', 'in', projects.ids)])
+    if quotes:
+        for q in quotes:
+            if q.state == 'sale':
+                q.sudo().with_context(disable_cancel_warning=True)._action_cancel()
+        quotes.sudo().unlink()
+        print(f"  {len(quotes)} demo quotations removed")
+    if leads:
+        leads.sudo().unlink()
+        print(f"  {len(leads)} demo opportunities removed")
+    cycles = env['construction.cycle'].sudo().search([('name', 'like', 'DEMO ')])
+    if cycles:
+        cycles.sudo().unlink()
+        print(f"  {len(cycles)} demo delivery cycles removed")
+
     # --- the demo subcontract chain ---
     subs = env['construction.subcontract'].sudo().search(
         [('name', 'like', 'DEMO/SUB')])
