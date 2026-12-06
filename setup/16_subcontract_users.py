@@ -14,7 +14,10 @@ PASSWORD = 'demo1234'
 
 ROLES = [
     ('engineer', 'خالد منصور', 'Site Engineer',
-     'alessa_subcontractor_ipc.group_subcontract_user', []),
+     'alessa_subcontractor_ipc.group_subcontract_user',
+     # a site engineer works the delivery cycle's tasks, so he needs
+     # Project user; it does not let him mark a payment stage reached
+     ['project.group_project_user']),
     ('surveyor', 'حصة فيصل', 'Quantity Surveyor',
      'alessa_subcontractor_ipc.group_subcontract_qs', []),
     ('pm', 'عبدالله ناصر', 'Project Manager',

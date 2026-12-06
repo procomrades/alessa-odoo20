@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            A villa as Kuwait builds one. The payment stages follow the shape
+            of a Kuwaiti contracting payment schedule: an advance on signing,
+            then certified value as the structure, blockwork, services and
+            finishes are reached. They add up to 100%, which the cycle
+            enforces.
+        -->
+        <record id="cycle_villa" model="construction.cycle">
+            <field name="name">دورة تنفيذ فيلا سكنية</field>
+        </record>
+
+        <record id="stage_villa_design" model="construction.cycle.stage">
+            <field name="cycle_id" ref="cycle_villa"/>
+            <field name="sequence">10</field>
+            <field name="name">التصميم واعتماد المخططات</field>
+            <field name="checklist">اعتماد المخططات المعمارية
+اعتماد المخططات الإنشائية
+إصدار إجازة البناء من البلدية
+تسليم الموقع للمقاول</field>
+        </record>
+
+        <record id="stage_villa_excavation" model="construction.cycle.stage">
+            <field name="cycle_id" ref="cycle_villa"/>
+            <field name="sequence">20</field>
+            <field name="name">الحفر والردم والأساسات</field>
+            <field name="checklist">الحفر حتى منسوب التأسيس
+صب القواعد
+العزل تحت الأرضيات
+الردم والدك على طبقات</field>
+            <field name="is_payment_stage" eval="True"/>
+            <field name="payment_percent">20</field>
+        </record>
+
+        <record id="stage_villa_structure" model="construction.cycle.stage">
+            <field name="cycle_id" ref="cycle_villa"/>
+            <field name="sequence">30</field>
+            <field name="name">الهيكل الخرساني</field>
+            <field name="checklist">تسليح وصب الأعمدة
+تسليح وصب السقف الأرضي
+تسليح وصب السقف الأول
+فحص الخرسانة واعتماد المكعبات</field>
+            <field name="is_payment_stage" eval="True"/>
+            <field name="payment_percent">30</field>
+        </record>
+
+        <record id="stage_villa_block" model="construction.cycle.stage">
+            <field name="cycle_id" ref="cycle_villa"/>
+            <field name="sequence">40</field>
+            <field name="name">البلوك واللياسة</field>
+            <field name="checklist">بناء البلوك الداخلي والخارجي
+تأسيس الكهرباء والصحي داخل الجدران
+اللياسة الداخلية
+اللياسة الخارجية</field>
+            <field name="is_payment_stage" eval="True"/>
+            <field name="payment_percent">20</field>
+        </record>
+
+        <record id="stage_villa_services" model="construction.cycle.stage">
+            <field name="cycle_id" ref="cycle_villa"/>
+            <field name="sequence">50</field>
+            <field name="name">الأعمال الكهربائية والصحية</field>
+            <field name="checklist">تمديد الكهرباء وتأسيس اللوحات
+تمديدات الصرف الصحي والتغذية
+تأسيس التكييف
+اختبار الضغط والتسريب</field>
+            <field name="is_payment_stage" eval="True"/>
+            <field name="payment_percent">15</field>
+        </record>
+
+        <record id="stage_villa_finishes" model="construction.cycle.stage">
+            <field name="cycle_id" ref="cycle_villa"/>
+            <field name="sequence">60</field>
+            <field name="name">التشطيبات والتسليم</field>
+            <field name="checklist">الأرضيات والسيراميك
+الدهانات
+الأبواب والنوافذ
+التنظيف النهائي وتسليم المفتاح
+تسليم مخططات ما بعد التنفيذ</field>
+            <field name="is_payment_stage" eval="True"/>
+            <field name="payment_percent">15</field>
+        </record>
+    </data>
+</odoo>
