@@ -106,6 +106,53 @@ class ConstructionWorkInspection(models.Model):
                     "inspection cannot cover %(qty)s of it.",
                     item=boq.name, contract=boq.quantity, qty=rec.quantity))
 
+    @api.constrains('quantity', 'boq_line_id', 'previous_inspection_id')
+    def _check_the_item_is_not_covered_twice(self):
+        """One quantity is inspected once, not once per inspection raised.
+
+        Two inspections of 28 against an item of 30 was measured: the same
+        work covered twice, so a quantity accepted once could be presented
+        again. A re-inspection does not add, because it answers an earlier
+        finding rather than covering new work.
+        """
+        for rec in self:
+            boq = rec.boq_line_id
+            siblings = self.search([
+                ('boq_line_id', '=', boq.id),
+                ('previous_inspection_id', '=', False),
+                ('id', '!=', rec.id),
+            ])
+            covered = sum(siblings.mapped('quantity'))
+            if rec.previous_inspection_id:
+                continue
+            if float_compare(covered + rec.quantity, boq.quantity,
+                             precision_digits=3) > 0:
+                raise ValidationError(_(
+                    "%(item)s carries %(contract)s and %(covered)s is already "
+                    "under inspection, so %(qty)s more would cover the same "
+                    "work twice. Re-inspect the existing record instead of "
+                    "raising another.",
+                    item=boq.name, contract=boq.quantity,
+                    covered=covered, qty=rec.quantity))
+
+    @api.constrains('quantity', 'previous_inspection_id')
+    def _check_a_reinspection_keeps_its_scope(self):
+        """A re-inspection answers the quantity that failed, and no more.
+
+        Widening one from 2 to 30 released a hold on 28 units nobody looked
+        at, which was measured. The second look is at the same work.
+        """
+        for rec in self.filtered('previous_inspection_id'):
+            original = rec.previous_inspection_id.quantity
+            if float_compare(rec.quantity, original, precision_digits=3) > 0:
+                raise ValidationError(_(
+                    "%(name)s re-inspects %(orig)s, so it cannot cover "
+                    "%(qty)s. Work that was never inspected is not released "
+                    "by looking again at work that was: raise its own "
+                    "inspection.",
+                    name=rec.previous_inspection_id.name,
+                    orig=original, qty=rec.quantity))
+
     # ------------------------------------------------------------------
     # the findings
     # ------------------------------------------------------------------
@@ -127,6 +174,55 @@ class ConstructionWorkInspection(models.Model):
             rec._record_finding('passed')
         return True
 
+    already_certified_qty = fields.Float(
+        compute='_compute_already_certified', digits='Product Unit',
+        string="Already certified",
+        help="How much of this item is already on a posted certificate. Work "
+             "rejected after it was paid for is a claim to settle, not an "
+             "edit to make.")
+
+    @api.depends('boq_line_id', 'state')
+    def _compute_already_certified(self):
+        for rec in self:
+            posted = self.env['construction.payment.certificate.line'].search([
+                ('boq_line_id', '=', rec.boq_line_id.id),
+                ('certificate_id.state', '=', 'posted'),
+            ])
+            latest = posted.sorted(
+                key=lambda l: l.certificate_id._sort_key())[-1:]
+            rec.already_certified_qty = latest.cumulative_qty if latest else 0.0
+
+    def _raise_the_alarm_on_certified_work(self):
+        """A rejection of work already paid for is escalated, never hidden.
+
+        The posted certificate is not touched: it is a document that was
+        issued, and correcting it is a correction certificate somebody
+        decides to raise. What happens here is that the people who have to
+        decide are told, on the contract, with the figures.
+        """
+        for rec in self:
+            certified = rec.already_certified_qty
+            if float_compare(certified, 0.0, precision_digits=3) <= 0:
+                continue
+            body = _(
+                "<p><b>Rejected work has already been certified.</b></p>"
+                "<p>%(ref)s rejects %(qty)s of %(item)s, and %(certified)s of "
+                "that item is on a posted certificate. The posted certificate "
+                "is unchanged and will not be edited.</p>"
+                "<p>Finding: %(finding)s</p>"
+                "<p>This needs a decision: raise a correction certificate to "
+                "reduce the measure, recover it against the next one, or "
+                "waive the rejection with a reason.</p>",
+                ref=rec.name, qty=rec.quantity, item=rec.boq_line_id.name,
+                certified=certified, finding=rec.finding or '')
+            rec.contract_id.message_post(body=body)
+            rec.message_post(body=body)
+            rec.contract_id.activity_schedule(
+                'mail.mail_activity_data_todo',
+                summary=_("Rejected work already certified: %s", rec.name),
+                note=body,
+                user_id=rec.contract_id.create_uid.id)
+
     def action_fail(self):
         for rec in self:
             if not (rec.finding or '').strip():
@@ -134,6 +230,7 @@ class ConstructionWorkInspection(models.Model):
                     "A rejection says what was wrong: %s has no finding.",
                     rec.name))
             rec._record_finding('failed')
+        self._raise_the_alarm_on_certified_work()
         return True
 
     def action_reinspect(self):

@@ -167,6 +167,81 @@ class TestWorkInspection(TransactionCase):
         with self.assertRaises(UserError):
             rejected.action_fail()
 
+    # --- a quantity is not covered, or released, twice -------------------
+    def test_the_same_quantity_cannot_be_inspected_twice(self):
+        """Two inspections of 28 against an item of 30 was measured: the
+        same work covered twice, so a quantity accepted once could be
+        presented again."""
+        first = self._inspection(28.0)
+        first.action_pass()
+        with self.assertRaises(ValidationError):
+            self._inspection(28.0)
+
+    def test_inspections_may_cover_the_item_exactly_once(self):
+        self._inspection(28.0).action_pass()
+        self._inspection(2.0).action_pass()
+        total = sum(self.env['construction.work.inspection'].search(
+            [('boq_line_id', '=', self.boq.id)]).mapped('quantity'))
+        self.assertEqual(total, 30.0, "the item is covered once, in full")
+
+    def test_a_reinspection_cannot_widen_its_scope(self):
+        """Widening a re-inspection from 2 to 30 released a hold on 28 units
+        nobody had looked at."""
+        rejected = self._inspection(2.0)
+        rejected.finding = 'Honeycombing'
+        rejected.action_fail()
+        again = self.env['construction.work.inspection'].browse(
+            rejected.action_reinspect()['res_id'])
+        with self.assertRaises(ValidationError):
+            again.quantity = 30.0
+
+    def test_a_reinspection_may_cover_less(self):
+        rejected = self._inspection(4.0)
+        rejected.finding = 'Two of the four'
+        rejected.action_fail()
+        again = self.env['construction.work.inspection'].browse(
+            rejected.action_reinspect()['res_id'])
+        again.quantity = 2.0
+        again.action_pass()
+        self.assertEqual(again.quantity, 2.0)
+
+    # --- a rejection after the money was paid ------------------------------
+    def test_a_rejection_of_certified_work_alerts_and_does_not_edit(self):
+        passed = self._inspection(30.0)
+        passed.action_pass()
+        cert = self._submit(self._certificate(30.0))
+        approver = self._approver()
+        cert.with_user(approver).action_approve()
+        cert.with_user(approver).action_post()
+        self.assertEqual(cert.state, 'posted')
+        before = cert.gross_amount
+        messages = len(self.contract.message_ids)
+
+        again = self.env['construction.work.inspection'].browse(
+            passed.action_reinspect()['res_id'])
+        again.finding = 'Cracking found after payment'
+        again.action_fail()
+
+        self.assertEqual(again.already_certified_qty, 30.0,
+                         "the inspection knows the work was paid for")
+        self.assertGreater(len(self.contract.message_ids), messages,
+                           "the contract is told")
+        self.assertTrue(
+            self.contract.activity_ids.filtered(
+                lambda a: again.name in (a.summary or '')),
+            "somebody is asked to decide")
+        cert.invalidate_recordset()
+        self.assertEqual(cert.gross_amount, before,
+                         "the posted certificate is not touched")
+        self.assertEqual(cert.state, 'posted')
+
+    def test_an_ordinary_rejection_raises_no_alarm(self):
+        rejected = self._inspection(2.0)
+        rejected.finding = 'Honeycombing'
+        rejected.action_fail()
+        self.assertEqual(rejected.already_certified_qty, 0.0)
+        self.assertFalse(self.contract.activity_ids)
+
     def _approver(self):
         """Somebody other than the submitter, as the certificate requires."""
         existing = self.env['res.users'].search(

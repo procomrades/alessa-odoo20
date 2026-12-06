@@ -67,6 +67,8 @@
                             <field name="previous_inspection_id" readonly="1"
                                    invisible="not previous_inspection_id"/>
                             <field name="is_superseded" readonly="1"/>
+                            <field name="already_certified_qty" readonly="1"
+                                   invisible="not already_certified_qty"/>
                         </group>
                         <group string="Waiver" name="waiver"
                                invisible="state not in ('failed', 'waived')">

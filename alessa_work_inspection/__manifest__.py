@@ -16,7 +16,7 @@ the model, so an import or a server action cannot walk past it.
     'author': 'Pro Comrades',
     'website': 'https://procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.1.0.0',
+    'version': '20.0.2.0.0',
     'depends': ['alessa_contracting_billing'],
     'data': [
         'security/inspection_groups.xml',

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_view_form_selection" model="ir.ui.view">
+        <field name="name">purchase.order.form.selection</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_confirm'][1]" position="before">
+                <button name="action_select_quotation" type="object"
+                        string="Choose This Quotation"
+                        invisible="not alternative_po_ids or is_selected
+                                   or state not in ('draft', 'sent')"/>
+            </xpath>
+
+            <xpath expr="//page[@name='products']" position="after">
+                <page string="Comparison" name="comparison"
+                      invisible="not alternative_po_ids and not is_selected">
+                    <group>
+                        <group string="The choice">
+                            <field name="is_selected" readonly="1"/>
+                            <field name="alternative_count" readonly="1"/>
+                            <field name="selected_uid" readonly="1"
+                                   invisible="not selected_uid"/>
+                            <field name="selected_on" readonly="1"
+                                   invisible="not selected_on"/>
+                            <field name="selection_reason"
+                                   readonly="is_selected"
+                                   placeholder="Why this quotation and not the others"/>
+                        </group>
+                        <group string="Terms being compared">
+                            <!-- these sit on the order, not the line, so a
+                                 line-by-line comparison never showed them -->
+                            <field name="payment_term_id" readonly="1"/>
+                            <field name="date_planned" readonly="1"/>
+                            <field name="currency_id" readonly="1"/>
+                            <field name="material_request_id" readonly="1"
+                                   invisible="not material_request_id"/>
+                        </group>
+                    </group>
+                    <field name="alternative_po_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="date_planned"/>
+                            <field name="payment_term_id"/>
+                            <field name="currency_id"/>
+                            <field name="amount_untaxed"/>
+                            <field name="amount_total"/>
+                            <field name="is_selected"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
