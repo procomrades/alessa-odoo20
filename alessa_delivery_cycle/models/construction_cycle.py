@@ -16,6 +16,19 @@ class ConstructionCycle(models.Model):
 
     name = fields.Char(required=True, translate=True)
     active = fields.Boolean(default=True)
+    billing_mode = fields.Selection(
+        [('certificate', "Payment certificate"), ('invoice', "Milestone invoice")],
+        default='certificate', required=True,
+        help="How reaching a payment stage bills the customer. A contractor "
+             "certifies value against a contract; a fit-out invoices the "
+             "order line the stage pays for.")
+    payment_hold = fields.Boolean(
+        string="Hold on unpaid stages", default=True,
+        help="A stage cannot be finished while an earlier stage's bill is "
+             "unpaid, so the site cannot work ahead of the money.")
+    auto_reach = fields.Boolean(
+        string="Reach when tasks close", default=True,
+        help="A stage reaches itself once every task in it is closed.")
     company_id = fields.Many2one('res.company', default=lambda s: s.env.company)
     stage_ids = fields.One2many('construction.cycle.stage', 'cycle_id',
                                 string="Stages", copy=True)
@@ -68,8 +81,10 @@ class ConstructionCycleStage(models.Model):
         help="Reaching this stage raises a payment certificate.")
     payment_percent = fields.Float(
         string="Payment %",
-        help="Percentage of the contract value certified when this stage is "
-             "reached.")
+        help="The share of the contract this stage pays for. It is what the "
+             "payment schedule is built from on the quotation; from then on "
+             "the line's own amount is what is billed, because that is the "
+             "figure the customer agreed.")
 
     @api.constrains('is_payment_stage', 'payment_percent')
     def _check_payment_percent(self):

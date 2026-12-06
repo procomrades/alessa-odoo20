@@ -22,6 +22,9 @@
                         <h1><field name="name" placeholder="Cycle name"/></h1>
                     </div>
                     <group>
+                        <field name="billing_mode" widget="radio"/>
+                        <field name="auto_reach"/>
+                        <field name="payment_hold"/>
                         <field name="stage_count"/>
                         <field name="payment_percent_total"/>
                         <field name="active" invisible="1"/>

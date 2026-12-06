@@ -32,11 +32,84 @@ class SaleOrder(models.Model):
 
     def action_confirm(self):
         # confirm first: the project the plan hangs on is created there
+        for order in self.filtered('cycle_id'):
+            order._check_payment_schedule()
         result = super().action_confirm()
         for order in self:
             if order.cycle_id and not order.delivery_plan_written:
                 order._write_delivery_plan()
         return result
+
+
+    def action_build_payment_schedule(self):
+        """Divide the priced work into one line per payment stage.
+
+        It divides rather than adds. A schedule written as extra lines beside
+        the work doubles the contract - the first version of this did exactly
+        that, and a 100,000 villa confirmed at 200,000.
+
+        The salesman prices the work, presses this, and gets a line per stage
+        at the cycle's share of what he priced. He can change any amount
+        afterwards: from then on the line is what gets billed, because the
+        line is what the customer agreed to.
+        """
+        self.ensure_one()
+        if not self.cycle_id:
+            raise UserError(_("Choose a delivery cycle first."))
+        stages = self.cycle_id.stage_ids.filtered('is_payment_stage')
+        if not stages:
+            raise UserError(_(
+                "%s has no payment stages, so there is no schedule to build.",
+                self.cycle_id.name))
+        if self.order_line.filtered('cycle_stage_id'):
+            raise UserError(_(
+                "%s already has a payment schedule. Remove its stage lines to "
+                "build it again.", self.name))
+
+        work = self.order_line.filtered(
+            lambda l: not l.display_type and not l.cycle_stage_id)
+        base = sum(work.mapped('price_subtotal'))
+        if not base:
+            raise UserError(_(
+                "Price the work first: the schedule is a share of it."))
+
+        # the split keeps the product, so whatever the work line was going to
+        # do - create the project, be invoiced on milestones - it still does
+        product = work[0].product_id
+        Line = self.env['sale.order.line']
+        for index, stage in enumerate(stages):
+            Line.create({
+                'order_id': self.id,
+                'name': Line._cycle_stage_label(stage),
+                'product_id': product.id,
+                'product_uom_qty': 1.0,
+                'price_unit': base * stage.payment_percent / 100.0,
+                'cycle_stage_id': stage.id,
+                'sequence': 500 + index,
+            })
+        work.unlink()
+        return True
+
+    def _check_payment_schedule(self):
+        """Refuse to confirm a schedule that cannot be billed.
+
+        A payment line whose product is not invoiced on milestones would be
+        invoiced the moment the order is confirmed, which is the opposite of
+        paying on a stage - the customer would be billed for work nobody has
+        done. It is refused here, with the reason, rather than discovered
+        when the first stage is reached.
+        """
+        self.ensure_one()
+        if self.cycle_id.billing_mode != 'invoice':
+            return
+        wrong = self.order_line.filtered(
+            lambda l: l.cycle_stage_id and l.qty_delivered_method != 'milestones')
+        if wrong:
+            raise UserError(_(
+                "These lines are paid on a stage but are not invoiced on "
+                "milestones, so reaching the stage would bill nothing:\n%(lines)s",
+                lines="\n".join(f"  - {l.name}: {l.product_id.display_name}"
+                                 for l in wrong)))
 
     def _plan_project(self):
         """The project the plan is written onto.
@@ -104,11 +177,38 @@ class SaleOrder(models.Model):
         # the contract belongs to contracting billing, which not every
         # company installs: a kitchen fit-out is planned the same way and
         # billed differently. The bridge module fills this in where it applies.
+        self._write_cycle_milestones(project)
         contract = self._write_delivery_contract(project)
         self.message_post(body=_(
             "Delivery plan written from %(cycle)s: %(stages)s stages.",
             cycle=cycle.name, stages=len(cycle.stage_ids)))
         return contract
+
+    def _write_cycle_milestones(self, project):
+        """A milestone per payment stage, tied to the line it is paid on.
+
+        Odoo's own milestone is what delivers the line when it is reached, so
+        the stage becomes one rather than something parallel to it.
+        """
+        self.ensure_one()
+        project.allow_milestones = True
+        Milestone = self.env['project.milestone']
+        made = Milestone
+        for line in self.order_line.filtered('cycle_stage_id'):
+            stage = line.cycle_stage_id
+            made |= Milestone.create({
+                'name': stage.name,
+                'project_id': project.id,
+                'sale_line_id': line.id if line.qty_delivered_method == 'milestones' else False,
+                'cycle_stage_id': stage.id,
+            })
+        # the stage's tasks belong to its milestone, which is what lets the
+        # stage notice that its work is finished
+        for milestone in made:
+            tasks = project.task_ids.filtered(
+                lambda t: t.cycle_stage_id == milestone.cycle_stage_id)
+            tasks.milestone_id = milestone.id
+        return made
 
     def _write_delivery_contract(self, project):
         """Raise the contract for this plan. Nothing to do without billing."""

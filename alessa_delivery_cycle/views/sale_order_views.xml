@@ -14,6 +14,15 @@
                    position="inside">
                 <field name="cycle_id"/>
             </xpath>
+            <xpath expr="//field[@name='order_line']/list" position="inside">
+                <field name="cycle_stage_id" optional="show"
+                       column_invisible="not parent.cycle_id"/>
+            </xpath>
+            <xpath expr="//button[@name='action_confirm'][1]" position="before">
+                <button name="action_build_payment_schedule" type="object"
+                        string="Build Payment Schedule"
+                        invisible="not cycle_id or state not in ('draft', 'sent')"/>
+            </xpath>
         </field>
     </record>
 </odoo>
