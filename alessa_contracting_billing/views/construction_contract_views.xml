@@ -81,6 +81,30 @@
                         </group>
                     </group>
                     <notebook>
+                        <page string="Bill of Quantities" name="boq">
+                            <field name="boq_line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="uom_id"/>
+                                    <field name="quantity"/>
+                                    <field name="rate"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="certified_qty" readonly="1"/>
+                                    <field name="certified_percent" readonly="1"
+                                           widget="percentage" optional="show"/>
+                                    <field name="remaining_amount" readonly="1"
+                                           optional="hide"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="boq_total"/>
+                                <field name="contract_value"/>
+                            </group>
+                        </page>
+
                         <page string="Payment Certificates">
                             <field name="certificate_ids" readonly="1">
                                 <list>

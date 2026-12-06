@@ -46,6 +46,10 @@ class ConstructionContract(models.Model):
         help="Used when the completion method is Milestones.")
 
     certificate_ids = fields.One2many('construction.payment.certificate', 'contract_id')
+    boq_line_ids = fields.One2many('construction.contract.boq', 'contract_id',
+                                   string="Bill of Quantities")
+    boq_total = fields.Monetary(compute='_compute_boq_total', store=True,
+                                string="BoQ Total")
     recognition_ids = fields.One2many('construction.revenue.recognition', 'contract_id')
     advance_ids = fields.One2many('construction.customer.advance', 'contract_id')
     retention_release_ids = fields.One2many('construction.retention.release', 'contract_id')
@@ -198,3 +202,30 @@ class ConstructionContract(models.Model):
 
     def action_draft(self):
         self.write({'state': 'draft'})
+
+
+    @api.depends('boq_line_ids.amount')
+    def _compute_boq_total(self):
+        for contract in self:
+            contract.boq_total = sum(contract.boq_line_ids.mapped('amount'))
+
+    @api.constrains('boq_line_ids', 'contract_value')
+    def _check_boq_totals_the_contract(self):
+        """A lump sum contract's schedule of values must add up to the sum.
+
+        The company is a main contractor on lump sum: the price is fixed, and
+        the bill of quantities is how that fixed price is divided for
+        measurement. A schedule that totals less leaves work that can never be
+        certified; one that totals more certifies past the contract.
+        """
+        for contract in self:
+            if not contract.boq_line_ids:
+                continue
+            if contract.currency_id.compare_amounts(
+                    contract.boq_total, contract.contract_value) != 0:
+                raise ValidationError(_(
+                    "The bill of quantities of %(name)s totals %(boq)s against "
+                    "a contract value of %(value)s. On a lump sum contract the "
+                    "schedule of values must equal the contract.",
+                    name=contract.name, boq=contract.boq_total,
+                    value=contract.contract_value))

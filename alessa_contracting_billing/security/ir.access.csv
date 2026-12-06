@@ -9,3 +9,7 @@ access_construction_advance_billing,Customer advance full,construction.customer.
 access_construction_advance_user,Customer advance read,construction.customer.advance,base.group_user,r,
 access_construction_retention_billing,Retention release full,construction.retention.release,account.group_account_manager,crud,
 access_construction_retention_user,Retention release read,construction.retention.release,base.group_user,r,
+access_contract_boq_billing,Contract BoQ full,construction.contract.boq,account.group_account_manager,crud,
+access_contract_boq_user,Contract BoQ read,construction.contract.boq,base.group_user,r,
+access_certificate_line_billing,Certificate line full,construction.payment.certificate.line,account.group_account_manager,crud,
+access_certificate_line_user,Certificate line create,construction.payment.certificate.line,base.group_user,cru,

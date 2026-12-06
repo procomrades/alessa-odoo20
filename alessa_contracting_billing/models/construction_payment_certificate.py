@@ -33,10 +33,14 @@ class ConstructionPaymentCertificate(models.Model):
         default='draft', tracking=True)
 
     # --- amounts ---------------------------------------------------------
+    line_ids = fields.One2many('construction.payment.certificate.line',
+                               'certificate_id', string="Measured Items")
     cumulative_amount = fields.Monetary(
         string="Cumulative Value", tracking=True,
+        compute='_compute_cumulative_amount', store=True, readonly=False,
         help="Total value of work executed from the start of the contract to "
-             "the end of this period.")
+             "the end of this period. Measured from the bill of quantities "
+             "where the contract has one; typed where it has not.")
     previous_amount = fields.Monetary(compute='_compute_previous_amount', store=True,
                                       string="Previously Certified")
     gross_amount = fields.Monetary(compute='_compute_amounts', store=True,
@@ -53,6 +57,21 @@ class ConstructionPaymentCertificate(models.Model):
     # ------------------------------------------------------------------
     # computes
     # ------------------------------------------------------------------
+    @api.depends('line_ids.cumulative_amount', 'state')
+    def _compute_cumulative_amount(self):
+        """Measured, not typed, once the contract carries a bill of quantities.
+
+        A certificate with no measured lines keeps whatever figure was entered,
+        so contracts certified before the schedule of values existed are left
+        exactly as they were posted.
+        """
+        for cert in self:
+            if cert.state in ('posted', 'cancel'):
+                continue
+            if cert.line_ids:
+                cert.cumulative_amount = sum(
+                    cert.line_ids.mapped('cumulative_amount'))
+
     @api.depends('contract_id', 'date', 'state')
     def _compute_previous_amount(self):
         for cert in self:

@@ -75,6 +75,27 @@
                             <field name="move_id"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Measured Items" name="measured"
+                              invisible="not contract_id">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="boq_line_id"
+                                           domain="[('contract_id', '=', parent.contract_id)]"/>
+                                    <field name="uom_id" readonly="1"/>
+                                    <field name="contract_qty" readonly="1"/>
+                                    <field name="previous_qty" readonly="1"/>
+                                    <field name="cumulative_qty"/>
+                                    <field name="period_qty" readonly="1"/>
+                                    <field name="rate" readonly="1"/>
+                                    <field name="period_amount" readonly="1" sum="This Period"/>
+                                    <field name="cumulative_amount" readonly="1" sum="Cumulative"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
                 <chatter/>
             </form>
