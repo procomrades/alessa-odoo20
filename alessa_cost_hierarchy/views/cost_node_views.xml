@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cost_node_view_list" model="ir.ui.view">
+        <field name="name">construction.cost.node.list</field>
+        <field name="model">construction.cost.node</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="variance &lt; 0" decoration-bf="not parent_id">
+                <field name="complete_name" string="Cost Node"/>
+                <field name="node_type"/>
+                <field name="project_id"/>
+                <field name="budget_total" sum="Budget"/>
+                <field name="actual_total" sum="Actual"/>
+                <field name="variance" sum="Variance"/>
+                <field name="consumed_percent" widget="percentage" string="Consumed"/>
+                <field name="parent_id" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cost_node_view_form" model="ir.ui.view">
+        <field name="name">construction.cost.node.form</field>
+        <field name="model">construction.cost.node</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_add_child" type="object"
+                            string="Add Child Node" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_costs" type="object"
+                                class="oe_stat_button" icon="fa-money">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Costs</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Building B1"/></h1>
+                        <h3><field name="complete_name" readonly="1"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="parent_id"
+                                   domain="[('project_id','=',project_id),('id','!=',id)]"/>
+                            <field name="node_type"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Budget vs Actual">
+                            <field name="budget_own"/>
+                            <field name="actual_own"/>
+                            <field name="budget_total"/>
+                            <field name="actual_total"/>
+                            <field name="variance"/>
+                            <field name="consumed_percent" widget="percentage"/>
+                            <field name="analytic_account_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Budget">
+                            <field name="budget_line_ids">
+                                <list editable="bottom">
+                                    <field name="account_id"/>
+                                    <field name="name"/>
+                                    <field name="amount" sum="Budget"/>
+                                    <field name="actual" readonly="1" sum="Actual"/>
+                                    <field name="variance" readonly="1" sum="Variance"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Children">
+                            <field name="child_ids" readonly="1">
+                                <list>
+                                    <field name="complete_name"/>
+                                    <field name="node_type"/>
+                                    <field name="budget_total"/>
+                                    <field name="actual_total"/>
+                                    <field name="variance"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="note" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="cost_node_view_search" model="ir.ui.view">
+        <field name="name">construction.cost.node.search</field>
+        <field name="model">construction.cost.node</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="complete_name"/>
+                <field name="project_id"/>
+                <filter name="f_roots" string="Top Level"
+                        domain="[('parent_id','=',False)]"/>
+                <filter name="f_over" string="Over Budget"
+                        domain="[('variance','&lt;',0)]"/>
+                <group>
+                    <filter name="g_project" string="Project"
+                            context="{'group_by':'project_id'}"/>
+                    <filter name="g_type" string="Type"
+                            context="{'group_by':'node_type'}"/>
+                    <filter name="g_parent" string="Parent"
+                            context="{'group_by':'parent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="cost_node_action" model="ir.actions.act_window">
+        <field name="name">Cost Hierarchy</field>
+        <field name="res_model">construction.cost.node</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="cost_node_view_search"/>
+        <field name="context">{'search_default_g_project': 1}</field>
+    </record>
+</odoo>

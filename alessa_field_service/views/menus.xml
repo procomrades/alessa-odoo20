@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fsm_root" name="Field Service" sequence="57"/>
+    <menuitem id="menu_fsm_visits" name="Service Visits" parent="menu_fsm_root"
+              action="fsm_task_action" sequence="10"/>
+    <menuitem id="menu_fsm_config" name="Configuration" parent="menu_fsm_root"
+              sequence="90"/>
+    <menuitem id="menu_fsm_worksheets" name="Worksheet Templates"
+              parent="menu_fsm_config" action="worksheet_template_action"
+              sequence="10"/>
+</odoo>

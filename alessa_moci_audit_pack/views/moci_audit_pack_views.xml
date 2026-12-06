@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="moci_audit_pack_view_form" model="ir.ui.view">
+        <field name="name">moci.audit.pack.form</field>
+        <field name="model">moci.audit.pack</field>
+        <field name="arch" type="xml">
+            <form string="MOCI Audit Pack">
+                <div class="alert alert-info" role="alert">
+                    One bilingual workbook for the external auditor: statements,
+                    trial balance, ledger, ageing, assets and the audit trail —
+                    all read from posted entries.
+                </div>
+                <group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="prepared_by"/>
+                        <field name="include_ledger"/>
+                        <field name="include_audit_trail"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object" class="btn-primary"
+                            string="Produce Pack"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="moci_audit_pack_action" model="ir.actions.act_window">
+        <field name="name">MOCI Audit Pack</field>
+        <field name="res_model">moci.audit.pack</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_moci_audit_pack" name="MOCI Audit Pack"
+              parent="account.menu_finance_reports"
+              action="moci_audit_pack_action" sequence="95"
+              groups="account.group_account_user"/>
+</odoo>

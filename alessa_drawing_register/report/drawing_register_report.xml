@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_drawing_register" model="ir.actions.report">
+        <field name="name">Drawing Register</field>
+        <field name="model">construction.drawing</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">alessa_drawing_register.report_drawing_register</field>
+        <field name="binding_model_id" ref="model_construction_drawing"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Drawing Register'</field>
+    </record>
+
+    <template id="report_drawing_register">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center">Drawing Register</h2>
+                    <h4 class="text-center text-muted">سجل المخططات</h4>
+                    <t t-set="projects" t-value="docs.mapped('project_id')"/>
+                    <p class="text-center" t-if="len(projects) == 1">
+                        <strong t-field="projects.display_name"/>
+                    </p>
+                    <table class="table table-sm table-bordered mt-3"
+                           style="font-size: 10px;">
+                        <thead>
+                            <tr>
+                                <th>Drawing No.</th>
+                                <th>Title</th>
+                                <th>Discipline</th>
+                                <th>Type</th>
+                                <th class="text-center">Rev.</th>
+                                <th>Status</th>
+                                <th class="text-center">Planned</th>
+                                <th class="text-center">Submitted</th>
+                                <th class="text-center">Approved</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="docs" t-as="d">
+                                <td><span t-field="d.code"/></td>
+                                <td><span t-field="d.name"/></td>
+                                <td><span t-field="d.discipline_id"/></td>
+                                <td><span t-field="d.drawing_type"/></td>
+                                <td class="text-center"><span t-field="d.current_revision"/></td>
+                                <td>
+                                    <span t-field="d.state"/>
+                                    <span t-if="d.is_overdue" class="text-danger">
+                                        (overdue)
+                                    </span>
+                                </td>
+                                <td class="text-center"><span t-field="d.planned_submission_date"/></td>
+                                <td class="text-center"><span t-field="d.first_submitted_date"/></td>
+                                <td class="text-center"><span t-field="d.approved_date"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

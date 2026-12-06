@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="discipline_view_list" model="ir.ui.view">
+        <field name="name">construction.drawing.discipline.list</field>
+        <field name="model">construction.drawing.discipline</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="discipline_action" model="ir.actions.act_window">
+        <field name="name">Disciplines</field>
+        <field name="res_model">construction.drawing.discipline</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

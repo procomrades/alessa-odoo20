@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_cost_hierarchy_root" name="Cost Hierarchy"
+              parent="account.menu_finance" sequence="29"/>
+    <menuitem id="menu_cost_nodes" name="Buildings &amp; Zones"
+              parent="menu_cost_hierarchy_root" action="cost_node_action" sequence="10"/>
+    <menuitem id="menu_cost_node_report" name="Cost by Building"
+              parent="menu_cost_hierarchy_root" action="cost_node_report_action"
+              sequence="20"/>
+    <menuitem id="menu_cost_node_budgets" name="Node Budgets"
+              parent="menu_cost_hierarchy_root" action="cost_node_budget_action"
+              sequence="30"/>
+</odoo>

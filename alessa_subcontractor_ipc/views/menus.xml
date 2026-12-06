@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_subcontract_root" name="Subcontractors"
+              parent="account.menu_finance" sequence="27"/>
+    <menuitem id="menu_subcontracts" name="Subcontracts" parent="menu_subcontract_root"
+              action="subcontract_action" sequence="10"/>
+    <menuitem id="menu_sub_certificates" name="Payment Certificates"
+              parent="menu_subcontract_root" action="certificate_action" sequence="20"/>
+    <menuitem id="menu_sub_advances" name="Advances" parent="menu_subcontract_root"
+              action="sub_advance_action" sequence="30"/>
+    <menuitem id="menu_sub_retentions" name="Retention Releases"
+              parent="menu_subcontract_root" action="sub_retention_action" sequence="40"/>
+</odoo>

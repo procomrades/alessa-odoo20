@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_subcontract" model="ir.ui.view">
+        <field name="name">res.config.settings.subcontract</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='default_accounts']" position="after">
+                <block title="Subcontracting" id="subcontract_accounts">
+                    <setting string="Subcontracting Cost">
+                        <field name="subcontract_cost_account_id"/>
+                    </setting>
+                    <setting string="Retention Payable">
+                        <field name="subcontract_retention_account_id"/>
+                    </setting>
+                    <setting string="Advances to Subcontractors">
+                        <field name="subcontract_advance_account_id"/>
+                    </setting>
+                    <setting string="Materials on Site">
+                        <field name="subcontract_materials_account_id"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

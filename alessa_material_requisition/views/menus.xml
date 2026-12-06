@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_material_request_root" name="Material Requests" sequence="56"/>
+    <menuitem id="menu_material_requests" name="Requests"
+              parent="menu_material_request_root" action="material_request_action"
+              sequence="10"/>
+    <menuitem id="menu_material_request_board" name="Status Board"
+              parent="menu_material_request_root" action="material_request_action_board"
+              sequence="20"/>
+</odoo>

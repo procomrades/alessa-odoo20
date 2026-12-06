@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fsm_task_view_form" model="ir.ui.view">
+        <field name="name">project.task.form.fsm</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_schedule" type="object" string="Schedule"
+                        class="btn-primary"
+                        invisible="not is_fsm or fsm_state != 'draft'"/>
+                <button name="action_dispatch" type="object" string="Dispatch"
+                        class="btn-primary"
+                        invisible="not is_fsm or fsm_state not in ('draft','scheduled')"/>
+                <button name="action_start" type="object" string="Arrived on Site"
+                        class="btn-primary"
+                        invisible="not is_fsm or fsm_state != 'dispatched'"/>
+                <button name="action_complete" type="object" string="Complete Visit"
+                        class="btn-primary"
+                        invisible="not is_fsm or fsm_state != 'progress'"/>
+                <button name="action_open_route" type="object" string="Route"
+                        invisible="not is_fsm or not fsm_map_url"/>
+                <button name="action_raise_maintenance_request" type="object"
+                        string="Raise Maintenance Request"
+                        invisible="not is_fsm or not fsm_equipment_id"/>
+                <button name="action_cancel" type="object" string="Cancel Visit"
+                        invisible="not is_fsm or fsm_state in ('done','cancel')"/>
+                <field name="fsm_state" widget="statusbar" invisible="not is_fsm"
+                       statusbar_visible="draft,scheduled,dispatched,progress,done"/>
+            </xpath>
+            <xpath expr="//notebook" position="before">
+                <group invisible="not is_fsm">
+                    <group string="Visit">
+                        <field name="is_fsm" invisible="1"/>
+                        <field name="fsm_type"/>
+                        <field name="fsm_site_partner_id"/>
+                        <field name="fsm_equipment_id"/>
+                        <field name="fsm_sale_order_id" readonly="1"
+                               invisible="not fsm_sale_order_id"/>
+                        <field name="fsm_map_url" widget="url" readonly="1"
+                               invisible="not fsm_map_url"/>
+                    </group>
+                    <group string="Schedule">
+                        <field name="fsm_scheduled_start"/>
+                        <field name="fsm_duration" widget="float_time"/>
+                        <field name="fsm_dispatched_uid"/>
+                        <field name="fsm_started_on"/>
+                        <field name="fsm_ended_on"/>
+                        <field name="fsm_time_on_site" widget="float_time"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Worksheet" invisible="not is_fsm">
+                    <group>
+                        <field name="fsm_worksheet_template_id"/>
+                        <field name="fsm_worksheet_done" readonly="1"/>
+                    </group>
+                    <field name="fsm_worksheet_line_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="answer_type"/>
+                            <field name="answer_check"
+                                   column_invisible="0"
+                                   readonly="answer_type != 'check'"/>
+                            <field name="answer_text"
+                                   readonly="answer_type != 'text'"/>
+                            <field name="answer_measure"
+                                   readonly="answer_type != 'measure'"/>
+                            <field name="required"/>
+                            <field name="answer_done" readonly="1"/>
+                            <field name="note"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Materials Used" invisible="not is_fsm">
+                    <field name="fsm_material_ids">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="name"/>
+                            <field name="quantity"/>
+                            <field name="uom_id"/>
+                            <field name="unit_cost"/>
+                            <field name="subtotal" sum="Total"/>
+                            <field name="analytic_line_id" readonly="1" optional="hide"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <field name="fsm_material_cost"/>
+                        <field name="company_currency_id" invisible="1"/>
+                    </group>
+                </page>
+                <page string="Customer Signature" invisible="not is_fsm">
+                    <group>
+                        <field name="fsm_signed_by"/>
+                        <field name="fsm_signed_on" readonly="1"/>
+                    </group>
+                    <field name="fsm_signature" widget="signature"
+                           options="{'full_name': 'fsm_signed_by'}"/>
+                    <button name="action_sign" type="object" string="Record Signature"
+                            class="btn-secondary mt-2"
+                            invisible="not fsm_signature or fsm_signed_on"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fsm_task_view_list" model="ir.ui.view">
+        <field name="name">project.task.list.fsm</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="fsm_site_partner_id" optional="show"/>
+                <field name="fsm_type"/>
+                <field name="fsm_scheduled_start"/>
+                <field name="user_ids" widget="many2many_avatar_user"/>
+                <field name="fsm_time_on_site" widget="float_time" optional="show"/>
+                <field name="fsm_material_cost" optional="hide"/>
+                <field name="fsm_state" widget="badge"
+                       decoration-success="fsm_state == 'done'"
+                       decoration-info="fsm_state == 'dispatched'"
+                       decoration-warning="fsm_state == 'progress'"/>
+                <field name="company_currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="fsm_task_view_calendar" model="ir.ui.view">
+        <field name="name">project.task.calendar.fsm</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <calendar date_start="fsm_scheduled_start" color="user_ids"
+                      string="Service Visits" mode="week">
+                <field name="partner_id"/>
+                <field name="user_ids" filters="1" avatar_field="avatar_128"/>
+                <field name="fsm_type"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="fsm_task_view_search" model="ir.ui.view">
+        <field name="name">project.task.search.fsm</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="user_ids"/>
+                <filter name="f_mine" string="My Visits"
+                        domain="[('user_ids','in',uid)]"/>
+                <filter name="f_open" string="Open"
+                        domain="[('fsm_state','in',('draft','scheduled','dispatched','progress'))]"/>
+                <filter name="f_today" string="Scheduled Today"
+                        domain="[('fsm_scheduled_start','&gt;=',datetime.datetime.combine(context_today(),datetime.time(0,0,0))),
+                                 ('fsm_scheduled_start','&lt;=',datetime.datetime.combine(context_today(),datetime.time(23,59,59)))]"/>
+                <group>
+                    <filter name="g_state" string="Status"
+                            context="{'group_by':'fsm_state'}"/>
+                    <filter name="g_type" string="Visit Type"
+                            context="{'group_by':'fsm_type'}"/>
+                    <filter name="g_tech" string="Technician"
+                            context="{'group_by':'user_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="fsm_task_action" model="ir.actions.act_window">
+        <field name="name">Service Visits</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list,calendar,form</field>
+        <field name="domain">[('is_fsm','=',True)]</field>
+        <field name="search_view_id" ref="fsm_task_view_search"/>
+        <field name="context">{'search_default_f_open': 1}</field>
+    </record>
+    <record id="fsm_task_action_list_view" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="fsm_task_view_list"/>
+        <field name="act_window_id" ref="fsm_task_action"/>
+    </record>
+    <record id="fsm_task_action_cal_view" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">calendar</field>
+        <field name="view_id" ref="fsm_task_view_calendar"/>
+        <field name="act_window_id" ref="fsm_task_action"/>
+    </record>
+</odoo>

@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_drawing_discipline_user,Drawing discipline read,construction.drawing.discipline,base.group_user,r,
+access_drawing_discipline_mgr,Drawing discipline manage,construction.drawing.discipline,project.group_project_manager,crud,
+access_drawing_user,Drawing register use,construction.drawing,base.group_user,cru,
+access_drawing_mgr,Drawing register manage,construction.drawing,project.group_project_manager,crud,
+access_drawing_revision_user,Drawing revision use,construction.drawing.revision,base.group_user,cru,
+access_drawing_revision_mgr,Drawing revision manage,construction.drawing.revision,project.group_project_manager,crud,
+access_transmittal_user,Transmittal use,construction.transmittal,base.group_user,cru,
+access_transmittal_mgr,Transmittal manage,construction.transmittal,project.group_project_manager,crud,
+access_transmittal_line_user,Transmittal line use,construction.transmittal.line,base.group_user,crud,
+access_drawing_xlsx_user,Drawing register export,construction.drawing.register.xlsx,base.group_user,crud,

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="revision_view_list" model="ir.ui.view">
+        <field name="name">construction.drawing.revision.list</field>
+        <field name="model">construction.drawing.revision</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_review_overdue"
+                  decoration-success="state == 'approved'"
+                  decoration-warning="state == 'approved_comments'">
+                <field name="drawing_id"/>
+                <field name="name"/>
+                <field name="project_id" optional="show"/>
+                <field name="discipline_id" optional="hide"/>
+                <field name="description"/>
+                <field name="submitted_date"/>
+                <field name="review_due_date"/>
+                <field name="returned_date"/>
+                <field name="state" widget="badge"/>
+                <field name="reviewer_id" optional="hide"/>
+                <field name="is_review_overdue" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="revision_view_form" model="ir.ui.view">
+        <field name="name">construction.drawing.revision.form</field>
+        <field name="model">construction.drawing.revision</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-primary" invisible="state != 'submitted'"/>
+                    <button name="action_approve_with_comments" type="object"
+                            string="Approve with Comments" invisible="state != 'submitted'"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_next_revision" type="object"
+                            string="Raise Next Revision"
+                            invisible="state not in ('approved_comments', 'rejected')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Review Overdue" bg_color="text-bg-danger"
+                            invisible="not is_review_overdue"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="R0"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="drawing_id"/>
+                            <field name="project_id" readonly="1"/>
+                            <field name="discipline_id" readonly="1"/>
+                            <field name="description" placeholder="What changed"/>
+                            <field name="is_review_overdue" invisible="1"/>
+                            <field name="sequence" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="submitted_date"/>
+                            <field name="submitted_by_id"/>
+                            <field name="review_days"/>
+                            <field name="review_due_date"/>
+                            <field name="returned_date"/>
+                            <field name="reviewer_id"/>
+                        </group>
+                    </group>
+                    <group string="Drawing File">
+                        <field name="attachment_ids" widget="many2many_binary" nolabel="1"/>
+                    </group>
+                    <group string="Consultant's Comments">
+                        <field name="comments" nolabel="1"
+                               placeholder="Comments returned with the review"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="revision_action" model="ir.actions.act_window">
+        <field name="name">Revisions &amp; Submittals</field>
+        <field name="res_model">construction.drawing.revision</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

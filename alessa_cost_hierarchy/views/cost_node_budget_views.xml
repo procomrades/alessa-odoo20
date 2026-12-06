@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cost_node_budget_view_list" model="ir.ui.view">
+        <field name="name">construction.cost.node.budget.list</field>
+        <field name="model">construction.cost.node.budget</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="variance &lt; 0">
+                <field name="node_id"/>
+                <field name="project_id"/>
+                <field name="account_id"/>
+                <field name="amount" sum="Budget"/>
+                <field name="actual" sum="Actual"/>
+                <field name="variance" sum="Variance"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="cost_node_budget_action" model="ir.actions.act_window">
+        <field name="name">Node Budgets</field>
+        <field name="res_model">construction.cost.node.budget</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

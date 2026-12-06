@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_contracting_root" name="Contracting"
+              parent="account.menu_finance" sequence="25"/>
+    <menuitem id="menu_contracts" name="Contracts"
+              parent="menu_contracting_root"
+              action="construction_contract_action" sequence="10"/>
+    <menuitem id="menu_payment_certificates" name="Payment Certificates"
+              parent="menu_contracting_root"
+              action="payment_certificate_action" sequence="20"/>
+    <menuitem id="menu_revenue_recognition" name="Revenue Recognition"
+              parent="menu_contracting_root"
+              action="revenue_recognition_action" sequence="30"/>
+    <menuitem id="menu_customer_advances" name="Customer Advances"
+              parent="menu_contracting_root"
+              action="customer_advance_action" sequence="40"/>
+    <menuitem id="menu_retention_releases" name="Retention Releases"
+              parent="menu_contracting_root"
+              action="retention_release_action" sequence="50"/>
+</odoo>

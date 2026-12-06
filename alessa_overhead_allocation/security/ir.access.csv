@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+acc_pool_user,Overhead pool read,construction.overhead.pool,alessa_overhead_allocation.group_overhead_user,r,
+acc_pool_mgr,Overhead pool manage,construction.overhead.pool,alessa_overhead_allocation.group_overhead_manager,crud,
+acc_alloc_user,Allocation prepare,construction.overhead.allocation,alessa_overhead_allocation.group_overhead_user,cru,
+acc_alloc_mgr,Allocation manage,construction.overhead.allocation,alessa_overhead_allocation.group_overhead_manager,crud,
+acc_alloc_line_user,Allocation line prepare,construction.overhead.allocation.line,alessa_overhead_allocation.group_overhead_user,crud,
+acc_alloc_line_mgr,Allocation line manage,construction.overhead.allocation.line,alessa_overhead_allocation.group_overhead_manager,crud,
+acc_rollup_user,Cost roll-up read,construction.project.cost.rollup,base.group_user,r,

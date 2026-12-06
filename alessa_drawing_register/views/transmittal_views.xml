@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="transmittal_view_list" model="ir.ui.view">
+        <field name="name">construction.transmittal.list</field>
+        <field name="model">construction.transmittal</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="date"/>
+                <field name="project_id"/><field name="partner_id"/>
+                <field name="purpose"/><field name="drawing_count" string="Drawings"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="transmittal_view_form" model="ir.ui.view">
+        <field name="name">construction.transmittal.form</field>
+        <field name="model">construction.transmittal</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send" type="object" string="Send"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_acknowledge" type="object" string="Acknowledged"
+                            class="btn-primary" invisible="state != 'sent'"/>
+                    <button name="%(action_report_transmittal)d" type="action"
+                            string="Print" invisible="state == 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('cancel',)"/>
+                    <button name="action_draft" type="object" string="Reset to Draft"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="partner_id"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="purpose"/>
+                            <field name="acknowledged_date" readonly="1"
+                                   invisible="state != 'acknowledged'"/>
+                            <field name="acknowledged_by"
+                                   invisible="state != 'acknowledged'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Drawings">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="revision_id"
+                                           domain="[('project_id', '=', parent.project_id)]"/>
+                                    <field name="drawing_code" readonly="1"/>
+                                    <field name="drawing_name" readonly="1"/>
+                                    <field name="discipline_id" readonly="1"/>
+                                    <field name="revision_name" readonly="1"/>
+                                    <field name="copies"/>
+                                    <field name="revision_state" widget="badge" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="transmittal_action" model="ir.actions.act_window">
+        <field name="name">Transmittals</field>
+        <field name="res_model">construction.transmittal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

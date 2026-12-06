@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_construction_contract_billing,Contract (billing) full,construction.contract,account.group_account_manager,crud,
+access_construction_contract_user,Contract read,construction.contract,base.group_user,r,
+access_construction_certificate_billing,Payment certificate full,construction.payment.certificate,account.group_account_manager,crud,
+access_construction_certificate_user,Payment certificate create,construction.payment.certificate,base.group_user,cru,
+access_construction_recognition_billing,Revenue recognition full,construction.revenue.recognition,account.group_account_manager,crud,
+access_construction_recognition_user,Revenue recognition read,construction.revenue.recognition,base.group_user,r,
+access_construction_advance_billing,Customer advance full,construction.customer.advance,account.group_account_manager,crud,
+access_construction_advance_user,Customer advance read,construction.customer.advance,base.group_user,r,
+access_construction_retention_billing,Retention release full,construction.retention.release,account.group_account_manager,crud,
+access_construction_retention_user,Retention release read,construction.retention.release,base.group_user,r,

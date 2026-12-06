@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_transmittal" model="ir.actions.report">
+        <field name="name">Drawing Transmittal</field>
+        <field name="model">construction.transmittal</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">alessa_drawing_register.report_transmittal</field>
+        <field name="binding_model_id" ref="model_construction_transmittal"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Transmittal - %s' % object.name</field>
+    </record>
+
+    <template id="report_transmittal">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Drawing Transmittal</h2>
+                        <h4 class="text-center text-muted">محضر تسليم مخططات</h4>
+                        <table class="table table-sm mt-4">
+                            <tr>
+                                <td><strong>Transmittal No.</strong></td>
+                                <td><span t-field="doc.name"/></td>
+                                <td><strong>Date</strong></td>
+                                <td><span t-field="doc.date"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Project</strong></td>
+                                <td><span t-field="doc.project_id"/></td>
+                                <td><strong>Purpose</strong></td>
+                                <td><span t-field="doc.purpose"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Issued To</strong></td>
+                                <td colspan="3"><span t-field="doc.partner_id"/></td>
+                            </tr>
+                        </table>
+                        <table class="table table-sm table-bordered mt-3">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Drawing No.</th>
+                                    <th>Title</th>
+                                    <th>Discipline</th>
+                                    <th class="text-center">Rev.</th>
+                                    <th class="text-center">Copies</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="idx" t-value="0"/>
+                                <tr t-foreach="doc.line_ids" t-as="line">
+                                    <t t-set="idx" t-value="idx + 1"/>
+                                    <td><span t-out="idx"/></td>
+                                    <td><span t-field="line.drawing_code"/></td>
+                                    <td><span t-field="line.drawing_name"/></td>
+                                    <td><span t-field="line.discipline_id"/></td>
+                                    <td class="text-center"><span t-field="line.revision_name"/></td>
+                                    <td class="text-center"><span t-field="line.copies"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="doc.notes" class="mt-3">
+                            <strong>Notes:</strong><br/>
+                            <span t-field="doc.notes"/>
+                        </p>
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                <p><strong>Issued by</strong></p>
+                                <p class="mt-4">Name: ______________________</p>
+                                <p>Signature: _________________</p>
+                                <p>Date: ______________________</p>
+                            </div>
+                            <div class="col-6">
+                                <p><strong>Received by</strong></p>
+                                <p class="mt-4">Name: ______________________</p>
+                                <p>Signature: _________________</p>
+                                <p>Date: ______________________</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

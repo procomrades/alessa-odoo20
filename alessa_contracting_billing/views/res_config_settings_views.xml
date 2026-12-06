@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_contracting" model="ir.ui.view">
+        <field name="name">res.config.settings.contracting</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='default_accounts']" position="after">
+                <block title="Contracting" id="contracting_accounts">
+                    <setting string="Retention Receivable"
+                             help="Amounts withheld by the customer; an asset, never a deduction from revenue.">
+                        <field name="contract_retention_receivable_account_id"/>
+                    </setting>
+                    <setting string="Customer Advances"
+                             help="Recovering an advance on a certificate debits this account, closing the liability.">
+                        <field name="contract_advance_liability_account_id"/>
+                    </setting>
+                    <setting string="Contract Asset"
+                             help="Revenue recognised but not yet certified.">
+                        <field name="contract_asset_account_id"/>
+                    </setting>
+                    <setting string="Contract Liability"
+                             help="Everything certified is credited here. Billing never touches revenue.">
+                        <field name="contract_liability_account_id"/>
+                    </setting>
+                    <setting string="Contract Revenue"
+                             help="Credited only by the percentage-of-completion entry.">
+                        <field name="contract_revenue_account_id"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

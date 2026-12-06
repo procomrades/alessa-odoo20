@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+acc_fsm_tmpl_user,Worksheet template read,fsm.worksheet.template,base.group_user,r,
+acc_fsm_tmpl_mgr,Worksheet template manage,fsm.worksheet.template,project.group_project_manager,crud,
+acc_fsm_tmpl_line_user,Worksheet template line read,fsm.worksheet.template.line,base.group_user,r,
+acc_fsm_tmpl_line_mgr,Worksheet template line manage,fsm.worksheet.template.line,project.group_project_manager,crud,
+acc_fsm_ws_line_user,Worksheet line use,fsm.worksheet.line,base.group_user,crud,
+acc_fsm_material_user,Field service material use,fsm.material.line,base.group_user,crud,

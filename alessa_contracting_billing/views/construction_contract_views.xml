@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="construction_contract_view_list" model="ir.ui.view">
+        <field name="name">construction.contract.list</field>
+        <field name="model">construction.contract</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="partner_id"/>
+                <field name="contract_value"/>
+                <field name="progress_percent" widget="percentage" string="Complete"/>
+                <field name="certified_to_date"/>
+                <field name="revenue_recognised"/>
+                <field name="retention_outstanding"/>
+                <field name="advance_outstanding"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="construction_contract_view_form" model="ir.ui.view">
+        <field name="name">construction.contract.form</field>
+        <field name="model">construction.contract</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" type="object" string="Start"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_close" type="object" string="Close"
+                            invisible="state != 'open'"/>
+                    <button name="action_draft" type="object" string="Reset to Draft"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Contract reference"/></h1>
+                    </div>
+                    <group>
+                        <group string="Contract">
+                            <field name="project_id"/>
+                            <field name="analytic_account_id"/>
+                            <field name="partner_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                        <group string="Commercial Terms">
+                            <field name="contract_value"/>
+                            <field name="estimated_cost"/>
+                            <field name="retention_percent"/>
+                            <field name="advance_percent"/>
+                            <field name="recovery_percent"/>
+                        </group>
+                        <group string="Completion">
+                            <field name="poc_method" widget="radio"/>
+                            <field name="manual_progress"
+                                   invisible="poc_method != 'milestone'"/>
+                            <field name="actual_cost"/>
+                            <field name="progress_percent" widget="percentage"/>
+                        </group>
+                        <group string="Revenue (IFRS 15)">
+                            <field name="revenue_earned"/>
+                            <field name="revenue_recognised"/>
+                            <field name="revenue_to_recognise"/>
+                            <field name="contract_position"/>
+                        </group>
+                        <group string="Certified">
+                            <field name="certified_to_date"/>
+                            <field name="retention_held"/>
+                            <field name="retention_released"/>
+                            <field name="retention_outstanding"/>
+                        </group>
+                        <group string="Advances">
+                            <field name="advance_received"/>
+                            <field name="advance_recovered"/>
+                            <field name="advance_outstanding"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Payment Certificates">
+                            <field name="certificate_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="cumulative_amount"/>
+                                    <field name="gross_amount"/>
+                                    <field name="retention_amount"/>
+                                    <field name="advance_recovery"/>
+                                    <field name="net_payable"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Revenue Recognition">
+                            <field name="recognition_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="progress_percent"/>
+                                    <field name="revenue_earned"/>
+                                    <field name="previously_recognised"/>
+                                    <field name="amount"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Advances">
+                            <field name="advance_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="amount"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Retention Releases">
+                            <field name="retention_release_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="amount"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="construction_contract_action" model="ir.actions.act_window">
+        <field name="name">Contracts</field>
+        <field name="res_model">construction.contract</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

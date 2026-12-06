@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="petty_cash_view_list" model="ir.ui.view">
+        <field name="name">construction.petty.cash.list</field>
+        <field name="model">construction.petty.cash</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="custodian_id"/><field name="project_id"/>
+                <field name="float_limit"/><field name="funded_total"/>
+                <field name="settled_total"/><field name="balance"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="petty_cash_view_form" model="ir.ui.view">
+        <field name="name">construction.petty.cash.form</field>
+        <field name="model">construction.petty.cash</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" type="object" string="Open"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_return_balance" type="object"
+                            string="Return Balance to Bank" invisible="state != 'open'"/>
+                    <button name="action_close" type="object" string="Close Custody"
+                            invisible="state != 'open'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="custodian_id"/><field name="project_id"/>
+                            <field name="analytic_account_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="float_limit"/>
+                            <field name="custody_account_id"/>
+                            <field name="bank_journal_id"/>
+                        </group>
+                        <group string="Position">
+                            <field name="funded_total"/><field name="settled_total"/>
+                            <field name="returned_total"/>
+                            <field name="balance" class="oe_subtotal_footer_separator"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Funding">
+                            <field name="topup_ids">
+                                <list editable="bottom">
+                                    <field name="name" readonly="1"/>
+                                    <field name="date"/><field name="amount"/>
+                                    <field name="is_return"/>
+                                    <field name="state" widget="badge" readonly="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <button name="action_post" type="object" string="Post"
+                                            icon="fa-check" invisible="state != 'draft'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Vouchers">
+                            <field name="voucher_ids">
+                                <list>
+                                    <field name="name"/><field name="date"/>
+                                    <field name="description"/>
+                                    <field name="expense_account_id"/>
+                                    <field name="amount"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="petty_cash_action" model="ir.actions.act_window">
+        <field name="name">Petty Cash Custodies</field>
+        <field name="res_model">construction.petty.cash</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="petty_cash_voucher_view_list" model="ir.ui.view">
+        <field name="name">construction.petty.cash.voucher.list</field>
+        <field name="model">construction.petty.cash.voucher</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="date"/><field name="petty_cash_id"/>
+                <field name="project_id"/><field name="description"/>
+                <field name="expense_account_id"/><field name="amount"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="petty_cash_voucher_view_form" model="ir.ui.view">
+        <field name="name">construction.petty.cash.voucher.form</field>
+        <field name="model">construction.petty.cash.voucher</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_settle" type="object" string="Settle"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_unsettle" type="object" string="Un-settle"
+                            invisible="state != 'settled'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state == 'cancel'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="petty_cash_id"/><field name="project_id"/>
+                            <field name="date"/><field name="description"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="amount"/><field name="expense_account_id"/>
+                            <field name="receipt_ids" widget="many2many_binary"/>
+                            <field name="move_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="petty_cash_voucher_action" model="ir.actions.act_window">
+        <field name="name">Petty Cash Vouchers</field>
+        <field name="res_model">construction.petty.cash.voucher</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_petty_cash_root" name="Site Petty Cash"
+              parent="account.menu_finance" sequence="26"/>
+    <menuitem id="menu_petty_cash" name="Custodies" parent="menu_petty_cash_root"
+              action="petty_cash_action" sequence="10"/>
+    <menuitem id="menu_petty_cash_vouchers" name="Vouchers" parent="menu_petty_cash_root"
+              action="petty_cash_voucher_action" sequence="20"/>
+</odoo>

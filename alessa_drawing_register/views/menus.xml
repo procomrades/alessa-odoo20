@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_drawing_root" name="Drawings" web_icon="alessa_drawing_register,static/description/icon.png" sequence="55"/>
+    <menuitem id="menu_drawing_register" name="Drawing Register"
+              parent="menu_drawing_root" action="drawing_action" sequence="10"/>
+    <menuitem id="menu_drawing_revisions" name="Revisions &amp; Submittals"
+              parent="menu_drawing_root" action="revision_action" sequence="20"/>
+    <menuitem id="menu_transmittals" name="Transmittals"
+              parent="menu_drawing_root" action="transmittal_action" sequence="30"/>
+    <menuitem id="menu_drawing_reporting" name="Reporting"
+              parent="menu_drawing_root" sequence="80"/>
+    <menuitem id="menu_drawing_export" name="Export Register (Excel)"
+              parent="menu_drawing_reporting" action="drawing_register_xlsx_action"
+              sequence="10"/>
+    <menuitem id="menu_drawing_config" name="Configuration"
+              parent="menu_drawing_root" sequence="90"/>
+    <menuitem id="menu_drawing_disciplines" name="Disciplines"
+              parent="menu_drawing_config" action="discipline_action" sequence="10"/>
+</odoo>

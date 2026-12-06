@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="cron_drawing_submission_overdue" model="ir.cron">
+            <field name="name">Drawing Register: chase overdue submissions</field>
+            <field name="model_id" ref="model_construction_drawing"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_check_overdue()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+        <record id="cron_drawing_review_overdue" model="ir.cron">
+            <field name="name">Drawing Register: chase overdue reviews</field>
+            <field name="model_id" ref="model_construction_drawing_revision"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_check_review_overdue()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

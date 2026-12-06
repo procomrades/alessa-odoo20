@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_moci_cover" model="ir.actions.report">
+        <field name="name">Audit Pack Cover</field>
+        <field name="model">moci.audit.pack</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">alessa_moci_audit_pack.report_moci_cover</field>
+        <field name="print_report_name">'Audit Pack Cover'</field>
+    </record>
+
+    <template id="report_moci_cover">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center mb-0">Audit Pack</h2>
+                        <h3 class="text-center text-muted">حزمة تقارير التدقيق</h3>
+                        <h5 class="text-center text-muted">
+                            Ministry of Commerce and Industry — وزارة التجارة والصناعة
+                        </h5>
+                        <table class="table table-sm mt-5" style="font-size: 12px;">
+                            <tr>
+                                <td><strong>Company / الشركة</strong></td>
+                                <td><span t-field="doc.company_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Period / الفترة</strong></td>
+                                <td>
+                                    <span t-field="doc.date_from"/> –
+                                    <span t-field="doc.date_to"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Currency / العملة</strong></td>
+                                <td><span t-field="doc.company_id.currency_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Prepared by / أعدّها</strong></td>
+                                <td><span t-field="doc.prepared_by"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Basis / الأساس</strong></td>
+                                <td>Posted journal items only — القيود المرحّلة فقط</td>
+                            </tr>
+                        </table>
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                <p><strong>Prepared by / أعدّها</strong></p>
+                                <p class="mt-4">_______________________</p>
+                            </div>
+                            <div class="col-6">
+                                <p><strong>Approved by / اعتمدها</strong></p>
+                                <p class="mt-4">_______________________</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

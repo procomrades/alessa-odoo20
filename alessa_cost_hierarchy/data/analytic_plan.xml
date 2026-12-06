@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- A root plan of its own: every analytic line then carries a
+             Buildings column alongside the Projects one, so a cost can be
+             attributed to both at once. -->
+        <record id="plan_buildings" model="account.analytic.plan">
+            <field name="name">Buildings &amp; Zones</field>
+            <field name="description">Buildings, zones, floors and sections under a project.</field>
+        </record>
+    </data>
+</odoo>

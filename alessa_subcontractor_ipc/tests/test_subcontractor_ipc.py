@@ -1,0 +1,289 @@
+"""Subcontractor certificates, held to the same standard as the customer side.
+
+Every assertion here corresponds to something that went wrong in operational
+testing of a comparable implementation: retention netted off instead of held,
+advances never extinguished, posted documents re-valuing themselves, and one
+person clearing an entire approval chain.
+"""
+from odoo import Command
+from odoo.exceptions import UserError, ValidationError
+from odoo.tests import TransactionCase, tagged
+
+
+@tagged('post_install', '-at_install')
+class TestSubcontractorIpc(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company = cls.env.company
+        A = cls.env['account.account']
+
+        def account(code, name, atype, reconcile=False):
+            found = A.search([('code', '=', code)], limit=1)
+            return found or A.create({'code': code, 'name': name,
+                                      'account_type': atype, 'reconcile': reconcile})
+
+        cls.acc_cost = account('510207', 'Subcontracting', 'expense_direct_cost')
+        cls.acc_retention = account('210203', 'Retention Payable', 'liability_current')
+        cls.acc_advance = account('110502', 'Advances to Subcontractors', 'asset_current')
+        cls.acc_materials = account('110402', 'WIP Materials', 'asset_current')
+        cls.acc_payable = account('210102', 'Subcontractors', 'liability_payable', True)
+        cls.acc_bank = account('110201', 'Bank', 'asset_cash')
+        cls.company.write({
+            'subcontract_cost_account_id': cls.acc_cost.id,
+            'subcontract_retention_account_id': cls.acc_retention.id,
+            'subcontract_advance_account_id': cls.acc_advance.id,
+            'subcontract_materials_account_id': cls.acc_materials.id,
+        })
+
+        J = cls.env['account.journal']
+        cls.bank_journal = J.search([('type', '=', 'bank')], limit=1) or J.create(
+            {'name': 'Bank', 'code': 'SBNK', 'type': 'bank',
+             'default_account_id': cls.acc_bank.id})
+        if not J.search([('type', '=', 'purchase')], limit=1):
+            J.create({'name': 'Bills', 'code': 'SBIL', 'type': 'purchase'})
+
+        cls.partner = cls.env['res.partner'].create(
+            {'name': 'Blockwork subcontractor - test', 'supplier_rank': 1})
+        cls.partner.with_company(cls.company).property_account_payable_id = cls.acc_payable
+        cls.project = cls.env['project.project'].create({'name': 'Tower - test'})
+
+        cls.sub = cls.env['construction.subcontract'].create({
+            'title': 'Blockwork and plaster',
+            'project_id': cls.project.id,
+            'partner_id': cls.partner.id,
+            'retention_percent': 10.0,
+            'advance_percent': 10.0,
+            'boq_line_ids': [
+                Command.create({'code': 'B1', 'name': 'Blockwork 200mm',
+                                'quantity': 1000.0, 'rate': 8.0}),      # 8,000
+                Command.create({'code': 'B2', 'name': 'Internal plaster',
+                                'quantity': 2000.0, 'rate': 3.0}),      # 6,000
+            ],
+        })
+        cls.sub.action_open()
+        cls.blockwork = cls.sub.boq_line_ids[0]
+        cls.plaster = cls.sub.boq_line_ids[1]
+
+        def user(login, *groups):
+            return cls.env['res.users'].create({
+                'name': login, 'login': login,
+                'group_ids': [Command.set(
+                    [cls.env.ref('base.group_user').id]
+                    + [cls.env.ref(g).id for g in groups])]})
+
+        base = 'alessa_subcontractor_ipc.'
+        cls.clerk = user('sub.clerk.test', base + 'group_subcontract_user')
+        cls.qs = user('sub.qs.test', base + 'group_subcontract_qs')
+        cls.pm = user('sub.pm.test', base + 'group_subcontract_pm')
+        cls.finance = user('sub.finance.test', base + 'group_subcontract_finance',
+                           'account.group_account_manager')
+
+    def setUp(self):
+        super().setUp()
+        self._baseline = {a.id: self._raw_balance(a) for a in (
+            self.acc_cost, self.acc_retention, self.acc_advance,
+            self.acc_materials, self.acc_payable)}
+
+    # ------------------------------------------------------------------
+    def _raw_balance(self, account):
+        self.env['account.move.line'].flush_model()
+        lines = self.env['account.move.line'].search([
+            ('account_id', '=', account.id), ('parent_state', '=', 'posted')])
+        return sum(lines.mapped('debit')) - sum(lines.mapped('credit'))
+
+    def _balance(self, account):
+        """What this test moved, ignoring any seeded demo data."""
+        return self._raw_balance(account) - self._baseline.get(account.id, 0.0)
+
+    def _certificate(self, measures, materials=0.0, prepared_by=None):
+        model = self.env['construction.subcontract.certificate']
+        if prepared_by:
+            model = model.with_user(prepared_by)
+        return model.create({
+            'subcontract_id': self.sub.id,
+            'materials_on_site': materials,
+            'line_ids': [Command.create({'boq_line_id': boq.id, 'cumulative_qty': qty})
+                         for boq, qty in measures],
+        })
+
+    def _walk_through(self, cert):
+        cert.action_submit()
+        cert.with_user(self.qs).action_approve_qs()
+        cert.with_user(self.pm).action_approve_pm()
+        cert.with_user(self.finance).action_approve_finance()
+        cert.with_user(self.finance).action_post()
+        return cert
+
+    def _advance(self, amount):
+        adv = self.env['construction.subcontract.advance'].create({
+            'subcontract_id': self.sub.id, 'amount': amount,
+            'journal_id': self.bank_journal.id})
+        adv.action_post()
+        return adv
+
+    # ------------------------------------------------------------------
+    # valuation
+    # ------------------------------------------------------------------
+    def test_contract_value_comes_from_the_bill_of_quantities(self):
+        self.assertAlmostEqual(self.sub.contract_value, 14000.0, places=2)
+
+    def test_certificate_pays_only_the_difference(self):
+        first = self._walk_through(self._certificate([(self.blockwork, 400.0)]))
+        self.assertAlmostEqual(first.work_amount, 3200.0, places=2)
+
+        second = self._certificate([(self.blockwork, 650.0),
+                                    (self.plaster, 500.0)])
+        self.assertAlmostEqual(second.previous_work, 3200.0, places=2)
+        # (650-400)*8 + 500*3 = 2000 + 1500
+        self.assertAlmostEqual(second.work_amount, 3500.0, places=2)
+        self.assertAlmostEqual(second.cumulative_work, 6700.0, places=2)
+        line = second.line_ids.filtered(lambda l: l.boq_line_id == self.blockwork)
+        self.assertAlmostEqual(line.previous_qty, 400.0, places=2)
+        self.assertAlmostEqual(line.period_qty, 250.0, places=2)
+
+    def test_a_certificate_need_not_restate_every_item(self):
+        """A month of plaster should not be dragged negative by last month's
+        blockwork. The period is valued line by line."""
+        self._walk_through(self._certificate([(self.blockwork, 1000.0)]))
+        plaster_only = self._certificate([(self.plaster, 1000.0)])
+        self.assertAlmostEqual(plaster_only.work_amount, 3000.0, places=2)
+        self.assertAlmostEqual(plaster_only.previous_work, 8000.0, places=2)
+        self.assertAlmostEqual(plaster_only.cumulative_work, 11000.0, places=2)
+
+    def test_cannot_over_certify_a_boq_item(self):
+        with self.assertRaises(ValidationError):
+            self._certificate([(self.blockwork, 1200.0)])
+
+    def test_cumulative_cannot_fall_below_what_was_certified(self):
+        self._walk_through(self._certificate([(self.blockwork, 400.0)]))
+        with self.assertRaises(ValidationError):
+            self._certificate([(self.blockwork, 100.0)])
+
+    # ------------------------------------------------------------------
+    # accounting
+    # ------------------------------------------------------------------
+    def test_retention_is_held_as_a_liability(self):
+        cert = self._walk_through(self._certificate([(self.blockwork, 1000.0)]))
+        self.assertAlmostEqual(cert.gross_amount, 8000.0, places=2)
+        self.assertAlmostEqual(cert.retention_amount, 800.0, places=2)
+        # a credit balance: still owed to the subcontractor
+        self.assertAlmostEqual(-self._balance(self.acc_retention), 800.0, places=2)
+        # cost recognised is the gross, not the net
+        self.assertAlmostEqual(self._balance(self.acc_cost), 8000.0, places=2)
+        self.assertAlmostEqual(self.sub.retention_outstanding, 800.0, places=2)
+
+    def test_advance_recovery_extinguishes_the_advance(self):
+        self._advance(1400.0)
+        self.assertAlmostEqual(self._balance(self.acc_advance), 1400.0, places=2)
+        cert = self._walk_through(self._certificate([(self.blockwork, 1000.0)]))
+        self.assertAlmostEqual(cert.advance_recovery, 800.0, places=2)
+        # the asset is reduced by exactly what was recovered
+        self.assertAlmostEqual(self._balance(self.acc_advance), 600.0, places=2)
+        self.assertAlmostEqual(self.sub.advance_outstanding, 600.0, places=2)
+
+    def test_bill_totals_the_net_payable(self):
+        self._advance(1400.0)
+        cert = self._walk_through(self._certificate([(self.blockwork, 1000.0)]))
+        self.assertAlmostEqual(cert.net_payable, 6400.0, places=2)  # 8000-800-800
+        bill = cert.move_id
+        self.assertEqual(bill.move_type, 'in_invoice')
+        self.assertEqual(bill.state, 'posted')
+        self.assertAlmostEqual(bill.amount_total, 6400.0, places=2,
+                               msg="The vendor bill must total the net payable.")
+        self.assertAlmostEqual(-self._balance(self.acc_payable), 6400.0, places=2)
+
+    def test_materials_on_site_are_an_asset(self):
+        cert = self._walk_through(
+            self._certificate([(self.blockwork, 500.0)], materials=1200.0))
+        self.assertAlmostEqual(cert.work_amount, 4000.0, places=2)
+        self.assertAlmostEqual(cert.gross_amount, 5200.0, places=2)
+        self.assertAlmostEqual(self._balance(self.acc_materials), 1200.0, places=2)
+        self.assertAlmostEqual(self._balance(self.acc_cost), 4000.0, places=2,
+                               msg="Materials on site are not yet a cost.")
+
+    def test_posted_certificate_amounts_are_frozen(self):
+        self._advance(1400.0)
+        first = self._walk_through(self._certificate([(self.blockwork, 1000.0)]))
+        recovery, work = first.advance_recovery, first.work_amount
+
+        self._walk_through(self._certificate([(self.plaster, 1000.0)]))
+        first.invalidate_recordset()
+        self.env['construction.subcontract.certificate'].flush_model()
+
+        self.assertAlmostEqual(first.advance_recovery, recovery, places=2,
+                               msg="A certified document re-valued itself.")
+        self.assertAlmostEqual(first.work_amount, work, places=2)
+        self.assertAlmostEqual(-self._balance(self.acc_advance) * -1,
+                               self.sub.advance_paid - self.sub.advance_recovered,
+                               places=2,
+                               msg="Subcontract and ledger disagree on the advance.")
+
+    # ------------------------------------------------------------------
+    # retention release
+    # ------------------------------------------------------------------
+    def test_retention_cannot_be_released_twice(self):
+        self._walk_through(self._certificate([(self.blockwork, 1000.0)]))
+        R = self.env['construction.subcontract.retention']
+        R.create({'subcontract_id': self.sub.id, 'amount': 800.0,
+                  'journal_id': self.bank_journal.id}).action_post()
+        self.sub.invalidate_recordset()
+        self.assertAlmostEqual(self.sub.retention_outstanding, 0.0, places=2)
+        again = R.create({'subcontract_id': self.sub.id, 'amount': 800.0,
+                          'journal_id': self.bank_journal.id})
+        with self.assertRaises(UserError):
+            again.action_post()
+
+    def test_advance_recovery_capped_at_what_was_paid(self):
+        self._advance(300.0)
+        cert = self._certificate([(self.blockwork, 1000.0)])
+        # 10% of 8,000 is 800, but only 300 was ever advanced
+        self.assertAlmostEqual(cert.advance_recovery, 300.0, places=2)
+
+    # ------------------------------------------------------------------
+    # segregation of duties
+    # ------------------------------------------------------------------
+    def test_preparer_cannot_approve(self):
+        cert = self._certificate([(self.blockwork, 100.0)], prepared_by=self.qs)
+        cert.with_user(self.qs).action_submit()
+        with self.assertRaises(UserError):
+            cert.with_user(self.qs).action_approve_qs()
+
+    def test_one_person_cannot_hold_two_stages(self):
+        omni = self.env['res.users'].create({
+            'name': 'sub.omni.test', 'login': 'sub.omni.test',
+            'group_ids': [Command.set([
+                self.env.ref('base.group_user').id,
+                self.env.ref('alessa_subcontractor_ipc.group_subcontract_qs').id,
+                self.env.ref('alessa_subcontractor_ipc.group_subcontract_pm').id,
+                self.env.ref('alessa_subcontractor_ipc.group_subcontract_finance').id,
+            ])]})
+        cert = self._certificate([(self.blockwork, 100.0)], prepared_by=self.clerk)
+        cert.with_user(self.clerk).action_submit()
+        cert.with_user(omni).action_approve_qs()
+        with self.assertRaises(UserError):
+            cert.with_user(omni).action_approve_pm()
+
+    def test_cannot_certify_before_all_three_approvals(self):
+        cert = self._certificate([(self.blockwork, 100.0)], prepared_by=self.clerk)
+        cert.with_user(self.clerk).action_submit()
+        cert.with_user(self.qs).action_approve_qs()
+        with self.assertRaises(UserError):
+            cert.with_user(self.finance).action_post()
+
+    def test_rejection_needs_a_reason(self):
+        cert = self._certificate([(self.blockwork, 100.0)], prepared_by=self.clerk)
+        cert.with_user(self.clerk).action_submit()
+        with self.assertRaises(UserError):
+            cert.action_reject()
+        cert.rejection_reason = 'Quantities disputed on site.'
+        cert.action_reject()
+        self.assertEqual(cert.state, 'draft')
+
+    def test_subcontract_without_a_boq_cannot_start(self):
+        empty = self.env['construction.subcontract'].create({
+            'title': 'No scope yet', 'project_id': self.project.id,
+            'partner_id': self.partner.id})
+        with self.assertRaises(UserError):
+            empty.action_open()

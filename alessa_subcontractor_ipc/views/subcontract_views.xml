@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="subcontract_view_list" model="ir.ui.view">
+        <field name="name">construction.subcontract.list</field>
+        <field name="model">construction.subcontract</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="title"/>
+                <field name="project_id"/><field name="partner_id"/>
+                <field name="contract_value"/>
+                <field name="certified_to_date"/>
+                <field name="balance_to_complete"/>
+                <field name="retention_outstanding"/>
+                <field name="advance_outstanding"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="subcontract_view_form" model="ir.ui.view">
+        <field name="name">construction.subcontract.form</field>
+        <field name="model">construction.subcontract</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" type="object" string="Start"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_close" type="object" string="Close"
+                            invisible="state != 'open'"/>
+                    <button name="action_draft" type="object" string="Reset to Draft"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <h2><field name="title" placeholder="Scope of the subcontract"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="partner_id"/>
+                            <field name="analytic_account_id"
+                                   groups="analytic.group_analytic_accounting"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/><field name="date_end"/>
+                            <field name="retention_percent"/>
+                            <field name="advance_percent"/>
+                            <field name="recovery_percent"/>
+                        </group>
+                        <group string="Certified">
+                            <field name="contract_value"/>
+                            <field name="certified_to_date"/>
+                            <field name="materials_on_site"/>
+                            <field name="balance_to_complete"/>
+                        </group>
+                        <group string="Held and Advanced">
+                            <field name="retention_held"/>
+                            <field name="retention_released"/>
+                            <field name="retention_outstanding"/>
+                            <field name="advance_paid"/>
+                            <field name="advance_recovered"/>
+                            <field name="advance_outstanding"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Bill of Quantities">
+                            <field name="boq_line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="uom_id"/>
+                                    <field name="quantity"/>
+                                    <field name="rate"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="certified_qty" readonly="1"/>
+                                    <field name="remaining_qty" readonly="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Certificates">
+                            <field name="certificate_ids" readonly="1">
+                                <list>
+                                    <field name="name"/><field name="date"/>
+                                    <field name="work_amount"/>
+                                    <field name="materials_on_site"/>
+                                    <field name="retention_amount"/>
+                                    <field name="advance_recovery"/>
+                                    <field name="net_payable"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Advances">
+                            <field name="advance_ids" readonly="1">
+                                <list>
+                                    <field name="name"/><field name="date"/>
+                                    <field name="amount"/><field name="state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Retention Releases">
+                            <field name="retention_release_ids" readonly="1">
+                                <list>
+                                    <field name="name"/><field name="date"/>
+                                    <field name="amount"/><field name="state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="subcontract_action" model="ir.actions.act_window">
+        <field name="name">Subcontracts</field>
+        <field name="res_model">construction.subcontract</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

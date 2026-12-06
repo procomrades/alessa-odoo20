@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rollup_view_list" model="ir.ui.view">
+        <field name="name">construction.project.cost.rollup.list</field>
+        <field name="model">construction.project.cost.rollup</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="project_id"/>
+                <field name="cost_type"/>
+                <field name="general_account_id"/>
+                <field name="date"/>
+                <field name="amount" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="rollup_view_pivot" model="ir.ui.view">
+        <field name="name">construction.project.cost.rollup.pivot</field>
+        <field name="model">construction.project.cost.rollup</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="project_id" type="row"/>
+                <field name="cost_type" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="rollup_view_search" model="ir.ui.view">
+        <field name="name">construction.project.cost.rollup.search</field>
+        <field name="model">construction.project.cost.rollup</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project_id"/>
+                <filter name="f_direct" string="Direct"
+                        domain="[('cost_type','=','direct')]"/>
+                <filter name="f_indirect" string="Allocated Overhead"
+                        domain="[('cost_type','=','indirect')]"/>
+                <group>
+                    <filter name="g_project" string="Project"
+                            context="{'group_by':'project_id'}"/>
+                    <filter name="g_type" string="Cost Type"
+                            context="{'group_by':'cost_type'}"/>
+                    <filter name="g_account" string="Account"
+                            context="{'group_by':'general_account_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="rollup_action" model="ir.actions.act_window">
+        <field name="name">Project Cost Roll-up</field>
+        <field name="res_model">construction.project.cost.rollup</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="search_view_id" ref="rollup_view_search"/>
+        <field name="context">{'search_default_g_project': 1, 'search_default_g_type': 1}</field>
+    </record>
+</odoo>

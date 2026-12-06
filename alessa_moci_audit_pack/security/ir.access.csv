@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+acc_moci_pack,MOCI audit pack,moci.audit.pack,account.group_account_user,crud,
+acc_moci_pack_mgr,MOCI audit pack manage,moci.audit.pack,account.group_account_manager,crud,

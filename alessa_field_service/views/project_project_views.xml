@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_form_fsm" model="ir.ui.view">
+        <field name="name">project.project.form.fsm</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="is_fsm"/>
+                <field name="fsm_worksheet_template_id" invisible="not is_fsm"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

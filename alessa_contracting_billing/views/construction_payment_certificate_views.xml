@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_certificate_view_list" model="ir.ui.view">
+        <field name="name">construction.payment.certificate.list</field>
+        <field name="model">construction.payment.certificate</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="contract_id"/>
+                <field name="partner_id"/>
+                <field name="cumulative_amount"/>
+                <field name="previous_amount"/>
+                <field name="gross_amount"/>
+                <field name="retention_amount"/>
+                <field name="advance_recovery"/>
+                <field name="net_payable"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="payment_certificate_view_form" model="ir.ui.view">
+        <field name="name">construction.payment.certificate.form</field>
+        <field name="model">construction.payment.certificate</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-primary" invisible="state != 'submitted'"/>
+                    <button name="action_post" type="object" string="Post"
+                            class="btn-primary" invisible="state != 'approved'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('cancel',)"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice" type="object"
+                                class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not move_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Customer</span>
+                                <span class="o_stat_text">Invoice</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Certificate number"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="contract_id"/>
+                            <field name="project_id"/>
+                            <field name="partner_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="date"/>
+                            <field name="period_start"/>
+                            <field name="period_end"/>
+                        </group>
+                        <group string="Valuation">
+                            <field name="cumulative_amount"/>
+                            <field name="previous_amount"/>
+                            <field name="gross_amount"/>
+                            <field name="retention_amount"/>
+                            <field name="advance_recovery"/>
+                            <field name="net_payable" class="oe_subtotal_footer_separator"/>
+                        </group>
+                        <group string="Approval">
+                            <field name="submitted_uid"/>
+                            <field name="approved_uid"/>
+                            <field name="move_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="payment_certificate_action" model="ir.actions.act_window">
+        <field name="name">Payment Certificates</field>
+        <field name="res_model">construction.payment.certificate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

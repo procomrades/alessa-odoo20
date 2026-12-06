@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_petty_cash_mgr,Petty cash full,construction.petty.cash,account.group_account_manager,crud,
+access_petty_cash_user,Petty cash read,construction.petty.cash,base.group_user,r,
+access_petty_cash_topup_mgr,Petty cash top-up full,construction.petty.cash.topup,account.group_account_manager,crud,
+access_petty_cash_topup_user,Petty cash top-up read,construction.petty.cash.topup,base.group_user,r,
+access_petty_cash_voucher_mgr,Petty cash voucher full,construction.petty.cash.voucher,account.group_account_manager,crud,
+access_petty_cash_voucher_user,Petty cash voucher create,construction.petty.cash.voucher,base.group_user,cru,

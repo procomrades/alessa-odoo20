@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_overhead_root" name="Overhead" parent="account.menu_finance"
+              sequence="28"/>
+    <menuitem id="menu_overhead_allocations" name="Allocations"
+              parent="menu_overhead_root" action="allocation_action" sequence="10"/>
+    <menuitem id="menu_overhead_rollup" name="Project Cost Roll-up"
+              parent="menu_overhead_root" action="rollup_action" sequence="20"/>
+    <menuitem id="menu_overhead_pools" name="Cost Pools"
+              parent="menu_overhead_root" action="pool_action" sequence="90"/>
+</odoo>

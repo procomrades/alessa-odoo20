@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_petty_cash" model="ir.sequence">
+            <field name="name">Petty Cash Custody</field>
+            <field name="code">construction.petty.cash</field>
+            <field name="prefix">PC/%(year)s/</field><field name="padding">4</field>
+        </record>
+        <record id="seq_petty_cash_topup" model="ir.sequence">
+            <field name="name">Petty Cash Top-up</field>
+            <field name="code">construction.petty.cash.topup</field>
+            <field name="prefix">PCT/%(year)s/</field><field name="padding">4</field>
+        </record>
+        <record id="seq_petty_cash_voucher" model="ir.sequence">
+            <field name="name">Petty Cash Voucher</field>
+            <field name="code">construction.petty.cash.voucher</field>
+            <field name="prefix">PCV/%(year)s/</field><field name="padding">4</field>
+        </record>
+    </data>
+</odoo>
