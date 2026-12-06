@@ -11,6 +11,11 @@ class SaleOrder(models.Model):
         'construction.cycle', string="Delivery Cycle",
         help="Confirming the order writes this cycle's stages, their tasks "
              "and the contract.")
+    # Deliberately NOT defaulted here. A quotation raised from an
+    # opportunity inherits that opportunity's cycle through the context,
+    # which is where a job starts. Defaulting it on every quotation planned
+    # a delivery cycle for an ordinary sale of nothing in particular, and a
+    # contract with it.
 
     opportunity_cycle_id = fields.Many2one(
         related='opportunity_id.cycle_id', string="Opportunity's Cycle")

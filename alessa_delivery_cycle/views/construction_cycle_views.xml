@@ -28,6 +28,7 @@
                         <field name="stage_count"/>
                         <field name="payment_percent_total"/>
                         <field name="active" invisible="1"/>
+                        <field name="is_default"/>
                     </group>
                     <notebook>
                         <page string="Stages" name="stages">

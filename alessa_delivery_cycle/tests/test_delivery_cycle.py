@@ -91,8 +91,14 @@ class TestDeliveryCycle(TransactionCase):
         return order
 
     def _tasks(self, order):
+        """The tasks the delivery plan wrote, not every task on the project.
+
+        The Construction app adds tasks of its own to a project it links,
+        and counting those read twelve where the cycle has six stages.
+        """
         return self.env['project.task'].search(
-            [('project_id', '=', order.project_id.id)], order='id')
+            [('project_id', '=', order.project_id.id),
+             ('cycle_stage_id', '!=', False)], order='id')
 
     # --- the plan writes itself -------------------------------------------
     def test_confirming_writes_the_whole_plan(self):
@@ -589,6 +595,49 @@ class TestDeliveryCycle(TransactionCase):
         task = self._tasks(order).filtered(lambda t: t.name.startswith('A1'))
         with self.assertRaises(UserError):
             task.qty_executed = 401.0
+
+
+    # --- the cycle a new job starts with ----------------------------------
+    def test_a_new_opportunity_starts_with_the_default_cycle(self):
+        """Picking it by hand on every job is a step that only ever gets
+        forgotten, and a forgotten cycle means a confirmed order that plans
+        nothing."""
+        self.cycle.action_make_default()
+        lead = self.env['crm.lead'].new({'name': 'probe',
+                                         'type': 'opportunity'})
+        self.assertEqual(lead.cycle_id, self.cycle)
+        # and the quotation raised from it inherits that one
+        context = lead.with_user(self.env.user)._prepare_opportunity_quotation_context() \
+            if hasattr(lead, '_prepare_opportunity_quotation_context') else {}
+        self.assertEqual(context.get('default_cycle_id'), self.cycle.id)
+
+    def test_an_ordinary_quotation_plans_nothing_by_itself(self):
+        """Defaulting the cycle on every quotation planned a delivery cycle
+        for an ordinary sale, and a contract with it."""
+        self.cycle.action_make_default()
+        order = self.env['sale.order'].new({'partner_id': self.partner.id})
+        self.assertFalse(order.cycle_id)
+
+    def test_only_one_cycle_is_the_default(self):
+        self.cycle.action_make_default()
+        other = self.env['construction.cycle'].create({
+            'name': 'Second cycle',
+            'stage_ids': [Command.create({
+                'name': 'Only stage', 'is_payment_stage': True,
+                'payment_percent': 100.0})]})
+        other.action_make_default()
+        self.cycle.invalidate_recordset()
+        self.assertTrue(other.is_default)
+        self.assertFalse(self.cycle.is_default,
+                         "making one default stands the other one down")
+
+    def test_no_default_leaves_the_field_empty(self):
+        self.env['construction.cycle'].search(
+            [('is_default', '=', True)]).is_default = False
+        lead = self.env['crm.lead'].new({'name': 'probe',
+                                         'type': 'opportunity'})
+        self.assertFalse(lead.cycle_id,
+                         "nothing is invented when nobody has chosen one")
 
     def test_an_ordinary_line_still_behaves_as_odoo_does(self):
         order = self.env['sale.order'].create({

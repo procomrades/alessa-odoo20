@@ -15,7 +15,8 @@ class CrmLead(models.Model):
     cycle_id = fields.Many2one(
         'construction.cycle', string="Delivery Cycle",
         help="The quotation made from this opportunity inherits it, and "
-             "confirming that quotation writes the plan.")
+             "confirming that quotation writes the plan.",
+        default=lambda self: self.env['construction.cycle']._default_for_company())
 
     def _prepare_opportunity_quotation_context(self):
         context = super()._prepare_opportunity_quotation_context()

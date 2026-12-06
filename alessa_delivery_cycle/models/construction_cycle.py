@@ -30,6 +30,37 @@ class ConstructionCycle(models.Model):
         string="Reach when tasks close", default=True,
         help="A stage reaches itself once every task in it is closed.")
     company_id = fields.Many2one('res.company', default=lambda s: s.env.company)
+    is_default = fields.Boolean(
+        string="Default cycle", copy=False,
+        help="The cycle a new opportunity and a new quotation start with. "
+             "A contractor builds the same kind of job most of the time, so "
+             "picking it by hand on every one is a step that only ever gets "
+             "forgotten.")
+    _one_default = models.Constraint(
+        "EXCLUDE (company_id WITH =) WHERE (is_default AND active)",
+        "A company can have only one default delivery cycle.")
+
+    @api.model
+    def _default_for_company(self, company=None):
+        """The cycle a new job starts with, or none if nobody set one."""
+        company = company or self.env.company
+        return self.search([
+            ('is_default', '=', True),
+            ('company_id', 'in', (company.id, False)),
+        ], limit=1)
+
+    def action_make_default(self):
+        """Make this the default, and stand the previous one down."""
+        self.ensure_one()
+        current = self._default_for_company(self.company_id)
+        if current and current != self:
+            current.is_default = False
+            # the exclusion constraint is checked immediately, so the one
+            # standing down has to reach the database before the new one
+            current.flush_recordset(['is_default'])
+        self.is_default = True
+        return True
+
     stage_ids = fields.One2many('construction.cycle.stage', 'cycle_id',
                                 string="Stages", copy=True)
     stage_count = fields.Integer(compute='_compute_counts')
