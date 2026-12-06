@@ -3,3 +3,8 @@ __pycache__/
 *.pyo
 .DS_Store
 *.log
+
+# tk_construction_management is TechKhedut's module under OPL-1, a paid
+# licence. It stays on disk because the contracting demo runs it, but it is
+# not ours to redistribute and must never be tracked here.
+tk_construction_management/
