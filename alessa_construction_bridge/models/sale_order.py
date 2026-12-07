@@ -127,6 +127,112 @@ class SaleOrder(models.Model):
             candidate = f"{stem[:5 - len(str(suffix))]}{suffix}"
         return candidate
 
+    # ------------------------------------------------------------------
+    # what the Construction app's own project screen asks for
+    # ------------------------------------------------------------------
+    def _construction_stage(self, project):
+        """Where this job stands, in the Construction app's own words.
+
+        The bridge wrote 'in_progress', which is not one of this model's
+        values - its selection is draft/Planning/Procurement/Construction/
+        Handover - so every job it made fell back to Draft. A villa that was
+        finished, measured, certified and handed over sat on its first
+        column, with 0% beside it.
+        """
+        ConProject = self.env['tk.construction.project']
+        values = dict(ConProject._fields['stage'].selection)
+        contract = self.env['construction.contract'].sudo().search(
+            [('project_id', '=', project.id)], limit=1)
+        if contract and 'handover_ids' in contract._fields \
+                and contract.handover_ids.filtered(
+                    lambda h: h.state == 'accepted'):
+            return 'Handover' if 'Handover' in values else 'draft'
+        measured = self.env['project.task'].sudo().search_count(
+            [('project_id', '=', project.id), ('qty_executed', '>', 0)])
+        if measured:
+            return 'Construction' if 'Construction' in values else 'draft'
+        key = str(project.account_id.id) if project.account_id else None
+        if key:
+            bought = self.env['purchase.order.line'].sudo().search(
+                [('state', '=', 'purchase'),
+                 ('analytic_distribution', '!=', False)]).filtered(
+                    lambda l: key in (l.analytic_distribution or {}))
+            if bought:
+                return 'Procurement' if 'Procurement' in values else 'draft'
+        return 'Planning' if 'Planning' in values else 'draft'
+
+    def _construction_department(self):
+        """The department a job is run by, if the app has been given any."""
+        Department = self.env['construction.department'].sudo()
+        return Department.search([], limit=1, order='id')
+
+    def _construction_people(self, project):
+        """Who runs it and who is on it, as this app records each.
+
+        Managers are users; engineers are employees. Two rules earn their
+        place. The system accounts are skipped: a project seeded by a
+        script carries OdooBot as its manager, and naming OdooBot as the
+        man running a villa says nothing anybody can act on. And the
+        engineers are the people the work is actually assigned to on the
+        board, not the salesperson - the first list the bridge wrote put
+        the estimator on site and left the site manager off.
+
+        An employee is not invented here: a company that has not put its
+        engineers in HR yet gets the managers filled and that tab left
+        alone, rather than a list of people who do not work here.
+        """
+        system = (self.env.ref('base.user_root', raise_if_not_found=False)
+                  | self.env.ref('base.user_admin', raise_if_not_found=False))
+        system |= self.env['res.users'].browse(1).exists()
+
+        def real(users):
+            return users.filtered(lambda u: u not in system)
+
+        manager = real(project.user_id)[:1] or real(self.user_id)[:1]
+        on_the_board = self.env['project.task'].sudo().search(
+            [('project_id', '=', project.id)]).mapped('user_ids')
+        people = real(on_the_board) | manager
+        employees = self.env['hr.employee'].sudo().search(
+            [('user_id', 'in', people.ids)]) if people else \
+            self.env['hr.employee']
+        return manager, employees
+
+    def _construction_address(self):
+        """The site's address, from the customer's own."""
+        partner = self.partner_shipping_id or self.partner_id
+        return {
+            'street': partner.street or False,
+            'street2': partner.street2 or False,
+            'city': partner.city or False,
+            'zip': partner.zip or False,
+            'state_id': partner.state_id.id or False,
+            'country_id': partner.country_id.id or False,
+        }
+
+    def _construction_fill(self, con_project, project):
+        """Everything on that screen that the job already answers.
+
+        Written each time the plan is written, and only into what is still
+        empty, so a value somebody typed in the Construction app is never
+        overwritten by one derived here. The stage is the exception: it is
+        where the job stands, and the job moves.
+        """
+        values = {'stage': self._construction_stage(project)}
+        if not con_project.department_id:
+            department = self._construction_department()
+            if department:
+                values['department_id'] = department.id
+        manager, employees = self._construction_people(project)
+        if manager and not con_project.manager_ids:
+            values['manager_ids'] = [fields.Command.set(manager.ids)]
+        if employees and not con_project.engineer_ids:
+            values['engineer_ids'] = [fields.Command.set(employees.ids)]
+        if not con_project.street and not con_project.city:
+            address = {k: v for k, v in self._construction_address().items() if v}
+            values.update(address)
+        con_project.write(values)
+        return values
+
     def _write_construction_records(self):
         """Project, sub project, WBS phases and work orders, once each."""
         self.ensure_one()
@@ -150,9 +256,6 @@ class SaleOrder(models.Model):
                 'start_date': start_date,
                 'end_date': end_date,
                 'warehouse_id': warehouse.id,
-                'stage': 'in_progress'
-                if 'in_progress' in dict(
-                    ConProject._fields['stage'].selection) else 'draft',
                 'responsible_id': self.user_id.id or self.env.uid,
                 'user_id': self.user_id.id or self.env.uid,
             })
@@ -187,6 +290,8 @@ class SaleOrder(models.Model):
                 fill['end_date'] = end_date
             if fill:
                 con_project.write(fill)
+
+        self._construction_fill(con_project, project)
 
         site = Site.search(
             [('con_project_id', '=', con_project.id)], limit=1)

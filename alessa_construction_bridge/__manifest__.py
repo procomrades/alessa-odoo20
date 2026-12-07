@@ -25,7 +25,7 @@ seed does not grow a second set.
     'author': 'Pro Comrades',
     'website': 'https://procomrades.com',
     'category': 'Services/Project',
-    'version': '20.0.3.0.0',
+    'version': '20.0.3.0.1',
     'depends': ['alessa_delivery_cycle', 'tk_construction_management'],
     'license': 'LGPL-3',
     'installable': True,
