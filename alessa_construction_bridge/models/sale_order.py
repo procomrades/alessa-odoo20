@@ -209,6 +209,191 @@ class SaleOrder(models.Model):
             'country_id': partner.country_id.id or False,
         }
 
+    # ------------------------------------------------------------------
+    # the two tabs that were empty: quantities, and the budget they cost
+    # ------------------------------------------------------------------
+    def _construction_item_stages(self, project):
+        """Which stage builds each item, read off the board.
+
+        The contract's schedule does not carry the stage; the board does,
+        because the board was built from the quotation's own sections. A
+        card is named "<code> — <what it is>", which is the only thread
+        between the two, and the same thread the certificate follows when
+        it measures from the board.
+        """
+        stages = {}
+        tasks = self.env['project.task'].sudo().search(
+            [('project_id', '=', project.id), ('cycle_stage_id', '!=', False)])
+        for task in tasks:
+            code = (task.name or '').split('—')[0].strip()
+            if code:
+                stages[code] = task.cycle_stage_id
+        return stages
+
+    def _construction_work_type(self, name):
+        """A work type per delivery stage, made once and shared after."""
+        JobType = self.env['job.type'].sudo()
+        found = JobType.search([('name', '=', name)], limit=1)
+        return found or JobType.create({'name': name})
+
+    def _construction_sub_type(self, name):
+        """A work sub type per schedule item, made once and shared after."""
+        SubCategory = self.env['job.sub.category'].sudo()
+        found = SubCategory.search([('name', '=', name)], limit=1)
+        return found or SubCategory.create({'name': name})
+
+    def _construction_boq(self, con_project, contract, project):
+        """The Construction app's quantities, from the contract's schedule.
+
+        The tab was empty, and filling it by hand would have been a second
+        schedule of works kept beside the first - the thing that drifts.
+        These rows are the contract's own items: one per item, under the
+        stage that builds it, carrying the quantity the customer agreed.
+        Written again each time the plan is, so the two cannot disagree.
+        """
+        if not contract or not contract.boq_line_ids:
+            return 0
+        Boq = self.env['boq.budget'].sudo()
+        stages = self._construction_item_stages(project)
+        existing = {row.sub_activity_id.id: row
+                    for row in Boq.search([('project_id', '=', con_project.id)])}
+        written = 0
+        for line in contract.boq_line_ids:
+            stage = stages.get(line.code)
+            label = f"{line.code} - {line.name}" if line.code else line.name
+            sub_type = self._construction_sub_type(label[:120])
+            values = {
+                'project_id': con_project.id,
+                'activity_id': self._construction_work_type(
+                    stage.name if stage else _("Unscheduled")).id,
+                'sub_activity_id': sub_type.id,
+                'qty': line.quantity,
+                'total_qty': line.quantity,
+            }
+            row = existing.get(sub_type.id)
+            if row:
+                row.write(values)
+            else:
+                Boq.create(values)
+            written += 1
+        return written
+
+    def _construction_overhead_product(self):
+        """The one product a contracted rate is carried on."""
+        Product = self.env['product.product'].sudo()
+        found = Product.search(
+            [('default_code', '=', 'RATE-CONTRACTED')], limit=1)
+        if found:
+            return found
+        values = {
+            'name': _("Contracted rate for the item"),
+            'default_code': 'RATE-CONTRACTED',
+            'type': 'service',
+        }
+        if 'is_overhead' in Product._fields:
+            values['is_overhead'] = True
+        return Product.create(values)
+
+    def _construction_rate(self, con_project, line, job_type, sub_type):
+        """A rate analysis per item, carrying the rate it was contracted at.
+
+        The app's budget takes its money from a rate analysis, never from a
+        price typed on the line - write one and the compute puts it back to
+        zero, which is why a budget of 37 items totalled nothing. A rate
+        analysis is meant to be a build-up: materials, plant, labour and
+        overhead adding up to a cost. The company has never produced one,
+        and inventing a build-up per item would be inventing its costing,
+        so each carries a single line at the rate the item was contracted
+        at, named so that nobody reads it as a cost. When real rates are
+        built, the budget line points at those instead and the figures
+        follow, with nothing here to unpick.
+        """
+        Rate = self.env['rate.analysis'].sudo()
+        label = _("%s - contracted rate (DEMO)", line.code or line.name[:40])
+        rate = Rate.search([('project_id', '=', con_project.id),
+                            ('sub_activity_id', '=', sub_type.id)], limit=1)
+        values = {
+            'name': label,
+            'project_id': con_project.id,
+            'site_id': con_project.construction_site_id.id,
+            'activity_id': job_type.id,
+            'sub_activity_id': sub_type.id,
+            'unit_id': line.uom_id.id if line.uom_id else False,
+        }
+        if not rate:
+            rate = Rate.create(values)
+        overhead = rate.overhead_analysis_ids[:1]
+        overhead_values = {
+            'rate_analysis_id': rate.id,
+            'product_id': self._construction_overhead_product().id,
+            'name': _("Contracted rate, not a cost build-up"),
+            'qty': 1,
+            'price': line.rate,
+        }
+        if overhead:
+            overhead.write(overhead_values)
+        else:
+            self.env['rate.analysis.overhead'].sudo().create(overhead_values)
+        rate.invalidate_recordset()
+        return rate
+
+    def _construction_budget(self, con_project, contract, project):
+        """A budget the app can show progress against.
+
+        Progress on that screen is budget_id.progress, and the job had no
+        budget at all, so a finished villa read 0%. The budget is built
+        from the contract's own items because these jobs carry no cost
+        budget of their own - the only one in the system belongs to the
+        villa template - so the figure the bar moves against is the value
+        contracted, and what it moves with is cost actually spent. That is
+        a margin being consumed, not a cost budget being used up, and the
+        budget says so in its own name rather than leaving somebody to
+        assume otherwise.
+        """
+        if not contract or not contract.boq_line_ids:
+            return False
+        Budget = self.env['sub.project.budget'].sudo()
+        Line = self.env['project.budget'].sudo()
+        budget = con_project.budget_id or Budget.search(
+            [('sub_project_id', '=', con_project.id)], limit=1)
+        if not budget:
+            budget = Budget.create({
+                'name': _("%s - against contracted value", project.name),
+                'sub_project_id': con_project.id,
+                'site_id': con_project.construction_site_id.id,
+                'start_date': con_project.start_date,
+                'end_date': con_project.end_date,
+                'responsible_id': self.env.uid,
+                'status': 'approved' if 'approved' in dict(
+                    Budget._fields['status'].selection) else False,
+            })
+        if con_project.budget_id != budget:
+            con_project.budget_id = budget.id
+        stages = self._construction_item_stages(project)
+        existing = {(l.job_type_id.id, l.sub_category_id.id): l
+                    for l in budget.budget_line_ids}
+        for line in contract.boq_line_ids:
+            stage = stages.get(line.code)
+            label = f"{line.code} - {line.name}" if line.code else line.name
+            job_type = self._construction_work_type(
+                stage.name if stage else _("Unscheduled"))
+            sub_type = self._construction_sub_type(label[:120])
+            values = {
+                'sub_project_budget_id': budget.id,
+                'job_type_id': job_type.id,
+                'sub_category_id': sub_type.id,
+                'boq_qty': line.quantity,
+                'rate_analysis_id': self._construction_rate(
+                    con_project, line, job_type, sub_type).id,
+                'company_id': self.company_id.id,
+            }
+            row = existing.get((job_type.id, sub_type.id))
+            if row:
+                row.write(values)
+            else:
+                Line.create(values)
+        return budget
+
     def _construction_fill(self, con_project, project):
         """Everything on that screen that the job already answers.
 
@@ -231,6 +416,13 @@ class SaleOrder(models.Model):
             address = {k: v for k, v in self._construction_address().items() if v}
             values.update(address)
         con_project.write(values)
+
+        contract = self.env['construction.contract'].sudo().search(
+            [('project_id', '=', project.id)], limit=1)
+        values['boq_rows'] = self._construction_boq(
+            con_project, contract, project)
+        values['budget'] = bool(self._construction_budget(
+            con_project, contract, project))
         return values
 
     def _write_construction_records(self):
