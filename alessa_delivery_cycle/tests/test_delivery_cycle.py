@@ -98,9 +98,17 @@ class TestDeliveryCycle(TransactionCase):
         The Construction app adds tasks of its own to a project it links,
         and counting those read twelve where the cycle has six stages.
         """
-        return self.env['project.task'].search(
+        tasks = self.env['project.task'].search(
             [('project_id', '=', order.project_id.id),
              ('cycle_stage_id', '!=', False)], order='id')
+        # the Construction bridge gives each work order a task of its own
+        # and makes it the phase's parent. That is the phase, not a piece
+        # of work the plan wrote, so it is not counted here.
+        if 'job.order' in self.env:
+            phases = self.env['job.order'].sudo().search(
+                [('task_id', 'in', tasks.ids)]).mapped('task_id')
+            tasks -= phases
+        return tasks
 
     # --- the plan writes itself -------------------------------------------
     def test_confirming_writes_the_whole_plan(self):

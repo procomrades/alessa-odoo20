@@ -190,3 +190,31 @@ class ConstructionRetentionRelease(models.Model):
                     count=provisional.open_snag_count,
                     handover=provisional.name))
         return super().action_post()
+
+
+class ConstructionContractProjectLink(models.Model):
+    """The contract keeps the project's pointer to it up to date.
+
+    The project used to work it out from its own name, which never changed
+    when a contract arrived, so the Jobs list - which filters on that
+    pointer - simply did not show the job.
+    """
+    _inherit = 'construction.contract'
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        contracts = super().create(vals_list)
+        contracts._link_project()
+        return contracts
+
+    def write(self, vals):
+        result = super().write(vals)
+        if 'project_id' in vals:
+            self._link_project()
+        return result
+
+    def _link_project(self):
+        for contract in self:
+            project = contract.project_id
+            if project and project.contract_id != contract:
+                project.sudo().contract_id = contract.id

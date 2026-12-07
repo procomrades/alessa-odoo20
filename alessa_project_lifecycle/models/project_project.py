@@ -20,8 +20,12 @@ class ProjectProject(models.Model):
     """
     _inherit = 'project.project'
 
-    contract_id = fields.Many2one('construction.contract',
-                                  compute='_compute_contract', store=True)
+    # Written by the contract, not computed from the project. As a stored
+    # compute it depended on the project's name, so a contract created
+    # afterwards never reached it: three of five jobs were invisible in the
+    # Jobs list because the field the list filters on was never filled.
+    contract_id = fields.Many2one('construction.contract', copy=False,
+                                  readonly=True)
     commitment_remaining = fields.Monetary(
         compute='_compute_commitment', currency_field='currency_id',
         string="Ordered, not received",
@@ -47,13 +51,6 @@ class ProjectProject(models.Model):
              "lines. Not the same as what has been invoiced.")
     # project.project already computes currency_id; redefining it made the
     # field both computed and related, which Odoo warns about
-
-    @api.depends('name')
-    def _compute_contract(self):
-        Contract = self.env['construction.contract']
-        for project in self:
-            project.contract_id = Contract.search(
-                [('project_id', '=', project.id)], limit=1).id or False
 
     def _purchase_lines(self):
         """Confirmed purchase lines carrying this project's analytic account."""

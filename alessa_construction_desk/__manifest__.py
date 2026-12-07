@@ -24,7 +24,7 @@ hidden rather than left to look like part of the cycle.
     'author': 'Pro Comrades',
     'website': 'https://procomrades.com',
     'category': 'Services/Project',
-    'version': '20.0.1.0.0',
+    'version': '20.0.2.0.0',
     'depends': ['alessa_construction_menus', 'alessa_drawing_cycle'],
     'data': ['views/project_desk_views.xml', 'views/menus.xml'],
     'license': 'LGPL-3',

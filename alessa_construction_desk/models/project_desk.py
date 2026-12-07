@@ -83,6 +83,38 @@ class ProjectProject(models.Model):
                     "confirmed."))
             return waiting
 
+        # A job that has just been confirmed has nothing blocked, and said
+        # so - which read as "you are done" on the day the work starts.
+        # What it is actually waiting for is the first move in each strand.
+        drawings_all = env['construction.drawing'].search_count(
+            [('project_id', '=', self.id)])
+        if not drawings_all:
+            waiting.append(_(
+                "No drawings are on the register yet: the work cannot be "
+                "released to be built until they are approved."))
+        measured = env['project.task'].search_count([
+            ('project_id', '=', self.id), ('qty_executed', '>', 0)])
+        if not measured:
+            waiting.append(_(
+                "Nothing is measured on the board yet, so there is nothing "
+                "to certify."))
+        elif not contract.certificate_ids:
+            waiting.append(_(
+                "%(count)s item(s) are measured and no certificate has been "
+                "raised: measure one from the board.", count=measured))
+        key = str(self.account_id.id) if self.account_id else None
+        if key:
+            committed = env['purchase.order.line'].search_count([
+                ('state', '=', 'purchase'),
+                ('analytic_distribution', '!=', False)])
+            if not self.commitment_remaining and not self.purchase_invoiced:
+                waiting.append(_(
+                    "Nothing has been bought against this job yet."))
+        if not contract.handover_ids and contract.certified_to_date \
+                and contract.certified_to_date >= contract.contract_value:
+            waiting.append(_(
+                "Everything is certified and no handover has been raised."))
+
         pending = contract.change_order_ids.filtered(
             lambda v: v.state in ('draft', 'submitted'))
         for variation in pending:
