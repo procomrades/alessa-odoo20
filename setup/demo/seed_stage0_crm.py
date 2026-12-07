@@ -15,6 +15,15 @@ ASSUMPTION = "<p><b>DEMO ASSUMPTION - not approved company policy.</b></p>"
 TEMPLATE = 'alessa_kw_villa_templates.template_with_basement'
 
 
+VILLA_STAGES = [
+    (10, "التجهيز والحفر والأساسات", 15.0, "تسليم الموقع واستلام نقاط الإحداثيات والمنسوب الصفري\nتقرير فحص التربة وقدرة التحمل المعتمدة\nتدعيم جوانب الحفر ومتابعة أي هبوط\nسحب المياه الجوفية وتسجيل منسوبها يوميّاً\nفحص أبعاد الحفر ومنسوبه قبل الصب\nتسليح اللبشة: الأقطار والمسافات وطبقة التغطية\nصب اللبشة وأخذ مكعبات الخرسانة بشهادة مختبر"),
+    (20, "الهيكل الإنشائي", 35.0, "تسليح حوائط السرداب واعتماده قبل الصب\nصب الحوائط وفحص المكعبات عند 7 و28 يوماً\nعزل الحوائط الخارجية وفحص سلامته قبل الدفان\nالدفان والدك على طبقات مع فحص الكثافة\nتسليح الأعمدة والأسقف واعتماد الاستشاري قبل كل صبّة\nفحص القوالب والشدّات والمناسيب قبل الصب\nبناء الطابوق وفحص الرأسية وفواصل التمدد"),
+    (30, "التأسيسات الكهروميكانيكية", 15.0, "تمديد الصرف بالميول المعتمدة واختبار التصريف\nتمديد التغذية واختبار الضغط للمدة المعتمدة\nتمديد مواسير الكهرباء وصناديق التوصيل حسب المخطط\nتأسيس التكييف ومسارات الدكتات ونقاط التصريف\nتصوير التأسيسات بتاريخها قبل إغلاق الجدران\nمطابقة النقاط المنفَّذة لمخطط التوزيع\nاعتماد الاستشاري على التأسيسات قبل اللياسة"),
+    (40, "العزل واللياسة", 10.0, "عزل الحمامات واختبار التغرق 24 ساعة\nعزل السطح وطربال الحماية وفحص اللحامات\nميول السطح نحو المصارف وتجربة تصريف المياه\nطرطشة الجدران وفحص التصاقها\nاللياسة الداخلية وفحص الاستواء والرأسية بالمسطرة\nاللياسة الخارجية والزوايا والفواصل\nمعالجة اللياسة بالماء وفحصها من التشققات"),
+    (50, "التشطيبات المعمارية", 20.0, "اعتماد عينات السيراميك والرخام والصبغ قبل التوريد\nتركيب السيراميك وفحص الاستواء والميول والفواصل\nأعمال الجبس وفحص الاستواء والحواف\nتركيب الألمنيوم والزجاج واختبار تسرب المياه\nالدهانات: المعجون وطبقة الأساس وطبقتا التشطيب\nتركيب الأدوات الصحية والخلاطات وتجربتها\nتركيب مفاتيح الكهرباء والأفياش واختبار الدوائر"),
+    (60, "التشطيبات النهائية والتسليم", 5.0, "تركيب المصعد واختباره وشهادة تشغيله\nتركيب الأبواب وضبط الإغلاق والأقفال\nأعمال الواجهة والحجر وتنظيفها\nتشغيل التكييف وقياس التوازن الهوائي\nالتنظيف النهائي ومعالجة قائمة الملاحظات\nتسليم مخططات ما بعد التنفيذ وملف الضمانات\nتوقيع العميل على محضر التسليم الابتدائي"),
+]
+
 def log(m):
     print(f"  {m}")
 
@@ -35,41 +44,37 @@ def _stamp_codes(order):
 
 
 def _cycle(env):
-    cycle = env['construction.cycle'].search(
-        [('name', '=', "DEMO تسليم فيلا سكنية")], limit=1)
+    """The six stages the villa with a basement is delivered in.
+
+    The checklist is what a stage puts on every one of its task cards, and
+    the card refuses to close while any line is unticked. So each line has
+    to be a thing somebody can check and be wrong about: "اللبشة" was a
+    noun, and ticking it said only that the raft existed.
+    """
+    Cycle = env['construction.cycle']
+    cycle = Cycle.search([('name', '=', "DEMO تسليم فيلا سكنية")], limit=1)
     if cycle:
+        by_name = {s.name: s for s in cycle.stage_ids}
+        changed = 0
+        for _seq, name, _pct, checklist in VILLA_STAGES:
+            stage = by_name.get(name)
+            if stage and (stage.checklist or '') != checklist:
+                stage.checklist = checklist
+                changed += 1
+        if changed:
+            log(f"refreshed the checklist of {changed} villa stage(s)")
         return cycle
     # the six stages mirror the template's own six phases, so the task board
     # and the bill of quantities tell the same story
-    return env['construction.cycle'].create({
+    return Cycle.create({
         'name': "DEMO تسليم فيلا سكنية",
         'stage_ids': [
             Command.create({
-                'sequence': 10, 'name': "التجهيز والحفر والأساسات",
-                'checklist': "تجهيز الموقع\nفحص التربة\nتدعيم الجوانب\nاللبشة",
-                'is_payment_stage': True, 'payment_percent': 15.0}),
-            Command.create({
-                'sequence': 20, 'name': "الهيكل الإنشائي",
-                'checklist': "حوائط السرداب\nالعزل والدفان\nالأعمدة والأسقف\n"
-                             "الطابوق",
-                'is_payment_stage': True, 'payment_percent': 35.0}),
-            Command.create({
-                'sequence': 30, 'name': "التأسيسات الكهروميكانيكية",
-                'checklist': "الصرف\nالتغذية\nالكهرباء\nالتكييف",
-                'is_payment_stage': True, 'payment_percent': 15.0}),
-            Command.create({
-                'sequence': 40, 'name': "العزل واللياسة",
-                'checklist': "عزل الحمامات\nطربال السطح\nاللياسة",
-                'is_payment_stage': True, 'payment_percent': 10.0}),
-            Command.create({
-                'sequence': 50, 'name': "التشطيبات المعمارية",
-                'checklist': "السيراميك\nالجبس\nالألمنيوم\nالصبغ",
-                'is_payment_stage': True, 'payment_percent': 20.0}),
-            Command.create({
-                'sequence': 60, 'name': "التشطيبات النهائية والتسليم",
-                'checklist': "المصعد\nالأبواب\nالواجهة\nملف التسليم",
-                'is_payment_stage': True, 'payment_percent': 5.0}),
+                'sequence': seq, 'name': name, 'checklist': checklist,
+                'is_payment_stage': True, 'payment_percent': pct})
+            for seq, name, pct, checklist in VILLA_STAGES
         ],
+
     })
 
 
@@ -275,5 +280,17 @@ def run(env):
     env.cr.commit()
     print("\nstage 0 committed.")
 
-
-run(env)
+# Re-running the whole stage against a database that already holds it stops
+# further down, where a later step expects a single contract. Deepening a
+# checklist should not wait on that, so there is a front door that applies
+# the stages and nothing else - one source of truth for the text, two ways
+# in:
+#
+#   (echo 'ONLY_CHECKLISTS=True'; cat seed_stage0_crm.py) | odoo shell -d <db>
+#
+if globals().get('ONLY_CHECKLISTS'):
+    _cycle(env)
+    env.cr.commit()
+    print("villa checklists committed.")
+else:
+    run(env)

@@ -6,9 +6,19 @@ is brought up to date by adding what is missing and removing only what is
 both gone from the stage and never ticked: a ticked check is evidence of
 something somebody looked at, and is kept whatever the template now says.
 """
+FINISHED = ('1_done', '1_canceled')
+
 Task = env['project.task']
-added = removed = kept = 0
+added = removed = kept = skipped = 0
 for task in Task.search([('cycle_stage_id', '!=', False)]):
+    # Work that is already closed was built and checked under the checklist
+    # of its day. Adding today's lines to it puts blank checks on finished
+    # work - the card then reads as incomplete on a job that is handed over,
+    # and the close gate would fire the next time anybody saves it. The
+    # history keeps the list it was actually built against.
+    if task.state in FINISHED:
+        skipped += 1
+        continue
     wanted = [l.strip() for l in (task.cycle_stage_id.checklist or '').splitlines()
               if l.strip()]
     if not wanted:
@@ -28,7 +38,7 @@ for task in Task.search([('cycle_stage_id', '!=', False)]):
             continue
         check.unlink()
         removed += 1
-print(f"  added {added}, removed {removed} untouched, kept {kept} already ticked")
+print(f"  added {added}, removed {removed} untouched, kept {kept} already ticked, left {skipped} finished card(s) alone")
 counts = {}
 for task in Task.search([('cycle_stage_id', '!=', False)]):
     counts.setdefault(len(task.check_ids), 0)
