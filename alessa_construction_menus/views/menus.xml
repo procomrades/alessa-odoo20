@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- ================================================================
+         The two labels were swapped against their models: "Projects"
+         opened the site model and "Sub Projects" opened the project
+         model. Anybody opening either one found the other thing.
+         ================================================================ -->
+    <record id="tk_construction_management.menu_construction_site"
+            model="ir.ui.menu">
+        <field name="name">Sites</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="tk_construction_management.menu_advance_con_project"
+            model="ir.ui.menu">
+        <field name="name">Projects</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <!-- ================================================================
          Budgets: the app's menu opens the governed versions. Its own
          boq.budget is a per-sub-project figure that nothing approves or
          supersedes; the version is the one that was agreed.
