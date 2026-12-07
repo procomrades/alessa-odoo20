@@ -123,6 +123,24 @@ class ConstructionCycleStage(models.Model):
              "the line's own amount is what is billed, because that is the "
              "figure the customer agreed.")
 
+    check_count = fields.Integer(
+        string="Checks", compute='_compute_check_count',
+        help="How many checks this stage puts on each of its task cards.")
+
+    @api.depends('checklist')
+    def _compute_check_count(self):
+        """So a stage with no checklist is visible as one, in the list.
+
+        The checklist is multi-line text, and a list cell shows one
+        truncated line of it: a stage carrying four checks and a stage
+        carrying none read almost the same, which is how two companies ran
+        with their checklists unseen rather than missing.
+        """
+        for stage in self:
+            stage.check_count = len([
+                line for line in (stage.checklist or '').splitlines()
+                if line.strip()])
+
     @api.constrains('is_payment_stage', 'payment_percent')
     def _check_payment_percent(self):
         for stage in self:

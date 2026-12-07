@@ -34,17 +34,44 @@
                     <notebook>
                         <page string="Stages" name="stages">
                             <field name="stage_ids">
-                                <list editable="bottom">
+                                <list>
                                     <field name="sequence" widget="handle"/>
                                     <field name="name"/>
                                     <field name="is_payment_stage"/>
                                     <field name="payment_percent"
                                            invisible="not is_payment_stage"/>
-                                    <field name="checklist"/>
+                                    <field name="check_count"/>
                                 </list>
                             </field>
                         </page>
                     </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="cycle_stage_view_form" model="ir.ui.view">
+        <field name="name">construction.cycle.stage.form</field>
+        <field name="model">construction.cycle.stage</field>
+        <field name="arch" type="xml">
+            <form string="Delivery Stage">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="is_payment_stage"/>
+                        <field name="payment_percent"
+                               invisible="not is_payment_stage"/>
+                    </group>
+                    <separator string="Checks this stage puts on its work"/>
+                    <div class="text-muted">
+                        One per line. Every task card in this stage is raised
+                        carrying them, and refuses to close while any is
+                        unticked - so the checklist is a record of what was
+                        checked, by whom, not a note in a description.
+                    </div>
+                    <field name="checklist" nolabel="1"
+                           placeholder="One check per line"/>
                 </sheet>
             </form>
         </field>

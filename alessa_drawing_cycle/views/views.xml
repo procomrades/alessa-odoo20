@@ -71,16 +71,10 @@
     <record id="cycle_stage_view_form_drawings" model="ir.ui.view">
         <field name="name">construction.cycle.stage.form.drawings</field>
         <field name="model">construction.cycle.stage</field>
+        <field name="inherit_id"
+               ref="alessa_delivery_cycle.cycle_stage_view_form"/>
         <field name="arch" type="xml">
-            <form>
-                <group>
-                    <field name="name"/>
-                    <field name="sequence"/>
-                    <field name="is_payment_stage"/>
-                    <field name="payment_percent"
-                           invisible="not is_payment_stage"/>
-                </group>
-                <field name="checklist" placeholder="One check per line"/>
+            <xpath expr="//field[@name='checklist']" position="after">
                 <separator string="Drawings this stage requires"/>
                 <div class="text-muted">
                     Confirming a quotation on this cycle raises these as
@@ -100,7 +94,7 @@
                         <field name="lead_days"/>
                     </list>
                 </field>
-            </form>
+            </xpath>
         </field>
     </record>
 
