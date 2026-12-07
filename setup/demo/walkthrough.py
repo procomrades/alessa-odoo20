@@ -195,13 +195,29 @@ def run(env):
 
     # ------------------------------------------- 12. approve and build it
     try:
+        # the cycle raises what a job of this kind must produce, so there
+        # are more than the one raised by hand: all of the stage's
+        # mandatory drawings have to come back before its work is released
+        required = env['construction.drawing'].search([
+            ('project_id', '=', project.id),
+            ('cycle_stage_id', '=', stage.id),
+            ('is_mandatory', '=', True)])
+        for sheet in required:
+            if not sheet.revision_ids:
+                env['construction.drawing.revision'].with_user(U['pm']).create({
+                    'drawing_id': sheet.id, 'name': 'R0',
+                    'submitted_date': fields.Date.today(),
+                    'state': 'submitted'})
+            sheet.revision_ids[0].with_user(U['pm']).write({
+                'state': 'approved', 'returned_date': fields.Date.today()})
+        required.invalidate_recordset()
         drawing.revision_ids[0].with_user(U['pm']).write({
             'state': 'approved', 'returned_date': fields.Date.today()})
         drawing.invalidate_recordset()
         held.invalidate_recordset()
         held.with_user(U['pm']).write({'state': '1_done'})
-        step("PASS", "12. Approved drawing released the work",
-             f"{drawing.code} -> {drawing.state}, task closed")
+        step("PASS", "12. Approved drawings released the work",
+             f"{len(required)} mandatory sheets approved, task closed")
     except Exception as exc:
         step("FAIL", "12. Release after approval",
              f"{type(exc).__name__}: {exc}")
@@ -217,6 +233,15 @@ def run(env):
     except Exception as exc:
         step("FAIL", "13. Measuring on the board",
              f"{type(exc).__name__}: {exc}")
+
+    # ---------------------------------------- 13b. the bulk measure screen
+    try:
+        act = project.action_desk_measure()
+        rows = env['project.task'].search(act['domain'])
+        step("PASS", "13b. One screen to measure the whole job",
+             f"{len(rows)} items on it, editable in one pass")
+    except Exception as exc:
+        step("FAIL", "13b. Measure screen", f"{type(exc).__name__}: {exc}")
 
     # -------------------------------------- 14. the certificate from board
     try:

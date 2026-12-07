@@ -21,6 +21,27 @@
                                 <span class="o_stat_text">Work items</span>
                             </div>
                         </button>
+                        <button name="action_desk_measure" type="object"
+                                class="oe_stat_button" icon="fa-pencil-square-o">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Measure</span>
+                                <span class="o_stat_text">work</span>
+                            </div>
+                        </button>
+                        <button name="action_desk_purchases" type="object"
+                                class="oe_stat_button" icon="fa-shopping-cart">
+                            <div class="o_stat_info">
+                                <field name="commitment_remaining"
+                                       widget="monetary" class="o_stat_value"/>
+                                <span class="o_stat_text">On order</span>
+                            </div>
+                        </button>
+                        <button name="action_desk_subcontracts" type="object"
+                                class="oe_stat_button" icon="fa-users">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Subcontracts</span>
+                            </div>
+                        </button>
                         <button name="action_desk_certificates" type="object"
                                 class="oe_stat_button" icon="fa-money">
                             <div class="o_stat_info">
@@ -101,6 +122,30 @@
                     </group>
                 </sheet>
             </form>
+        </field>
+    </record>
+
+    <record id="project_task_measure_list" model="ir.ui.view">
+        <field name="name">project.task.list.measure</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <!-- one pass through the site is one pass through this list:
+                 type the month's figure against every item and save once -->
+            <list editable="bottom" create="false" delete="false"
+                  default_order="stage_id, sequence">
+                <field name="stage_id" readonly="1" optional="show"/>
+                <field name="name" readonly="1"/>
+                <field name="boq_uom_id" readonly="1" string="Unit"/>
+                <field name="qty_agreed" readonly="1"/>
+                <field name="qty_executed"/>
+                <field name="qty_remaining" readonly="1"/>
+                <field name="progress_percent" widget="percentage"
+                       readonly="1"/>
+                <field name="check_open" readonly="1" string="Checks open"
+                       optional="show"/>
+                <field name="blocking_drawing_count" readonly="1"
+                       string="Drawings awaited" optional="show"/>
+            </list>
         </field>
     </record>
 

@@ -109,7 +109,35 @@ class ProjectProject(models.Model):
                 ('analytic_distribution', '!=', False)])
             if not self.commitment_remaining and not self.purchase_invoiced:
                 waiting.append(_(
-                    "Nothing has been bought against this job yet."))
+                    "Nothing has been bought against this job yet: compare "
+                    "vendors and raise the first order."))
+            elif self.received_not_invoiced > 0:
+                waiting.append(_(
+                    "%(amount)s of goods are received and not invoiced: the "
+                    "vendor's bill is outstanding.",
+                    amount=f"{self.received_not_invoiced:,.3f}"))
+            elif self.received_not_invoiced < 0:
+                waiting.append(_(
+                    "%(amount)s is billed ahead of receipt, which is an "
+                    "adjustment owed.",
+                    amount=f"{abs(self.received_not_invoiced):,.3f}"))
+        subs = env['construction.subcontract'].search([
+            ('project_id', '=', self.id)])
+        if not subs:
+            waiting.append(_(
+                "No subcontractor is engaged on this job yet."))
+        else:
+            unposted = env['construction.subcontract.certificate'].search_count([
+                ('subcontract_id', 'in', subs.ids),
+                ('state', 'not in', ('posted', 'cancel'))])
+            if unposted:
+                waiting.append(_(
+                    "%(count)s subcontractor certificate(s) are not posted.",
+                    count=unposted))
+        if self.owner_partner_id and not self.owner_material_location_id:
+            waiting.append(_(
+                "A material owner is named but no client material store "
+                "exists: create it before anything is received."))
         if not contract.handover_ids and contract.certified_to_date \
                 and contract.certified_to_date >= contract.contract_value:
             waiting.append(_(
@@ -214,6 +242,51 @@ class ProjectProject(models.Model):
             _("Work on %s", self.name), 'project.task',
             [('project_id', '=', self.id)],
             {'default_project_id': self.id}, 'kanban,list,form')
+
+    def action_desk_measure(self):
+        """One screen the surveyor types the month's measure into.
+
+        Measuring item by item meant opening thirty-eight cards and saving
+        each: the work a surveyor does in one pass through a site took
+        thirty-eight passes through the system, which is how a measure ends
+        up on paper and typed in later, or not at all.
+        """
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _("Measure work on %s", self.name),
+            'res_model': 'project.task',
+            'view_mode': 'list',
+            'views': [(self.env.ref(
+                'alessa_construction_desk.project_task_measure_list').id,
+                'list')],
+            'domain': [('project_id', '=', self.id),
+                       ('qty_agreed', '>', 0)],
+            'context': {'default_project_id': self.id},
+        }
+
+    def action_desk_purchases(self):
+        """What has been bought against this job."""
+        self.ensure_one()
+        key = str(self.account_id.id) if self.account_id else '-'
+        lines = self.env['purchase.order.line'].search(
+            [('analytic_distribution', '!=', False)])
+        orders = lines.filtered(
+            lambda l: key in (l.analytic_distribution or {})).mapped('order_id')
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _("Purchases for %s", self.name),
+            'res_model': 'purchase.order',
+            'view_mode': 'list,form',
+            'domain': [('id', 'in', orders.ids)],
+        }
+
+    def action_desk_subcontracts(self):
+        self.ensure_one()
+        return self._desk_action(
+            _("Subcontracts"), 'construction.subcontract',
+            [('project_id', '=', self.id)],
+            {'default_project_id': self.id})
 
     def action_desk_certificates(self):
         return self._desk_action(

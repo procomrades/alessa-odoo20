@@ -93,7 +93,7 @@ class ConstructionProjectClosure(models.Model):
         if float_compare(c.retention_outstanding, 0.0, precision_digits=3) > 0:
             blockers.append(_(
                 "retention of %(amount)s is still held",
-                amount=c.retention_outstanding))
+                amount=c.currency_id.format(c.retention_outstanding)))
 
         unposted = c.sudo().certificate_ids.filtered(
             lambda cert: cert.state not in ('posted', 'cancel'))
