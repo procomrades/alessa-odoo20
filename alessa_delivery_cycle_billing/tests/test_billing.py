@@ -69,8 +69,22 @@ class TestDeliveryCycleBilling(TransactionCase):
         return order
 
     def _tasks(self, order):
-        return self.env['project.task'].search(
+        """The work the plan wrote, not every card on the project.
+
+        The Construction bridge gives each work order a card of its own
+        and puts the stage on it so it sits in the right column. Counting
+        that card as work meant marking every payment stage marked one of
+        them twice: a contract worth 120,000 certified 144,000, and the
+        test read as a billing fault when the fault was in what it
+        collected.
+        """
+        tasks = self.env['project.task'].search(
             [('project_id', '=', order.project_id.id)], order='id')
+        if 'job.order' in self.env:
+            phases = self.env['job.order'].sudo().search(
+                [('task_id', 'in', tasks.ids)]).mapped('task_id')
+            tasks -= phases
+        return tasks
 
     def test_the_contract_is_written_and_opened(self):
         order = self._order(price=250000.0)

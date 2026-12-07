@@ -10,7 +10,7 @@ kitchen fit-out invoices from the order. This module is what makes a payment
 stage raise a payment certificate, and it installs by itself wherever both
 sides are present.
     """,
-    'version': '20.0.4.0.0',
+    'version': '20.0.4.0.1',
     'author': "Pro Comrades",
     'category': 'Services/Project',
     'license': 'LGPL-3',
