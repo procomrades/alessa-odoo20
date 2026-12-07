@@ -22,6 +22,19 @@ seed_stage3.py       vendor comparison, receipt and partial billing, client
                      final handover, closure
 seed_stage4.py       the cost side: material and labour bills, a subcontract
                      certified by four different people, then closing again
+seed_stage5_board.py works both boards: everything built and ticked on the
+                     finished villa, part built with open checks on the
+                     running one
+seed_stage6_drawings.py  twelve drawings per villa against the stages they
+                     release
+seed_stage7_fill.py  brings the running villa up to a job somebody is
+                     actually on: client material, a subcontractor whose
+                     certificate is with finance, four more inspections
+                     including a rejection, more measurement, and a
+                     purchase received and billed
+walkthrough.py       drives one new villa end to end as the six roles and
+                     reports PASS / FRICTION / FAIL per step. Rolled back:
+                     it is a survey, not a seed. Run it after any change.
 build_templates.py   regenerates alessa_kw_villa_templates from the
                      workbook in source/. Run offline, not in Odoo.
 ```
