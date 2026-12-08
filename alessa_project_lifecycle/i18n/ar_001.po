@@ -913,14 +913,6 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: alessa_project_lifecycle
-#. odoo-python
-#: code:addons/alessa_project_lifecycle/models/change_order.py:0
-#: code:addons/alessa_project_lifecycle/models/closure.py:0
-#: code:addons/alessa_project_lifecycle/models/handover.py:0
-msgid "New"
-msgstr "جديد"
-
-#. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__activity_calendar_event_id
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_handover__activity_calendar_event_id
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_project_closure__activity_calendar_event_id

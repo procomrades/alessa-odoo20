@@ -916,7 +916,11 @@ MORE = {
     "Open": "مفتوح",
     "Overdue": "متأخر",
     "Not due": "غير مستحق",
-    "New": "جديد",
+    # "New" is deliberately NOT translated: it is a placeholder the code
+    # compares a stored name against before drawing a sequence, not a
+    # label. Translating it once stopped six flows from ever drawing
+    # their number. The code is language-proof now, and this stays out
+    # as the second lock on the same door.
     "No": "لا",
     "Yes": "نعم",
     "Mandatory": "إلزامي",

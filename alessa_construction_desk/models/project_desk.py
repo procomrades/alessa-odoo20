@@ -104,9 +104,6 @@ class ProjectProject(models.Model):
                 "raised: measure one from the board.", count=measured))
         key = str(self.account_id.id) if self.account_id else None
         if key:
-            committed = env['purchase.order.line'].search_count([
-                ('state', '=', 'purchase'),
-                ('analytic_distribution', '!=', False)])
             if not self.commitment_remaining and not self.purchase_invoiced:
                 waiting.append(_(
                     "Nothing has been bought against this job yet: compare "

@@ -112,14 +112,6 @@ class ConstructionEstimate(models.Model):
                 estimate.item_ids.filtered(lambda i: i.is_provisional))
 
     # ------------------------------------------------------------------
-    # the drivers
-    # ------------------------------------------------------------------
-    def driver_value(self, code):
-        self.ensure_one()
-        driver = self.driver_ids.filtered(lambda d: d.code == code)[:1]
-        return driver.value if driver else 0.0
-
-    # ------------------------------------------------------------------
     # states
     # ------------------------------------------------------------------
     def action_approve(self):

@@ -2,6 +2,13 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import float_compare
 
+# A record that has not drawn its sequence yet carries a placeholder. The
+# check for it must not depend on anybody's language: the placeholder is
+# written by one user and read by another, and comparing it with a
+# translated string is how a contract kept the name "New" for ever
+# instead of becoming CON/2026/0042.
+UNNUMBERED = ('/', 'New', "جديد")
+
 
 class ConstructionWorkInspection(models.Model):
     """One inspection of one quantity of one item of work.
@@ -163,7 +170,7 @@ class ConstructionWorkInspection(models.Model):
                 "%(name)s was already recorded as %(state)s. A finding is not "
                 "edited: raise a re-inspection.",
                 name=self.name, state=self.state))
-        if not self.name or self.name == _("New"):
+        if not self.name or self.name in UNNUMBERED:
             self.name = self.env['ir.sequence'].next_by_code(
                 'construction.work.inspection') or _("New")
         self.write({'state': state, 'inspector_uid': self.env.uid,

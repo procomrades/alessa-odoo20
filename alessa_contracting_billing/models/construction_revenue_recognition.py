@@ -1,6 +1,13 @@
-from odoo import _, api, fields, models
+from odoo import _, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import float_compare, float_is_zero, float_round
+
+# A record that has not drawn its sequence yet carries a placeholder. The
+# check for it must not depend on anybody's language: the placeholder is
+# written by one user and read by another, and comparing it with a
+# translated string is how a contract kept the name "New" for ever
+# instead of becoming CON/2026/0042.
+UNNUMBERED = ('/', 'New', "جديد")
 
 
 class ConstructionRevenueRecognition(models.Model):
@@ -66,7 +73,7 @@ class ConstructionRevenueRecognition(models.Model):
                     "Recognising %(amt)s would take total revenue above the "
                     "contract value of %(val)s.",
                     amt=rec.amount, val=contract.contract_value))
-            if not rec.name or rec.name == _("New"):
+            if not rec.name or rec.name in UNNUMBERED:
                 rec.name = self.env['ir.sequence'].next_by_code(
                     'construction.revenue.recognition') or _("New")
             move = rec._create_move()

@@ -378,12 +378,6 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: alessa_site_petty_cash
-#. odoo-python
-#: code:addons/alessa_site_petty_cash/models/petty_cash.py:0
-msgid "New"
-msgstr "جديد"
-
-#. module: alessa_site_petty_cash
 #: model:ir.model.fields,field_description:alessa_site_petty_cash.field_construction_petty_cash__activity_calendar_event_id
 #: model:ir.model.fields,field_description:alessa_site_petty_cash.field_construction_petty_cash_voucher__activity_calendar_event_id
 msgid "Next Activity Calendar Event"

@@ -8,7 +8,6 @@ one, big enough to carry a 17,600 blockwork subcontract without looking absurd.
 Idempotent.
 """
 from datetime import timedelta
-from odoo import Command
 
 company = env.company
 today = env.cr.now().date()

@@ -26,8 +26,6 @@ class ProjectMilestone(models.Model):
         stage = self.cycle_stage_id
         if not stage or stage.cycle_id.billing_mode != 'certificate':
             return super()._cycle_bill()
-        order = self.sale_line_id.order_id or self.env['sale.order'].search(
-            [('project_id', '=', self.project_id.id)], limit=1)
         contract = self.env['construction.contract'].search(
             [('project_id', '=', self.project_id.id), ('state', '=', 'open')], limit=1)
         if not contract:

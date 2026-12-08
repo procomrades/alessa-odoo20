@@ -9,7 +9,6 @@ Prices are NOT in the workbook. They are added here as demo rates, flagged
 as such in the module's own description and on every product.
 """
 
-import re
 from pathlib import Path
 
 import openpyxl

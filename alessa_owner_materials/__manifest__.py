@@ -24,7 +24,7 @@ refused, and overriding it needs its own right and a reason.
     'author': 'Pro Comrades',
     'website': 'https://procomrades.com',
     'category': 'Inventory/Inventory',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'depends': ['stock_account', 'project'],
     'data': [
         'security/owner_material_groups.xml',

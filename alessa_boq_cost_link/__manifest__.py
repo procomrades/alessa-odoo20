@@ -17,7 +17,7 @@ certificate still produces exactly the entries it produced before.
 It installs by itself wherever both sides are present, and nowhere else: a
 company that bills contracts without keeping a cost hierarchy is unaffected.
     """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'author': "Pro Comrades",
     'category': 'Accounting/Accounting',
     'license': 'LGPL-3',

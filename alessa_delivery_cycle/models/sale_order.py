@@ -33,9 +33,6 @@ class SaleOrder(models.Model):
             order.sale_order_template_id = template
             order._onchange_sale_order_template_id()
 
-    opportunity_cycle_id = fields.Many2one(
-        related='opportunity_id.cycle_id', string="Opportunity's Cycle")
-
     @api.model_create_multi
     def create(self, vals_list):
         """Carry the cycle down from the opportunity.

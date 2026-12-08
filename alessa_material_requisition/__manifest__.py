@@ -30,7 +30,7 @@ and a daily check that chases requests past their required date.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Inventory/Purchase',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     # purchase_stock owns _get_destination_location, which this module
     # overrides to route receipts to the requesting site
     'depends': ['purchase', 'stock', 'purchase_stock', 'project', 'analytic'],

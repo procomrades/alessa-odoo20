@@ -204,7 +204,9 @@ class TestOverheadAllocation(TransactionCase):
         # just report an empty pool and hide the real reason
         second = self._run()
         with self.assertRaises(UserError) as caught:
-            second.action_compute()
+            # read in English: the test is about what the message says,
+            # not about which language the system happens to be in
+            second.with_context(lang='en_US').action_compute()
         self.assertIn('already allocated', str(caught.exception))
 
     def test_preparer_cannot_approve_their_own_run(self):

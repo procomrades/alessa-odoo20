@@ -494,12 +494,6 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: alessa_material_requisition
-#. odoo-python
-#: code:addons/alessa_material_requisition/models/material_request.py:0
-msgid "New"
-msgstr "جديد"
-
-#. module: alessa_material_requisition
 #: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr "حدث التقويم للنشاط التالي"

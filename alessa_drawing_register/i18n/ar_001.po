@@ -736,12 +736,6 @@ msgstr "الاسم: ______________________"
 
 #. module: alessa_drawing_register
 #. odoo-python
-#: code:addons/alessa_drawing_register/models/transmittal.py:0
-msgid "New"
-msgstr "جديد"
-
-#. module: alessa_drawing_register
-#. odoo-python
 #: code:addons/alessa_drawing_register/models/drawing.py:0
 #: model_terms:ir.ui.view,arch_db:alessa_drawing_register.drawing_view_form
 msgid "New Revision"

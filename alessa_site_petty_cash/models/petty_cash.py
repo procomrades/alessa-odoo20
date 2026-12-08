@@ -2,6 +2,13 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import float_compare, float_is_zero
 
+# A record that has not drawn its sequence yet carries a placeholder. The
+# check for it must not depend on anybody's language: the placeholder is
+# written by one user and read by another, and comparing it with a
+# translated string is how a contract kept the name "New" for ever
+# instead of becoming CON/2026/0042.
+UNNUMBERED = ('/', 'New', "جديد")
+
 
 class ConstructionPettyCash(models.Model):
     """A petty cash custody (عهدة نثرية) held by one custodian for one site."""
@@ -65,7 +72,7 @@ class ConstructionPettyCash(models.Model):
 
     def action_open(self):
         for rec in self:
-            if not rec.name or rec.name == _("New"):
+            if not rec.name or rec.name in UNNUMBERED:
                 rec.name = self.env['ir.sequence'].next_by_code(
                     'construction.petty.cash') or _("New")
         self.write({'state': 'open'})
@@ -138,7 +145,7 @@ class ConstructionPettyCashTopup(models.Model):
                 raise UserError(_(
                     "Cannot return %(amt)s: the custody only holds %(bal)s.",
                     amt=rec.amount, bal=custody.balance))
-            if not rec.name or rec.name == _("New"):
+            if not rec.name or rec.name in UNNUMBERED:
                 rec.name = self.env['ir.sequence'].next_by_code(
                     'construction.petty.cash.topup') or _("New")
             move = rec._create_move()
@@ -218,7 +225,7 @@ class ConstructionPettyCashVoucher(models.Model):
                 raise UserError(_(
                     "Cannot settle %(amt)s: the custody only holds %(bal)s.",
                     amt=rec.amount, bal=rec.petty_cash_id.balance))
-            if not rec.name or rec.name == _("New"):
+            if not rec.name or rec.name in UNNUMBERED:
                 rec.name = self.env['ir.sequence'].next_by_code(
                     'construction.petty.cash.voucher') or _("New")
             move = rec._create_move()

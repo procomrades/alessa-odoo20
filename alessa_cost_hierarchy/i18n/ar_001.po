@@ -622,12 +622,6 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: alessa_cost_hierarchy
-#. odoo-python
-#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
-msgid "New"
-msgstr "جديد"
-
-#. module: alessa_cost_hierarchy
 #: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.budget_version_view_form
 msgid "New Revision"
 msgstr "إصدار جديد"

@@ -8,7 +8,6 @@ companies bill through payment certificates instead.
 
 Idempotent.
 """
-from odoo import fields
 
 company = env.company
 today = env.cr.now().date()

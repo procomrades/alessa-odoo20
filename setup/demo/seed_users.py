@@ -5,8 +5,7 @@ the person who raised it, because that segregation is one of the things the
 system enforces - driving it with a superuser would demonstrate nothing.
 """
 
-from datetime import timedelta
-from odoo import Command, fields
+from odoo import Command
 
 PWD_NOTE = "password set from the environment, not printed"
 ASSUMPTION = (

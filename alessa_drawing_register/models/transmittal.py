@@ -1,6 +1,13 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
+# A record that has not drawn its sequence yet carries a placeholder. The
+# check for it must not depend on anybody's language: the placeholder is
+# written by one user and read by another, and comparing it with a
+# translated string is how a contract kept the name "New" for ever
+# instead of becoming CON/2026/0042.
+UNNUMBERED = ('/', 'New', "جديد")
+
 
 class ConstructionTransmittal(models.Model):
     """محضر التسليم - the formal note handing drawings to the consultant."""
@@ -45,7 +52,7 @@ class ConstructionTransmittal(models.Model):
                 raise UserError(_("Only a draft transmittal can be sent."))
             if not rec.line_ids:
                 raise UserError(_("Add at least one drawing revision before sending."))
-            if not rec.name or rec.name == _("New"):
+            if not rec.name or rec.name in UNNUMBERED:
                 rec.name = self.env['ir.sequence'].next_by_code(
                     'construction.transmittal') or _("New")
             # sending a transmittal submits every revision on it that is still draft

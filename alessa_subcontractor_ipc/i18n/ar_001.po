@@ -879,14 +879,6 @@ msgid "Net Payable"
 msgstr "صافي المستحق"
 
 #. module: alessa_subcontractor_ipc
-#. odoo-python
-#: code:addons/alessa_subcontractor_ipc/models/subcontract.py:0
-#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
-#: code:addons/alessa_subcontractor_ipc/models/subcontract_payments.py:0
-msgid "New"
-msgstr "جديد"
-
-#. module: alessa_subcontractor_ipc
 #: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__activity_calendar_event_id
 #: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_calendar_event_id
 msgid "Next Activity Calendar Event"

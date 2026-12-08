@@ -74,14 +74,6 @@ class StockMoveLine(models.Model):
     """Client material does not drift between jobs without a decision."""
     _inherit = 'stock.move.line'
 
-    def _owner_material_projects(self):
-        """The projects whose client store this line touches, if any."""
-        self.ensure_one()
-        Project = self.env['project.project']
-        locations = (self.location_id | self.location_dest_id)
-        return Project.search([
-            ('owner_material_location_id', 'in', locations.ids)])
-
     def _check_owner_material_stays_on_its_project(self):
         """Refuse to move one project's client material onto another.
 

@@ -27,7 +27,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (KeepTogether, Paragraph, SimpleDocTemplate,
+from reportlab.platypus import (Paragraph, SimpleDocTemplate,
                                 Spacer, Table, TableStyle)
 
 ROOT = Path(__file__).resolve().parents[1]

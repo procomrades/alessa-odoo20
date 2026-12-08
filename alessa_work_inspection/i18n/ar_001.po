@@ -319,12 +319,6 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: alessa_work_inspection
-#. odoo-python
-#: code:addons/alessa_work_inspection/models/work_inspection.py:0
-msgid "New"
-msgstr "جديد"
-
-#. module: alessa_work_inspection
 #: model:res.groups.privilege,placeholder:alessa_work_inspection.res_groups_privilege_work_inspection
 msgid "No"
 msgstr "لا"

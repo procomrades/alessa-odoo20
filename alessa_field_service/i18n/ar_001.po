@@ -562,11 +562,6 @@ msgid "Name the equipment on %s before raising a maintenance request."
 msgstr "سمِّ المعدة على %s قبل رفع طلب صيانة."
 
 #. module: alessa_field_service
-#: model:ir.model.fields.selection,name:alessa_field_service.selection__project_task__fsm_state__draft
-msgid "New"
-msgstr "جديد"
-
-#. module: alessa_field_service
 #. odoo-python
 #: code:addons/alessa_field_service/models/project_task.py:0
 msgid "No address on the site contact, so there is nothing to map."

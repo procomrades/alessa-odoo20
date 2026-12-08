@@ -2,6 +2,13 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import float_compare
 
+# A record that has not drawn its sequence yet carries a placeholder. The
+# check for it must not depend on anybody's language: the placeholder is
+# written by one user and read by another, and comparing it with a
+# translated string is how a contract kept the name "New" for ever
+# instead of becoming CON/2026/0042.
+UNNUMBERED = ('/', 'New', "جديد")
+
 
 class ConstructionSubcontractAdvance(models.Model):
     """An advance paid to the subcontractor, recovered on later certificates."""
@@ -36,7 +43,7 @@ class ConstructionSubcontractAdvance(models.Model):
         for rec in self:
             if rec.state != 'draft':
                 raise UserError(_("Only a draft advance can be posted."))
-            if not rec.name or rec.name == _("New"):
+            if not rec.name or rec.name in UNNUMBERED:
                 rec.name = self.env['ir.sequence'].next_by_code(
                     'construction.subcontract.advance') or _("New")
             move = rec._create_move()
@@ -121,7 +128,7 @@ class ConstructionSubcontractRetention(models.Model):
                     "Cannot release %(amt)s: only %(out)s is still held on "
                     "%(sub)s.", amt=rec.amount, out=outstanding,
                     sub=rec.subcontract_id.name))
-            if not rec.name or rec.name == _("New"):
+            if not rec.name or rec.name in UNNUMBERED:
                 rec.name = self.env['ir.sequence'].next_by_code(
                     'construction.subcontract.retention') or _("New")
             move = rec._create_move()

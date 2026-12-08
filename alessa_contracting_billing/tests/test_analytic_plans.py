@@ -17,7 +17,6 @@ comes from the right column, that nothing is summed across plans, and that
 renaming a plan changes no number.
 """
 
-from odoo import Command
 from odoo.tests import TransactionCase, tagged
 
 

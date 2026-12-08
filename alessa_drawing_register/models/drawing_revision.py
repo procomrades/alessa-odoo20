@@ -48,8 +48,6 @@ class ConstructionDrawingRevision(models.Model):
                                   help="The consultant or client who answered.")
     comments = fields.Text(string="Consultant's Comments")
 
-    transmittal_line_ids = fields.One2many(
-        'construction.transmittal.line', 'revision_id')
     is_review_overdue = fields.Boolean(compute='_compute_is_review_overdue',
                                        string="Review Overdue")
 

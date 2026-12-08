@@ -24,7 +24,6 @@ class ConstructionCostNodeBudget(models.Model):
         help="The approved version this line belongs to. Lines carrying no "
              "version are the budget as it stood before versions existed; "
              "they are counted, and no approval has been invented for them.")
-    version_state = fields.Selection(related='version_id.state', store=True)
     name = fields.Char(string="Note")
     amount = fields.Monetary(required=True)
     actual = fields.Monetary(compute='_compute_actual',

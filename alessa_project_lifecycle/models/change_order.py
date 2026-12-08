@@ -2,6 +2,13 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import float_compare
 
+# A record that has not drawn its sequence yet carries a placeholder. The
+# check for it must not depend on anybody's language: the placeholder is
+# written by one user and read by another, and comparing it with a
+# translated string is how a contract kept the name "New" for ever
+# instead of becoming CON/2026/0042.
+UNNUMBERED = ('/', 'New', "جديد")
+
 
 class ConstructionChangeOrder(models.Model):
     """A variation to the contract, and the record of what it changed.
@@ -87,7 +94,7 @@ class ConstructionChangeOrder(models.Model):
                 raise UserError(_(
                     "%s changes nothing. A variation says which items move "
                     "and by how much.", order.name))
-            if not order.name or order.name == _("New"):
+            if not order.name or order.name in UNNUMBERED:
                 order.name = self.env['ir.sequence'].next_by_code(
                     'construction.change.order') or _("New")
             order.write({'state': 'submitted',

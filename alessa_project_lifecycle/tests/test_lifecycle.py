@@ -210,8 +210,8 @@ class TestLifecycle(TransactionCase):
         vo.action_submit()
         closure = self.env['construction.project.closure'].create({
             'contract_id': self.contract.id})
-        self.assertTrue(any('change order' in b
-                            for b in closure._closure_blockers()))
+        blockers = closure.with_context(lang='en_US')._closure_blockers()
+        self.assertTrue(any('change order' in b for b in blockers))
 
     def test_reopening_needs_a_reason(self):
         closure = self.env['construction.project.closure'].create({
@@ -224,9 +224,10 @@ class TestLifecycle(TransactionCase):
         self.assertEqual(self.contract.state, 'open')
 
     def test_the_lifecycle_stage_is_not_inferred_from_completion(self):
-        self.assertEqual(self.contract.lifecycle_stage, "In execution")
+        contract = self.contract.with_context(lang='en_US')
+        self.assertEqual(contract.lifecycle_stage, "In execution")
         prov = self._handover(date='2026-01-31', months=12)
         prov.action_inspect()
         prov.action_accept()
-        self.contract.invalidate_recordset()
-        self.assertIn("defects liability", self.contract.lifecycle_stage)
+        contract.invalidate_recordset()
+        self.assertIn("defects liability", contract.lifecycle_stage)

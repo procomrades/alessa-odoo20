@@ -1,7 +1,6 @@
 """The building axis must roll up, stay inside its project, and ride along with
 the project on the same analytic distribution rather than replacing it.
 """
-from odoo import Command
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 

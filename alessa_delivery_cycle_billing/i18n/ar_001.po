@@ -123,12 +123,6 @@ msgstr "قياس من اللوح"
 
 #. module: alessa_delivery_cycle_billing
 #. odoo-python
-#: code:addons/alessa_delivery_cycle_billing/models/sale_order.py:0
-msgid "New"
-msgstr "جديد"
-
-#. module: alessa_delivery_cycle_billing
-#. odoo-python
 #: code:addons/alessa_delivery_cycle_billing/models/project_task.py:0
 msgid "No open contract on %s, so the stage cannot be certified."
 msgstr "لا عقد مفتوح على %s، فلا يمكن الشهادة بالمرحلة."

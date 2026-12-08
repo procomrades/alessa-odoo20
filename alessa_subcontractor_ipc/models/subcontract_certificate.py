@@ -2,6 +2,13 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import float_compare, float_is_zero, float_round
 
+# A record that has not drawn its sequence yet carries a placeholder. The
+# check for it must not depend on anybody's language: the placeholder is
+# written by one user and read by another, and comparing it with a
+# translated string is how a contract kept the name "New" for ever
+# instead of becoming CON/2026/0042.
+UNNUMBERED = ('/', 'New', "جديد")
+
 # stage -> (group needed, field recording the approver, next state)
 APPROVALS = {
     'qs': ('alessa_subcontractor_ipc.group_subcontract_qs', 'qs_uid', 'pm'),
@@ -182,7 +189,7 @@ class ConstructionSubcontractCertificate(models.Model):
                 raise UserError(_(
                     "This certificate certifies nothing. Measure a quantity "
                     "for this period, or record material delivered to site."))
-            if not cert.name or cert.name == _("New"):
+            if not cert.name or cert.name in UNNUMBERED:
                 cert.name = self.env['ir.sequence'].next_by_code(
                     'construction.subcontract.certificate') or _("New")
             cert.state = 'qs'

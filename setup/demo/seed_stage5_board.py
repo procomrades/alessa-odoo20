@@ -9,7 +9,6 @@ still open, and one task left deliberately unfinishable so the gate can be
 seen refusing.
 """
 
-from odoo import fields
 
 
 def log(m):

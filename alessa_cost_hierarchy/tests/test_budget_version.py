@@ -373,7 +373,7 @@ class TestBudgetIsNotDoubleCounted(TransactionCase):
     def test_only_one_version_is_in_force_in_the_database(self):
         """Enforced by the database, so two approvals at once cannot both win."""
         self._version(1000.0)
-        constraints = self.env.cr.execute(
+        self.env.cr.execute(
             "SELECT conname FROM pg_constraint "
             "WHERE conrelid = 'construction_budget_version'::regclass")
         names = [row[0] for row in self.env.cr.fetchall()]

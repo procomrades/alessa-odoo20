@@ -1,6 +1,13 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+# A record that has not drawn its sequence yet carries a placeholder. The
+# check for it must not depend on anybody's language: the placeholder is
+# written by one user and read by another, and comparing it with a
+# translated string is how a contract kept the name "New" for ever
+# instead of becoming CON/2026/0042.
+UNNUMBERED = ('/', 'New', "جديد")
+
 
 class ConstructionBudgetVersion(models.Model):
     """A budget as it stood when somebody approved it.
@@ -44,9 +51,6 @@ class ConstructionBudgetVersion(models.Model):
     previous_version_id = fields.Many2one(
         'construction.budget.version', string="Follows", readonly=True,
         copy=False, ondelete='restrict')
-    next_version_ids = fields.One2many(
-        'construction.budget.version', 'previous_version_id', string="Followed by")
-
     line_ids = fields.One2many('construction.cost.node.budget', 'version_id',
                                string="Budget Lines", copy=True,
                                help="A revision starts as a copy of the "
@@ -99,7 +103,7 @@ class ConstructionBudgetVersion(models.Model):
                 raise UserError(_(
                     "%(name)s replaces %(current)s, so it has to say why.",
                     name=version.name, current=current.name))
-            if not version.name or version.name == _("New"):
+            if not version.name or version.name in UNNUMBERED:
                 version.name = self.env['ir.sequence'].next_by_code(
                     'construction.budget.version') or _("New")
             if current:

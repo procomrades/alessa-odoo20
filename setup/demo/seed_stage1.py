@@ -7,7 +7,7 @@ closure.
 """
 
 from datetime import timedelta
-from odoo import Command, fields
+from odoo import fields
 
 ASSUMPTION = (
     "<p><b>DEMO ASSUMPTION - not approved company policy.</b> "

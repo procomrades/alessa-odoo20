@@ -2,7 +2,6 @@
 
 Idempotent: re-running reuses the nodes and skips cost already attributed.
 """
-from odoo import Command
 
 company = env.company
 A = env['account.account']

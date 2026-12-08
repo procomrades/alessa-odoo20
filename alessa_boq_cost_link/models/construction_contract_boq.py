@@ -26,9 +26,6 @@ class ConstructionContractBoq(models.Model):
              "the cost is collected; it does not create cost.")
     cost_node_budget = fields.Monetary(
         related='cost_node_id.budget_total', string="Node Budget")
-    cost_node_actual = fields.Monetary(
-        related='cost_node_id.actual_total', string="Node Actual")
-
     @api.constrains('cost_node_id', 'contract_id')
     def _check_cost_node_project(self):
         """A node of another project would make the comparison meaningless."""
