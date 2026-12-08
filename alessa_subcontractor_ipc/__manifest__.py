@@ -29,7 +29,7 @@ subcontractor was paid against.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.3.0',
     'depends': ['account', 'project', 'analytic'],
     'data': [
         'security/subcontract_groups.xml',

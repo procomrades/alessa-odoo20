@@ -9,12 +9,27 @@
     </record>
 
     <template id="report_moci_cover">
+        <!-- The language of the document, not of the request.
+
+             A report is fetched over /report/pdf/..., and that route runs
+             through http_routing, which sets the request language to the
+             frontend default - English. So a Kuwaiti company printing a
+             certificate for a Kuwaiti client got an English document
+             whatever language everyone involved was reading. The company
+             that issues the paper decides what language it is in; `lang`
+             is what the report layout uses for the html tag and for the
+             text direction, so setting it here fixes both. -->
+        <t t-set="lang" t-value="env.company.partner_id.lang or env.user.lang"/>
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
+                <!-- The layout names the document `o`, and it is `o` that
+                     carries the language into the header and footer: without
+                     it they are rendered in the request's language, which is
+                     how a report came out Arabic with an English letterhead. -->
+                <t t-set="o" t-value="doc"/>
                 <t t-call="web.external_layout">
                     <div class="page">
                         <h2 class="text-center mb-0">Audit Pack</h2>
-                        <h3 class="text-center text-muted">حزمة تقارير التدقيق</h3>
                         <h5 class="text-center text-muted">
                             Ministry of Commerce and Industry — وزارة التجارة والصناعة
                         </h5>

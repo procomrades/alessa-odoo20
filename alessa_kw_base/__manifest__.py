@@ -17,7 +17,7 @@ A 98-account chart of accounts designed for Kuwaiti contracting activity:
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Accounting/Localizations/Account Charts',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.2.0',
     'depends': ['account'],
     'license': 'LGPL-3',
     'installable': True,
