@@ -74,6 +74,9 @@ NAMES = {
 
     # odds and ends
     "Internal": "داخلي",
+    # What a project calls its work: the portal prints this field next to
+    # the count, so "37 Tasks" stayed English on an Arabic page.
+    "Tasks": "المهام",
     "KWH": "كيلوواط·ساعة",
     "Insurance": "تأمين",
     "Contracted rate for the item": "بند متعاقد عليه",
@@ -185,6 +188,7 @@ def arabic_for(name):
 
 TARGETS = [
     ('stock.location', 'name'), ('stock.picking.type', 'name'),
+    ('project.project', 'label_tasks'),
     ('account.journal', 'name'), ('product.template', 'name'),
     ('uom.uom', 'name'), ('project.project', 'name'),
     ('account.analytic.plan', 'name'), ('account.analytic.account', 'name'),
@@ -195,7 +199,31 @@ TARGETS = [
 ]
 
 
+def default_language(env):
+    """Make Arabic the language the front end falls back to.
+
+    The customer portal came out in English with the client logged in and
+    the company Arabic, and /ar/my/home came out in Arabic - so nothing
+    was missing, something was choosing. http_routing picks the request's
+    language from the URL, then a cookie, then the context, and finally
+    `_get_default_lang()`, which reads the default language for new
+    partners and, finding none set, takes whichever language happens to
+    be first.
+
+    Setting that default is the setting Odoo intends for this - Settings
+    ‣ Translations ‣ default language - and it decides the portal, the
+    sign-up pages and every other frontend route at once.
+    """
+    current = env['ir.default'].sudo()._get('res.partner', 'lang')
+    if current == 'ar_001':
+        return False
+    env['ir.default'].sudo().set('res.partner', 'lang', 'ar_001')
+    return True
+
+
 def run(env):
+    if default_language(env):
+        print("  Arabic is now the default language of the front end")
     translated, renamed, left = 0, 0, {}
     for model, field in TARGETS:
         if model not in env:
