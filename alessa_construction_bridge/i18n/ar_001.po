@@ -1,0 +1,71 @@
+# Arabic (ar_001) for alessa_construction_bridge.
+# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
+# dictionary, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/project_task.py:0
+msgid "%(task)s is the work order for this phase, not work in it. The phase is reached by the items underneath it: mark those, and the stage is certified once, from what was measured."
+msgstr "%(task)s هو أمر العمل لهذه المرحلة، لا عمل داخلها. المرحلة تُبلغ ببنودها التي تحتها: أشّرها، وتُشهد المرحلة مرة واحدة من المقيس."
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid "%s - against contracted value"
+msgstr "%s - مقابل القيمة التعاقدية"
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid "%s - contracted rate (DEMO)"
+msgstr "%s - السعر التعاقدي (عرض)"
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid "%s - site"
+msgstr "%s - الموقع"
+
+#. module: alessa_construction_bridge
+#: model:ir.module.module,shortdesc:base.module_alessa_construction_bridge
+msgid "Alessa Construction Bridge"
+msgstr "جسر تطبيق المقاولات"
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid "Contracted rate for the item"
+msgstr "السعر التعاقدي للبند"
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid "Contracted rate, not a cost build-up"
+msgstr "سعر تعاقدي، لا تحليل تكلفة"
+
+#. module: alessa_construction_bridge
+#: model:ir.model.fields,field_description:alessa_construction_bridge.field_project_task__display_name
+#: model:ir.model.fields,field_description:alessa_construction_bridge.field_sale_order__display_name
+#: model:ir.model.fields,field_description:alessa_construction_bridge.field_sub_project_budget__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_construction_bridge
+#: model:ir.model.fields,field_description:alessa_construction_bridge.field_project_task__id
+#: model:ir.model.fields,field_description:alessa_construction_bridge.field_sale_order__id
+#: model:ir.model.fields,field_description:alessa_construction_bridge.field_sub_project_budget__id
+msgid "ID"
+msgstr "المعرّف"
+

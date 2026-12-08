@@ -1,0 +1,462 @@
+# Arabic (ar_001) for alessa_construction_desk.
+# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
+# dictionary, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "%(amount)s is billed ahead of receipt, which is an adjustment owed."
+msgstr "%(amount)s مفوترة قبل الاستلام، وهي تسوية واجبة."
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "%(amount)s of goods are received and not invoiced: the vendor's bill is outstanding."
+msgstr "%(amount)s مواد مستلمة وغير مفوترة: فاتورة المورّد لم تصل."
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "%(count)s drawing(s) are not approved, so the work they release cannot close: %(codes)s"
+msgstr "%(count)s مخطط غير معتمد، فالأعمال التي تفرج عنها لا تُغلق: %(codes)s"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "%(count)s item(s) are measured and no certificate has been raised: measure one from the board."
+msgstr "%(count)s بند مقيس ولم تُرفع شهادة: اقس واحدة من اللوح."
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "%(count)s snag(s) are open, so the handover cannot be accepted"
+msgstr "%(count)s ملاحظة مفتوحة، فلا يمكن قبول التسليم"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "%(count)s subcontractor certificate(s) are not posted."
+msgstr "%(count)s شهادة مقاول باطن غير مرحّلة."
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "%(name)s awaits approval"
+msgstr "%(name)s ينتظر الاعتماد"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "%(name)s awaits approval: %(amount)s"
+msgstr "%(name)s ينتظر الاعتماد: %(amount)s"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "%(name)s is a draft worth %(amount)s: submit it"
+msgstr "%(name)s مسوّدة بقيمة %(amount)s: ارفعها"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "%(name)s is approved and not posted, so the customer has not been billed"
+msgstr "%(name)s معتمدة وغير مرحّلة، فلم يُفاتَر العميل"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "%(name)s rejects %(qty)s of %(item)s: re-inspect it or waive it with a reason"
+msgstr "%(name)s يرفض %(qty)s من %(item)s: أعد الفحص أو تجاوزه بسبب مكتوب"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_tender
+msgid "1 · Tendering"
+msgstr "١ · المناقصة"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_contract
+msgid "2 · Contract & Budget"
+msgstr "٢ · العقد والميزانية"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_plan
+msgid "3 · Planning"
+msgstr "٣ · التخطيط"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_build
+msgid "4 · Execution"
+msgstr "٤ · التنفيذ"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_bill
+msgid "5 · Billing"
+msgstr "٥ · الفوترة"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_close
+msgid "6 · Handover & Closure"
+msgstr "٦ · التسليم والإغلاق"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "<p class='text-muted'>Nothing is waiting on a decision.</p>"
+msgstr "<p class='text-muted'>لا شيء ينتظر قراراً.</p>"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Certificates</span>"
+msgstr "<span class=\"o_stat_text\">الشهادات</span>"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Closure</span>"
+msgstr "<span class=\"o_stat_text\">الإغلاق</span>"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Contract</span>"
+msgstr "<span class=\"o_stat_text\">العقد</span>"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Drawings awaited</span>"
+msgstr "<span class=\"o_stat_text\">مخططات منتظرة</span>"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Handovers</span>"
+msgstr "<span class=\"o_stat_text\">التسليمات</span>"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid ""
+"<span class=\"o_stat_text\">Measure</span>\n"
+"                                <span class=\"o_stat_text\">work</span>"
+msgstr ""
+"<span class=\"o_stat_text\">قياس</span>\n"
+"                                <span class=\"o_stat_text\">الأعمال</span>"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">On order</span>"
+msgstr "<span class=\"o_stat_text\">تحت الأمر</span>"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Open inspections</span>"
+msgstr "<span class=\"o_stat_text\">فحوص مفتوحة</span>"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Subcontracts</span>"
+msgstr "<span class=\"o_stat_text\">عقود الباطن</span>"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Variations pending</span>"
+msgstr "<span class=\"o_stat_text\">تغييرات معلّقة</span>"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Work items</span>"
+msgstr "<span class=\"o_stat_text\">بنود العمل</span>"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "A material owner is named but no client material store exists: create it before anything is received."
+msgstr "مالك المواد محدّد ولا يوجد مخزن لمواد المالك: أنشئه قبل استلام أي شيء."
+
+#. module: alessa_construction_desk
+#: model:ir.module.module,shortdesc:base.module_alessa_construction_desk
+msgid "Alessa Construction Desk"
+msgstr "منصة العمل - مقاولات العيسي"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_contract_budget
+msgid "Budget Versions"
+msgstr "إصدارات الميزانية"
+
+#. module: alessa_construction_desk
+#: model:ir.model.fields,field_description:alessa_construction_desk.field_project_project__certificate_count
+msgid "Certificate Count"
+msgstr "عدد الشهادات"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_task_measure_list
+msgid "Checks open"
+msgstr "فحوص مفتوحة"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_plan_projects
+msgid "Construction Projects"
+msgstr "مشاريع المقاولات"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "Contract"
+msgstr "العقد"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_contract_main
+msgid "Contracts"
+msgstr "العقود"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_contract_advance
+msgid "Customer Advances"
+msgstr "الدفعات المقدمة من العميل"
+
+#. module: alessa_construction_desk
+#: model:ir.model.fields,field_description:alessa_construction_desk.field_project_project__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_construction_desk
+#: model:ir.model.fields,field_description:alessa_construction_desk.field_project_project__drawing_count
+msgid "Drawing Count"
+msgstr "عدد المخططات"
+
+#. module: alessa_construction_desk
+#: model:ir.model.fields,field_description:alessa_construction_desk.field_project_project__drawing_pending
+msgid "Drawing Pending"
+msgstr "مخططات معلّقة"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_build_drawings
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_list
+msgid "Drawings"
+msgstr "المخططات"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_task_measure_list
+msgid "Drawings awaited"
+msgstr "مخططات منتظرة"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "Everything is certified and no handover has been raised."
+msgstr "كل شيء مشهود ولم يُرفع تسليم."
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "Everything is settled: the project can be closed"
+msgstr "كل شيء مسوّى: يمكن إغلاق المشروع"
+
+#. module: alessa_construction_desk
+#: model:ir.model.fields,field_description:alessa_construction_desk.field_project_project__handover_count
+msgid "Handover Count"
+msgstr "عدد التسليمات"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_close_ho
+msgid "Handovers"
+msgstr "التسليمات"
+
+#. module: alessa_construction_desk
+#: model:ir.model.fields,field_description:alessa_construction_desk.field_project_project__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_construction_desk
+#: model:ir.model.fields,field_description:alessa_construction_desk.field_project_project__inspection_open
+msgid "Inspection Open"
+msgstr "فحوص مفتوحة"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_list
+msgid "Inspections"
+msgstr "الفحوص"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "Job"
+msgstr "الوظيفة"
+
+#. module: alessa_construction_desk
+#: model:ir.actions.act_window,name:alessa_construction_desk.project_desk_action
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_desk_jobs
+msgid "Jobs"
+msgstr "الوظائف"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_build_requests
+msgid "Material Requests"
+msgstr "طلبات المواد"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "Measure work on %s"
+msgstr "قياس الأعمال في %s"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "No contract yet: the accepted quotation has not been confirmed."
+msgstr "لا عقد بعد: عرض السعر المقبول لم يُؤكَّد."
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "No subcontractor is engaged on this job yet."
+msgstr "لا مقاول باطن مرتبط بهذه الوظيفة بعد."
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "Nothing is measured on the board yet, so there is nothing to certify."
+msgstr "لا شيء مقيس على اللوح بعد، فلا شيء يُشهد به."
+
+#. module: alessa_construction_desk
+#: model:ir.module.module,summary:base.module_alessa_construction_desk
+msgid "One screen per job, and menus that follow the cycle"
+msgstr "شاشة واحدة لكل وظيفة، وقوائم تمشي مع الدورة"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_tender_leads
+msgid "Opportunities"
+msgstr "الفرص"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_bill_certs
+msgid "Payment Certificates"
+msgstr "شهادات الدفع المرحلية"
+
+#. module: alessa_construction_desk
+#: model:ir.model,name:alessa_construction_desk.model_project_project
+msgid "Project"
+msgstr "المشروع"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_close_closure
+msgid "Project Closure"
+msgstr "الإغلاق المالي للمشروع"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "Purchases for %s"
+msgstr "مشتريات %s"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_tender_quotes
+msgid "Quotations"
+msgstr "عروض الأسعار"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_bill_retention
+msgid "Retention Releases"
+msgstr "فك الاحتباس"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_bill_revenue
+msgid "Revenue Recognition"
+msgstr "الاعتراف بالإيراد"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_close_snags
+msgid "Snags"
+msgstr "ملاحظات التسليم"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_bill_subs
+msgid "Subcontractor Certificates"
+msgstr "شهادات مقاولي الباطن"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "Subcontracts"
+msgstr "عقود الباطن"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "The money"
+msgstr "المال"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "The site"
+msgstr "الموقع"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_task_measure_list
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: alessa_construction_desk
+#: model:ir.model.fields,field_description:alessa_construction_desk.field_project_project__variation_pending
+msgid "Variation Pending"
+msgstr "تغييرات معلّقة"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_bill_variations
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_list
+msgid "Variations"
+msgstr "أوامر التغيير"
+
+#. module: alessa_construction_desk
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_list
+msgid "Waiting"
+msgstr "ينتظر"
+
+#. module: alessa_construction_desk
+#: model:ir.model.fields,field_description:alessa_construction_desk.field_project_project__waiting_count
+msgid "Waiting Count"
+msgstr "عدد ما ينتظر"
+
+#. module: alessa_construction_desk
+#: model:ir.model.fields,field_description:alessa_construction_desk.field_project_project__next_actions
+#: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
+msgid "What is waiting"
+msgstr "ما ينتظر قراراً"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_build_tasks
+msgid "Work Board"
+msgstr "لوح العمل"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_build_inspections
+msgid "Work Inspections"
+msgstr "فحص الأعمال"
+
+#. module: alessa_construction_desk
+#: model:ir.ui.menu,name:alessa_construction_desk.menu_phase_plan_orders
+msgid "Work Orders"
+msgstr "أوامر العمل"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "Work on %s"
+msgstr "أعمال %s"
+

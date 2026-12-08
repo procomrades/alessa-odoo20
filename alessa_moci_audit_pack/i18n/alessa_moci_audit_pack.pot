@@ -1,0 +1,639 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* alessa_moci_audit_pack
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 05:58+0000\n"
+"PO-Revision-Date: 2026-12-08 05:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: alessa_moci_audit_pack
+#: model:ir.module.module,description:base.module_alessa_moci_audit_pack
+msgid ""
+"\n"
+"MOCI audit pack\n"
+"===============\n"
+"\n"
+"External audit in Kuwait asks for the same set of schedules every year. This\n"
+"produces them in one bilingual (Arabic / English) workbook for a chosen period:\n"
+"\n"
+"* **Index** - what is in the pack, for which company and period, and who produced it.\n"
+"* **Trial balance** - opening, movement and closing per account.\n"
+"* **Statement of financial position** and **profit or loss**, classified from the\n"
+"  chart of accounts.\n"
+"* **Cash movement** - opening, receipts, payments and closing for every cash and\n"
+"  bank account, with the counterpart analysis. This is a movement schedule read\n"
+"  from the ledger, not an IAS 7 presentation: classifying between operating,\n"
+"  investing and financing stays the accountant's judgement, and the sheet says so.\n"
+"* **General ledger** and **journal entries** for the period.\n"
+"* **Fixed assets** with cost, accumulated depreciation and net book value - read\n"
+"  from the asset register when it is installed, otherwise from the asset and\n"
+"  accumulated-depreciation accounts.\n"
+"* **Receivables and payables ageing** in the usual buckets.\n"
+"* **VAT summary**, included only when tax has actually been recorded.\n"
+"* **Audit trail** - who posted what, and when.\n"
+"\n"
+"Every figure is read from posted entries, so the pack can always be tied back\n"
+"to the books.\n"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "%(company)s | %(start)s to %(end)s | %(cur)s"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "%s - subtotal"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.actions.report,print_report_name:alessa_moci_audit_pack.action_report_moci_cover
+msgid "'Audit Pack Cover'"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "(no partner)"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.report_moci_cover
+msgid "<strong>Approved by / اعتمدها</strong>"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.report_moci_cover
+msgid "<strong>Basis / الأساس</strong>"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.report_moci_cover
+msgid "<strong>Company / الشركة</strong>"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.report_moci_cover
+msgid "<strong>Currency / العملة</strong>"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.report_moci_cover
+msgid "<strong>Period / الفترة</strong>"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.report_moci_cover
+msgid "<strong>Prepared by / أعدّها</strong>"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "AP Ageing"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "AR Ageing"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Account"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Accumulated Depreciation"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Acquired"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Amount"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Asset"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.report_moci_cover
+msgid "Audit Pack"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.actions.report,name:alessa_moci_audit_pack.action_report_moci_cover
+msgid "Audit Pack Cover"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Audit Trail"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Base"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Basis"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.moci_audit_pack_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Caption"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Cash Movement"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Closing"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Closing balance"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Code"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__company_id
+msgid "Company"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Contents"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Cost"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Counterpart analysis"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Credit"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Currency"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Date"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__date_from
+msgid "Date From"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__date_to
+msgid "Date To"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Debit"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Debits less credits (must be nil)"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Entry"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__file_data
+msgid "File Data"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Financial Position"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Fixed Assets"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "From accounts"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "General Ledger"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__id
+msgid "ID"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__include_audit_trail
+msgid "Include audit trail"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__include_ledger
+msgid "Include general ledger detail"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Index"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Journal"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Journal Entries"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Label"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Last edited by"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Last edited on"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.actions.act_window,name:alessa_moci_audit_pack.moci_audit_pack_action
+#: model:ir.model,name:alessa_moci_audit_pack.model_moci_audit_pack
+#: model:ir.ui.menu,name:alessa_moci_audit_pack.menu_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.moci_audit_pack_view_form
+msgid "MOCI Audit Pack"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.module.module,shortdesc:base.module_alessa_moci_audit_pack
+msgid "MOCI Audit Pack (حزمة تقارير التدقيق — وزارة التجارة والصناعة)"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.report_moci_cover
+msgid "Ministry of Commerce and Industry — وزارة التجارة والصناعة"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid ""
+"Movement schedule read from posted entries. Classification between "
+"operating, investing and financing is the accountant's judgement."
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Net Book Value"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Net assets (assets less liabilities and equity)"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "No asset register installed; summarised from the chart of accounts"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Not due"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Note"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.module.module,summary:base.module_alessa_moci_audit_pack
+msgid ""
+"One bilingual Excel workbook for the external auditor: statements, trial "
+"balance, ledger, ageing, assets and the audit trail"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.moci_audit_pack_view_form
+msgid ""
+"One bilingual workbook for the external auditor: statements,\n"
+"                    trial balance, ledger, ageing, assets and the audit trail —\n"
+"                    all read from posted entries."
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Opening"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Opening balance"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Partner"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Payments"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Period"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Posted journal items only"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.report_moci_cover
+msgid "Posted journal items only — القيود المرحّلة فقط"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model:ir.model.fields,field_description:alessa_moci_audit_pack.field_moci_audit_pack__prepared_by
+msgid "Prepared By"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Prepared by"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.moci_audit_pack_view_form
+msgid "Produce Pack"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Produced on"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Profit or Loss"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Receipts"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Reference"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Result for the period"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Running"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Status"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Tax"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid ""
+"The Cash Movement sheet is a movement schedule read from the ledger. "
+"Classifying cash flows between operating, investing and financing remains "
+"the accountant's judgement."
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "The period starts after it ends."
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid ""
+"The xlsxwriter library is not available on this server, so the audit pack "
+"cannot be produced."
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid ""
+"There are no posted entries between %(start)s and %(end)s, so there is "
+"nothing to hand the auditor."
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Total"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Trial Balance"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "Type"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "VAT"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "الأساس"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#. odoo-python
+#: code:addons/alessa_moci_audit_pack/models/moci_audit_pack.py:0
+msgid "البند"
+msgstr ""
+
+#. module: alessa_moci_audit_pack
+#: model_terms:ir.ui.view,arch_db:alessa_moci_audit_pack.report_moci_cover
+msgid "حزمة تقارير التدقيق"
+msgstr ""

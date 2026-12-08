@@ -1,0 +1,58 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* alessa_kw_base
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 05:57+0000\n"
+"PO-Revision-Date: 2026-12-08 05:57+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: alessa_kw_base
+#: model:ir.module.module,description:base.module_alessa_kw_base
+msgid ""
+"\n"
+"Kuwait Contracting Chart of Accounts\n"
+"====================================\n"
+"A 98-account chart of accounts designed for Kuwaiti contracting activity:\n"
+"\n"
+"* Core contracting accounts: work in progress, retention receivable/payable,\n"
+"  customer advances, contract asset / contract liability for revenue\n"
+"  recognition, off-balance-sheet guarantee accounts, and the nine cost elements.\n"
+"* The standard operating accounts Odoo's engine requires for bank\n"
+"  reconciliation, payments, inventory and currency differences.\n"
+"* Five-level structure, six-digit hierarchical numbering, KWD, tax-free\n"
+"  environment with optional tax accounts ready.\n"
+msgstr ""
+
+#. module: alessa_kw_base
+#: model:ir.model,name:alessa_kw_base.model_account_chart_template
+msgid "Account Chart Template"
+msgstr ""
+
+#. module: alessa_kw_base
+#: model:ir.model.fields,field_description:alessa_kw_base.field_account_chart_template__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: alessa_kw_base
+#: model:ir.model.fields,field_description:alessa_kw_base.field_account_chart_template__id
+msgid "ID"
+msgstr ""
+
+#. module: alessa_kw_base
+#: model:ir.module.module,shortdesc:base.module_alessa_kw_base
+msgid "Kuwait - Contracting Chart of Accounts"
+msgstr ""
+
+#. module: alessa_kw_base
+#: model:ir.module.module,summary:base.module_alessa_kw_base
+msgid "Kuwaiti contracting chart of accounts (KWD) for Alessa group demos"
+msgstr ""

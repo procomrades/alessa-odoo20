@@ -162,4 +162,180 @@
             model="ir.ui.menu">
         <field name="active" eval="False"/>
     </record>
+
+    <!-- ================================================================
+         The app in Arabic.
+
+         Every record in this system is written in Arabic - the villa, the
+         bill of quantities, the engineer's name - and the app around them
+         read "Construction / Dashboard / Rate Analysis". Our own modules
+         carry an Arabic catalogue now, but the Construction app is a
+         third-party module we do not translate and do not edit, and a
+         menu it owns cannot be reached from our catalogue. So the names
+         are set here, where we already correct this app's menus, and they
+         are written in Arabic rather than translated: these companies
+         work in one language.
+         ================================================================ -->
+    <record id="tk_construction_management.menu_advance_construction_root"
+            model="ir.ui.menu">
+        <field name="name">المقاولات</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_dashboard"
+            model="ir.ui.menu">
+        <field name="name">اللوحة</field>
+    </record>
+    <record id="tk_construction_management.menu_advance_rate_analysis"
+            model="ir.ui.menu">
+        <field name="name">تحليل الأسعار</field>
+    </record>
+    <record id="tk_construction_management.menu_execution"
+            model="ir.ui.menu">
+        <field name="name">التنفيذ</field>
+    </record>
+    <record id="tk_construction_management.menu_project_phase"
+            model="ir.ui.menu">
+        <field name="name">مراحل المشروع</field>
+    </record>
+    <record id="tk_construction_management.menu_work_orders"
+            model="ir.ui.menu">
+        <field name="name">أوامر العمل</field>
+    </record>
+    <record id="tk_construction_management.menu_material_requisition"
+            model="ir.ui.menu">
+        <field name="name">طلبات المواد</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_project_task"
+            model="ir.ui.menu">
+        <field name="name">المهام</field>
+    </record>
+    <record id="tk_construction_management.menu_con_operations"
+            model="ir.ui.menu">
+        <field name="name">العمليات</field>
+    </record>
+    <record id="tk_construction_management.menu_internal_transfer"
+            model="ir.ui.menu">
+        <field name="name">التحويلات الداخلية</field>
+    </record>
+    <record id="tk_construction_management.menu_scrap_order"
+            model="ir.ui.menu">
+        <field name="name">أوامر الإتلاف</field>
+    </record>
+    <record id="tk_construction_management.menu_delivery_order"
+            model="ir.ui.menu">
+        <field name="name">أوامر التسليم</field>
+    </record>
+    <record id="tk_construction_management.menu_con_sub_contract"
+            model="ir.ui.menu">
+        <field name="name">العقود</field>
+    </record>
+    <record id="tk_construction_management.menu_con_qc_check"
+            model="ir.ui.menu">
+        <field name="name">فحوص الجودة</field>
+    </record>
+    <record id="tk_construction_management.menu_con_equipment_qc_check"
+            model="ir.ui.menu">
+        <field name="name">الآليات</field>
+    </record>
+    <record id="tk_construction_management.menu_con_labour_qc_check"
+            model="ir.ui.menu">
+        <field name="name">العمالة</field>
+    </record>
+    <record id="tk_construction_management.menu_con_overhead_qc_check"
+            model="ir.ui.menu">
+        <field name="name">المصاريف</field>
+    </record>
+    <record id="tk_construction_management.menu_con_material_qc_check"
+            model="ir.ui.menu">
+        <field name="name">المواد</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_team"
+            model="ir.ui.menu">
+        <field name="name">الأقسام</field>
+    </record>
+    <record id="tk_construction_management.menu_product_root"
+            model="ir.ui.menu">
+        <field name="name">الموارد</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_material"
+            model="ir.ui.menu">
+        <field name="name">المواد</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_equipment"
+            model="ir.ui.menu">
+        <field name="name">الآليات</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_labour"
+            model="ir.ui.menu">
+        <field name="name">العمالة</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_overhead"
+            model="ir.ui.menu">
+        <field name="name">المصاريف غير المباشرة</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_expense"
+            model="ir.ui.menu">
+        <field name="name">مصاريف الموقع</field>
+    </record>
+    <record id="tk_construction_management.configuration_root"
+            model="ir.ui.menu">
+        <field name="name">الإعدادات</field>
+    </record>
+    <record id="tk_construction_management.configuration_job_types_root"
+            model="ir.ui.menu">
+        <field name="name">أنواع الأعمال</field>
+    </record>
+    <record id="tk_construction_management.menu_job_type"
+            model="ir.ui.menu">
+        <field name="name">أنواع الأعمال</field>
+    </record>
+    <record id="tk_construction_management.menu_job_category"
+            model="ir.ui.menu">
+        <field name="name">أنواع الأعمال الفرعية</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_employee_root"
+            model="ir.ui.menu">
+        <field name="name">الفريق</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_employee_engineers"
+            model="ir.ui.menu">
+        <field name="name">المهندسون</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_site_stack_holder"
+            model="ir.ui.menu">
+        <field name="name">أصحاب المصلحة</field>
+    </record>
+    <record id="tk_construction_management.configuration_types_root"
+            model="ir.ui.menu">
+        <field name="name">الأنواع</field>
+    </record>
+    <record id="tk_construction_management.menu_document_type"
+            model="ir.ui.menu">
+        <field name="name">أنواع المستندات</field>
+    </record>
+
+    <!-- The six we already renamed, now in the language they are read in. -->
+    <record id="tk_construction_management.menu_construction_site"
+            model="ir.ui.menu">
+        <field name="name">المواقع</field>
+    </record>
+    <record id="tk_construction_management.menu_advance_con_project"
+            model="ir.ui.menu">
+        <field name="name">المشاريع</field>
+    </record>
+    <record id="tk_construction_management.menu_sub_project_budget"
+            model="ir.ui.menu">
+        <field name="name">الميزانيات</field>
+    </record>
+    <record id="tk_construction_management.menu_equipment_subcontract"
+            model="ir.ui.menu">
+        <field name="name">عقود باطن الآليات</field>
+    </record>
+    <record id="tk_construction_management.menu_labour_subcontract"
+            model="ir.ui.menu">
+        <field name="name">عقود باطن العمالة</field>
+    </record>
+    <record id="tk_construction_management.menu_overhead_subcontract"
+            model="ir.ui.menu">
+        <field name="name">عقود باطن المصاريف</field>
+    </record>
 </odoo>

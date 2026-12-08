@@ -1,0 +1,192 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* alessa_purchase_selection
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 05:58+0000\n"
+"PO-Revision-Date: 2026-12-08 05:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: alessa_purchase_selection
+#: model:ir.module.module,description:base.module_alessa_purchase_selection
+msgid ""
+"\n"
+"Traceable vendor comparison\n"
+"===========================\n"
+"\n"
+"Odoo's purchase_alternative already compares quotations side by side and,\n"
+"when one is chosen, zeroes the others' quantities without confirming or\n"
+"cancelling anything. What it does not record is *why* that quotation was\n"
+"chosen, by whom, against which need.\n"
+"\n"
+"This module records exactly that, and nothing else:\n"
+"\n"
+"* the reason for the choice, the person, and the moment\n"
+"* the need the comparison answers, through the existing material request\n"
+"* the payment and supply terms in the comparison, which sit on the order\n"
+"  header and so were invisible in a line-by-line view\n"
+"\n"
+"Choosing a quotation and approving a purchase order stay separate acts. No\n"
+"approval ceiling is introduced and no existing permission is changed: those\n"
+"wait on the company's decision.\n"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid "%(name)s is already %(state)s, so there is nothing left to choose."
+msgstr ""
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid ""
+"%(name)s is one of %(count)s quotations being compared and none has been "
+"chosen yet. Record the choice and its reason first; confirming is a separate"
+" step."
+msgstr ""
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid ""
+"%(name)s was already chosen by %(user)s on %(when)s. A decision that was "
+"made is not made again quietly: if the choice has changed, say so in the "
+"chatter and record the new comparison."
+msgstr ""
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid ""
+"%(names)s %(verb)s already confirmed. Choosing this quotation would not undo"
+" that, and nothing here will cancel a committed order: settle it with the "
+"vendor first."
+msgstr ""
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid ""
+"%s has nothing to compare against. A choice between one quotation and "
+"nothing is not a comparison: create the alternatives first."
+msgstr ""
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid ""
+"<p>Chosen over %(count)s alternative(s) by %(user)s.</p><p>Reason: "
+"%(reason)s</p><p>This records the choice. The order is not confirmed by "
+"it.</p>"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.module.module,shortdesc:base.module_alessa_purchase_selection
+msgid "Alessa Purchase Selection"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__alternative_count
+msgid "Alternative Count"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model_terms:ir.ui.view,arch_db:alessa_purchase_selection.purchase_order_view_form_selection
+msgid "Choose This Quotation"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__selected_uid
+msgid "Chosen by"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__selected_on
+msgid "Chosen on"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model_terms:ir.ui.view,arch_db:alessa_purchase_selection.purchase_order_view_form_selection
+msgid "Comparison"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__id
+msgid "ID"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model,name:alessa_purchase_selection.model_purchase_order
+msgid "Purchase Order"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid ""
+"Say why this quotation was chosen. The file has to answer that question "
+"later without the person who decided."
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__is_selected
+msgid "Selected quotation"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model_terms:ir.ui.view,arch_db:alessa_purchase_selection.purchase_order_view_form_selection
+msgid "Terms being compared"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model_terms:ir.ui.view,arch_db:alessa_purchase_selection.purchase_order_view_form_selection
+msgid "The choice"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,help:alessa_purchase_selection.field_purchase_order__selection_reason
+msgid ""
+"The reason this quotation was chosen over the alternatives compared with it "
+"- price, delivery, terms, or a condition the others could not meet."
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.module.module,summary:base.module_alessa_purchase_selection
+msgid "Why a vendor's quotation was chosen, who chose it, and when"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__selection_reason
+msgid "Why this quotation"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model_terms:ir.ui.view,arch_db:alessa_purchase_selection.purchase_order_view_form_selection
+msgid "Why this quotation and not the others"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid "are"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid "is"
+msgstr ""

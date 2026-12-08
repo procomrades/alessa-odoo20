@@ -1,0 +1,615 @@
+# Arabic (ar_001) for alessa_cost_hierarchy.
+# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
+# dictionary, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
+msgid "%(name)s cannot go from %(old)s to %(new)s. An approved budget is not un-approved: approve a new version instead."
+msgstr "%(name)s لا ينتقل من %(old)s إلى %(new)s. الميزانية المعتمدة لا يُلغى اعتمادها: اعتمد إصداراً جديداً."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node.py:0
+msgid "%s already carries cost and cannot be deleted. Archive it instead."
+msgstr "%s يحمل تكلفة بالفعل ولا يمكن حذفه. أرشفه بدلاً من ذلك."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
+msgid "%s has no budget lines, so there is nothing to approve."
+msgstr "%s بلا سطور ميزانية، فلا شيء يُعتمد."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
+msgid "%s is in force. Approve a new version instead of cancelling this one."
+msgstr "%s ساري. اعتمد إصداراً جديداً بدل إلغائه."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
+msgid "%s was approved and cannot be deleted. It is the record of what was agreed."
+msgstr "%s معتمد ولا يمكن حذفه. هو سجل ما اتُّفق عليه."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node_budget.py:0
+msgid "%s was approved, so no line can be added to it."
+msgstr "%s معتمد، فلا يُضاف إليه سطر."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node_budget.py:0
+msgid "%s was approved, so no line can be added to it. Approve a new version instead."
+msgstr "%s معتمد، فلا يُضاف إليه سطر. اعتمد إصداراً جديداً."
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_form
+msgid "<span class=\"o_stat_text\">Costs</span>"
+msgstr "<span class=\"o_stat_text\">التكاليف</span>"
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node_budget.py:0
+msgid "A budget cannot be negative."
+msgstr "الميزانية لا تكون سالبة."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node.py:0
+msgid "A cost node cannot be its own ancestor."
+msgstr "عقدة التكلفة لا تكون سلفاً لنفسها."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.constraint,message:alessa_cost_hierarchy.constraint_construction_budget_version_one_effective
+msgid "A project can have only one budget version in force."
+msgstr "للمشروع إصدار ميزانية ساري واحد فقط."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_report__general_account_id
+msgid "Account"
+msgstr "الحساب"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__message_needaction
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__actual
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_budget_view_list
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_report_view_list
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_list
+msgid "Actual"
+msgstr "الفعلي"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__actual_total
+msgid "Actual (incl. children)"
+msgstr "الفعلي (مع الفروع)"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__actual_own
+msgid "Actual (this node)"
+msgstr "الفعلي (هذه العقدة)"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_report__amount
+msgid "Actual Cost"
+msgstr "التكلفة الفعلية"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_form
+msgid "Add Child Node"
+msgstr "إضافة عقدة فرعية"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__amount
+msgid "Amount"
+msgstr "القيمة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__amount_total
+msgid "Amount Total"
+msgstr "إجمالي القيمة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__analytic_account_id
+msgid "Analytic Account"
+msgstr "الحساب التحليلي"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.budget_version_view_form
+msgid "Approval"
+msgstr "الاعتماد"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.budget_version_view_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: alessa_cost_hierarchy
+#: model:res.groups,name:alessa_cost_hierarchy.group_budget_approver
+msgid "Approve Project Budgets"
+msgstr "اعتماد ميزانيات المشاريع"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_budget_version__state__approved
+msgid "Approved"
+msgstr "معتمدة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__approved_uid
+msgid "Approved by"
+msgstr "اعتمدها"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__approved_on
+msgid "Approved on"
+msgstr "تاريخ الاعتماد"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__message_attachment_count
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node_budget__actual
+msgid "Booked against this node and this account."
+msgstr "مسجّل على هذه العقدة وهذا الحساب."
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_budget_view_list
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_list
+msgid "Budget"
+msgstr "الميزانية"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__budget_total
+msgid "Budget (incl. children)"
+msgstr "الميزانية (مع الفروع)"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__budget_own
+msgid "Budget (this node)"
+msgstr "الميزانية (هذه العقدة)"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__budget_line_ids
+msgid "Budget Line"
+msgstr "سطر ميزانية"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__line_ids
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.budget_version_view_form
+msgid "Budget Lines"
+msgstr "سطور الميزانية"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__version_id
+msgid "Budget Version"
+msgstr "إصدار الميزانية"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.actions.act_window,name:alessa_cost_hierarchy.budget_version_action
+#: model:ir.ui.menu,name:alessa_cost_hierarchy.menu_budget_versions
+msgid "Budget Versions"
+msgstr "إصدارات الميزانية"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node__variance
+msgid "Budget less actual. Negative is an overrun."
+msgstr "الميزانية ناقص الفعلي. السالب تجاوز."
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_form
+msgid "Budget vs Actual"
+msgstr "الميزانية مقابل الفعلي"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_node__node_type__building
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_node_report__node_type__building
+msgid "Building"
+msgstr "المبنى"
+
+#. module: alessa_cost_hierarchy
+#: model:account.analytic.plan,name:alessa_cost_hierarchy.plan_buildings
+#: model:ir.ui.menu,name:alessa_cost_hierarchy.menu_cost_nodes
+msgid "Buildings & Zones"
+msgstr "المباني والمحاور"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.budget_version_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_budget_version__state__cancel
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__child_count
+msgid "Child Count"
+msgstr "عدد الفروع"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__child_ids
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_form
+msgid "Children"
+msgstr "الفروع"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__code
+msgid "Code"
+msgstr "الرمز"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__company_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__company_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__company_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_report__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_list
+msgid "Consumed"
+msgstr "مستهلك"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__consumed_percent
+msgid "Consumed %"
+msgstr "نسبة الاستهلاك"
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/project_project.py:0
+msgid "Copied from the template %s"
+msgstr "منسوخ من القالب %s"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__account_id
+msgid "Cost Account"
+msgstr "حساب التكلفة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.actions.act_window,name:alessa_cost_hierarchy.cost_node_action
+#: model:ir.ui.menu,name:alessa_cost_hierarchy.menu_cost_hierarchy_root
+#: model:res.groups.privilege,name:alessa_cost_hierarchy.res_groups_privilege_cost_hierarchy
+msgid "Cost Hierarchy"
+msgstr "التسلسل التكلفي"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_move_line__cost_node_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__complete_name
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_mixin__cost_node_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_purchase_order__cost_node_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_purchase_order_line__cost_node_id
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_list
+msgid "Cost Node"
+msgstr "عقدة تكلفة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model,name:alessa_cost_hierarchy.model_construction_cost_node_report
+msgid "Cost Node Actuals"
+msgstr "الفعلي على عقدة التكلفة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model,name:alessa_cost_hierarchy.model_construction_cost_node_budget
+msgid "Cost Node Budget Line"
+msgstr "سطر ميزانية عقدة التكلفة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model,name:alessa_cost_hierarchy.model_construction_cost_node_mixin
+msgid "Cost Node Distribution Mixin"
+msgstr "خليط توزيع عقد التكلفة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.actions.act_window,name:alessa_cost_hierarchy.cost_node_report_action
+#: model:ir.ui.menu,name:alessa_cost_hierarchy.menu_cost_node_report
+msgid "Cost by Building"
+msgstr "التكلفة حسب المبنى"
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node.py:0
+msgid "Costs on %s"
+msgstr "تكاليف %s"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__create_uid
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__create_uid
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__create_date
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__create_date
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__currency_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__currency_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__currency_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_report__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_report__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__display_name
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__display_name
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__display_name
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_mixin__display_name
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_report__display_name
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_project_project__display_name
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_purchase_order_line__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_budget_version__state__draft
+msgid "Draft"
+msgstr "مسوّدة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__date
+msgid "Effective From"
+msgstr "ساري من"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_node__node_type__floor
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_node_report__node_type__floor
+msgid "Floor"
+msgstr "الطابق"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__next_version_ids
+msgid "Followed by"
+msgstr "يتابعه"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__message_follower_ids
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__message_partner_ids
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__previous_version_id
+msgid "Follows"
+msgstr "يتابع"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__has_message
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_move_line__id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_mixin__id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_report__id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_project_project__id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_purchase_order__id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_purchase_order_line__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__is_effective
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.budget_version_view_form
+msgid "In force"
+msgstr "ساري"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__message_is_follower
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model,name:alessa_cost_hierarchy.model_account_move_line
+msgid "Journal Item"
+msgstr "بند قيد"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__write_uid
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__write_uid
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__write_date
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__write_date
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: alessa_cost_hierarchy
+#: model:res.groups,name:alessa_cost_hierarchy.group_cost_node_manager
+msgid "Manage Hierarchy and Budgets"
+msgstr "إدارة التسلسل والميزانيات"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__message_has_error
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__message_ids
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__name
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.budget_version_view_form
+msgid "New Revision"
+msgstr "إصدار جديد"
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node.py:0
+msgid "New node under %s"
+msgstr "عقدة جديدة تحت %s"
+
+#. module: alessa_cost_hierarchy
+#: model:res.groups.privilege,placeholder:alessa_cost_hierarchy.res_groups_privilege_cost_hierarchy
+msgid "No"
+msgstr "لا"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__node_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_report__node_id
+msgid "Node"
+msgstr "العقدة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.actions.act_window,name:alessa_cost_hierarchy.cost_node_budget_action
+#: model:ir.ui.menu,name:alessa_cost_hierarchy.menu_cost_node_budgets
+msgid "Node Budgets"
+msgstr "ميزانيات العقد"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__node_type
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_report__node_type
+msgid "Node Type"
+msgstr "نوع العقدة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__note
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__name
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__message_needaction_counter
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__message_has_error_counter
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_budget_version__message_needaction_counter
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_budget_version__message_has_error_counter
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
+msgid "Only a draft version can be approved."
+msgstr "الإصدار المسوّد فقط يمكن اعتماده."
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_search
+msgid "Over Budget"
+msgstr "تجاوز الميزانية"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__parent_id
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_search
+msgid "Parent"
+msgstr "الأصل"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__parent_path
+msgid "Parent Path"
+msgstr "مسار الأصل"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model,name:alessa_cost_hierarchy.model_project_project
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__project_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__project_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__project_id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_report__project_id
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model,name:alessa_cost_hierarchy.model_purchase_order
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model,name:alessa_cost_hierarchy.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "سطر أمر شراء"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__state
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__version_state
+msgid "State"
+msgstr "الحالة"
+

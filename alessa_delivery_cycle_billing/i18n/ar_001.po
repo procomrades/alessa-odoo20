@@ -1,0 +1,115 @@
+# Arabic (ar_001) for alessa_delivery_cycle_billing.
+# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
+# dictionary, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_delivery_cycle_billing
+#. odoo-python
+#: code:addons/alessa_delivery_cycle_billing/models/sale_order.py:0
+msgid "%(order)s already has the contract %(contract)s. A second contract from one accepted quotation would bill the customer twice for the same work."
+msgstr "%(order)s له العقد %(contract)s بالفعل. عقد ثانٍ من عرض سعر مقبول واحد يفاتر العميل مرتين على العمل نفسه."
+
+#. module: alessa_delivery_cycle_billing
+#. odoo-python
+#: code:addons/alessa_delivery_cycle_billing/models/sale_order.py:0
+msgid "%(order)s has no record of the customer accepting it. Confirming an order is something we do; accepting it is something they do. Record the signature, or the letter or email they accepted on, before opening a contract."
+msgstr "%(order)s لا يحمل سجلاً بقبول العميل له. تأكيد الأمر شيء نفعله نحن، وقبوله شيء يفعلونه هم. سجّل التوقيع أو الخطاب أو البريد الذي قبلوا عليه قبل فتح عقد."
+
+#. module: alessa_delivery_cycle_billing
+#. odoo-python
+#: code:addons/alessa_delivery_cycle_billing/models/certificate_from_board.py:0
+msgid "%s has no project, so there is no board to measure from."
+msgstr "%s بلا مشروع، فلا لوح يُقاس منه."
+
+#. module: alessa_delivery_cycle_billing
+#. odoo-python
+#: code:addons/alessa_delivery_cycle_billing/models/certificate_from_board.py:0
+msgid "%s is no longer a draft, so its measure is fixed."
+msgstr "%s لم يبق مسوّدة، فقياسه ثابت."
+
+#. module: alessa_delivery_cycle_billing
+#. odoo-python
+#: code:addons/alessa_delivery_cycle_billing/models/certificate_from_board.py:0
+msgid "<p>Left alone, because the board has no figure for them yet: %s</p>"
+msgstr "<p>تُركت كما هي، لأن اللوح لا يحمل لها رقماً بعد: %s</p>"
+
+#. module: alessa_delivery_cycle_billing
+#. odoo-python
+#: code:addons/alessa_delivery_cycle_billing/models/certificate_from_board.py:0
+msgid "<p>Measured from the board: %(count)s item(s).</p><p>%(detail)s</p>%(skipped)s"
+msgstr "<p>مقيسة من اللوح: %(count)s بند.</p><p>%(detail)s</p>%(skipped)s"
+
+#. module: alessa_delivery_cycle_billing
+#: model:ir.module.module,shortdesc:base.module_alessa_delivery_cycle_billing
+msgid "Alessa - Delivery Cycle Billing"
+msgstr "فوترة دورة التنفيذ"
+
+#. module: alessa_delivery_cycle_billing
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_project_milestone__certificate_id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_project_task__certificate_id
+msgid "Certificate"
+msgstr "الشهادة"
+
+#. module: alessa_delivery_cycle_billing
+#: model:ir.model,name:alessa_delivery_cycle_billing.model_construction_contract
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_sale_order__construction_contract_id
+msgid "Construction Contract"
+msgstr "عقد مقاولة"
+
+#. module: alessa_delivery_cycle_billing
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_construction_contract__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_construction_payment_certificate__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_construction_payment_certificate_line__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_project_milestone__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_project_task__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_sale_order__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_delivery_cycle_billing
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_construction_contract__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_construction_payment_certificate__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_construction_payment_certificate_line__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_project_milestone__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_project_task__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_sale_order__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_delivery_cycle_billing
+#: model:ir.model,name:alessa_delivery_cycle_billing.model_construction_payment_certificate
+msgid "Interim Payment Certificate"
+msgstr "شهادة دفع مرحلية"
+
+#. module: alessa_delivery_cycle_billing
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle_billing.payment_certificate_form_board
+msgid "Measure from the Board"
+msgstr "قياس من اللوح"
+
+#. module: alessa_delivery_cycle_billing
+#. odoo-python
+#: code:addons/alessa_delivery_cycle_billing/models/sale_order.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: alessa_delivery_cycle_billing
+#: model:ir.model.fields,field_description:alessa_delivery_cycle_billing.field_construction_payment_certificate_line__task_id
+msgid "On the board"
+msgstr "على اللوح"
+
+#. module: alessa_delivery_cycle_billing
+#: model:ir.model,name:alessa_delivery_cycle_billing.model_construction_payment_certificate_line
+msgid "Payment Certificate Line"
+msgstr "سطر شهادة دفع"
+

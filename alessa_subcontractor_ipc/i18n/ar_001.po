@@ -1,0 +1,989 @@
+# Arabic (ar_001) for alessa_subcontractor_ipc.
+# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
+# dictionary, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_payments.py:0
+msgid "%(amount)s of advance has already been recovered on certificates. Cancel those first."
+msgstr "%(amount)s من الدفعة المقدمة مُسترد على شهادات. ألغها أولاً."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "%(item)s: measured %(qty)s against a contract quantity of %(max)s. Raise a variation before over-certifying."
+msgstr "%(item)s: المقيس %(qty)s مقابل كمية تعاقدية %(max)s. ارفع أمر تغيير قبل الشهادة بالزيادة."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract.py:0
+msgid "%(label)s must be between 0 and 100 (got %(value)s)."
+msgstr "%(label)s يجب أن تكون بين ٠ و١٠٠ (الوارد %(value)s)."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "%(name)s - %(title)s"
+msgstr "%(name)s - %(title)s"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "%(name)s - advance recovered"
+msgstr "%(name)s - استرداد دفعة مقدمة"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_payments.py:0
+msgid "%(name)s - advance to subcontractor"
+msgstr "%(name)s - دفعة مقدمة لمقاول الباطن"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "%(name)s - materials on site"
+msgstr "%(name)s - مواد بالموقع"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_payments.py:0
+msgid "%(name)s - retention released"
+msgstr "%(name)s - فك احتباس"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "%(name)s - retention withheld"
+msgstr "%(name)s - احتباس محتجز"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "%(name)s - work certified"
+msgstr "%(name)s - أعمال مشهودة"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "%(name)s is not awaiting %(stage)s approval."
+msgstr "%(name)s لا ينتظر اعتماد %(stage)s."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "%(user)s already signed %(name)s as %(level)s. Each stage must be a different person."
+msgstr "%(user)s وقّع %(name)s بصفة %(level)s. كل مرحلة يجب أن تكون شخصاً مختلفاً."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "%(user)s prepared %(name)s and cannot also approve it."
+msgstr "%(user)s أعدّ %(name)s فلا يمكن أن يعتمدها أيضاً."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "%s cannot be rejected now."
+msgstr "%s لا يمكن رفضه الآن."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "%s certifies nothing."
+msgstr "%s لا يشهد بشيء."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract.py:0
+msgid "%s has no bill of quantities, so nothing can be certified against it."
+msgstr "%s بلا جدول كميات، فلا يمكن الشهادة بشيء عليه."
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.actions.report,print_report_name:alessa_subcontractor_ipc.action_report_subcontract_certificate
+msgid "'Certificate - %s' % object.name"
+msgstr "'شهادة - %s' % object.name"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.certificate_view_form
+msgid "<span class=\"o_stat_text\">Vendor Bill</span>"
+msgstr "<span class=\"o_stat_text\">فاتورة المورّد</span>"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "<strong>Certificate No. / رقم الشهادة</strong>"
+msgstr "<strong>رقم الشهادة</strong>"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "<strong>Date / التاريخ</strong>"
+msgstr "<strong>التاريخ</strong>"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "<strong>Finance / المالية</strong>"
+msgstr "<strong>المالية</strong>"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "<strong>Gross / الإجمالي</strong>"
+msgstr "<strong>الإجمالي</strong>"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "<strong>Net payable / صافي المستحق</strong>"
+msgstr "<strong>صافي المستحق</strong>"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "<strong>Period / الفترة</strong>"
+msgstr "<strong>الفترة</strong>"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "<strong>Prepared / أعدّها</strong>"
+msgstr "<strong>أعدّها</strong>"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "<strong>Project / المشروع</strong>"
+msgstr "<strong>المشروع</strong>"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "<strong>Project Manager / مدير المشروع</strong>"
+msgstr "<strong>مدير المشروع</strong>"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "<strong>Quantity Surveyor / مساح الكميات</strong>"
+msgstr "<strong>مساح الكميات</strong>"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "<strong>Subcontract / عقد الباطن</strong>"
+msgstr "<strong>عقد الباطن</strong>"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "<strong>Subcontractor / مقاول الباطن</strong>"
+msgstr "<strong>مقاول الباطن</strong>"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract.py:0
+msgid "A bill of quantities line cannot be negative."
+msgstr "سطر جدول الكميات لا يكون سالباً."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "A measured quantity cannot be negative."
+msgstr "الكمية المقيسة لا تكون سالبة."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_payments.py:0
+msgid "A retention release must be positive."
+msgstr "فك الاحتباس يجب أن يكون موجباً."
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__message_needaction
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__message_needaction
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__message_needaction
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__activity_ids
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__activity_exception_decoration
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__activity_plans_ids
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__activity_state
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__activity_type_icon
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__advance_ids
+msgid "Advance"
+msgstr "الدفعة المقدمة"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract.py:0
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__advance_percent
+msgid "Advance %"
+msgstr "نسبة الدفعة المقدمة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__advance_outstanding
+msgid "Advance Outstanding"
+msgstr "المتبقي من الدفعة المقدمة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__advance_paid
+msgid "Advance Paid"
+msgstr "الدفعة المقدمة المسددة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__advance_recovered
+msgid "Advance Recovered"
+msgstr "المسترد من الدفعة المقدمة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__advance_recovery
+msgid "Advance Recovery"
+msgstr "استرداد الدفعة المقدمة"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract.py:0
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__recovery_percent
+msgid "Advance Recovery %"
+msgstr "نسبة استرداد الدفعة المقدمة"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "Advance recovery / استرداد الدفعة المقدمة"
+msgstr "استرداد الدفعة المقدمة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.ui.menu,name:alessa_subcontractor_ipc.menu_sub_advances
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.subcontract_view_form
+msgid "Advances"
+msgstr "الدفعات المقدمة"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_payments.py:0
+#: model:ir.actions.act_window,name:alessa_subcontractor_ipc.sub_advance_action
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_res_company__subcontract_advance_account_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_res_config_settings__subcontract_advance_account_id
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.res_config_settings_subcontract
+msgid "Advances to Subcontractors"
+msgstr "الدفعات المقدمة لمقاولي الباطن"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__amount
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__amount
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__amount
+msgid "Amount"
+msgstr "القيمة"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "Amount<br/>القيمة"
+msgstr "القيمة"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_payments.py:0
+msgid "An advance must be positive."
+msgstr "الدفعة المقدمة يجب أن تكون موجبة."
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__analytic_account_id
+msgid "Analytic Account"
+msgstr "الحساب التحليلي"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.certificate_view_form
+msgid "Approve (Finance)"
+msgstr "اعتماد (المالية)"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.certificate_view_form
+msgid "Approve (Project Manager)"
+msgstr "اعتماد (مدير المشروع)"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.certificate_view_form
+msgid "Approve (Quantity Surveyor)"
+msgstr "اعتماد (مساح الكميات)"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract_certificate__state__approved
+msgid "Approved"
+msgstr "معتمدة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__message_attachment_count
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__message_attachment_count
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__message_attachment_count
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__balance_to_complete
+msgid "Balance To Complete"
+msgstr "المتبقي للإنجاز"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__boq_line_ids
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.subcontract_view_form
+msgid "Bill of Quantities"
+msgstr "جدول الكميات"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract_boq__code
+msgid "Bill of quantities item reference."
+msgstr "مرجع بند جدول الكميات."
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__boq_line_id
+msgid "BoQ Item"
+msgstr "بند جدول الكميات"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.certificate_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.sub_advance_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.sub_retention_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract_advance__state__cancel
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract_certificate__state__cancel
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract_retention__state__cancel
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_payments.py:0
+msgid "Cannot release %(amt)s: only %(out)s is still held on %(sub)s."
+msgstr "لا يمكن فك %(amt)s: المحتبس المتبقي على %(sub)s هو %(out)s فقط."
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__certificate_ids
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__certificate_id
+msgid "Certificate"
+msgstr "الشهادة"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.subcontract_view_form
+msgid "Certificates"
+msgstr "الشهادات"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract_certificate__state__posted
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.subcontract_view_form
+msgid "Certified"
+msgstr "مشهود"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__certified_amount
+msgid "Certified Amount"
+msgstr "القيمة المشهودة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__certified_qty
+msgid "Certified Qty"
+msgstr "الكمية المشهودة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__certified_to_date
+msgid "Certified To Date"
+msgstr "المشهود حتى تاريخه"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.certificate_view_form
+msgid "Certify & Bill"
+msgstr "شهادة وفوترة"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.subcontract_view_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract__state__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model,name:alessa_subcontractor_ipc.model_res_company
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__company_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__company_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__company_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__company_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__company_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model,name:alessa_subcontractor_ipc.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__contract_qty
+msgid "Contract Qty"
+msgstr "الكمية التعاقدية"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__contract_value
+msgid "Contract Value"
+msgstr "قيمة العقد"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "Contract<br/>التعاقدية"
+msgstr "التعاقدية"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__create_uid
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__create_uid
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__create_uid
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__create_uid
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__create_uid
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__create_date
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__create_date
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__create_date
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__create_date
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__create_date
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__cumulative_amount
+msgid "Cumulative Amount"
+msgstr "القيمة التراكمية"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__cumulative_qty
+msgid "Cumulative Qty"
+msgstr "الكمية التراكمية"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__cumulative_work
+msgid "Cumulative Work"
+msgstr "الأعمال التراكمية"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "Cumulative certified value (%(cum)s) exceeds the subcontract value (%(val)s)."
+msgstr "القيمة المشهودة التراكمية (%(cum)s) تتجاوز قيمة عقد الباطن (%(val)s)."
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "Cumulative<br/>التراكمية"
+msgstr "التراكمية"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__currency_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__currency_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__currency_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__currency_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__currency_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__date
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__date
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__date_end
+msgid "Date End"
+msgstr "تاريخ الانتهاء"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__date_start
+msgid "Date Start"
+msgstr "تاريخ البدء"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.certificate_view_form
+msgid "Deductions"
+msgstr "الخصومات"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__name
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__name
+msgid "Description"
+msgstr "الوصف"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "Description<br/>الوصف"
+msgstr "الوصف"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__display_name
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__display_name
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__display_name
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__display_name
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__display_name
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__display_name
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_res_company__display_name
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract__state__draft
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract_advance__state__draft
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract_certificate__state__draft
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract_retention__state__draft
+msgid "Draft"
+msgstr "مسوّدة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__finance_uid
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract_certificate__state__finance
+msgid "Finance"
+msgstr "المالية"
+
+#. module: alessa_subcontractor_ipc
+#: model:res.groups,name:alessa_subcontractor_ipc.group_subcontract_finance
+msgid "Finance Certification"
+msgstr "تصديق المالية"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__message_follower_ids
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__message_follower_ids
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__message_follower_ids
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__message_partner_ids
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__message_partner_ids
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__message_partner_ids
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__gross_amount
+msgid "Gross Amount"
+msgstr "القيمة الإجمالية"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__has_message
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__has_message
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__has_message
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.subcontract_view_form
+msgid "Held and Advanced"
+msgstr "المحتبس والمقدَّم"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_res_company__id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_res_config_settings__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__activity_exception_icon
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract__activity_exception_icon
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract__state__open
+msgid "In Progress"
+msgstr "جارٍ"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "Interim Payment Certificate"
+msgstr "شهادة دفع مرحلية"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__message_is_follower
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__message_is_follower
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__message_is_follower
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__code
+msgid "Item"
+msgstr "البند"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.report_subcontract_certificate
+msgid "Item<br/>البند"
+msgstr "البند"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__write_uid
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__write_uid
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__write_uid
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__write_uid
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__write_uid
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__write_date
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__write_date
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__write_date
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__write_date
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__write_date
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__line_ids
+msgid "Line"
+msgstr "السطر"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.certificate_view_form
+msgid "Load Bill of Quantities"
+msgstr "تحميل جدول الكميات"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract__activity_type_icon
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__materials_off_site
+msgid "Materials Off Site"
+msgstr "مواد خارج الموقع"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__materials_on_site
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__materials_on_site
+msgid "Materials On Site"
+msgstr "مواد بالموقع"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_res_company__subcontract_materials_account_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_res_config_settings__subcontract_materials_account_id
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.res_config_settings_subcontract
+msgid "Materials on Site"
+msgstr "مواد بالموقع"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "Materials on site cannot be negative."
+msgstr "المواد بالموقع لا تكون سالبة."
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.certificate_view_form
+msgid "Measurement"
+msgstr "القياس"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__message_has_error
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__message_has_error
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__message_has_error
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__message_ids
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__message_ids
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__message_ids
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__move_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__move_id
+msgid "Move"
+msgstr "القيد"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__my_activity_date_deadline
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__name
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__name
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__name
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.certificate_view_list
+msgid "Net"
+msgstr "الصافي"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__net_payable
+msgid "Net Payable"
+msgstr "صافي المستحق"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract.py:0
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_payments.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__activity_calendar_event_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__activity_date_deadline
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط التالي"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__activity_summary
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__activity_type_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: alessa_subcontractor_ipc
+#: model:res.groups.privilege,placeholder:alessa_subcontractor_ipc.res_groups_privilege_subcontract
+msgid "No"
+msgstr "لا"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_payments.py:0
+msgid "No default account on journal %s."
+msgstr "لا حساب افتراضي على اليومية %s."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "No purchase journal found for %s."
+msgstr "لا يومية مشتريات لـ%s."
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__message_needaction_counter
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__message_needaction_counter
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__message_needaction_counter
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__message_has_error_counter
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__message_has_error_counter
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__message_has_error_counter
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract__message_needaction_counter
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract_advance__message_needaction_counter
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract_certificate__message_needaction_counter
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract_retention__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract__message_has_error_counter
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract_advance__message_has_error_counter
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract_certificate__message_has_error_counter
+#: model:ir.model.fields,help:alessa_subcontractor_ipc.field_construction_subcontract_retention__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_payments.py:0
+msgid "Only a draft advance can be posted."
+msgstr "الدفعة المقدمة المسوّدة فقط يمكن ترحيلها."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "Only a draft certificate can be re-loaded."
+msgstr "الشهادة المسوّدة فقط يمكن إعادة تحميلها."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_certificate.py:0
+msgid "Only a draft certificate can be submitted."
+msgstr "الشهادة المسوّدة فقط يمكن رفعها."
+
+#. module: alessa_subcontractor_ipc
+#. odoo-python
+#: code:addons/alessa_subcontractor_ipc/models/subcontract_payments.py:0
+msgid "Only a draft release can be posted."
+msgstr "فك الاحتباس المسوّد فقط يمكن ترحيله."
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__journal_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__journal_id
+msgid "Paid From"
+msgstr "مدفوع من"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.actions.report,name:alessa_subcontractor_ipc.action_report_subcontract_certificate
+msgid "Payment Certificate"
+msgstr "شهادة دفع"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.actions.act_window,name:alessa_subcontractor_ipc.certificate_action
+#: model:ir.ui.menu,name:alessa_subcontractor_ipc.menu_sub_certificates
+msgid "Payment Certificates"
+msgstr "شهادات الدفع المرحلية"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__period_end
+msgid "Period End"
+msgstr "نهاية الفترة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__period_start
+msgid "Period Start"
+msgstr "بداية الفترة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract_advance__state__posted
+#: model:ir.model.fields.selection,name:alessa_subcontractor_ipc.selection__construction_subcontract_retention__state__posted
+msgid "Posted"
+msgstr "مرحّلة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__previous_work
+msgid "Previously Certified"
+msgstr "المشهود سابقاً"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__project_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__project_id
+msgid "Project"
+msgstr "المشروع"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__retention_amount
+msgid "Retention Amount"
+msgstr "قيمة المحتبس"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.ui.menu,name:alessa_subcontractor_ipc.menu_sub_retentions
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.subcontract_view_form
+msgid "Retention Releases"
+msgstr "فك الاحتباس"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract__state
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_advance__state
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate__state
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__state
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_retention__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: alessa_subcontractor_ipc
+#: model:res.groups.privilege,name:alessa_subcontractor_ipc.res_groups_privilege_subcontract
+msgid "Subcontractor Certificates"
+msgstr "شهادات مقاولي الباطن"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.actions.act_window,name:alessa_subcontractor_ipc.subcontract_action
+#: model:ir.ui.menu,name:alessa_subcontractor_ipc.menu_subcontracts
+msgid "Subcontracts"
+msgstr "عقود الباطن"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.certificate_view_form
+msgid "Submit"
+msgstr "رفع"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__period_qty
+msgid "This Period"
+msgstr "هذه الفترة"
+
+#. module: alessa_subcontractor_ipc
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_boq__uom_id
+#: model:ir.model.fields,field_description:alessa_subcontractor_ipc.field_construction_subcontract_certificate_line__uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: alessa_subcontractor_ipc
+#: model_terms:ir.ui.view,arch_db:alessa_subcontractor_ipc.certificate_view_form
+msgid "Valuation"
+msgstr "التقييم"
+

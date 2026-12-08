@@ -1,0 +1,572 @@
+# Arabic (ar_001) for alessa_material_requisition.
+# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
+# dictionary, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_material_requisition
+#. odoo-python
+#: code:addons/alessa_material_requisition/models/material_request.py:0
+msgid "%(name)s is already on a confirmed purchase order (%(orders)s). Cancel the order first."
+msgstr "%(name)s على أمر شراء مؤكد بالفعل (%(orders)s). ألغِ الأمر أولاً."
+
+#. module: alessa_material_requisition
+#. odoo-python
+#: code:addons/alessa_material_requisition/models/material_request.py:0
+msgid "%(user)s already approved %(name)s at the %(level)s level. Each level must be a different person."
+msgstr "%(user)s اعتمد %(name)s على مستوى %(level)s. كل مستوى يجب أن يكون شخصاً مختلفاً."
+
+#. module: alessa_material_requisition
+#. odoo-python
+#: code:addons/alessa_material_requisition/models/material_request.py:0
+msgid "%(user)s raised %(name)s and cannot approve it. Approval must come from someone else."
+msgstr "%(user)s رفع %(name)s فلا يمكن أن يعتمده. الاعتماد يأتي من شخص آخر."
+
+#. module: alessa_material_requisition
+#. odoo-python
+#: code:addons/alessa_material_requisition/models/material_request.py:0
+msgid "%s can no longer be rejected."
+msgstr "%s لم يبق قابلاً للرفض."
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: alessa_material_requisition
+#. odoo-python
+#: code:addons/alessa_material_requisition/models/material_request.py:0
+msgid "Add at least one material line."
+msgstr "أضف سطر مواد واحداً على الأقل."
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__analytic_account_id
+msgid "Analytic Account"
+msgstr "الحساب التحليلي"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_form
+msgid "Approvals"
+msgstr "الاعتمادات"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_form
+msgid "Approve (Engineer)"
+msgstr "اعتماد (المهندس)"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_form
+msgid "Approve (Procurement)"
+msgstr "اعتماد (المشتريات)"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_form
+msgid "Approve (Project Manager)"
+msgstr "اعتماد (مدير المشروع)"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields.selection,name:alessa_material_requisition.selection__material_request__state__approved
+msgid "Approved"
+msgstr "معتمدة"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_search
+msgid "Approved, Not Ordered"
+msgstr "معتمد وغير مطلوب"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_search
+msgid "Awaiting Approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_rfq_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields.selection,name:alessa_material_requisition.selection__material_request__state__cancel
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__company_id
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__company_id
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,help:alessa_material_requisition.field_material_request__analytic_account_id
+msgid "Costs of what is ordered land here."
+msgstr "تكاليف ما يُطلب تسقط هنا."
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_rfq_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_form
+msgid "Create RFQ"
+msgstr "إنشاء طلب عرض سعر"
+
+#. module: alessa_material_requisition
+#: model:ir.model,name:alessa_material_requisition.model_material_request_rfq
+msgid "Create RFQ from Material Request"
+msgstr "طلب عرض سعر من طلب المواد"
+
+#. module: alessa_material_requisition
+#. odoo-python
+#: code:addons/alessa_material_requisition/models/material_request.py:0
+msgid "Create Request for Quotation"
+msgstr "إنشاء طلب عرض سعر"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__create_uid
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__create_uid
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq__create_uid
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq_line__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__create_date
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__create_date
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq__create_date
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq_line__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields.selection,name:alessa_material_requisition.selection__material_request__urgency__critical
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_search
+msgid "Critical"
+msgstr "حرج"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__date_request
+msgid "Date Request"
+msgstr "تاريخ الطلب"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__date_required
+msgid "Date Required"
+msgstr "التاريخ المطلوب"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq__partner_id
+msgid "Default Vendor"
+msgstr "المورّد الافتراضي"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__location_dest_id
+msgid "Deliver To"
+msgstr "التسليم إلى"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__name
+msgid "Description"
+msgstr "الوصف"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__display_name
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__display_name
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq__display_name
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq_line__display_name
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_purchase_order_line__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields.selection,name:alessa_material_requisition.selection__material_request__state__draft
+msgid "Draft"
+msgstr "مسوّدة"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__engineer_uid
+msgid "Engineer"
+msgstr "المهندس"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields.selection,name:alessa_material_requisition.selection__material_request__state__engineer
+#: model:res.groups,name:alessa_material_requisition.group_material_request_engineer
+msgid "Engineer Approval"
+msgstr "اعتماد المهندس"
+
+#. module: alessa_material_requisition
+#: model:res.groups,comment:alessa_material_requisition.group_material_request_engineer
+msgid "First approval level."
+msgstr "أول مستوى اعتماد."
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_search
+msgid "Fulfilment"
+msgstr "التلبية"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__fulfilment_status
+msgid "Fulfilment Status"
+msgstr "حالة التلبية"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields.selection,name:alessa_material_requisition.selection__material_request__fulfilment_status__ordered
+msgid "Fully Ordered"
+msgstr "مطلوب بالكامل"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields.selection,name:alessa_material_requisition.selection__material_request__fulfilment_status__received
+msgid "Fully Received"
+msgstr "مستلم بالكامل"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__id
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__id
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq__id
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq_line__id
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_purchase_order__id
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_purchase_order_line__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,help:alessa_material_requisition.field_material_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__write_uid
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__write_uid
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq__write_uid
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__write_date
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__write_date
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq__write_date
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq_line__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__line_ids
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq__line_ids
+msgid "Line"
+msgstr "السطر"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__product_id
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq_line__product_id
+msgid "Material"
+msgstr "المادة"
+
+#. module: alessa_material_requisition
+#: model:ir.model,name:alessa_material_requisition.model_material_request
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_purchase_order__material_request_id
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_purchase_order_line__material_request_id
+msgid "Material Request"
+msgstr "طلب مواد"
+
+#. module: alessa_material_requisition
+#: model:ir.model,name:alessa_material_requisition.model_material_request_line
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_purchase_order_line__material_request_line_id
+msgid "Material Request Line"
+msgstr "سطر طلب مواد"
+
+#. module: alessa_material_requisition
+#: model:ir.actions.act_window,name:alessa_material_requisition.material_request_action
+#: model:ir.ui.menu,name:alessa_material_requisition.menu_material_request_root
+#: model:res.groups.privilege,name:alessa_material_requisition.res_groups_privilege_material_request
+msgid "Material Requests"
+msgstr "طلبات المواد"
+
+#. module: alessa_material_requisition
+#: model:ir.actions.server,name:alessa_material_requisition.cron_material_request_late_ir_actions_server
+msgid "Material Requests: chase overdue requests"
+msgstr "طلبات المواد: متابعة الطلبات المتأخرة"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,help:alessa_material_requisition.field_material_request__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_form
+msgid "Materials"
+msgstr "المواد"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_search
+msgid "My Requests"
+msgstr "طلباتي"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: alessa_material_requisition
+#. odoo-python
+#: code:addons/alessa_material_requisition/models/material_request.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط التالي"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: alessa_material_requisition
+#: model:res.groups.privilege,placeholder:alessa_material_requisition.res_groups_privilege_material_request
+msgid "No"
+msgstr "لا"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields.selection,name:alessa_material_requisition.selection__material_request__urgency__normal
+msgid "Normal"
+msgstr "عادي"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields.selection,name:alessa_material_requisition.selection__material_request__fulfilment_status__pending
+msgid "Not Ordered"
+msgstr "غير مطلوب"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__notes
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: alessa_material_requisition
+#. odoo-python
+#: code:addons/alessa_material_requisition/wizard/material_request_rfq.py:0
+msgid "Nothing left to order on %s."
+msgstr "لا شيء بقي ليُطلب على %s."
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,help:alessa_material_requisition.field_material_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,help:alessa_material_requisition.field_material_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: alessa_material_requisition
+#. odoo-python
+#: code:addons/alessa_material_requisition/models/material_request.py:0
+msgid "Only a draft request can be submitted."
+msgstr "الطلب المسوّد فقط يمكن رفعه."
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq_line__product_qty
+msgid "Order Now"
+msgstr "اطلب الآن"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__qty_ordered
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq_line__qty_ordered
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_list
+msgid "Ordered"
+msgstr "مطلوب"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__qty_outstanding
+msgid "Outstanding"
+msgstr "المتبقي"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__is_late
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_search
+msgid "Overdue"
+msgstr "متأخر"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields.selection,name:alessa_material_requisition.selection__material_request__fulfilment_status__partial
+msgid "Partially Ordered"
+msgstr "مطلوب جزئياً"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields.selection,name:alessa_material_requisition.selection__material_request__fulfilment_status__receiving
+msgid "Partially Received"
+msgstr "مستلم جزئياً"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_search
+msgid "Partially Served"
+msgstr "ملبّى جزئياً"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__project_id
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__project_id
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__purchase_line_ids
+msgid "Purchase Lines"
+msgstr "سطور الشراء"
+
+#. module: alessa_material_requisition
+#: model:ir.model,name:alessa_material_requisition.model_purchase_order
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__purchase_order_count
+msgid "Purchase Order Count"
+msgstr "عدد أوامر الشراء"
+
+#. module: alessa_material_requisition
+#: model:ir.model,name:alessa_material_requisition.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "سطر أمر شراء"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__purchase_order_ids
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_form
+msgid "Purchase Orders"
+msgstr "أوامر الشراء"
+
+#. module: alessa_material_requisition
+#. odoo-python
+#: code:addons/alessa_material_requisition/models/material_request.py:0
+msgid "Purchase Orders for %s"
+msgstr "أوامر الشراء لـ%s"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request__state
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: alessa_material_requisition
+#: model_terms:ir.ui.view,arch_db:alessa_material_requisition.material_request_view_form
+msgid "Submit"
+msgstr "رفع"
+
+#. module: alessa_material_requisition
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_line__uom_id
+#: model:ir.model.fields,field_description:alessa_material_requisition.field_material_request_rfq_line__uom_id
+msgid "Unit"
+msgstr "الوحدة"
+

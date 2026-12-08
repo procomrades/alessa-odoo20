@@ -1,0 +1,36 @@
+# Arabic (ar_001) for alessa_kw_base.
+# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
+# dictionary, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_kw_base
+#: model:ir.model,name:alessa_kw_base.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "قالب دليل الحسابات"
+
+#. module: alessa_kw_base
+#: model:ir.model.fields,field_description:alessa_kw_base.field_account_chart_template__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_kw_base
+#: model:ir.model.fields,field_description:alessa_kw_base.field_account_chart_template__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_kw_base
+#: model:ir.module.module,shortdesc:base.module_alessa_kw_base
+msgid "Kuwait - Contracting Chart of Accounts"
+msgstr "الكويت - دليل حسابات المقاولات"
+

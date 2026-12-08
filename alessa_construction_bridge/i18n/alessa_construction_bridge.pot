@@ -1,0 +1,154 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* alessa_construction_bridge
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 05:57+0000\n"
+"PO-Revision-Date: 2026-12-08 05:57+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: alessa_construction_bridge
+#: model:ir.module.module,description:base.module_alessa_construction_bridge
+msgid ""
+"\n"
+"The Construction app and the delivery cycle, joined\n"
+"===================================================\n"
+"\n"
+"The Construction app has its own Projects, Sub Projects, WBS phases and\n"
+"Work Orders, and its dashboard counts them. Nothing was writing any of\n"
+"them: a villa confirmed from a quotation wrote a project, a task board and\n"
+"a contract, and the Construction dashboard still read one project and two\n"
+"work orders that somebody had typed in by hand months earlier.\n"
+"\n"
+"So confirming an accepted quotation now also writes, from the same data:\n"
+"\n"
+"* a Construction Project against the project.project the plan went on\n"
+"* a Sub Project (site) for it\n"
+"* a WBS phase per delivery stage, which is what those stages already are\n"
+"* a Work Order per phase, with its tasks pointed at it\n"
+"\n"
+"Nothing is typed twice and nothing is duplicated: each record is created\n"
+"once and found again afterwards, so re-confirming or re-running a demo\n"
+"seed does not grow a second set.\n"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/project_task.py:0
+msgid ""
+"%(task)s is the work order for this phase, not work in it. The phase is "
+"reached by the items underneath it: mark those, and the stage is certified "
+"once, from what was measured."
+msgstr ""
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid "%s - against contracted value"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid "%s - contracted rate (DEMO)"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid "%s - site"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid ""
+"<p>Construction records written: project %(project)s, sub project %(site)s, "
+"%(phases)s WBS phase(s) and work order(s).</p>"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#: model:ir.module.module,shortdesc:base.module_alessa_construction_bridge
+msgid "Alessa Construction Bridge"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid "Contracted rate for the item"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid "Contracted rate, not a cost build-up"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#: model:ir.model.fields,field_description:alessa_construction_bridge.field_project_task__display_name
+#: model:ir.model.fields,field_description:alessa_construction_bridge.field_sale_order__display_name
+#: model:ir.model.fields,field_description:alessa_construction_bridge.field_sub_project_budget__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#: model:ir.model.fields,field_description:alessa_construction_bridge.field_project_task__id
+#: model:ir.model.fields,field_description:alessa_construction_bridge.field_sale_order__id
+#: model:ir.model.fields,field_description:alessa_construction_bridge.field_sub_project_budget__id
+msgid "ID"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#: model:ir.module.module,summary:base.module_alessa_construction_bridge
+msgid "One confirmation fills the Construction app too"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#: model:ir.model,name:alessa_construction_bridge.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#: model:ir.model,name:alessa_construction_bridge.model_sub_project_budget
+msgid "Sub Project Budget"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#: model:ir.model,name:alessa_construction_bridge.model_project_task
+msgid "Task"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid "Unscheduled"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#: model:ir.model.fields,help:alessa_construction_bridge.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+
+#. module: alessa_construction_bridge
+#. odoo-python
+#: code:addons/alessa_construction_bridge/models/sale_order.py:0
+msgid "Work order - %s"
+msgstr ""

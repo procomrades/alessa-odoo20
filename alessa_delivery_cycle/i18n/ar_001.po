@@ -1,0 +1,570 @@
+# Arabic (ar_001) for alessa_delivery_cycle.
+# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
+# dictionary, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid "%(customer)s - %(ref)s"
+msgstr "%(customer)s - %(ref)s"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/project_milestone.py:0
+msgid ""
+"%(stage)s cannot be reached while an earlier stage is unpaid:\n"
+"%(list)s\n"
+"\n"
+"Register the payment, or lift the hold on the cycle."
+msgstr ""
+"%(stage)s لا تُبلغ ومرحلة سابقة غير مدفوعة:\n"
+"%(list)s\n"
+"\n"
+"سجّل الدفعة، أو ارفع التوقف عن الدورة."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_line.py:0
+msgid "%(stage)s — %(pct).0f%% of the contract"
+msgstr "%(stage)s — %(pct).0f%% من العقد"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/project_task.py:0
+msgid ""
+"%(task)s cannot be finished yet: %(open)s of %(total)s checks are not ticked.\n"
+"\n"
+"%(detail)s"
+msgstr ""
+"%(task)s لا يمكن إنهاؤها بعد: %(open)s من %(total)s فحصاً غير مؤشّر.\n"
+"\n"
+"%(detail)s"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/project_task.py:0
+msgid "%(task)s: %(done)s built against %(agreed)s agreed. Extra work goes through a variation, which raises the item, not through measuring past it."
+msgstr "%(task)s: المنفَّذ %(done)s مقابل %(agreed)s متفق عليه. العمل الزائد يمر بأمر تغيير يرفع البند، لا بقياس يتجاوزه."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid "%s already has a payment schedule. Remove its stage lines to build it again."
+msgstr "%s له جدول دفعات بالفعل. احذف سطور مراحله لبنائه من جديد."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/construction_cycle.py:0
+msgid "%s certifies more than the whole contract."
+msgstr "%s يشهد بأكثر من العقد كله."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "%s has been accepted by the customer. A revision after acceptance is a change to the contract, not to the quotation."
+msgstr "%s قبِله العميل. التعديل بعد القبول تغيير على العقد، لا على عرض السعر."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid "%s has no payment stages, so there is no schedule to build."
+msgstr "%s بلا مراحل دفع، فلا جدول يُبنى."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/wizard/cycle_chooser.py:0
+msgid "%s has no stages, so confirming a quotation on it would plan nothing."
+msgstr "%s بلا مراحل، فتأكيد عرض سعر عليه لا يخطّط شيئاً."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/construction_cycle.py:0
+msgid "%s is a payment stage, so it needs a percentage: reaching it would otherwise certify nothing."
+msgstr "%s مرحلة دفع، فتحتاج نسبة: وإلا فبلوغها لا يشهد بشيء."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/project_task.py:0
+msgid "%s is already marked reached."
+msgstr "%s مؤشّر كمرحلة مبلوغة بالفعل."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "%s is no longer a quotation."
+msgstr "%s لم يبق عرض سعر."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/project_task.py:0
+msgid "%s is not a delivery cycle stage."
+msgstr "%s ليست مرحلة في دورة تنفيذ."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "%s was already replaced or cancelled."
+msgstr "%s استُبدل أو أُلغي سابقاً."
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_card_cycle
+msgid "<i class=\"oi\" data-icon=\"assignment\" title=\"Measured\" data-tooltip=\"Built to date\"/>"
+msgstr "<i class=\"oi\" data-icon=\"assignment\" title=\"المقيس\" data-tooltip=\"المنفَّذ حتى تاريخه\"/>"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_card_cycle
+msgid "<i class=\"oi\" data-icon=\"check_box_outline_blank\" title=\"Checks\" data-tooltip=\"Checks not ticked\"/>"
+msgstr "<i class=\"oi\" data-icon=\"check_box_outline_blank\" title=\"الفحوص\" data-tooltip=\"فحوص غير مؤشّرة\"/>"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid "<p><b>%(qty)s %(uom)s</b> of %(name)s</p>"
+msgstr "<p><b>%(qty)s %(uom)s</b> من %(name)s</p>"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_card_cycle
+msgid "<span>/</span>"
+msgstr "<span>/</span>"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_card_cycle
+msgid "<span>unticked</span>"
+msgstr "<span>غير مؤشّر</span>"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.constraint,message:alessa_delivery_cycle.constraint_construction_cycle_one_default
+msgid "A company can have only one default delivery cycle."
+msgstr "للشركة دورة تنفيذ افتراضية واحدة فقط."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_cycle__payment_hold
+msgid "A stage cannot be finished while an earlier stage's bill is unpaid, so the site cannot work ahead of the money."
+msgstr "المرحلة لا تُنهى وفاتورة مرحلة سابقة غير مدفوعة، فلا يسبق الموقع المال."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_cycle__auto_reach
+msgid "A stage reaches itself once every task in it is closed."
+msgstr "المرحلة تبلغ نفسها متى أُغلقت كل مهمة فيها."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__acceptance_date
+msgid "Acceptance Date"
+msgstr "تاريخ القبول"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__acceptance_reference
+msgid "Acceptance reference"
+msgstr "مرجع القبول"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__acceptance_mode
+msgid "Accepted by"
+msgstr "قبِلها"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields.selection,name:alessa_delivery_cycle.selection__sale_order__acceptance_mode__document
+msgid "Accepted in writing"
+msgstr "مقبول كتابةً"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields.selection,name:alessa_delivery_cycle.selection__sale_order__acceptance_mode__verbal
+msgid "Accepted verbally, recorded"
+msgstr "مقبول شفهياً ومثبّت"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__qty_agreed
+msgid "Agreed quantity"
+msgstr "الكمية المتفق عليها"
+
+#. module: alessa_delivery_cycle
+#: model:ir.module.module,shortdesc:base.module_alessa_delivery_cycle
+msgid "Alessa - Contracting Delivery Cycle"
+msgstr "دورة تنفيذ المقاولات"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "An acceptance that is not a signature needs its reference - the letter, email or order number it came on."
+msgstr "القبول غير الموقَّع يحتاج مرجعه - الخطاب أو البريد أو رقم الأمر الذي جاء عليه."
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.sale_order_form_cycle
+msgid "Approve Internally"
+msgstr "اعتماد داخلي"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__internal_approval_uid
+msgid "Approved internally by"
+msgstr "اعتمدها داخلياً"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__internal_approval_on
+msgid "Approved internally on"
+msgstr "تاريخ الاعتماد الداخلي"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__billing_mode
+msgid "Billing Mode"
+msgstr "طريقة الفوترة"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.sale_order_form_cycle
+msgid "Build Payment Schedule"
+msgstr "بناء جدول الدفعات"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__progress_percent
+msgid "Built"
+msgstr "منفَّذ"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.cycle_chooser_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__name
+msgid "Check"
+msgstr "فحص"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__check_done
+msgid "Check Done"
+msgstr "فحص منجز"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__check_open
+msgid "Check Open"
+msgstr "فحص مفتوح"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__check_total
+msgid "Check Total"
+msgstr "إجمالي الفحوص"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__done_uid
+msgid "Checked by"
+msgstr "فحصها"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__checklist
+msgid "Checklist"
+msgstr "قائمة الفحص"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__check_count
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__check_ids
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_form_cycle
+msgid "Checks"
+msgstr "الفحوص"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/project_task.py:0
+msgid "Checks on %s"
+msgstr "فحوص %s"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.cycle_stage_view_form
+msgid "Checks this stage puts on its work"
+msgstr "الفحوص التي تضعها هذه المرحلة على أعمالها"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid "Choose a delivery cycle first."
+msgstr "اختر دورة تنفيذ أولاً."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model,name:alessa_delivery_cycle.model_construction_cycle_chooser
+msgid "Choose the Delivery Cycle"
+msgstr "اختر دورة التنفيذ"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__company_id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.module.module,summary:base.module_alessa_delivery_cycle
+msgid "Confirming the contract writes the whole project plan"
+msgstr "تأكيد العقد يكتب خطة المشروع كاملة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_sale_order__cycle_id
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_sale_order_line__cycle_id
+msgid "Confirming the order writes this cycle's stages, their tasks and the contract."
+msgstr "تأكيد الأمر يكتب مراحل هذه الدورة ومهامها والعقد."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__partner_id
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model,name:alessa_delivery_cycle.model_construction_cycle
+msgid "Contracting Delivery Cycle"
+msgstr "دورة تنفيذ المقاولات"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.cycle_chooser_view_form
+msgid "Create the Quotation"
+msgstr "إنشاء عرض السعر"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__create_uid
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__create_uid
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__create_uid
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__create_date
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__create_date
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__create_date
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.sale_order_form_cycle
+msgid "Customer Acceptance"
+msgstr "قبول العميل"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "Customer acceptance recorded: %(mode)s, reference %(ref)s."
+msgstr "سُجّل قبول العميل: %(mode)s، المرجع %(ref)s."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__cycle_id
+msgid "Cycle"
+msgstr "الدورة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_milestone__cycle_stage_id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__cycle_stage_id
+msgid "Cycle Stage"
+msgstr "مرحلة الدورة"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.cycle_view_form
+msgid "Cycle name"
+msgstr "اسم الدورة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__is_default
+msgid "Default cycle"
+msgstr "الدورة الافتراضية"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__cycle_id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_crm_lead__cycle_id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__cycle_id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order_line__cycle_id
+msgid "Delivery Cycle"
+msgstr "دورة التنفيذ"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model,name:alessa_delivery_cycle.model_construction_cycle_stage
+msgid "Delivery Cycle Stage"
+msgstr "مرحلة دورة التنفيذ"
+
+#. module: alessa_delivery_cycle
+#: model:ir.actions.act_window,name:alessa_delivery_cycle.cycle_action
+#: model:ir.ui.menu,name:alessa_delivery_cycle.menu_cycles
+msgid "Delivery Cycles"
+msgstr "دورات التنفيذ"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__delivery_plan_written
+msgid "Delivery Plan Written"
+msgstr "خطة التنفيذ مكتوبة"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.cycle_stage_view_form
+msgid "Delivery Stage"
+msgstr "مرحلة التنفيذ"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_milestone__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__display_name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__is_done
+msgid "Done"
+msgstr "منجز"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__done_on
+msgid "Done On"
+msgstr "تاريخ الإنجاز"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__attachment_ids
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_form_cycle
+msgid "Evidence"
+msgstr "الإثبات"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__qty_executed
+msgid "Executed to date"
+msgstr "المنفَّذ حتى تاريخه"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__payment_hold
+msgid "Hold on unpaid stages"
+msgstr "التوقف عند المراحل غير المدفوعة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_crm_lead__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_milestone__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__id
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order_line__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__is_customer_accepted
+msgid "Is Customer Accepted"
+msgstr "مقبول من العميل"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order_line__boq_code
+msgid "Item"
+msgstr "البند"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__item_count
+msgid "Items on the schedule"
+msgstr "بنود الجدول"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__write_uid
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__write_uid
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__write_uid
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__write_date
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__write_date
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__write_date
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model,name:alessa_delivery_cycle.model_crm_lead
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__lead_id
+msgid "Lead"
+msgstr "المهلة"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_form_cycle
+msgid "Mark Stage Reached"
+msgstr "تأشير بلوغ المرحلة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields.selection,name:alessa_delivery_cycle.selection__construction_cycle__billing_mode__invoice
+msgid "Milestone invoice"
+msgstr "فاتورة مرحلة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__name
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.sale_order_form_cycle
+msgid "New Revision"
+msgstr "إصدار جديد"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.cycle_stage_view_form
+msgid "One check per line"
+msgstr "فحص واحد في كل سطر"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_list_cycle
+msgid "Open checks"
+msgstr "فحوص مفتوحة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__opportunity_cycle_id
+msgid "Opportunity's Cycle"
+msgstr "دورة الفرصة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__payment_percent
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__payment_percent
+msgid "Payment %"
+msgstr "نسبة الدفعة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__is_payment_stage
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__is_payment_stage
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order_line__cycle_stage_id
+msgid "Payment Stage"
+msgstr "مرحلة دفع"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__project_id
+msgid "Project"
+msgstr "المشروع"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__boq_uom_id
+msgid "Unit"
+msgstr "الوحدة"
+

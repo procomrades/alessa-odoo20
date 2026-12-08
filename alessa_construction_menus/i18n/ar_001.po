@@ -1,0 +1,106 @@
+# Arabic (ar_001) for alessa_construction_menus.
+# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
+# dictionary, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_construction_menus
+#: model:ir.module.module,shortdesc:base.module_alessa_construction_menus
+msgid "Alessa Construction — One App"
+msgstr "العيسي للمقاولات - تطبيق واحد"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_budget_nodes
+msgid "Cost Nodes"
+msgstr "عقد التكلفة"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_budget_by_building
+msgid "Cost by Building"
+msgstr "التكلفة حسب المبنى"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_advances
+msgid "Customer Advances"
+msgstr "الدفعات المقدمة من العميل"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_cycles
+msgid "Delivery Cycles"
+msgstr "دورات التنفيذ"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_handover_root
+msgid "Handover & Closure"
+msgstr "التسليم والإغلاق"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_handovers
+msgid "Handovers"
+msgstr "التسليمات"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_main_contracts
+msgid "Main Contracts"
+msgstr "العقود الرئيسية"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_certificates
+msgid "Payment Certificates"
+msgstr "شهادات الدفع المرحلية"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_closure
+msgid "Project Closure"
+msgstr "الإغلاق المالي للمشروع"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_retentions
+msgid "Retention Releases"
+msgstr "فك الاحتباس"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_revenue
+msgid "Revenue Recognition"
+msgstr "الاعتراف بالإيراد"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_snags
+msgid "Snags"
+msgstr "ملاحظات التسليم"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_subcontracts
+msgid "Subcontractor Agreements"
+msgstr "عقود مقاولي الباطن"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_sub_certificates
+msgid "Subcontractor Certificates"
+msgstr "شهادات مقاولي الباطن"
+
+#. module: alessa_construction_menus
+#: model:ir.module.module,summary:base.module_alessa_construction_menus
+msgid "The Construction app's menus open the governed records"
+msgstr "قوائم تطبيق المقاولات تفتح السجلات المحكومة"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_variations
+msgid "Variations"
+msgstr "أوامر التغيير"
+
+#. module: alessa_construction_menus
+#: model:ir.ui.menu,name:alessa_construction_menus.menu_app_work_inspections
+msgid "Work Inspections"
+msgstr "فحص الأعمال"
+

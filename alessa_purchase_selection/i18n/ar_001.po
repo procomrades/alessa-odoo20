@@ -1,0 +1,79 @@
+# Arabic (ar_001) for alessa_purchase_selection.
+# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
+# dictionary, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid "%(name)s is one of %(count)s quotations being compared and none has been chosen yet. Record the choice and its reason first; confirming is a separate step."
+msgstr "%(name)s واحد من %(count)s عرضاً تُقارن ولم يُختر أي منها بعد. سجّل الاختيار وسببه أولاً؛ والتأكيد خطوة منفصلة."
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid "%(name)s was already chosen by %(user)s on %(when)s. A decision that was made is not made again quietly: if the choice has changed, say so in the chatter and record the new comparison."
+msgstr "%(name)s اختاره %(user)s في %(when)s. القرار المتخذ لا يُتخذ ثانية بصمت: إن تغيّر الاختيار فقله في المحادثة وسجّل المقارنة الجديدة."
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid "%s has nothing to compare against. A choice between one quotation and nothing is not a comparison: create the alternatives first."
+msgstr "%s لا شيء يُقارن به. الاختيار بين عرض واحد ولا شيء ليس مقارنة: أنشئ البدائل أولاً."
+
+#. module: alessa_purchase_selection
+#: model:ir.module.module,shortdesc:base.module_alessa_purchase_selection
+msgid "Alessa Purchase Selection"
+msgstr "اختيار عروض الشراء"
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__alternative_count
+msgid "Alternative Count"
+msgstr "عدد العروض البديلة"
+
+#. module: alessa_purchase_selection
+#: model_terms:ir.ui.view,arch_db:alessa_purchase_selection.purchase_order_view_form_selection
+msgid "Choose This Quotation"
+msgstr "اختر هذا العرض"
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__selected_uid
+msgid "Chosen by"
+msgstr "اختارها"
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__selected_on
+msgid "Chosen on"
+msgstr "تاريخ الاختيار"
+
+#. module: alessa_purchase_selection
+#: model_terms:ir.ui.view,arch_db:alessa_purchase_selection.purchase_order_view_form_selection
+msgid "Comparison"
+msgstr "المقارنة"
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_purchase_selection
+#: model:ir.model,name:alessa_purchase_selection.model_purchase_order
+msgid "Purchase Order"
+msgstr "أمر شراء"
+

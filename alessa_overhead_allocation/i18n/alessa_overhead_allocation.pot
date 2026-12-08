@@ -1,0 +1,776 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* alessa_overhead_allocation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 05:58+0000\n"
+"PO-Revision-Date: 2026-12-08 05:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: alessa_overhead_allocation
+#: model:ir.module.module,description:base.module_alessa_overhead_allocation
+msgid ""
+"\n"
+"Overhead allocation\n"
+"===================\n"
+"\n"
+"Head-office costs that no single project pays for directly - administration,\n"
+"general and administrative, premises, plant - sit in **cost pools**. At the end\n"
+"of a period an allocation run spreads each pool across the projects that were\n"
+"live, using a driver you choose:\n"
+"\n"
+"* **share of direct cost** - the projects that consumed the most bear the most;\n"
+"* **share of revenue**;\n"
+"* **equal split** across live projects;\n"
+"* **headcount**, taken from the people who booked time to each project;\n"
+"* **manual weights**, when the split is a management judgement.\n"
+"\n"
+"The entry moves the cost rather than inventing it: each project is debited to\n"
+"*project indirect costs*, and the pool's own expense accounts are credited in\n"
+"proportion to what each contributed. No new accounts, and the profit and loss\n"
+"is unchanged in total.\n"
+"\n"
+"A run must be reviewed by someone other than whoever prepared it, and a period\n"
+"cannot be allocated twice for the same pool.\n"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid "%(name)s - overhead allocation %(start)s to %(end)s"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid "%(pool)s to %(project)s"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid ""
+"%(pools)s was already allocated for an overlapping period by %(run)s "
+"(%(start)s to %(end)s). Allocating again would double the charge to the "
+"projects."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid ""
+"%(user)s prepared this run and cannot also review it. Allocation moves cost "
+"between projects, so it needs a second pair of eyes."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid "%s allocated to projects"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.constraint,message:alessa_overhead_allocation.constraint_construction_overhead_pool_unique_code
+msgid "A pool code must be unique per company."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_project_cost_rollup__general_account_id
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.rollup_view_search
+msgid "Account"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__active
+msgid "Active"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__allocation_percent
+msgid "Allocate %"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_pool.py:0
+msgid "Allocate %% must be above 0 and at most 100 (got %s)."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.module.module,summary:base.module_alessa_overhead_allocation
+msgid ""
+"Allocate head-office cost pools onto projects at period end, with a review "
+"step and a direct/indirect cost roll-up"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.allocation_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.allocation_view_list
+msgid "Allocated"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields.selection,name:alessa_overhead_allocation.selection__construction_project_cost_rollup__cost_type__indirect
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.rollup_view_search
+msgid "Allocated Overhead"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__allocation_id
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.allocation_view_form
+msgid "Allocation"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.ui.menu,name:alessa_overhead_allocation.menu_overhead_allocations
+msgid "Allocations"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__amount
+msgid "Amount"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__amount_total
+msgid "Amount Total"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_project_cost_rollup__analytic_account_id
+msgid "Analytic Account"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields.selection,name:alessa_overhead_allocation.selection__construction_overhead_allocation__state__approved
+msgid "Approved"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.allocation_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields.selection,name:alessa_overhead_allocation.selection__construction_overhead_allocation__state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__debit_account_id
+msgid "Charge Projects To"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__code
+msgid "Code"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__company_id
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__company_id
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__company_id
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_project_cost_rollup__company_id
+msgid "Company"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.allocation_view_form
+msgid "Compute"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid "Compute the run before reviewing it."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields.selection,name:alessa_overhead_allocation.selection__construction_overhead_allocation__state__computed
+msgid "Computed"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_project_cost_rollup__amount
+msgid "Cost"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.actions.act_window,name:alessa_overhead_allocation.pool_action
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__pool_ids
+#: model:ir.ui.menu,name:alessa_overhead_allocation.menu_overhead_pools
+msgid "Cost Pools"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_project_cost_rollup__cost_type
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.rollup_view_search
+msgid "Cost Type"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__create_uid
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__create_uid
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__create_date
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__create_date
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__currency_id
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__currency_id
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__currency_id
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_project_cost_rollup__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_project_cost_rollup__date
+msgid "Date"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__date_from
+msgid "Date From"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__date_to
+msgid "Date To"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields.selection,name:alessa_overhead_allocation.selection__construction_project_cost_rollup__cost_type__direct
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.rollup_view_search
+msgid "Direct"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__display_name
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__display_name
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__display_name
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_project_cost_rollup__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields.selection,name:alessa_overhead_allocation.selection__construction_overhead_allocation__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__driver
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__driver
+msgid "Driver"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__base_value
+msgid "Driver Base"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_pool__debit_account_id
+msgid ""
+"Each project's share is debited here, carrying the project's analytic "
+"account."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields.selection,name:alessa_overhead_allocation.selection__construction_overhead_pool__driver__equal
+msgid "Equal split"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields.selection,name:alessa_overhead_allocation.selection__construction_overhead_pool__driver__headcount
+msgid "Headcount (from timesheets)"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_allocation_line__driver
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_pool__driver
+msgid "How the pool is spread across projects."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__id
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__id
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__id
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_project_cost_rollup__id
+msgid "ID"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_allocation__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_allocation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_allocation__message_has_error
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_allocation__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__move_id
+msgid "Journal Entry"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__write_uid
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__write_uid
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__write_date
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__write_date
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.allocation_view_form
+msgid "Leave empty for every project"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_allocation__project_ids
+msgid "Leave empty to use every project with an analytic account."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__manual_weight
+msgid "Manual Weight"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields.selection,name:alessa_overhead_allocation.selection__construction_overhead_pool__driver__manual
+msgid "Manual weights"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_allocation__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__name
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__name
+msgid "Name"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid "New"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:res.groups.privilege,placeholder:alessa_overhead_allocation.res_groups_privilege_overhead
+msgid "No"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid "No miscellaneous journal found for %s."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid "No project has an analytic account to carry a share."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__note
+msgid "Note"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.pool_view_form
+msgid "Notes"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid ""
+"Nothing to allocate: the selected pools hold no cost between %(start)s and "
+"%(end)s."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_allocation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_allocation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid "Only a draft run can be recomputed."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid "Only an approved run can be posted."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.ui.menu,name:alessa_overhead_allocation.menu_overhead_root
+msgid "Overhead"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:res.groups.privilege,name:alessa_overhead_allocation.res_groups_privilege_overhead
+msgid "Overhead Allocation"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.module.module,shortdesc:base.module_alessa_overhead_allocation
+msgid "Overhead Allocation (توزيع المصاريف غير المباشرة على المشاريع)"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model,name:alessa_overhead_allocation.model_construction_overhead_allocation_line
+msgid "Overhead Allocation Line"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model,name:alessa_overhead_allocation.model_construction_overhead_allocation
+msgid "Overhead Allocation Run"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.actions.act_window,name:alessa_overhead_allocation.allocation_action
+msgid "Overhead Allocations"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model,name:alessa_overhead_allocation.model_construction_overhead_pool
+msgid "Overhead Cost Pool"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__pool_id
+msgid "Pool"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid ""
+"Pool %(pool)s uses %(driver)s, but every project measures zero on it in this"
+" period, so there is no defensible way to split %(amount)s."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__account_ids
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.pool_view_form
+msgid "Pool Accounts"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_project_cost_rollup__amount
+msgid "Positive figures are costs borne by the project."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.allocation_view_form
+msgid "Post"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields.selection,name:alessa_overhead_allocation.selection__construction_overhead_allocation__state__posted
+msgid "Posted"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__date
+msgid "Posting Date"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:res.groups,name:alessa_overhead_allocation.group_overhead_user
+msgid "Prepare Allocations"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__prepared_uid
+msgid "Prepared by"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__project_id
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_project_cost_rollup__project_id
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.rollup_view_search
+msgid "Project"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__analytic_account_id
+msgid "Project Account"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.actions.act_window,name:alessa_overhead_allocation.rollup_action
+#: model:ir.model,name:alessa_overhead_allocation.model_construction_project_cost_rollup
+#: model:ir.ui.menu,name:alessa_overhead_allocation.menu_overhead_rollup
+msgid "Project Cost Roll-up"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__project_ids
+msgid "Projects"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.allocation_view_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.allocation_view_form
+msgid "Review & Approve"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:res.groups,name:alessa_overhead_allocation.group_overhead_manager
+msgid "Review and Post Allocations"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__approved_uid
+msgid "Reviewed by"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_pool__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__share_percent
+msgid "Share %"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields.selection,name:alessa_overhead_allocation.selection__construction_overhead_pool__driver__direct_cost
+msgid "Share of direct cost"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields.selection,name:alessa_overhead_allocation.selection__construction_overhead_pool__driver__revenue
+msgid "Share of revenue"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_pool__allocation_percent
+msgid ""
+"Share of the pool to spread. Below 100 leaves the rest at head office, which"
+" is normal when part of the cost is genuinely corporate."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation__state
+#: model:ir.model.fields,field_description:alessa_overhead_allocation.field_construction_overhead_allocation_line__state
+msgid "State"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_allocation__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_pool__account_ids
+msgid "The expense accounts whose balance in the period makes up this pool."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid "The headcount driver needs timesheets installed."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#. odoo-python
+#: code:addons/alessa_overhead_allocation/models/overhead_allocation.py:0
+msgid "The period starts after it ends."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.rollup_view_list
+msgid "Total"
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_allocation__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model:ir.model.fields,help:alessa_overhead_allocation.field_construction_overhead_allocation_line__manual_weight
+msgid "Used when the pool is split by manual weights."
+msgstr ""
+
+#. module: alessa_overhead_allocation
+#: model_terms:ir.ui.view,arch_db:alessa_overhead_allocation.pool_view_form
+msgid "e.g. Head office"
+msgstr ""

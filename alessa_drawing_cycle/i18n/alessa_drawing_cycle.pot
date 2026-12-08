@@ -1,0 +1,307 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* alessa_drawing_cycle
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 05:52+0000\n"
+"PO-Revision-Date: 2026-12-08 05:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: alessa_drawing_cycle
+#: model:ir.module.module,description:base.module_alessa_drawing_cycle
+msgid ""
+"\n"
+"Drawings, joined to the work they release\n"
+"=========================================\n"
+"\n"
+"The drawing register listed ten drawings and the task board listed\n"
+"thirty-seven items, and nothing connected them. On site they are the same\n"
+"question asked twice: the columns are not poured until the column\n"
+"reinforcement drawing comes back approved, and a register that records the\n"
+"approval while the board records the pour, with no link, lets a crew close\n"
+"work that was never released to be built.\n"
+"\n"
+"So a drawing says which delivery stage it serves, and whether it is\n"
+"mandatory for that stage. A task in that stage will not finish while a\n"
+"mandatory drawing of its own is still awaiting approval or has been\n"
+"rejected - and the outstanding ones are named.\n"
+"\n"
+"Approved with comments counts as approved, because that is what it is on\n"
+"site: the work proceeds and the comments are carried into the next\n"
+"revision.\n"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#. odoo-python
+#: code:addons/alessa_drawing_cycle/models/drawing_cycle.py:0
+msgid ""
+"%(task)s is in %(stage)s, and %(count)s drawing(s) for that stage are not approved yet:\n"
+"\n"
+"%(detail)s\n"
+"\n"
+"The work was never released to be built."
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#. odoo-python
+#: code:addons/alessa_drawing_cycle/models/drawing_requirement.py:0
+msgid ""
+"<p>%(count)s drawing(s) raised as drafts, from what a job on %(cycle)s is "
+"required to produce. Each one holds its stage's work until it comes back "
+"approved.</p>"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,help:alessa_drawing_cycle.field_construction_drawing__is_mandatory
+msgid ""
+"A mandatory drawing holds its stage until it comes back approved. An "
+"information drawing does not."
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,help:alessa_drawing_cycle.field_construction_drawing_requirement__is_mandatory
+msgid ""
+"A mandatory drawing holds its stage's work until it comes back approved."
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.module.module,summary:base.module_alessa_drawing_cycle
+msgid "A stage waits for the drawings that let it be built"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.module.module,shortdesc:base.module_alessa_drawing_cycle
+msgid "Alessa Drawing Cycle Gate"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields.selection,name:alessa_drawing_cycle.selection__construction_drawing_requirement__drawing_type__asbuilt
+msgid "As-Built"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_cycle.cycle_stage_view_form_drawings
+msgid ""
+"Confirming a quotation on this cycle raises these as\n"
+"                    drafts on the job. Each mandatory one holds this stage's\n"
+"                    work until it comes back approved - a drawing nobody\n"
+"                    remembered to raise is a drawing that never blocked\n"
+"                    anything."
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__cycle_id
+msgid "Cycle"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,help:alessa_drawing_cycle.field_construction_drawing_requirement__lead_days
+msgid ""
+"Days from the job starting by which this should be with the consultant. It "
+"sets the planned submission date, which is what the register measures "
+"lateness against."
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model,name:alessa_drawing_cycle.model_construction_cycle_stage
+msgid "Delivery Cycle Stage"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__discipline_id
+msgid "Discipline"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_cycle_stage__display_name
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing__display_name
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__display_name
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_project_task__display_name
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_sale_order__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__code
+msgid "Drawing No."
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model,name:alessa_drawing_cycle.model_construction_drawing
+msgid "Drawing Register Entry"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model,name:alessa_drawing_cycle.model_construction_drawing_requirement
+msgid "Drawing Required by a Delivery Stage"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_cycle_stage__drawing_requirement_count
+msgid "Drawing Requirement Count"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__drawing_type
+msgid "Drawing Type"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_cycle.cycle_stage_form_drawings
+msgid "Drawings"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_cycle.project_task_form_drawings
+msgid "Drawings Awaited"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_cycle_stage__drawing_requirement_ids
+msgid "Drawings Required"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_project_task__blocking_drawing_ids
+msgid "Drawings awaited"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_project_task__blocking_drawing_count
+msgid "Drawings not approved"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_cycle.cycle_stage_view_form_drawings
+msgid "Drawings this stage requires"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_cycle_stage__id
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing__id
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__id
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_project_task__id
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_sale_order__id
+msgid "ID"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields.selection,name:alessa_drawing_cycle.selection__construction_drawing_requirement__drawing_type__ifc
+msgid "Issued for Construction"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing__is_released
+msgid "Released for construction"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing__cycle_stage_id
+msgid "Releases Stage"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing__is_mandatory
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__is_mandatory
+msgid "Required to build"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model,name:alessa_drawing_cycle.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields.selection,name:alessa_drawing_cycle.selection__construction_drawing_requirement__drawing_type__shop
+msgid "Shop Drawing"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__stage_id
+msgid "Stage"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__lead_days
+msgid "Submit within (days)"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model,name:alessa_drawing_cycle.model_project_task
+msgid "Task"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,help:alessa_drawing_cycle.field_construction_drawing__cycle_stage_id
+msgid ""
+"The delivery stage this drawing lets the site build. A stage with no drawing"
+" against it is not held by any."
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,help:alessa_drawing_cycle.field_construction_drawing_requirement__code
+msgid ""
+"The reference this drawing carries on every job, such as STR-101. The job's "
+"own prefix is not added: a register is read across jobs as well as within "
+"one."
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_cycle.project_task_form_drawings
+msgid ""
+"This work is not released to be built until these\n"
+"                        come back approved."
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__name
+msgid "Title"
+msgstr ""
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,help:alessa_drawing_cycle.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""

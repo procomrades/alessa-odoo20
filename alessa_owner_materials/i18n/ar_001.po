@@ -1,0 +1,99 @@
+# Arabic (ar_001) for alessa_owner_materials.
+# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
+# dictionary, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_owner_materials
+#. odoo-python
+#: code:addons/alessa_owner_materials/models/stock.py:0
+msgid "%(qty)s of %(product)s belongs to %(owner)s and was free-issued to %(source)s. Moving it to %(dest)s needs an authorised transfer: the client gave it for their own job."
+msgstr "%(qty)s من %(product)s تملكها %(owner)s وسُلّمت مجاناً لـ%(source)s. نقلها إلى %(dest)s يحتاج تحويلاً مصرّحاً: العميل أعطاها لوظيفته."
+
+#. module: alessa_owner_materials
+#: model:ir.module.module,shortdesc:base.module_alessa_owner_materials
+msgid "Alessa Owner Materials"
+msgstr "مواد المالك"
+
+#. module: alessa_owner_materials
+#. odoo-python
+#: code:addons/alessa_owner_materials/models/stock.py:0
+msgid "An authorised transfer of client material says why."
+msgstr "تحويل مواد المالك المصرّح يذكر السبب."
+
+#. module: alessa_owner_materials
+#: model:res.groups,name:alessa_owner_materials.group_owner_material_authoriser
+msgid "Authorise Client Material Transfers"
+msgstr "تصريح تحويل مواد المالك"
+
+#. module: alessa_owner_materials
+#: model_terms:ir.ui.view,arch_db:alessa_owner_materials.project_view_form_owner_material
+msgid "Client Material"
+msgstr "مواد المالك"
+
+#. module: alessa_owner_materials
+#: model:ir.model.fields,field_description:alessa_owner_materials.field_project_project__owner_material_location_id
+msgid "Client Material Store"
+msgstr "مخزن مواد المالك"
+
+#. module: alessa_owner_materials
+#: model:res.groups.privilege,name:alessa_owner_materials.res_groups_privilege_owner_material
+msgid "Client Materials"
+msgstr "مواد المالك"
+
+#. module: alessa_owner_materials
+#: model:ir.model.fields,field_description:alessa_owner_materials.field_stock_picking__is_owner_material
+#: model_terms:ir.ui.view,arch_db:alessa_owner_materials.stock_picking_view_list_owner
+msgid "Client material"
+msgstr "مواد المالك"
+
+#. module: alessa_owner_materials
+#. odoo-python
+#: code:addons/alessa_owner_materials/models/stock.py:0
+msgid "Client material - %s"
+msgstr "مواد المالك - %s"
+
+#. module: alessa_owner_materials
+#: model_terms:ir.ui.view,arch_db:alessa_owner_materials.project_view_form_owner_material
+msgid "Create the Client Material Store"
+msgstr "إنشاء مخزن مواد المالك"
+
+#. module: alessa_owner_materials
+#: model:ir.model.fields,field_description:alessa_owner_materials.field_project_project__display_name
+#: model:ir.model.fields,field_description:alessa_owner_materials.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:alessa_owner_materials.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_owner_materials
+#: model:ir.model.fields,field_description:alessa_owner_materials.field_project_project__id
+#: model:ir.model.fields,field_description:alessa_owner_materials.field_stock_move_line__id
+#: model:ir.model.fields,field_description:alessa_owner_materials.field_stock_picking__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_owner_materials
+#: model:ir.model.fields,field_description:alessa_owner_materials.field_project_project__owner_partner_id
+msgid "Material Owner"
+msgstr "مالك المواد"
+
+#. module: alessa_owner_materials
+#: model:res.groups.privilege,placeholder:alessa_owner_materials.res_groups_privilege_owner_material
+msgid "No"
+msgstr "لا"
+
+#. module: alessa_owner_materials
+#: model:ir.model,name:alessa_owner_materials.model_project_project
+msgid "Project"
+msgstr "المشروع"
+

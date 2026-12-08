@@ -28,7 +28,7 @@ are retired, so there is one way in rather than two.
     'author': 'Pro Comrades',
     'website': 'https://procomrades.com',
     'category': 'Services/Project',
-    'version': '20.0.2.0.0',
+    'version': '20.0.2.1.0',
     'depends': [
         'tk_construction_management',
         'alessa_contracting_billing',
