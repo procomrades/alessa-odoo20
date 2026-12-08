@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================================================================
+         The certificate the customer is billed on.
+
+         The subcontractor's certificate has been printable since the
+         module was written; the one that goes to the client - the
+         document the whole contract is paid on - had no printed form at
+         all. It was raised, approved, posted and invoiced, and there was
+         nothing to put in front of the consultant for signature.
+
+         What a client's certificate has to show, and this one does: what
+         was measured item by item, what was certified before it, what
+         this period is worth, what is held back and why, and where the
+         contract stands after it. The figures are the record's own; the
+         paper adds nothing to them.
+         ================================================================ -->
+    <record id="action_report_payment_certificate" model="ir.actions.report">
+        <field name="name">Payment Certificate</field>
+        <field name="model">construction.payment.certificate</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">alessa_contracting_billing.report_payment_certificate</field>
+        <field name="binding_model_id" ref="model_construction_payment_certificate"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">object.name</field>
+    </record>
+
+    <template id="report_payment_certificate">
+        <!-- The language of the document, not of the request: see
+             alessa_kw_base/models/ir_actions_report.py. -->
+        <t t-set="lang" t-value="env.company.partner_id.lang or env.user.lang"/>
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <!-- `o` is what carries the language into the letterhead. -->
+                <t t-set="o" t-value="doc"/>
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 class="text-center mb-0">Interim Payment Certificate</h3>
+                        <p class="text-center text-muted mb-3"
+                           style="font-size: 11px;">
+                            <span t-field="doc.contract_id.name"/> —
+                            <span t-field="doc.project_id"/>
+                        </p>
+
+                        <!-- A correction says so on its face. A reader who
+                             cannot tell a correction from an ordinary
+                             certificate will add the two together. -->
+                        <div t-if="doc.is_correction"
+                             class="alert alert-warning py-2"
+                             style="font-size: 11px;">
+                            <strong>Correction Certificate</strong>
+                            <span>— corrects </span>
+                            <span t-field="doc.corrected_certificate_id.name"/>.
+                            <span t-field="doc.correction_reason"/>
+                        </div>
+
+                        <table class="table table-sm" style="font-size: 11px;">
+                            <tr>
+                                <td style="width: 18%;"><strong>Certificate No.</strong></td>
+                                <td style="width: 32%;"><span t-field="doc.name"/></td>
+                                <td style="width: 18%;"><strong>Date</strong></td>
+                                <td style="width: 32%;"><span t-field="doc.date"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Employer</strong></td>
+                                <td><span t-field="doc.partner_id"/></td>
+                                <td><strong>Period</strong></td>
+                                <td>
+                                    <span t-if="doc.period_start"
+                                          t-field="doc.period_start"/>
+                                    <span t-if="doc.period_start and doc.period_end"> – </span>
+                                    <span t-if="doc.period_end"
+                                          t-field="doc.period_end"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Project</strong></td>
+                                <td><span t-field="doc.project_id"/></td>
+                                <td><strong>Contract Value</strong></td>
+                                <td><span t-field="doc.contract_id.contract_value"/></td>
+                            </tr>
+                        </table>
+
+                        <table t-if="doc.line_ids"
+                               class="table table-sm table-bordered mt-2"
+                               style="font-size: 10px;">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Description</th>
+                                    <th class="text-center">Unit</th>
+                                    <th class="text-end">Contract Qty</th>
+                                    <th class="text-end">Rate</th>
+                                    <th class="text-end">Previous Qty</th>
+                                    <th class="text-end">Cumulative Qty</th>
+                                    <th class="text-end">This Period</th>
+                                    <th class="text-end">Period Amount</th>
+                                    <th class="text-end">Cumulative Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="line">
+                                    <td><span t-field="line.boq_line_id.code"/></td>
+                                    <td><span t-field="line.name"/></td>
+                                    <td class="text-center"><span t-field="line.uom_id"/></td>
+                                    <td class="text-end"><span t-field="line.contract_qty"/></td>
+                                    <td class="text-end"><span t-field="line.rate"/></td>
+                                    <td class="text-end"><span t-field="line.previous_qty"/></td>
+                                    <td class="text-end"><span t-field="line.cumulative_qty"/></td>
+                                    <td class="text-end"><span t-field="line.period_qty"/></td>
+                                    <td class="text-end"><span t-field="line.period_amount"/></td>
+                                    <td class="text-end"><span t-field="line.cumulative_amount"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row mt-3">
+                            <!-- Where the contract stands once this one is
+                                 posted, so the certificate answers the
+                                 question it always raises. -->
+                            <div class="col-6">
+                                <table class="table table-sm"
+                                       name="contract_position"
+                                       style="font-size: 11px;">
+                                    <tr>
+                                        <td>Contract Value</td>
+                                        <td class="text-end">
+                                            <span t-field="doc.contract_id.contract_value"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Certified To Date</td>
+                                        <td class="text-end">
+                                            <span t-field="doc.cumulative_amount"/>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-top">
+                                        <td>Balance To Complete</td>
+                                        <td class="text-end">
+                                            <span t-out="doc.contract_id.contract_value - doc.cumulative_amount"
+                                                  t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Retention Outstanding</td>
+                                        <td class="text-end">
+                                            <span t-field="doc.contract_id.retention_outstanding"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Advance Outstanding</td>
+                                        <td class="text-end">
+                                            <span t-field="doc.contract_id.advance_outstanding"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div class="col-6">
+                                <table class="table table-sm" style="font-size: 11px;">
+                                    <tr>
+                                        <td>Cumulative Value</td>
+                                        <td class="text-end">
+                                            <span t-field="doc.cumulative_amount"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Previously Certified</td>
+                                        <td class="text-end">
+                                            (<span t-field="doc.previous_amount"/>)
+                                        </td>
+                                    </tr>
+                                    <tr class="border-top">
+                                        <td><strong>This Period</strong></td>
+                                        <td class="text-end">
+                                            <strong><span t-field="doc.gross_amount"/></strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Retention
+                                            (<span t-field="doc.contract_id.retention_percent"/>%)</td>
+                                        <td class="text-end">
+                                            (<span t-field="doc.retention_amount"/>)
+                                        </td>
+                                    </tr>
+                                    <tr t-if="doc.advance_recovery">
+                                        <td>Advance Recovery</td>
+                                        <td class="text-end">
+                                            (<span t-field="doc.advance_recovery"/>)
+                                        </td>
+                                    </tr>
+                                    <tr class="border-top">
+                                        <td><strong>Net Payable</strong></td>
+                                        <td class="text-end">
+                                            <strong><span t-field="doc.net_payable"/></strong>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4" style="font-size: 10px;">
+                            <div class="col-4">
+                                <p><strong>Prepared by</strong></p>
+                                <p><span t-field="doc.submitted_uid"/></p>
+                                <p>_______________</p>
+                            </div>
+                            <div class="col-4">
+                                <p><strong>Approved by</strong></p>
+                                <p><span t-field="doc.approved_uid"/></p>
+                                <p>_______________</p>
+                            </div>
+                            <div class="col-4">
+                                <p><strong>Employer</strong></p>
+                                <p><span t-field="doc.partner_id"/></p>
+                                <p>_______________</p>
+                            </div>
+                        </div>
+
+                        <p class="text-muted mt-3" style="font-size: 9px;">
+                            <span>Amounts are in </span>
+                            <span t-field="doc.currency_id.name"/>.
+                            <span>Retention is held against the contract and
+                                  released when the defects period
+                                  ends.</span>
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261021\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 05:58+0000\n"
-"PO-Revision-Date: 2026-12-08 05:58+0000\n"
+"POT-Creation-Date: 2026-12-08 07:39+0000\n"
+"PO-Revision-Date: 2026-12-08 07:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -363,6 +363,7 @@ msgstr ""
 #. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_contract__variations_value
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_project_closure__variations_value
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.report_payment_certificate_variations
 msgid "Approved variations"
 msgstr ""
 
@@ -1047,6 +1048,7 @@ msgstr ""
 
 #. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_contract__original_value
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.report_payment_certificate_variations
 msgid "Original contract value"
 msgstr ""
 

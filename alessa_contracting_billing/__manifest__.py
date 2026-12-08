@@ -30,7 +30,7 @@ cumulative certified value cannot exceed the contract value.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.2.0.0',
+    'version': '20.0.2.1.0',
     'depends': ['account', 'project', 'analytic'],
     'data': [
         'security/ir.access.csv',
@@ -41,6 +41,7 @@ cumulative certified value cannot exceed the contract value.
         'views/construction_retention_views.xml',
         'views/res_config_settings_views.xml',
         'views/menus.xml',
+        'report/payment_certificate_report.xml',
     ],
     'license': 'LGPL-3',
     'installable': True,

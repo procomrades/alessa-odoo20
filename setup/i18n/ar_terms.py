@@ -2670,3 +2670,36 @@ FIELD_SERVICE = {
 }
 
 TERMS.update(FIELD_SERVICE)
+
+
+# ----------------------------------------------------------------------
+# The customer's payment certificate, which had no printed form until
+# now. Most of its labels were already in the dictionary; these are the
+# ones the new template adds.
+# ----------------------------------------------------------------------
+CERTIFICATE = {
+    "<strong>Certificate No.</strong>": "<strong>رقم الشهادة</strong>",
+    "<strong>Employer</strong>": "<strong>صاحب العمل</strong>",
+    "<strong>Period</strong>": "<strong>الفترة</strong>",
+    "<strong>Contract Value</strong>": "<strong>قيمة العقد</strong>",
+    "<strong>This Period</strong>": "<strong>هذه الفترة</strong>",
+    "<strong>Net Payable</strong>": "<strong>صافي المستحق</strong>",
+    "<strong>Prepared by</strong>": "<strong>أعدّها</strong>",
+    "<strong>Approved by</strong>": "<strong>اعتمدها</strong>",
+    "<strong>Correction Certificate</strong>\n"
+    "                            <span>— corrects </span>":
+        "<strong>شهادة تصحيح</strong>\n"
+        "                            <span>— تصحّح </span>",
+    "Retention\n                                            (":
+        "المحتبس\n                                            (",
+    "<span>Amounts are in </span>": "<span>القيم بـ</span>",
+    ".\n                            <span>Retention is held against the "
+    "contract and\n                                  released when the "
+    "defects period\n                                  ends.</span>":
+        ".\n                            <span>المحتبس محتجز على العقد "
+        "ويُفك\n                                  عند انتهاء فترة "
+        "الضمان.</span>",
+    "object.name": "object.name",
+}
+
+TERMS.update(CERTIFICATE)
