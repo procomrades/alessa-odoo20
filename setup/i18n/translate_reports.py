@@ -44,10 +44,37 @@ def run(env):
     partners |= env['res.partner'].search([
         ('country_id', '=', kuwait.id), ('lang', '!=', 'ar_001'),
     ])
+
+    # Country is the wrong signal on its own: the demo's subcontractors
+    # were created without one, so a subcontractor called مؤسسة الديرة
+    # للمقاولات العامة was still set to English, and - the rule working
+    # exactly as written - his certificate printed in English. A partner
+    # whose own name is Arabic reads Arabic.
+    partners |= env['res.partner'].search([('lang', '!=', 'ar_001')]).filtered(
+        lambda p: sum('؀' <= ch <= 'ۿ' for ch in p.name or '')
+        > sum(ch.isascii() and ch.isalpha() for ch in p.name or ''))
     changed = partners.filtered(lambda p: p.lang != 'ar_001')
     changed.write({'lang': 'ar_001'})
     print(f"{env.cr.dbname}: {len(changed)} partner(s) now read Arabic, "
           f"{', '.join(companies.mapped('name'))} among them")
+
+    # The letterhead's address is not read from the partner each time it
+    # is printed: `company_details` is an HTML snippet written once, when
+    # the company was created, and it still said "Kuwait City / Kuwait"
+    # long after the partner itself read مدينة الكويت. No catalogue can
+    # reach it, because it is content, not a label. It is rebuilt here
+    # from the partner as it now stands.
+    letterheads = 0
+    for company in companies:
+        partner = company.partner_id.with_context(lang='ar_001')
+        lines = [partner.street, partner.street2, partner.city,
+                 partner.state_id.name, partner.country_id.name]
+        address = '<br>\n'.join(line for line in lines if line)
+        details = '<div>%s</div>' % address if address else False
+        if details and company.company_details != details:
+            company.company_details = details
+            letterheads += 1
+    print(f"  {letterheads} letterhead address(es) rebuilt from the partner")
 
     named = 0
     for report in env['ir.actions.report'].search([]):
