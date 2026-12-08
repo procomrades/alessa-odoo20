@@ -81,6 +81,7 @@
                                     <field name="is_provisional" optional="show"/>
                                     <field name="cost_subtotal" sum="التكلفة"/>
                                     <field name="markup_percent" optional="hide"/>
+                                    <field name="cost_per_unit" optional="hide"/>
                                     <field name="unit_rate"/>
                                     <field name="sell_subtotal" sum="للعميل"/>
                                     <field name="currency_id" column_invisible="1"/>

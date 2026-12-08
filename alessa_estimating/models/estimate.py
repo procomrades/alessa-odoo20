@@ -2,6 +2,13 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import float_compare, float_is_zero
 
+# A record that has not drawn its sequence yet carries a placeholder. The
+# check for it must not depend on anybody's language: the placeholder is
+# written by one user and read by another, and comparing it with a
+# translated string is how a record keeps the placeholder for ever instead
+# of becoming EST/2026/0042.
+UNNUMBERED = ('/', 'New', "جديد")
+
 # The nine cost elements a Kuwaiti contractor builds a rate from. They are
 # not a taxonomy we invented: they are the columns of the workbook an
 # estimator already prices in, and an estimate that cannot hold all nine
@@ -132,7 +139,10 @@ class ConstructionEstimate(models.Model):
                     "%(user)s أعدّ %(name)s فلا يعتمده. الاعتماد يأتي من شخص "
                     "آخر.", user=self.env.user.display_name,
                     name=estimate.name))
-            if not estimate.name or estimate.name == _("جديد"):
+            # the placeholder is matched by value, not by translation: a
+            # record created under one language and approved under another
+            # would otherwise never draw its number
+            if not estimate.name or estimate.name in UNNUMBERED:
                 estimate.name = self.env['ir.sequence'].next_by_code(
                     'construction.estimate') or _("جديد")
             estimate.write({
@@ -200,6 +210,10 @@ class ConstructionEstimate(models.Model):
                 'name': item.display_description,
                 'product_uom_qty': item.quantity,
                 'price_unit': item.unit_rate,
+                # recorded here and nowhere later: this is the last moment
+                # at which the offered line and the estimate item are
+                # certainly the same thing
+                'estimate_item_id': item.id,
             }
             if 'boq_code' in self.env['sale.order.line']._fields:
                 values['boq_code'] = item.code
@@ -308,6 +322,12 @@ class ConstructionEstimateItem(models.Model):
                                     string="السعر للعميل")
     unit_rate = fields.Monetary(compute='_compute_amounts', store=True,
                                 string="سعر الوحدة")
+    cost_per_unit = fields.Monetary(
+        compute='_compute_amounts', store=True,
+        string="تكلفة الوحدة المباعة",
+        help="تكلفة الوحدة الواحدة من البند المباع - لا تكلفة وحدة مادة "
+             "داخله. هي ما يُحمَل إلى العقد، لا الإجمالي: الكمية تتغيّر في "
+             "التفاوض، وتكلفة الوحدة لا تتغيّر.")
 
     @api.depends('cost_ids.amount', 'markup_percent', 'quantity',
                  'is_provisional', 'estimate_id.markup_percent')
@@ -320,6 +340,8 @@ class ConstructionEstimateItem(models.Model):
                 0.0 if item.is_provisional else cost * (1.0 + markup / 100.0))
             item.unit_rate = (item.sell_subtotal / item.quantity
                               if item.quantity else 0.0)
+            item.cost_per_unit = (item.cost_subtotal / item.quantity
+                                  if item.quantity else 0.0)
 
     @api.depends('name', 'description')
     def _compute_display_description(self):

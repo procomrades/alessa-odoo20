@@ -84,16 +84,28 @@ class SaleOrder(models.Model):
         self.ensure_one()
         values = []
         for line in self.order_line.filtered(lambda l: not l.display_type):
-            quantity = line.product_uom_qty or 1.0
-            values.append(fields.Command.create({
-                'sequence': line.sequence,
-                'code': line.boq_code,
-                'name': line.name,
-                'uom_id': line.product_uom_id.id if 'product_uom_id' in line._fields
-                          else False,
-                'quantity': quantity,
-                # price_subtotal is after discount and before tax, which is
-                # the basis the lump sum check compares against
-                'rate': line.price_subtotal / quantity if quantity else 0.0,
-            }))
+            values.append(
+                fields.Command.create(self._cycle_boq_line_values(line)))
         return values
+
+    def _cycle_boq_line_values(self, line):
+        """One schedule item, from one priced line of the quotation.
+
+        A hook of its own, so that a module with something more to say
+        about an item - what it was estimated to cost, which cost node
+        collects it - adds it here, on the line it belongs to, rather than
+        matching a list of commands back to a list of lines afterwards and
+        hoping the two are still in the same order.
+        """
+        quantity = line.product_uom_qty or 1.0
+        return {
+            'sequence': line.sequence,
+            'code': line.boq_code,
+            'name': line.name,
+            'uom_id': line.product_uom_id.id if 'product_uom_id' in line._fields
+                      else False,
+            'quantity': quantity,
+            # price_subtotal is after discount and before tax, which is
+            # the basis the lump sum check compares against
+            'rate': line.price_subtotal / quantity if quantity else 0.0,
+        }

@@ -31,7 +31,7 @@ to the books.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.1.1',
     'depends': ['account'],
     'data': [
         'security/ir.access.csv',

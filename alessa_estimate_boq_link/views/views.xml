@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="contract_form_estimated_cost" model="ir.ui.view">
+        <field name="name">construction.contract.form.estimated.cost</field>
+        <field name="model">construction.contract</field>
+        <field name="inherit_id"
+               ref="alessa_contracting_billing.construction_contract_view_form"/>
+        <field name="arch" type="xml">
+            <!-- beside the rate, not on a page of its own: the question is
+                 what this item earns, and an answer kept one click away
+                 from the figure it is about does not get asked -->
+            <xpath expr="//field[@name='boq_line_ids']/list/field[@name='amount']"
+                   position="after">
+                <field name="estimated_unit_cost" optional="hide"
+                       readonly="1"/>
+                <field name="estimated_cost" optional="show" readonly="1"
+                       sum="التكلفة المقدَّرة"/>
+                <field name="estimated_margin" optional="show" readonly="1"
+                       sum="الربح المقدَّر"
+                       decoration-danger="estimated_margin &lt; 0"/>
+                <field name="estimated_margin_percent" optional="hide"
+                       readonly="1" widget="percentage"/>
+                <field name="is_quantity_renegotiated" optional="hide"
+                       readonly="1"/>
+                <field name="estimate_item_id" column_invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='boq_total']" position="after">
+                <field name="estimated_cost_total"
+                       invisible="not estimated_cost_total"/>
+                <field name="estimated_margin_total"
+                       invisible="not estimated_cost_total"/>
+                <field name="estimated_margin_percent"
+                       widget="percentage"
+                       invisible="not estimated_cost_total"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

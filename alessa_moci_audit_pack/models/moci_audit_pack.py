@@ -350,10 +350,15 @@ class MociAuditPack(models.TransientModel):
              (_("Cost"), 16), (_("Accumulated Depreciation"), 20),
              (_("Net Book Value"), 18)])
         if 'account.asset' in self.env:
-            assets = self.env['account.asset'].sudo().search([
-                ('company_id', '=', self.company_id.id),
-                ('state', '!=', 'draft'),
-            ])
+            # The state is filtered in Python, not in the domain: an asset's
+            # state is computed from its variants and is not stored, so
+            # asking the database for it raises, and the raise came out as
+            # the whole workbook failing to generate rather than as one
+            # sheet being wrong. A company's asset register is read once a
+            # year for this, so reading it whole costs nothing.
+            assets = self.env['account.asset'].sudo().search(
+                [('company_id', '=', self.company_id.id)]
+            ).filtered(lambda a: a.state != 'draft')
             for asset in assets:
                 depreciated = getattr(asset, 'value_residual', 0.0)
                 cost = getattr(asset, 'original_value', 0.0)
