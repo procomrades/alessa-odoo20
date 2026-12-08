@@ -18,9 +18,23 @@ def log(m):
     print(f"  {m}")
 
 
+SKIPPED = []
+
+
 def g(env, xid):
+    """The group's id, or None where its module is not installed here.
+
+    None is recorded rather than passed over in silence. The siblings do not
+    carry every module the contracting company does, so a role that is given
+    thirteen rights on one database is created with seven on another - and
+    the first run said nothing about it, which reads as six rights quietly
+    lost rather than six modules absent.
+    """
     rec = env.ref(xid, raise_if_not_found=False)
-    return rec.id if rec else None
+    if not rec:
+        SKIPPED.append(xid)
+        return None
+    return rec.id
 
 
 def demo_users(env):
@@ -74,6 +88,13 @@ def demo_users(env):
                 'group_ids': [Command.set(ids)]})
         users[key] = user
         log(f"{key:11} {name:32} ({login}) - {len(ids)} groups")
+    if SKIPPED:
+        log("")
+        log(f"{len(set(SKIPPED))} group(s) do not exist on this database, so "
+            f"the roles above are missing them:")
+        for xid in sorted(set(SKIPPED)):
+            log(f"   - {xid}")
+        log("Install the module that declares it if the role needs it here.")
     return users
 
 
