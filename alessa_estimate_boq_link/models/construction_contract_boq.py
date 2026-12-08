@@ -27,7 +27,7 @@ class ConstructionContractBoq(models.Model):
         related='estimate_item_id.estimate_id', string="التقدير", store=True)
 
     estimated_unit_cost = fields.Monetary(
-        string="تكلفة الوحدة المقدَّرة", readonly=True, copy=False,
+        string="تكلفة الوحدة في التقدير", readonly=True, copy=False,
         help="التكلفة التي قُدِّرت للوحدة الواحدة عند التسعير. محفوظة كما "
              "كانت يوم التوقيع، لا مقروءة من التقدير: التقدير يُنسخ ويُعاد "
              "تسعيره، وما وُقِّع عليه العقد لا يتغيّر معه.")
@@ -35,8 +35,13 @@ class ConstructionContractBoq(models.Model):
         string="الكمية المقدَّرة", digits='Product Unit', readonly=True,
         copy=False, help="الكمية التي كانت في التقدير قبل التفاوض.")
 
+    # not "التكلفة المقدَّرة": the contract already carries a field of that
+    # name - the project manager's forecast of what the whole job will cost,
+    # which drives cost-to-cost revenue. This is the estimator's build-up for
+    # one item. Two figures a line apart, meaning different things, must not
+    # read as the same words.
     estimated_cost = fields.Monetary(
-        compute='_compute_estimated', store=True, string="التكلفة المقدَّرة")
+        compute='_compute_estimated', store=True, string="تكلفة التقدير")
     estimated_margin = fields.Monetary(
         compute='_compute_estimated', store=True, string="الربح المقدَّر")
     estimated_margin_percent = fields.Float(

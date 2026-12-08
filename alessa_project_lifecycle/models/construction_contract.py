@@ -80,7 +80,7 @@ class ConstructionContract(models.Model):
     task_total = fields.Integer(compute='_compute_board', string="Work items")
     task_done = fields.Integer(compute='_compute_board', string="Finished")
     board_progress = fields.Float(compute='_compute_board',
-                                  string="Built, by value")
+                                  string="Built by value %")
     open_check_count = fields.Integer(compute='_compute_board',
                                       string="Checks not ticked")
 

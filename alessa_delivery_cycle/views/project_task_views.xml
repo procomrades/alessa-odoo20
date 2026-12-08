@@ -25,7 +25,7 @@
                 <field name="qty_executed" invisible="not qty_agreed"/>
                 <field name="qty_remaining" readonly="1"
                        invisible="not qty_agreed"/>
-                <field name="progress_percent" widget="percentage"
+                <field name="progress_percent"
                        readonly="1" invisible="not qty_agreed"/>
             </field>
 
@@ -70,7 +70,7 @@
             <field name="state" position="before">
                 <field name="qty_agreed" optional="show"/>
                 <field name="qty_executed" optional="show"/>
-                <field name="progress_percent" widget="percentage"
+                <field name="progress_percent"
                        optional="show"/>
                 <field name="check_open" optional="show"
                        string="Open checks"/>
@@ -97,7 +97,7 @@
                     <field name="qty_agreed"/>
                     <field name="boq_uom_id"/>
                     <span class="badge rounded-pill text-bg-light ms-1">
-                        <field name="progress_percent" widget="percentage"/>
+                        <field name="progress_percent"/>
                     </span>
                 </div>
                 <div t-if="record.check_open.raw_value"

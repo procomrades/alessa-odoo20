@@ -16,15 +16,20 @@
                 <!-- not optional. A column the browser remembers whether to
                      show starts hidden for everyone who used this screen
                      before the column existed - which is everyone whose
-                     contracts matter. The two figures the feature is for
-                     are always on the row. -->
+                     contracts matter. The figures the feature is for are
+                     always on the row. -->
                 <field name="estimated_cost" readonly="1"
-                       sum="التكلفة المقدَّرة"/>
+                       sum="تكلفة التقدير"/>
                 <field name="estimated_margin" readonly="1"
-                       sum="الربح المقدَّر"
+                       sum="ربح التقدير"
                        decoration-danger="estimated_margin &lt; 0"/>
-                <field name="estimated_margin_percent" optional="hide"
-                       readonly="1" widget="percentage"/>
+                <!-- the percentage is how the items are compared with each
+                     other: 2,277 of margin on one item and 10,028 on
+                     another says nothing until both are read against what
+                     they sell for. The red is the same test as the amount's,
+                     so the two never disagree. -->
+                <field name="estimated_margin_percent" readonly="1"
+                       decoration-danger="estimated_margin &lt; 0"/>
                 <field name="is_quantity_renegotiated" optional="hide"
                        readonly="1"/>
                 <field name="estimate_item_id" column_invisible="1"/>
@@ -35,7 +40,6 @@
                 <field name="estimated_margin_total"
                        invisible="not estimated_cost_total"/>
                 <field name="estimated_margin_percent"
-                       widget="percentage"
                        invisible="not estimated_cost_total"/>
             </xpath>
         </field>

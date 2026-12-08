@@ -9,7 +9,7 @@
                 <field name="project_id"/>
                 <field name="partner_id"/>
                 <field name="contract_value"/>
-                <field name="progress_percent" widget="percentage" string="Complete"/>
+                <field name="progress_percent"/>
                 <field name="certified_to_date"/>
                 <field name="revenue_recognised"/>
                 <field name="retention_outstanding"/>
@@ -60,7 +60,7 @@
                             <field name="manual_progress"
                                    invisible="poc_method != 'milestone'"/>
                             <field name="actual_cost"/>
-                            <field name="progress_percent" widget="percentage"/>
+                            <field name="progress_percent"/>
                         </group>
                         <group string="Revenue (IFRS 15)">
                             <field name="revenue_earned"/>
@@ -96,8 +96,7 @@
                                     <field name="rate"/>
                                     <field name="amount" sum="Total"/>
                                     <field name="certified_qty" readonly="1"/>
-                                    <field name="certified_percent" readonly="1"
-                                           widget="percentage" optional="show"/>
+                                    <field name="certified_percent" readonly="1" optional="show"/>
                                     <field name="remaining_amount" readonly="1"
                                            optional="hide"/>
                                     <field name="currency_id" column_invisible="1"/>

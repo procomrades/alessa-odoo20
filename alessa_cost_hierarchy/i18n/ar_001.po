@@ -387,11 +387,6 @@ msgid "Company"
 msgstr "الشركة"
 
 #. module: alessa_cost_hierarchy
-#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_list
-msgid "Consumed"
-msgstr "مستهلك"
-
-#. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__consumed_percent
 msgid "Consumed %"
 msgstr "نسبة الاستهلاك"
@@ -511,11 +506,6 @@ msgstr "ساري من"
 #: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_node_report__node_type__floor
 msgid "Floor"
 msgstr "الطابق"
-
-#. module: alessa_cost_hierarchy
-#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__next_version_ids
-msgid "Followed by"
-msgstr "يتابعه"
 
 #. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__message_follower_ids
@@ -785,7 +775,6 @@ msgstr "مرجع قصير، مثل B1 أو L03."
 
 #. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__state
-#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__version_state
 msgid "State"
 msgstr "الحالة"
 

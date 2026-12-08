@@ -80,7 +80,7 @@ class ProjectTask(models.Model):
     qty_remaining = fields.Float(compute='_compute_quantities',
                                  digits='Product Unit', store=True)
     progress_percent = fields.Float(compute='_compute_quantities', store=True,
-                                    string="Built")
+                                    string="Built %")
 
     def action_stage_reached(self):
         """Mark the stage reached by hand, where the cycle is not automatic.

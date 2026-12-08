@@ -144,7 +144,7 @@
                                 <field name="cost_total"/>
                                 <field name="markup_total"/>
                                 <field name="sell_total" class="oe_subtotal_footer_separator"/>
-                                <field name="margin_percent" widget="percentage"/>
+                                <field name="margin_percent"/>
                             </group>
                             <div class="text-muted" style="clear: both;">
                                 نسبة الربح علاوة على التكلفة؛ والهامش هو ما
@@ -193,7 +193,7 @@
                 <field name="date"/>
                 <field name="cost_total" sum="التكلفة"/>
                 <field name="sell_total" sum="للعميل"/>
-                <field name="margin_percent" widget="percentage" optional="show"/>
+                <field name="margin_percent" optional="show"/>
                 <field name="provisional_count" optional="hide"/>
                 <field name="state" widget="badge"
                        decoration-success="state == 'quoted'"

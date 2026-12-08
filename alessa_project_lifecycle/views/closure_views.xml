@@ -59,7 +59,7 @@
                             <field name="retention_outstanding"/>
                             <field name="actual_cost"/>
                             <field name="margin"/>
-                            <field name="margin_percent" widget="percentage"/>
+                            <field name="margin_percent"/>
                         </group>
                     </group>
                     <group string="What is still open" name="blockers"

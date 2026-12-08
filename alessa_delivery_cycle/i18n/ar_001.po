@@ -281,8 +281,8 @@ msgstr "بناء جدول الدفعات"
 
 #. module: alessa_delivery_cycle
 #: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__progress_percent
-msgid "Built"
-msgstr "منفَّذ"
+msgid "Built %"
+msgstr "نسبة التنفيذ"
 
 #. module: alessa_delivery_cycle
 #: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.cycle_chooser_view_form
@@ -641,11 +641,6 @@ msgid "Open checks"
 msgstr "فحوص مفتوحة"
 
 #. module: alessa_delivery_cycle
-#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__opportunity_cycle_id
-msgid "Opportunity's Cycle"
-msgstr "دورة الفرصة"
-
-#. module: alessa_delivery_cycle
 #: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__payment_percent
 #: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__payment_percent
 msgid "Payment %"
@@ -922,7 +917,6 @@ msgstr "الصورة أو نتيجة الاختبار أو الخطاب وراء
 
 #. module: alessa_delivery_cycle
 #: model:ir.model.fields,help:alessa_delivery_cycle.field_crm_lead__cycle_id
-#: model:ir.model.fields,help:alessa_delivery_cycle.field_sale_order__opportunity_cycle_id
 msgid "The quotation made from this opportunity inherits it, and confirming that quotation writes the plan."
 msgstr "عرض السعر المصنوع من هذه الفرصة يرثها، وتأكيده يكتب الخطة."
 

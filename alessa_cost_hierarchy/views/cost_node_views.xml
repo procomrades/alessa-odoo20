@@ -11,7 +11,7 @@
                 <field name="budget_total" sum="Budget"/>
                 <field name="actual_total" sum="Actual"/>
                 <field name="variance" sum="Variance"/>
-                <field name="consumed_percent" widget="percentage" string="Consumed"/>
+                <field name="consumed_percent"/>
                 <field name="parent_id" column_invisible="1"/>
                 <field name="currency_id" column_invisible="1"/>
             </list>
@@ -58,7 +58,7 @@
                             <field name="budget_total"/>
                             <field name="actual_total"/>
                             <field name="variance"/>
-                            <field name="consumed_percent" widget="percentage"/>
+                            <field name="consumed_percent"/>
                             <field name="analytic_account_id"/>
                         </group>
                     </group>

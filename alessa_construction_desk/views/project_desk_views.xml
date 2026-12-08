@@ -139,7 +139,7 @@
                 <field name="qty_agreed" readonly="1"/>
                 <field name="qty_executed"/>
                 <field name="qty_remaining" readonly="1"/>
-                <field name="progress_percent" widget="percentage"
+                <field name="progress_percent"
                        readonly="1"/>
                 <field name="check_open" readonly="1" string="Checks open"
                        optional="show"/>

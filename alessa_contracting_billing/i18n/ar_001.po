@@ -548,11 +548,6 @@ msgid "Company"
 msgstr "الشركة"
 
 #. module: alessa_contracting_billing
-#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.construction_contract_view_list
-msgid "Complete"
-msgstr "مكتمل"
-
-#. module: alessa_contracting_billing
 #: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.construction_contract_view_form
 msgid "Completion"
 msgstr "الإنجاز"

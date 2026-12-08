@@ -384,8 +384,8 @@ msgstr "عدد المرفقات"
 
 #. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_contract__board_progress
-msgid "Built, by value"
-msgstr "المنفَّذ بالقيمة"
+msgid "Built by value %"
+msgstr "نسبة التنفيذ بالقيمة"
 
 #. module: alessa_project_lifecycle
 #: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.change_order_view_form
@@ -872,7 +872,7 @@ msgstr "الهامش"
 
 #. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_project_closure__margin_percent
-msgid "Margin Percent"
+msgid "Margin %"
 msgstr "نسبة الهامش"
 
 #. module: alessa_project_lifecycle

@@ -18,11 +18,11 @@ class ConstructionContract(models.Model):
     _inherit = 'construction.contract'
 
     estimated_cost_total = fields.Monetary(
-        compute='_compute_estimated_totals', string="التكلفة المقدَّرة")
+        compute='_compute_estimated_totals', string="إجمالي تكلفة التقدير")
     estimated_margin_total = fields.Monetary(
-        compute='_compute_estimated_totals', string="الربح المقدَّر")
+        compute='_compute_estimated_totals', string="ربح التقدير")
     estimated_margin_percent = fields.Float(
-        compute='_compute_estimated_totals', string="هامش الربح المقدَّر %")
+        compute='_compute_estimated_totals', string="هامش ربح التقدير %")
 
     @api.depends('boq_line_ids.estimated_cost',
                  'boq_line_ids.estimated_margin',

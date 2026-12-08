@@ -7,7 +7,7 @@
             <list>
                 <field name="name"/>
                 <field name="stage_count"/>
-                <field name="payment_percent_total" widget="percentage"/>
+                <field name="payment_percent_total"/>
             </list>
         </field>
     </record>

@@ -55,7 +55,8 @@ class ConstructionProjectClosure(models.Model):
     retention_outstanding = fields.Monetary(compute='_compute_final_account')
     actual_cost = fields.Monetary(compute='_compute_final_account')
     margin = fields.Monetary(compute='_compute_final_account')
-    margin_percent = fields.Float(compute='_compute_final_account')
+    margin_percent = fields.Float(compute='_compute_final_account',
+                                  string="Margin %")
     blocker_summary = fields.Text(compute='_compute_blockers',
                                   string="What is still open")
 
