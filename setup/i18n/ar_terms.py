@@ -2508,3 +2508,165 @@ REASONS = {
 }
 
 TERMS.update(REASONS)
+
+
+# ----------------------------------------------------------------------
+# Field service. Its catalogue was missed because the module is installed
+# on the aluminium and kitchens companies and not on contracting, which
+# is the database the templates were exported from: a module that is not
+# installed exports nothing. The lesson is in the README.
+# ----------------------------------------------------------------------
+FIELD_SERVICE = {
+    "Field Service": "الخدمة الميدانية",
+    "Field Service on Project & Maintenance (الخدمة الميدانية)":
+        "الخدمة الميدانية على المشاريع والصيانة",
+    "Site visits run as project tasks: scheduling and dispatch, worksheets, "
+    "materials, time, customer signature and a service report":
+        "زيارات الموقع تُدار كمهام مشروع: الجدولة والإرسال، وأوراق العمل، "
+        "والمواد، والوقت، وتوقيع العميل، وتقرير خدمة",
+    "Field Service Material": "مواد الخدمة الميدانية",
+    "Field Service Worksheet Line": "سطر ورقة عمل الخدمة الميدانية",
+    "Field Service Worksheet Template": "قالب ورقة عمل الخدمة الميدانية",
+    "Service Visits": "زيارات الخدمة",
+    "Service Visit": "زيارة خدمة",
+    "Service Report": "تقرير الخدمة",
+    "My Visits": "زياراتي",
+    "Visit": "الزيارة",
+    "Visit Status": "حالة الزيارة",
+    "Visit Type": "نوع الزيارة",
+    "Visit for %s": "زيارة لـ%s",
+    "From visit %s": "من الزيارة %s",
+    "Raise Service Visit": "رفع زيارة خدمة",
+    "Raise Maintenance Request": "رفع طلب صيانة",
+    "Worksheet": "ورقة العمل",
+    "Worksheet — ورقة العمل": "ورقة العمل",
+    "Worksheet Template Line": "سطر قالب ورقة العمل",
+    "Worksheet Templates": "قوالب أوراق العمل",
+    "Default Worksheet": "ورقة العمل الافتراضية",
+    "Template": "القالب",
+    "Instructions": "التعليمات",
+    "Technician": "الفني",
+    "Equipment": "المعدة",
+    "Route": "المسار",
+    "Schedule": "الجدولة",
+    "Scheduled": "مجدولة",
+    "Scheduled Start": "بداية الجدولة",
+    "Scheduled Today": "مجدولة اليوم",
+    "Planned Duration (h)": "المدة المخططة (ساعة)",
+    "Time on Site (h)": "مدة الزيارة (ساعة)",
+    "Dispatch": "إرسال",
+    "Dispatched": "مُرسلة",
+    "Dispatched by": "أرسلها",
+    "Arrived": "وصل",
+    "Arrived on Site": "وصل الموقع",
+    "On Site": "بالموقع",
+    "Left": "غادر",
+    "Complete Visit": "إتمام الزيارة",
+    "Cancel Visit": "إلغاء الزيارة",
+    "Completed": "مكتملة",
+    "Customer Signature": "توقيع العميل",
+    "Record Signature": "تسجيل التوقيع",
+    "Signed by": "وقّعها",
+    "Site Address": "عنوان الموقع",
+    "Materials Used": "المواد المستخدمة",
+    "Source Order": "أمر المصدر",
+    "Subtotal": "المجموع الجزئي",
+    "Unit Cost": "تكلفة الوحدة",
+    "Analytic Line": "سطر تحليلي",
+    "Answer Check": "إجابة: تأشير",
+    "Answer Done": "إجابة: منجز",
+    "Answer Measure": "إجابة: قياس",
+    "Answer Text": "إجابة: نص",
+    "Answer Type": "نوع الإجابة",
+    "Text": "نص",
+    "Pass / fail": "ناجح / راسب",
+    "Fail": "راسب",
+    "Required": "إلزامي",
+    "Inspection": "فحص",
+    "Installation": "تركيب",
+    "Installation — التركيب": "التركيب",
+    "Repair": "إصلاح",
+    "Preventive Maintenance": "صيانة وقائية",
+    "Warranty Call": "زيارة ضمان",
+    "Service call — زيارة صيانة": "زيارة صيانة",
+    "Fault reported by customer — العطل كما وصفه العميل":
+        "العطل كما وصفه العميل",
+    "Fault confirmed on site — تأكيد العطل بالموقع": "تأكيد العطل بالموقع",
+    "Measurements verified against drawing — التحقق من المقاسات مقابل "
+    "المخطط": "التحقق من المقاسات مقابل المخطط",
+    "Fixings and anchors torqued — ربط المثبتات والمراسي":
+        "ربط المثبتات والمراسي",
+    "Sealant and finishing complete — إتمام العزل والتشطيب":
+        "إتمام العزل والتشطيب",
+    "Site ready and access granted — الموقع جاهز والدخول متاح":
+        "الموقع جاهز والدخول متاح",
+    "Site cleared and handed over — تنظيف الموقع والتسليم":
+        "تنظيف الموقع والتسليم",
+    "Tested and working — الاختبار والتشغيل": "الاختبار والتشغيل",
+    "Check / البند": "البند",
+    "Material / المادة": "المادة",
+    "<strong>Arrived / الوصول</strong>": "<strong>الوصول</strong>",
+    "<strong>Customer / العميل</strong>": "<strong>العميل</strong>",
+    "<strong>Left / المغادرة</strong>": "<strong>المغادرة</strong>",
+    "<strong>Reference / المرجع</strong>": "<strong>المرجع</strong>",
+    "<strong>Site / الموقع</strong>": "<strong>الموقع</strong>",
+    "<strong>Technician / الفني</strong>": "<strong>الفني</strong>",
+    "<strong>Technicians / الفنيون</strong>": "<strong>الفنيون</strong>",
+    "<strong>Time on site / مدة الزيارة</strong>":
+        "<strong>مدة الزيارة</strong>",
+    "'Service Report - %s' % object.name": "'تقرير خدمة - %s' % object.name",
+    "Fsm Dispatched On": "تاريخ الإرسال",
+    "Fsm Material": "مادة الخدمة الميدانية",
+    "Fsm Material Cost": "تكلفة المواد",
+    "Fsm Signed On": "تاريخ التوقيع",
+    "Fsm Task Count": "عدد الزيارات",
+    "Fsm Worksheet Done": "ورقة العمل منجزة",
+    "Fsm Worksheet Line": "سطر ورقة العمل",
+    "Tasks in this project are site visits.":
+        "مهام هذا المشروع زيارات موقع.",
+    "Where the technician goes. Defaults to the customer.":
+        "إلى أين يذهب الفني. والافتراضي عنوان العميل.",
+    "Copied onto a visit when it is scheduled, unless the visit names its "
+    "own.":
+        "تُنسخ على الزيارة عند جدولتها، إلا إذا سمّت الزيارة قالبها.",
+    "Equipment this visit touches. A fault can be escalated to a maintenance "
+    "request from here.":
+        "المعدة التي تمسها هذه الزيارة. ويمكن تصعيد العطل إلى طلب صيانة من هنا.",
+    "The order this visit was raised from. Kept separately because "
+    "project.task.sale_order_id only fills in on billable projects.":
+        "الأمر الذي رُفعت منه هذه الزيارة. ويُحفظ منفصلاً لأن "
+        "project.task.sale_order_id لا يُملأ إلا في المشاريع القابلة للفوترة.",
+    "A material quantity must be positive.": "كمية المادة يجب أن تكون موجبة.",
+    "A visit cannot be completed while this is blank.":
+        "الزيارة لا تُتم وهذا فارغ.",
+    "Capture the customer's signature first.": "خذ توقيع العميل أولاً.",
+    "Complete every check before asking the customer to sign.":
+        "أكمل كل بند قبل أن تطلب توقيع العميل.",
+    "Assign a technician to %s before dispatching it.":
+        "عيّن فنياً لـ%s قبل إرسالها.",
+    "Confirm %s before raising a service visit.":
+        "أكّد %s قبل رفع زيارة خدمة.",
+    "Name the equipment on %s before raising a maintenance request.":
+        "سمِّ المعدة على %s قبل رفع طلب صيانة.",
+    "No address on the site contact, so there is nothing to map.":
+        "لا عنوان على جهة اتصال الموقع، فلا شيء يُعرض على الخريطة.",
+    "No field service project is set up. Tick Field Service on the project "
+    "the visits should live in.":
+        "لا مشروع خدمة ميدانية مُهيّأ. أشّر «الخدمة الميدانية» على المشروع "
+        "الذي تسكنه الزيارات.",
+    "%(task)s - %(material)s": "%(task)s - %(material)s",
+    "%(task)s still has %(count)s worksheet check(s) outstanding: %(items)s":
+        "%(task)s ما زال عليها %(count)s بنداً في ورقة العمل: %(items)s",
+    "%s has no scheduled start, so it cannot be scheduled.":
+        "%s بلا بداية مجدولة، فلا يمكن جدولتها.",
+    "%s has not been dispatched.": "%s لم تُرسل.",
+    "%s has not been signed by the customer. The signature is the evidence "
+    "the visit happened.":
+        "%s لم يوقّعها العميل. والتوقيع هو إثبات أن الزيارة حدثت.",
+    "%s is not in progress.": "%s ليست جارية.",
+    "%s is not waiting to be dispatched.": "%s لا تنتظر الإرسال.",
+    "<strong>Type / النوع</strong>": "<strong>النوع</strong>",
+    "Record the name of the person signing.": "سجّل اسم الموقِّع.",
+}
+
+TERMS.update(FIELD_SERVICE)
