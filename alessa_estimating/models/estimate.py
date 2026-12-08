@@ -129,9 +129,7 @@ class ConstructionEstimate(models.Model):
         """
         for estimate in self:
             priced = estimate.item_ids.filtered(lambda i: not i.is_provisional)
-            totals = dict.fromkeys(dict(COST_ELEMENTS), 0.0)
-            for line in priced.cost_ids:
-                totals[line.element] = totals.get(line.element, 0.0) + line.amount
+            totals = priced.cost_ids._totals_by_element()
             for element, _label in COST_ELEMENTS:
                 estimate[f'cost_{element}'] = totals.get(element, 0.0)
 
@@ -387,6 +385,44 @@ class ConstructionEstimateItem(models.Model):
             item.cost_per_unit = (item.cost_subtotal / item.quantity
                                   if item.quantity else 0.0)
 
+    element_material = fields.Monetary(compute='_compute_item_elements',
+                                       store=True, string="مواد")
+    element_labour = fields.Monetary(compute='_compute_item_elements',
+                                     store=True, string="عمالة")
+    element_equipment = fields.Monetary(compute='_compute_item_elements',
+                                        store=True, string="معدات")
+    element_tools = fields.Monetary(compute='_compute_item_elements',
+                                    store=True, string="أدوات")
+    element_consumables = fields.Monetary(compute='_compute_item_elements',
+                                          store=True, string="مستهلكات")
+    element_services = fields.Monetary(compute='_compute_item_elements',
+                                       store=True, string="خدمات")
+    element_subcontract = fields.Monetary(compute='_compute_item_elements',
+                                          store=True,
+                                          string="مقاولات من الباطن")
+    element_general = fields.Monetary(compute='_compute_item_elements',
+                                      store=True, string="مصاريف عمومية")
+    element_indirect = fields.Monetary(compute='_compute_item_elements',
+                                       store=True,
+                                       string="تكلفة غير مباشرة")
+
+    @api.depends('cost_ids.amount', 'cost_ids.element', 'is_provisional')
+    def _compute_item_elements(self):
+        """This item's own build-up, where the lines are entered.
+
+        The estimate's page answers "what is this villa made of"; this
+        answers "what is this rate made of", which is the question asked
+        while the rate is being argued over. On the same basis as the item's
+        own cost, so a provisional item shows nothing rather than showing a
+        build-up it does not yet charge for.
+        """
+        for item in self:
+            totals = (item.cost_ids._totals_by_element()
+                      if not item.is_provisional
+                      else dict.fromkeys(dict(COST_ELEMENTS), 0.0))
+            for element, _label in COST_ELEMENTS:
+                item[f'element_{element}'] = totals.get(element, 0.0)
+
     @api.depends('name', 'description')
     def _compute_display_description(self):
         for item in self:
@@ -411,6 +447,19 @@ class ConstructionEstimateItem(models.Model):
 
 class ConstructionEstimateCost(models.Model):
     """One cost inside an item: what it is, who supplies it, what it costs."""
+
+    def _totals_by_element(self):
+        """What this set of lines comes to, element by element.
+
+        One helper for both breakdowns - the estimate's and the item's -
+        because two copies of this sum are two figures that can disagree,
+        and a breakdown is only worth reading while it reconciles.
+        """
+        totals = dict.fromkeys(dict(COST_ELEMENTS), 0.0)
+        for line in self:
+            totals[line.element] = totals.get(line.element, 0.0) + line.amount
+        return totals
+
     _name = 'construction.estimate.cost'
     _description = "سطر تكلفة"
     _order = 'element, sequence, id'

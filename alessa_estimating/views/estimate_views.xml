@@ -132,6 +132,39 @@
                                             <field name="currency_id" column_invisible="1"/>
                                         </list>
                                     </field>
+                                    <!-- The same breakdown as the estimate
+                                         page, for this rate alone: the
+                                         question while a rate is argued over
+                                         is what the rate is made of. Each
+                                         element is hidden where it is zero,
+                                         because most items use three or four
+                                         of the nine and a column of zeroes
+                                         hides the three that matter. -->
+                                    <group string="تكلفة البند بعناصرها"
+                                           invisible="not cost_subtotal">
+                                        <group>
+                                            <field name="element_material"
+                                                   invisible="not element_material"/>
+                                            <field name="element_labour"
+                                                   invisible="not element_labour"/>
+                                            <field name="element_equipment"
+                                                   invisible="not element_equipment"/>
+                                            <field name="element_tools"
+                                                   invisible="not element_tools"/>
+                                            <field name="element_consumables"
+                                                   invisible="not element_consumables"/>
+                                        </group>
+                                        <group>
+                                            <field name="element_services"
+                                                   invisible="not element_services"/>
+                                            <field name="element_subcontract"
+                                                   invisible="not element_subcontract"/>
+                                            <field name="element_general"
+                                                   invisible="not element_general"/>
+                                            <field name="element_indirect"
+                                                   invisible="not element_indirect"/>
+                                        </group>
+                                    </group>
                                     <group class="oe_subtotal_footer oe_right">
                                         <field name="cost_subtotal"/>
                                         <field name="sell_subtotal"/>

@@ -261,3 +261,55 @@ class TestEstimating(TransactionCase):
         # and every line is reachable from the estimate, not only from its item
         self.assertEqual(len(estimate.cost_line_ids), 4)
         self.assertIn(item.cost_ids[0], estimate.cost_line_ids)
+
+    def test_the_item_breakdown_adds_up_to_its_own_cost(self):
+        """Each rate's build-up reconciles with the rate, and with the whole.
+
+        Two breakdowns now exist - the estimate's and the item's - and they
+        share one helper so they cannot drift apart. The sum of the items'
+        elements must equal the estimate's elements, element by element.
+        """
+        estimate = self._estimate()
+        first = self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'code': 'C/1', 'name': "خرسانة",
+            'quantity': 10.0,
+            'cost_ids': [
+                (0, 0, {'element': 'material', 'name': "خرسانة",
+                        'quantity': 10.0, 'unit_cost': 30.0}),
+                (0, 0, {'element': 'subcontract', 'name': "صبّ",
+                        'quantity': 10.0, 'unit_cost': 12.0}),
+            ],
+        })
+        second = self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'code': 'C/2', 'name': "أصباغ",
+            'quantity': 100.0,
+            'cost_ids': [(0, 0, {'element': 'subcontract', 'name': "صبغ",
+                                 'quantity': 100.0, 'unit_cost': 3.0})],
+        })
+        self.assertAlmostEqual(first.element_material, 300.0, 3)
+        self.assertAlmostEqual(first.element_subcontract, 120.0, 3)
+        self.assertAlmostEqual(first.element_labour, 0.0, 3)
+        elements = ('material', 'labour', 'equipment', 'tools', 'consumables',
+                    'services', 'subcontract', 'general', 'indirect')
+        self.assertAlmostEqual(
+            sum(first[f'element_{e}'] for e in elements),
+            first.cost_subtotal, 3,
+            "the item's breakdown does not add up to the item's cost")
+        # the two breakdowns agree, element by element
+        for e in elements:
+            self.assertAlmostEqual(
+                first[f'element_{e}'] + second[f'element_{e}'],
+                estimate[f'cost_{e}'], 3,
+                f"the items and the estimate disagree on {e}")
+
+    def test_a_provisional_item_shows_no_build_up(self):
+        """It charges nothing yet, so it shows nothing yet."""
+        estimate = self._estimate()
+        item = self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'code': 'C/3', 'name': "لاحقاً",
+            'quantity': 1.0, 'is_provisional': True,
+            'cost_ids': [(0, 0, {'element': 'material', 'name': "مادة",
+                                 'quantity': 1.0, 'unit_cost': 500.0})],
+        })
+        self.assertAlmostEqual(item.cost_subtotal, 0.0, 3)
+        self.assertAlmostEqual(item.element_material, 0.0, 3)
