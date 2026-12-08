@@ -155,10 +155,47 @@
                         </page>
 
                         <page string="التكلفة بعناصرها" name="elements">
-                            <field name="item_ids" readonly="1" nolabel="1">
-                                <list default_order="sequence">
+                            <!-- This page carried the item list again, under
+                                 a title promising the nine elements. The
+                                 breakdown is the reason a price is built up
+                                 this way at all. -->
+                            <group>
+                                <group string="التكلفة المباشرة">
+                                    <field name="cost_material"/>
+                                    <field name="cost_labour"/>
+                                    <field name="cost_equipment"/>
+                                    <field name="cost_tools"/>
+                                    <field name="cost_consumables"/>
+                                </group>
+                                <group string="خدمات وغير مباشر">
+                                    <field name="cost_services"/>
+                                    <field name="cost_subcontract"/>
+                                    <field name="cost_general"/>
+                                    <field name="cost_indirect"/>
+                                    <field name="cost_total" readonly="1"
+                                           class="fw-bold"/>
+                                </group>
+                            </group>
+                            <separator string="السطور التي تُكوِّنها"/>
+                            <field name="cost_line_ids" readonly="1" nolabel="1">
+                                <!-- limit: an embedded list stops at forty
+                                     and says nothing, so a 44-line breakdown
+                                     showed 40 lines and a total that did not
+                                     match them. default_group_by is not
+                                     honoured in an embedded list - it was
+                                     ignored in silence - so the element is a
+                                     column and the order carries it. -->
+                                <list default_order="element, item_id"
+                                      limit="200">
+                                    <field name="element"/>
+                                    <field name="item_id"/>
                                     <field name="name"/>
-                                    <field name="cost_subtotal" sum="الإجمالي"/>
+                                    <field name="partner_id" optional="show"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_name" optional="show"/>
+                                    <field name="unit_cost"/>
+                                    <field name="waste_percent" optional="hide"/>
+                                    <field name="amount" sum="التكلفة"/>
                                     <field name="currency_id" column_invisible="1"/>
                                 </list>
                             </field>

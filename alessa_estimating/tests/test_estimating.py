@@ -220,3 +220,44 @@ class TestEstimating(TransactionCase):
         })
         with self.assertRaises(UserError):
             estimate.with_user(admin).action_approve()
+
+    def test_the_breakdown_adds_up_to_the_cost_it_sits_beside(self):
+        """The nine elements, and the total they must agree with.
+
+        A provisional item carries no cost yet and is left out of both, so
+        the breakdown and the total are on one basis. A breakdown that does
+        not add up to the figure next to it is one nobody reads twice.
+        """
+        estimate = self._estimate()
+        item = self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'code': 'B/1', 'name': "بند",
+            'quantity': 1.0,
+            'cost_ids': [
+                (0, 0, {'element': 'material', 'name': "مادة",
+                        'quantity': 1.0, 'unit_cost': 1000.0}),
+                (0, 0, {'element': 'subcontract', 'name': "باطن",
+                        'quantity': 1.0, 'unit_cost': 400.0}),
+                (0, 0, {'element': 'labour', 'name': "عمالة",
+                        'quantity': 2.0, 'unit_cost': 50.0}),
+            ],
+        })
+        self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'code': 'B/2',
+            'name': "بند يُسعَّر لاحقاً", 'quantity': 1.0,
+            'is_provisional': True,
+            'cost_ids': [(0, 0, {'element': 'material', 'name': "لاحقاً",
+                                 'quantity': 1.0, 'unit_cost': 9999.0})],
+        })
+        self.assertAlmostEqual(estimate.cost_material, 1000.0, 3)
+        self.assertAlmostEqual(estimate.cost_subcontract, 400.0, 3)
+        self.assertAlmostEqual(estimate.cost_labour, 100.0, 3)
+        self.assertAlmostEqual(estimate.cost_equipment, 0.0, 3)
+        elements = ('material', 'labour', 'equipment', 'tools', 'consumables',
+                    'services', 'subcontract', 'general', 'indirect')
+        total = sum(estimate[f'cost_{e}'] for e in elements)
+        self.assertAlmostEqual(total, estimate.cost_total, 3,
+                               "the breakdown does not add up to the total")
+        self.assertAlmostEqual(estimate.cost_total, 1500.0, 3)
+        # and every line is reachable from the estimate, not only from its item
+        self.assertEqual(len(estimate.cost_line_ids), 4)
+        self.assertIn(item.cost_ids[0], estimate.cost_line_ids)

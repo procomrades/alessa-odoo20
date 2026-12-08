@@ -91,6 +91,50 @@ class ConstructionEstimate(models.Model):
     provisional_count = fields.Integer(compute='_compute_totals', store=True,
                                        string="بنود تُسعَّر لاحقاً")
 
+    # Every cost line of the estimate, reachable without opening its item.
+    # The breakdown is the point of building a price up element by element,
+    # and the screen that claimed to show it listed the items again.
+    cost_line_ids = fields.One2many(
+        'construction.estimate.cost', 'estimate_id', readonly=True,
+        string="سطور التكلفة")
+
+    cost_material = fields.Monetary(compute='_compute_elements', store=True,
+                                    string="مواد")
+    cost_labour = fields.Monetary(compute='_compute_elements', store=True,
+                                  string="عمالة")
+    cost_equipment = fields.Monetary(compute='_compute_elements', store=True,
+                                     string="معدات")
+    cost_tools = fields.Monetary(compute='_compute_elements', store=True,
+                                 string="أدوات")
+    cost_consumables = fields.Monetary(compute='_compute_elements', store=True,
+                                       string="مستهلكات")
+    cost_services = fields.Monetary(compute='_compute_elements', store=True,
+                                    string="خدمات")
+    cost_subcontract = fields.Monetary(compute='_compute_elements', store=True,
+                                       string="مقاولات من الباطن")
+    cost_general = fields.Monetary(compute='_compute_elements', store=True,
+                                   string="مصاريف عمومية")
+    cost_indirect = fields.Monetary(compute='_compute_elements', store=True,
+                                    string="تكلفة غير مباشرة")
+
+    @api.depends('item_ids.cost_ids.amount', 'item_ids.cost_ids.element',
+                 'item_ids.is_provisional')
+    def _compute_elements(self):
+        """What the price is made of, element by element.
+
+        On the same basis as the cost total it has to agree with: a
+        provisional item carries no cost yet, so its lines are left out of
+        both. A breakdown that does not add up to the total it sits beside
+        is a breakdown nobody will read twice.
+        """
+        for estimate in self:
+            priced = estimate.item_ids.filtered(lambda i: not i.is_provisional)
+            totals = dict.fromkeys(dict(COST_ELEMENTS), 0.0)
+            for line in priced.cost_ids:
+                totals[line.element] = totals.get(line.element, 0.0) + line.amount
+            for element, _label in COST_ELEMENTS:
+                estimate[f'cost_{element}'] = totals.get(element, 0.0)
+
     prepared_uid = fields.Many2one('res.users', string="أعدّه", readonly=True,
                                    copy=False,
                                    default=lambda s: s.env.user)
