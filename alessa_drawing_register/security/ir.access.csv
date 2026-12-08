@@ -9,3 +9,6 @@ access_transmittal_user,Transmittal use,construction.transmittal,base.group_user
 access_transmittal_mgr,Transmittal manage,construction.transmittal,project.group_project_manager,crud,
 access_transmittal_line_user,Transmittal line use,construction.transmittal.line,base.group_user,crud,
 access_drawing_xlsx_user,Drawing register export,construction.drawing.register.xlsx,base.group_user,crud,
+access_company_construction_drawing,عزل الشركات: Drawing Register Entry,construction.drawing,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_drawing_revision,عزل الشركات: Drawing Revision,construction.drawing.revision,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_transmittal,عزل الشركات: Drawing Transmittal,construction.transmittal,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

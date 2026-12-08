@@ -28,7 +28,7 @@ cannot be allocated twice for the same pool.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.0.2',
     'depends': ['account', 'project', 'analytic'],
     'data': [
         'security/overhead_groups.xml',

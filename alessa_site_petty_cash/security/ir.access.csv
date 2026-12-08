@@ -5,3 +5,6 @@ access_petty_cash_topup_mgr,Petty cash top-up full,construction.petty.cash.topup
 access_petty_cash_topup_user,Petty cash top-up read,construction.petty.cash.topup,base.group_user,r,
 access_petty_cash_voucher_mgr,Petty cash voucher full,construction.petty.cash.voucher,account.group_account_manager,crud,
 access_petty_cash_voucher_user,Petty cash voucher create,construction.petty.cash.voucher,base.group_user,cru,
+access_company_construction_petty_cash,عزل الشركات: Petty Cash Custody,construction.petty.cash,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_petty_cash_topup,عزل الشركات: Petty Cash Top-up,construction.petty.cash.topup,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_petty_cash_voucher,عزل الشركات: Petty Cash Voucher,construction.petty.cash.voucher,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

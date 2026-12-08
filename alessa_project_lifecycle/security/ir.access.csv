@@ -9,3 +9,8 @@ access_snag_user,Snag create,construction.snag,base.group_user,cru,
 access_snag_manager,Snag full,construction.snag,account.group_account_manager,crud,
 access_closure_user,Closure read,construction.project.closure,base.group_user,r,
 access_closure_manager,Closure full,construction.project.closure,account.group_account_manager,crud,
+access_company_construction_change_order,عزل الشركات: Change Order,construction.change.order,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_change_order_line,عزل الشركات: Change Order Line,construction.change.order.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_handover,عزل الشركات: Handover,construction.handover,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_project_closure,عزل الشركات: Project Closure,construction.project.closure,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_snag,عزل الشركات: Snag,construction.snag,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

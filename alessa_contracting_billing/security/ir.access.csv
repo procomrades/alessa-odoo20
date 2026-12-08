@@ -13,3 +13,10 @@ access_contract_boq_billing,Contract BoQ full,construction.contract.boq,account.
 access_contract_boq_user,Contract BoQ read,construction.contract.boq,base.group_user,r,
 access_certificate_line_billing,Certificate line full,construction.payment.certificate.line,account.group_account_manager,crud,
 access_certificate_line_user,Certificate line create,construction.payment.certificate.line,base.group_user,cru,
+access_company_construction_contract,عزل الشركات: Construction Contract,construction.contract,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_contract_boq,عزل الشركات: Contract Bill of Quantities,construction.contract.boq,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_customer_advance,عزل الشركات: Customer Advance,construction.customer.advance,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_payment_certificate,عزل الشركات: Interim Payment Certificate,construction.payment.certificate,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_payment_certificate_line,عزل الشركات: Payment Certificate Line,construction.payment.certificate.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_retention_release,عزل الشركات: Retention Release,construction.retention.release,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_revenue_recognition,عزل الشركات: Revenue Recognition,construction.revenue.recognition,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

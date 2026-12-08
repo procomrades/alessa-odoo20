@@ -24,7 +24,7 @@ A register of every drawing on a project, through its whole life:
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Services/Project',
-    'version': '20.0.1.1.1',
+    'version': '20.0.1.1.2',
     'depends': ['project', 'mail'],
     'data': [
         'security/ir.access.csv',

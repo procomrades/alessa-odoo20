@@ -6,3 +6,7 @@ acc_alloc_mgr,Allocation manage,construction.overhead.allocation,alessa_overhead
 acc_alloc_line_user,Allocation line prepare,construction.overhead.allocation.line,alessa_overhead_allocation.group_overhead_user,crud,
 acc_alloc_line_mgr,Allocation line manage,construction.overhead.allocation.line,alessa_overhead_allocation.group_overhead_manager,crud,
 acc_rollup_user,Cost roll-up read,construction.project.cost.rollup,base.group_user,r,
+access_company_construction_overhead_allocation,عزل الشركات: Overhead Allocation Run,construction.overhead.allocation,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_overhead_allocation_line,عزل الشركات: Overhead Allocation Line,construction.overhead.allocation.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_overhead_pool,عزل الشركات: Overhead Cost Pool,construction.overhead.pool,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_project_cost_rollup,عزل الشركات: Project Cost Roll-up,construction.project.cost.rollup,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
