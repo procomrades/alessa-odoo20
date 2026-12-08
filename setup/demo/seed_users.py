@@ -35,7 +35,9 @@ def demo_users(env):
         # project rights, and confirmation needs both.
         'estimator': ("بدر الحربي - مقدِّر", 'demo.estimator', [
             'sales_team.group_sale_salesman',
-            'project.group_project_manager']),
+            'project.group_project_manager',
+            # he builds the price; he does not commit the company to it
+            'alessa_estimating.group_estimator']),
         'pm': ("نوف الدويسان - مدير مشروع", 'demo.pm', [
             'project.group_project_manager',
             'alessa_cost_hierarchy.group_cost_node_manager']),
@@ -54,6 +56,8 @@ def demo_users(env):
             'alessa_project_lifecycle.group_change_order_approver',
             'alessa_project_lifecycle.group_project_closer',
             'alessa_owner_materials.group_owner_material_authoriser',
+            # approving an estimate is committing to a price, which is hers
+            'alessa_estimating.group_estimate_approver',
             'stock.group_tracking_owner',
             'stock.group_stock_manager']),
     }

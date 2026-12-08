@@ -13,11 +13,18 @@
             <field name="sequence">10</field>
             <field name="privilege_id" ref="res_groups_privilege_estimating"/>
         </record>
+        <!-- Membership is not granted here, and cannot be: these records
+             are noupdate, so a later write to them - even from this module -
+             is skipped without complaint. The first attempt loaded cleanly
+             and did nothing at all. It is done in post_init_hook and in a
+             migration instead; see models/__init__.py. -->
         <record id="group_estimate_approver" model="res.groups">
             <field name="name">معتمد التقديرات</field>
             <field name="sequence">20</field>
             <field name="privilege_id" ref="res_groups_privilege_estimating"/>
             <field name="implied_ids" eval="[(4, ref('group_estimator'))]"/>
         </record>
+
     </data>
+
 </odoo>

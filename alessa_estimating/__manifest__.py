@@ -14,7 +14,7 @@
 
 والقالب هو الربح: الفيلا الثانية تُسعَّر بإدخال مسطح البناء وحده.
     """,
-    'version': '20.0.1.0.3',
+    'version': '20.0.1.0.5',
     'author': "Pro Comrades",
     'category': 'Services/Project',
     'license': 'LGPL-3',
@@ -27,6 +27,7 @@
         'views/template_views.xml',
         'views/menus.xml',
     ],
+    'post_init_hook': 'post_init_hook',
     'installable': True,
     'application': False,
 }

@@ -194,3 +194,29 @@ class TestEstimating(TransactionCase):
         estimate.with_user(self.manager).action_make_quotation()
         with self.assertRaises(UserError):
             estimate.action_reset()
+
+    def test_the_administrator_can_open_it_and_still_not_self_approve(self):
+        """The grant that made the module usable must not undo its rule.
+
+        The groups shipped empty, so every screen refused everybody and the
+        module was installed and unusable; the administrator now holds both.
+        Holding both is not permission to approve your own price - that is
+        checked on the record, against whoever prepared it.
+        """
+        admin = self.env.ref('base.user_admin')
+        self.assertTrue(admin.has_group('alessa_estimating.group_estimator'),
+                        "the administrator cannot open the estimating screens")
+        self.assertTrue(
+            admin.has_group('alessa_estimating.group_estimate_approver'))
+        estimate = self.env['construction.estimate'].with_user(admin).create({
+            'title': "فيلا المدير",
+            'partner_id': self.customer.id,
+            'item_ids': [(0, 0, {
+                'code': 'S/1', 'name': "بند",
+                'cost_ids': [(0, 0, {
+                    'element': 'material', 'name': "مادة",
+                    'quantity': 1.0, 'unit_cost': 100.0})],
+            })],
+        })
+        with self.assertRaises(UserError):
+            estimate.with_user(admin).action_approve()
