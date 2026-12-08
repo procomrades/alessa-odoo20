@@ -1,6 +1,6 @@
 # Arabic (ar_001) for alessa_drawing_register.
-# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
-# dictionary, not this file.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
@@ -13,6 +13,45 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_drawing_register
+#: model:ir.module.module,description:base.module_alessa_drawing_register
+msgid ""
+"\n"
+"Drawing register and transmittals\n"
+"=================================\n"
+"\n"
+"A register of every drawing on a project, through its whole life:\n"
+"\n"
+"* **Drawing types** - shop drawings, issued for construction, and as-built.\n"
+"* **Per project**: code, title, discipline, current revision and status.\n"
+"* **Revision log** - each revision carries its own attachment, submission date,\n"
+"  review outcome and the consultant's comments. Nothing is overwritten.\n"
+"* **Submittal outcomes** - submitted, approved, approved with comments, rejected.\n"
+"  A rejection or an approval with comments asks for the next revision.\n"
+"* **Transmittals** (محضر التسليم) - the formal note handing a set of revisions to\n"
+"  the consultant or client, with acknowledgement.\n"
+"* **Overdue alerts** - a daily check raises an activity on drawings that have\n"
+"  missed their planned submission, and on revisions the consultant has sat on\n"
+"  past the agreed review period.\n"
+"* **Register report** - PDF and Excel.\n"
+""
+msgstr ""
+"\n"
+"سجل المخططات ومحاضر التسليم\n"
+"===========================\n"
+"سجل لكل مخطط في المشروع، على مدى حياته كاملة:\n"
+"\n"
+"* **أنواع المخططات** - تصنيعية، ومُفرج عنها للتنفيذ، وكما نُفّذت.\n"
+"* **لكل مشروع**: الرمز، والعنوان، والتخصص، والإصدار الحالي، والحالة.\n"
+"* **سجل الإصدارات** - كل إصدار يحمل مرفقه وتاريخ إرساله ونتيجة مراجعته\n"
+"  وملاحظات الاستشاري. ولا يُكتب فوق شيء.\n"
+"* **نتائج الإرسال** - مرفوع، معتمد، معتمد مع ملاحظات، مرفوض. والرفض أو\n"
+"  الاعتماد مع ملاحظات يطلب الإصدار التالي.\n"
+"* **محاضر التسليم** - المحضر الرسمي الذي يسلّم مجموعة إصدارات للاستشاري أو\n"
+"  العميل، بإقرار استلام.\n"
+"* **تنبيهات التأخير** وتقارير السجل بصيغتي PDF وإكسل.\n"
+""
 
 #. module: alessa_drawing_register
 #. odoo-python
@@ -409,6 +448,11 @@ msgid "Drawing Register"
 msgstr "سجل المخططات"
 
 #. module: alessa_drawing_register
+#: model:ir.module.module,shortdesc:base.module_alessa_drawing_register
+msgid "Drawing Register & Transmittals (سجل المخططات ومحضر التسليم)"
+msgstr "سجل المخططات ومحاضر التسليم"
+
+#. module: alessa_drawing_register
 #: model:ir.model,name:alessa_drawing_register.model_construction_drawing
 msgid "Drawing Register Entry"
 msgstr "سجل مخطط"
@@ -422,6 +466,11 @@ msgstr "تصدير سجل المخططات"
 #: model:ir.actions.server,name:alessa_drawing_register.cron_drawing_review_overdue_ir_actions_server
 msgid "Drawing Register: chase overdue reviews"
 msgstr "سجل المخططات: متابعة المراجعات المتأخرة"
+
+#. module: alessa_drawing_register
+#: model:ir.actions.server,name:alessa_drawing_register.cron_drawing_submission_overdue_ir_actions_server
+msgid "Drawing Register: chase overdue submissions"
+msgstr "سجل المخططات: متابعة الإرسالات المتأخرة"
 
 #. module: alessa_drawing_register
 #: model:ir.model,name:alessa_drawing_register.model_construction_drawing_revision
@@ -569,6 +618,23 @@ msgstr "الأيقونة"
 #: model:ir.model.fields,help:alessa_drawing_register.field_construction_transmittal__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing__message_needaction
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing_revision__message_needaction
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_transmittal__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing__message_has_error
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing__message_has_sms_error
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing_revision__message_has_error
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing_revision__message_has_sms_error
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_transmittal__message_has_error
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_transmittal__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
 
 #. module: alessa_drawing_register
 #: model:construction.drawing.discipline,name:alessa_drawing_register.discipline_inf
@@ -771,6 +837,17 @@ msgstr "الإحالة المسوّدة فقط يمكن إرسالها."
 
 #. module: alessa_drawing_register
 #. odoo-python
+#: code:addons/alessa_drawing_register/models/transmittal.py:0
+msgid "Only a sent transmittal can be acknowledged."
+msgstr "الإحالة المرسلة فقط يمكن إقرار استلامها."
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing_revision__sequence
+msgid "Order of revisions. The highest is the current one."
+msgstr "ترتيب الإصدارات. الأعلى هو الحالي."
+
+#. module: alessa_drawing_register
+#. odoo-python
 #: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
 msgid "Outcome"
 msgstr "النتيجة"
@@ -793,6 +870,38 @@ msgid "Overdue submissions only"
 msgstr "المتأخرة فقط"
 
 #. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.report_drawing_register
+msgid "Planned"
+msgstr "مخطط"
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
+msgid "Planned Submission"
+msgstr "الإرسال المخطط"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__planned_submission_date
+msgid "Planned Submission Date"
+msgstr "تاريخ الإرسال المخطط"
+
+#. module: alessa_drawing_register
+#: model:construction.drawing.discipline,name:alessa_drawing_register.discipline_plb
+msgid "Plumbing"
+msgstr "صحي"
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.transmittal_view_form
+msgid "Print"
+msgstr "طباعة"
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
+msgid "Produced: %s"
+msgstr "أُنتجت: %s"
+
+#. module: alessa_drawing_register
 #: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__project_id
 #: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_register_xlsx__project_id
 #: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__project_id
@@ -800,6 +909,226 @@ msgstr "المتأخرة فقط"
 #: model_terms:ir.ui.view,arch_db:alessa_drawing_register.drawing_view_search
 msgid "Project"
 msgstr "المشروع"
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
+msgid "Project: %s"
+msgstr "المشروع: %s"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_transmittal__purpose
+msgid "Purpose"
+msgstr "الغرض"
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.revision_view_form
+msgid "R0"
+msgstr "ص٠"
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.revision_view_form
+msgid "Raise Next Revision"
+msgstr "رفع الإصدار التالي"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__rating_ids
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__rating_ids
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_transmittal__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/models/drawing_revision.py:0
+msgid "Record the consultant's comments on %s before approving with comments."
+msgstr "سجّل ملاحظات الاستشاري على %s قبل الاعتماد مع ملاحظات."
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/models/drawing_revision.py:0
+msgid "Record the reason for rejecting %s."
+msgstr "سجّل سبب رفض %s."
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.revision_view_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields.selection,name:alessa_drawing_register.selection__construction_drawing__state__rejected
+#: model:ir.model.fields.selection,name:alessa_drawing_register.selection__construction_drawing_revision__state__rejected
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.drawing_view_search
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: alessa_drawing_register
+#: model:ir.ui.menu,name:alessa_drawing_register.menu_drawing_reporting
+msgid "Reporting"
+msgstr "التقارير"
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.revision_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.transmittal_view_form
+msgid "Reset to Draft"
+msgstr "إرجاع إلى مسوّدة"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__activity_user_id
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__activity_user_id
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_transmittal__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__returned_date
+msgid "Returned"
+msgstr "مُرجع"
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_transmittal_line__revision_name
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.report_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.report_transmittal
+msgid "Rev."
+msgstr "إصدار"
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
+msgid "Review Due"
+msgstr "المراجعة مستحقة"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__review_due_date
+msgid "Review Due Date"
+msgstr "تاريخ استحقاق المراجعة"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__is_review_overdue
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.revision_view_form
+msgid "Review Overdue"
+msgstr "المراجعة متأخرة"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__review_days
+msgid "Review Period (days)"
+msgstr "مدة المراجعة (أيام)"
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
+msgid "Reviewed By"
+msgstr "راجعها"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__reviewer_id
+msgid "Reviewed by"
+msgstr "راجعها"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__current_revision
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__name
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_transmittal_line__revision_id
+msgid "Revision"
+msgstr "الإصدار"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__revision_count
+msgid "Revision Count"
+msgstr "عدد الإصدارات"
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__revision_ids
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.drawing_view_form
+msgid "Revisions"
+msgstr "الإصدارات"
+
+#. module: alessa_drawing_register
+#: model:ir.actions.act_window,name:alessa_drawing_register.revision_action
+#: model:ir.ui.menu,name:alessa_drawing_register.menu_drawing_revisions
+msgid "Revisions & Submittals"
+msgstr "الإصدارات والإرسالات"
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/models/drawing.py:0
+msgid "Revisions of %s"
+msgstr "إصدارات %s"
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.drawing_view_list
+msgid "Revs"
+msgstr "الإصدارات"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__message_has_sms_error
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__message_has_sms_error
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_transmittal__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__scale
+msgid "Scale"
+msgstr "المقياس"
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.transmittal_view_form
+msgid "Send"
+msgstr "إرسال"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields.selection,name:alessa_drawing_register.selection__construction_transmittal__state__sent
+msgid "Sent"
+msgstr "مرسلة"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_discipline__sequence
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.drawing_view_form
+msgid "Sheet"
+msgstr "الورقة"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__sheet_size
+msgid "Sheet Size"
+msgstr "مقاس الورقة"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields.selection,name:alessa_drawing_register.selection__construction_drawing__drawing_type__shop
+#: model:ir.model.fields.selection,name:alessa_drawing_register.selection__construction_drawing_register_xlsx__drawing_type__shop
+msgid "Shop Drawing"
+msgstr "مخطط تصنيعي"
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.drawing_view_search
+msgid "Shop Drawings"
+msgstr "المخططات التصنيعية"
+
+#. module: alessa_drawing_register
+#: model:ir.module.module,summary:base.module_alessa_drawing_register
+msgid "Shop, issued-for-construction and as-built drawings with revisions, submittal approval, transmittals, overdue alerts and register reports"
+msgstr "المخططات التصنيعية والمُفرج عنها للتنفيذ وكما نُفّذت، بإصداراتها، واعتماد الإرسالات، ومحاضر التسليم، وتنبيهات التأخير، وتقارير السجل"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing_discipline__code
+msgid "Short code used in drawing numbers, e.g. ARC."
+msgstr "رمز قصير يُستخدم في أرقام المخططات، مثل ARC."
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.report_transmittal
+msgid "Signature: _________________"
+msgstr "التوقيع: _________________"
 
 #. module: alessa_drawing_register
 #: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__state
@@ -818,6 +1147,31 @@ msgid "Status"
 msgstr "الحالة"
 
 #. module: alessa_drawing_register
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing__activity_state
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing_revision__activity_state
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_transmittal__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مضى\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: alessa_drawing_register
+#: model:construction.drawing.discipline,name:alessa_drawing_register.discipline_str
+msgid "Structural"
+msgstr "إنشائي"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__is_overdue
+msgid "Submission Overdue"
+msgstr "الإرسال متأخر"
+
+#. module: alessa_drawing_register
 #: model_terms:ir.ui.view,arch_db:alessa_drawing_register.revision_view_form
 msgid "Submit"
 msgstr "رفع"
@@ -832,13 +1186,128 @@ msgid "Submitted"
 msgstr "مرفوعة"
 
 #. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__submitted_date
+msgid "Submitted Date"
+msgstr "تاريخ الرفع"
+
+#. module: alessa_drawing_register
 #: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__submitted_by_id
 msgid "Submitted by"
 msgstr "رفعها"
+
+#. module: alessa_drawing_register
+#: model:ir.model.constraint,message:alessa_drawing_register.constraint_construction_drawing_unique_code_per_project
+msgid "That drawing number is already used on this project."
+msgstr "رقم المخطط مستخدم على هذا المشروع."
+
+#. module: alessa_drawing_register
+#: model:ir.model.constraint,message:alessa_drawing_register.constraint_construction_drawing_revision_unique_revision
+msgid "That revision already exists for this drawing."
+msgstr "هذا الإصدار موجود لهذا المخطط."
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_transmittal__partner_id
+msgid "The consultant or client receiving the drawings."
+msgstr "الاستشاري أو العميل المستلم للمخططات."
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing_revision__reviewer_id
+msgid "The consultant or client who answered."
+msgstr "الاستشاري أو العميل الذي أجاب."
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing__code
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_transmittal_line__drawing_code
+msgid "The drawing number as it appears on the sheet."
+msgstr "رقم المخطط كما يظهر على الورقة."
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
+msgid "The xlsxwriter library is not available on this server, so the Excel register cannot be produced. The PDF register still works."
+msgstr "مكتبة xlsxwriter غير متاحة على هذا الخادم، فلا يمكن إنتاج سجل الإكسل. وسجل PDF ما زال يعمل."
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing__name
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_transmittal_line__drawing_name
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.report_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.report_transmittal
+msgid "Title"
+msgstr "العنوان"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_transmittal_line__transmittal_id
+msgid "Transmittal"
+msgstr "إحالة مخططات"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_revision__transmittal_line_ids
+msgid "Transmittal Line"
+msgstr "سطر إحالة"
+
+#. module: alessa_drawing_register
+#: model:ir.actions.act_window,name:alessa_drawing_register.transmittal_action
+#: model:ir.ui.menu,name:alessa_drawing_register.menu_transmittals
+msgid "Transmittals"
+msgstr "الإحالات"
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields,field_description:alessa_drawing_register.field_construction_drawing_register_xlsx__drawing_type
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.drawing_view_search
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.report_drawing_register
+msgid "Type"
+msgstr "النوع"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing__activity_exception_decoration
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing_revision__activity_exception_decoration
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_transmittal__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي المسجّل."
+
+#. module: alessa_drawing_register
+#. odoo-python
+#: code:addons/alessa_drawing_register/models/drawing.py:0
+msgid "Unsupported search on Submission Overdue."
+msgstr "بحث غير مدعوم على تأخر الإرسال."
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.revision_view_form
+msgid "What changed"
+msgstr "ما تغيّر"
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing_revision__description
+msgid "What changed in this revision."
+msgstr "ما تغيّر في هذا الإصدار."
+
+#. module: alessa_drawing_register
+#: model:ir.model.fields,help:alessa_drawing_register.field_construction_drawing__planned_submission_date
+msgid "When this drawing is due to be submitted."
+msgstr "متى يُستحق رفع هذا المخطط."
 
 #. module: alessa_drawing_register
 #. odoo-python
 #: code:addons/alessa_drawing_register/wizard/drawing_register_xlsx.py:0
 msgid "Yes"
 msgstr "نعم"
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.drawing_view_form
+msgid "e.g. ARC-101"
+msgstr "مثل ARC-101"
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.report_drawing_register
+msgid "سجل المخططات"
+msgstr "سجل المخططات"
+
+#. module: alessa_drawing_register
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_register.report_transmittal
+msgid "محضر تسليم مخططات"
+msgstr "محضر تسليم مخططات"
 

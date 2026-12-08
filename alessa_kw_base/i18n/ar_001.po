@@ -1,6 +1,6 @@
 # Arabic (ar_001) for alessa_kw_base.
-# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
-# dictionary, not this file.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
@@ -13,6 +13,37 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_kw_base
+#: model:ir.module.module,description:base.module_alessa_kw_base
+msgid ""
+"\n"
+"Kuwait Contracting Chart of Accounts\n"
+"====================================\n"
+"A 98-account chart of accounts designed for Kuwaiti contracting activity:\n"
+"\n"
+"* Core contracting accounts: work in progress, retention receivable/payable,\n"
+"  customer advances, contract asset / contract liability for revenue\n"
+"  recognition, off-balance-sheet guarantee accounts, and the nine cost elements.\n"
+"* The standard operating accounts Odoo's engine requires for bank\n"
+"  reconciliation, payments, inventory and currency differences.\n"
+"* Five-level structure, six-digit hierarchical numbering, KWD, tax-free\n"
+"  environment with optional tax accounts ready.\n"
+""
+msgstr ""
+"\n"
+"دليل حسابات المقاولات الكويتية\n"
+"==============================\n"
+"دليل من ٩٨ حساباً مبني لنشاط المقاولات في الكويت:\n"
+"\n"
+"* حسابات المقاولات الأساسية: الأعمال تحت التنفيذ، والمحتبس المدين\n"
+"  والدائن، ودفعات العملاء المقدمة، وأصل العقد والتزام العقد للاعتراف\n"
+"  بالإيراد، وحسابات الضمانات خارج الميزانية، وعناصر التكلفة التسعة.\n"
+"* الحسابات التشغيلية التي يطلبها محرّك أودو للتسوية البنكية والمدفوعات\n"
+"  والمخزون وفروق العملة.\n"
+"* هيكل من خمسة مستويات، وترقيم هرمي بستة أرقام، بالدينار الكويتي، في\n"
+"  بيئة بلا ضريبة مع حسابات ضريبية جاهزة إن لزمت.\n"
+""
 
 #. module: alessa_kw_base
 #: model:ir.model,name:alessa_kw_base.model_account_chart_template
@@ -33,4 +64,9 @@ msgstr "المعرّف"
 #: model:ir.module.module,shortdesc:base.module_alessa_kw_base
 msgid "Kuwait - Contracting Chart of Accounts"
 msgstr "الكويت - دليل حسابات المقاولات"
+
+#. module: alessa_kw_base
+#: model:ir.module.module,summary:base.module_alessa_kw_base
+msgid "Kuwaiti contracting chart of accounts (KWD) for Alessa group demos"
+msgstr "دليل حسابات المقاولات الكويتية (د.ك) لعروض مجموعة العيسي"
 

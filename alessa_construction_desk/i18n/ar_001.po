@@ -1,6 +1,6 @@
 # Arabic (ar_001) for alessa_construction_desk.
-# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
-# dictionary, not this file.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
@@ -13,6 +13,44 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_construction_desk
+#: model:ir.module.module,description:base.module_alessa_construction_desk
+msgid ""
+"\n"
+"The job is the screen\n"
+"=====================\n"
+"\n"
+"Fourteen menus organised by record type meant that following one villa took\n"
+"six of them and a filter each time, and nothing anywhere answered the only\n"
+"question a manager actually asks: what is waiting for me.\n"
+"\n"
+"This module adds the job screen - contract, board, certificates, drawings,\n"
+"inspections, variations, handover and closure for one project, with its\n"
+"figures above them - and a \"what is waiting\" panel written as sentences\n"
+"rather than counters. \"3 certificates\" tells nobody anything; \"IPC/2026/1277\n"
+"is approved and not posted, so the customer has not been billed\" tells them\n"
+"where to go.\n"
+"\n"
+"The menus are also regrouped to read as the job runs: tendering, contract,\n"
+"planning, execution, billing, handover. And the module's own features that\n"
+"nothing connects - rate analysis, job costing, the operations group - are\n"
+"hidden rather than left to look like part of the cycle.\n"
+""
+msgstr ""
+"\n"
+"الوظيفة هي الشاشة\n"
+"=================\n"
+"كان التطبيق أربع عشرة قائمة مرتبة بحسب نوع السجل، ومتابعة فيلا واحدة تعني\n"
+"زيارة ستّ منها والتصفية بالمشروع في كل مرة.\n"
+"\n"
+"والمقاول يعمل وظيفة وظيفة، فالوظيفة هي الشاشة: كل ما يتعلق بها في مكان\n"
+"واحد، و - لأن سؤال المدير الحقيقي ليس «كم شهادة هناك» بل «ما الذي ينتظرني»\n"
+"- قائمة بما هو محجوز فعلاً، بكلام مفهوم.\n"
+"\n"
+"فبدل «٣ شهادات» يقرأ «IPC/2026/1277 معتمدة وغير مرحّلة»، فيعرف أن يذهب\n"
+"ويرحّلها.\n"
+""
 
 #. module: alessa_construction_desk
 #. odoo-python
@@ -320,8 +358,20 @@ msgstr "لا عقد بعد: عرض السعر المقبول لم يُؤكَّد
 #. module: alessa_construction_desk
 #. odoo-python
 #: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "No drawings are on the register yet: the work cannot be released to be built until they are approved."
+msgstr "لا مخططات على السجل بعد: لا تُفرج الأعمال للتنفيذ حتى تُعتمد."
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
 msgid "No subcontractor is engaged on this job yet."
 msgstr "لا مقاول باطن مرتبط بهذه الوظيفة بعد."
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "Nothing has been bought against this job yet: compare vendors and raise the first order."
+msgstr "لم يُشترَ شيء على هذه الوظيفة بعد: قارن المورّدين وارفع أول أمر."
 
 #. module: alessa_construction_desk
 #. odoo-python
@@ -394,6 +444,12 @@ msgid "Subcontracts"
 msgstr "عقود الباطن"
 
 #. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "The defects period ended on %(date)s and %(amount)s of retention is still held"
+msgstr "انتهت فترة الضمان في %(date)s وما زال محتبس بقيمة %(amount)s محتجزاً"
+
+#. module: alessa_construction_desk
 #: model_terms:ir.ui.view,arch_db:alessa_construction_desk.project_desk_view_form
 msgid "The money"
 msgstr "المال"
@@ -459,4 +515,16 @@ msgstr "أوامر العمل"
 #: code:addons/alessa_construction_desk/models/project_desk.py:0
 msgid "Work on %s"
 msgstr "أعمال %s"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "contract_id"
+msgstr "contract_id"
+
+#. module: alessa_construction_desk
+#. odoo-python
+#: code:addons/alessa_construction_desk/models/project_desk.py:0
+msgid "project_id"
+msgstr "project_id"
 

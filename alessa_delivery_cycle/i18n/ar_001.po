@@ -1,6 +1,6 @@
 # Arabic (ar_001) for alessa_delivery_cycle.
-# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
-# dictionary, not this file.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
@@ -15,10 +15,53 @@ msgstr ""
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: alessa_delivery_cycle
+#: model:ir.module.module,description:base.module_alessa_delivery_cycle
+msgid ""
+"\n"
+"Confirming a quotation writes the delivery plan by itself: the project's\n"
+"stages, a task per stage carrying that stage's checklist, and the contract.\n"
+"Nobody builds the plan by hand, so no two projects are planned differently.\n"
+"\n"
+"Payment stages are what release billing. Reaching one raises the payment\n"
+"certificate for its percentage of the contract, and only a project manager\n"
+"may mark one reached, because marking it is what bills the customer.\n"
+""
+msgstr ""
+"\n"
+"تأكيد العقد يكتب خطة المشروع كاملة\n"
+"==================================\n"
+"تأكيد عرض السعر يكتب خطة التنفيذ بنفسه: مراحل المشروع، ومهمة لكل مرحلة\n"
+"تحمل قائمة فحصها، والعقد. فلا يبني أحد الخطة يدوياً، ولا يُخطَّط مشروعان\n"
+"بطريقتين مختلفتين.\n"
+"\n"
+"ومراحل الدفع هي التي تُفرج عن الفوترة. بلوغ مرحلة يرفع شهادة الدفع بنسبتها\n"
+"من العقد، ولا يحق تأشير البلوغ إلا لمدير المشروع، لأن التأشير هو ما يفاتر\n"
+"العميل.\n"
+""
+
+#. module: alessa_delivery_cycle
 #. odoo-python
 #: code:addons/alessa_delivery_cycle/models/sale_order.py:0
 msgid "%(customer)s - %(ref)s"
 msgstr "%(customer)s - %(ref)s"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "%(name)s cannot be replaced: %(what)s. Revising it would cancel work that is already under way."
+msgstr "%(name)s لا يمكن استبداله: %(what)s. تعديله يلغي أعمالاً جارية بالفعل."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "%(names)s already carries the customer's recorded acceptance. It is the evidence and is not edited: if it was recorded wrongly, say so in the chatter and raise a revision."
+msgstr "%(names)s يحمل قبول العميل المسجّل. وهو الإثبات ولا يُعدّل: إن سُجّل خطأً فقل ذلك في المحادثة وارفع تعديلاً."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "%(other)s of this chain is already accepted. A customer accepts one revision, not two: the accepted one is the agreement."
+msgstr "%(other)s من هذه السلسلة مقبول بالفعل. العميل يقبل إصداراً واحداً لا اثنين: المقبول هو الاتفاق."
 
 #. module: alessa_delivery_cycle
 #. odoo-python
@@ -133,6 +176,12 @@ msgstr "<i class=\"oi\" data-icon=\"check_box_outline_blank\" title=\"الفحو
 #: code:addons/alessa_delivery_cycle/models/sale_order.py:0
 msgid "<p><b>%(qty)s %(uom)s</b> of %(name)s</p>"
 msgstr "<p><b>%(qty)s %(uom)s</b> من %(name)s</p>"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid "<p>Payment schedule set on the bill of quantities. Nothing was added or removed: each item now says which stage it is paid on.</p><ul>%s</ul>"
+msgstr "<p>ضُبط جدول الدفعات على جدول الكميات. ولم يُضف شيء ولم يُحذف: كل بند يقول الآن على أي مرحلة يُدفع.</p><ul>%s</ul>"
 
 #. module: alessa_delivery_cycle
 #: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_card_cycle
@@ -414,6 +463,12 @@ msgid "Delivery Stage"
 msgstr "مرحلة التنفيذ"
 
 #. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid "Delivery plan written from %(cycle)s: %(stages)s stages."
+msgstr "كُتبت خطة التنفيذ من %(cycle)s: %(stages)s مرحلة."
+
+#. module: alessa_delivery_cycle
 #: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__display_name
 #: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__display_name
 #: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__display_name
@@ -451,6 +506,21 @@ msgstr "المنفَّذ حتى تاريخه"
 #: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__payment_hold
 msgid "Hold on unpaid stages"
 msgstr "التوقف عند المراحل غير المدفوعة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_cycle_stage__check_count
+msgid "How many checks this stage puts on each of its task cards."
+msgstr "كم فحصاً تضع هذه المرحلة على كل بطاقة من مهامها."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_project_task__qty_executed
+msgid "How much of the item is built, measured on site. This is what a certificate measures, so it is recorded once, here."
+msgstr "كم نُفّذ من البند، مقيساً بالموقع. وهذا ما تقيسه الشهادة، فيُسجّل مرة واحدة، هنا."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_cycle__billing_mode
+msgid "How reaching a payment stage bills the customer. A contractor certifies value against a contract; a fit-out invoices the order line the stage pays for."
+msgstr "كيف يفوتر بلوغ مرحلة الدفع العميل. المقاول يشهد بقيمة على عقد؛ والتجهيز الداخلي يفوتر سطر الأمر الذي تدفع المرحلة مقابله."
 
 #. module: alessa_delivery_cycle
 #: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__id
@@ -505,9 +575,20 @@ msgid "Lead"
 msgstr "المهلة"
 
 #. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_cycle_chooser__partner_id
+msgid "Linked partner (optional). Usually created when converting the lead. You can find a partner by its Name, TIN, Email or Internal Reference."
+msgstr "الشريك المرتبط (اختياري). يُنشأ عادةً عند تحويل الفرصة. ويمكن إيجاد الشريك بالاسم أو الرقم الضريبي أو البريد أو المرجع الداخلي."
+
+#. module: alessa_delivery_cycle
 #: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_form_cycle
 msgid "Mark Stage Reached"
 msgstr "تأشير بلوغ المرحلة"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/project_task.py:0
+msgid "Marking %(task)s reached certifies %(pct).2f%% of the contract, so it is a project manager's to mark."
+msgstr "تأشير بلوغ %(task)s يشهد بـ%(pct).2f%% من العقد، فهو من عمل مدير المشروع."
 
 #. module: alessa_delivery_cycle
 #: model:ir.model.fields.selection,name:alessa_delivery_cycle.selection__construction_cycle__billing_mode__invoice
@@ -526,6 +607,12 @@ msgid "New Revision"
 msgstr "إصدار جديد"
 
 #. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid "No item on %s could be matched to a payment stage. Arrange the quotation in sections, one per stage, and build it again."
+msgstr "لا بند في %s يطابق مرحلة دفع. رتّب عرض السعر في أقسام، قسماً لكل مرحلة، ثم ابنه من جديد."
+
+#. module: alessa_delivery_cycle
 #: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__note
 msgid "Note"
 msgstr "ملاحظة"
@@ -534,6 +621,19 @@ msgstr "ملاحظة"
 #: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.cycle_stage_view_form
 msgid "One check per line"
 msgstr "فحص واحد في كل سطر"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.cycle_stage_view_form
+msgid ""
+"One per line. Every task card in this stage is raised\n"
+"                        carrying them, and refuses to close while any is\n"
+"                        unticked - so the checklist is a record of what was\n"
+"                        checked, by whom, not a note in a description."
+msgstr ""
+"واحد في كل سطر. كل بطاقة مهمة في هذه المرحلة تُرفع\n"
+"                        حاملةً لها، وترفض الإغلاق وأي منها\n"
+"                        غير مؤشّر - فتكون القائمة سجلاً لما\n"
+"                        فُحص، وبمن فحصه، لا ملاحظة في وصف."
 
 #. module: alessa_delivery_cycle
 #: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_list_cycle
@@ -559,12 +659,562 @@ msgid "Payment Stage"
 msgstr "مرحلة دفع"
 
 #. module: alessa_delivery_cycle
+#: model:ir.model.fields.selection,name:alessa_delivery_cycle.selection__construction_cycle__billing_mode__certificate
+msgid "Payment certificate"
+msgstr "شهادة دفع مرحلية"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid ""
+"Payment stage: %(pct).2f%% of the contract is certified when this stage is marked reached.\n"
+"\n"
+""
+msgstr ""
+"مرحلة دفع: يُشهد بـ%(pct).2f%% من العقد عند تأشير بلوغها.\n"
+"\n"
+""
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__payment_percent_total
+msgid "Payment stages total %"
+msgstr "إجمالي نسب مراحل الدفع"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid "Price the work first: the schedule is a share of it."
+msgstr "سعّر العمل أولاً: الجدول نسبة منه."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__sale_order_template_id
+msgid "Priced from"
+msgstr "مُسعّر من"
+
+#. module: alessa_delivery_cycle
 #: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__project_id
 msgid "Project"
 msgstr "المشروع"
 
 #. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid "Project %(project)s opened for this job: a cycle plans onto a project, and this order had none."
+msgstr "فُتح المشروع %(project)s لهذه الوظيفة: الدورة تخطّط على مشروع، وهذا الأمر لم يكن له مشروع."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model,name:alessa_delivery_cycle.model_project_milestone
+msgid "Project Milestone"
+msgstr "مرحلة المشروع"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__qty_remaining
+msgid "Qty Remaining"
+msgstr "الكمية المتبقية"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__sale_order_template_id
+msgid "Quotation Template"
+msgstr "قالب عرض السعر"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__auto_reach
+msgid "Reach when tasks close"
+msgstr "تُبلغ عند إغلاق المهام"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_cycle_stage__is_payment_stage
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_project_task__is_payment_stage
+msgid "Reaching this stage raises a payment certificate."
+msgstr "بلوغ هذه المرحلة يرفع شهادة دفع."
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.sale_order_form_cycle
+msgid "Record Customer Acceptance"
+msgstr "تسجيل قبول العميل"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__acceptance_uid
+msgid "Recorded by"
+msgstr "سجّلها"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "Recording a customer's acceptance needs a salesperson's right."
+msgstr "تسجيل قبول العميل يحتاج صلاحية مندوب البيع."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "Replaced by revision %(number)s, %(name)s."
+msgstr "استُبدل بالإصدار %(number)s، %(name)s."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__next_revision_ids
+msgid "Revised by"
+msgstr "عدّله"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.sale_order_form_cycle
+msgid "Revision"
+msgstr "الإصدار"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "Revision %(number)s of %(name)s."
+msgstr "الإصدار %(number)s من %(name)s."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__revision_count
+msgid "Revision Count"
+msgstr "عدد الإصدارات"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__revision_number
+msgid "Revision Number"
+msgstr "رقم الإصدار"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__revision_reason
+msgid "Revision Reason"
+msgstr "سبب الإصدار"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_sale_order__previous_revision_id
+msgid "Revision of"
+msgstr "إصدار من"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.sale_order_form_cycle
+msgid "Revisions"
+msgstr "الإصدارات"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model,name:alessa_delivery_cycle.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model,name:alessa_delivery_cycle.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "سطر أمر البيع"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "Say how the customer accepted: signed, in writing, or verbally and recorded."
+msgstr "قل كيف قبِل العميل: بالتوقيع، أو كتابةً، أو شفهياً ومثبّتاً."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__amount_preview
+msgid "Schedule at list prices"
+msgstr "الجدول بأسعار القائمة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_stage__sequence
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields.selection,name:alessa_delivery_cycle.selection__sale_order__acceptance_mode__signature
+msgid "Signed online"
+msgstr "موقَّع إلكترونياً"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__stage_count
+msgid "Stage Count"
+msgstr "عدد المراحل"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__stage_reached
+msgid "Stage Reached"
+msgstr "المرحلة مبلوغة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle__stage_ids
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_cycle_chooser__stage_count
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.cycle_view_form
+msgid "Stages"
+msgstr "المراحل"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model,name:alessa_delivery_cycle.model_project_task
+#: model:ir.model.fields,field_description:alessa_delivery_cycle.field_construction_task_check__task_id
+msgid "Task"
+msgstr "المهمة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model,name:alessa_delivery_cycle.model_construction_task_check
+msgid "Task Check"
+msgstr "فحص المهمة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_cycle__sale_order_template_id
+msgid "The bill of quantities a job of this kind is priced from. A quotation raised from an opportunity carrying this cycle opens with it already loaded, so the estimator prices the items instead of typing them."
+msgstr "جدول الكميات الذي تُسعّر منه وظيفة من هذا النوع. وعرض السعر المرفوع من فرصة تحمل هذه الدورة يُفتح وهو محمّل، فيسعّر المقدِّر البنود بدل كتابتها."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_sale_order_line__boq_code
+msgid "The bill of quantities reference the customer sees, such as A1 or 2.3. The quantity, unit, rate and amount are the order line's own: there is no second price table to disagree with the total."
+msgstr "مرجع جدول الكميات الذي يراه العميل، مثل A1 أو 2.3. والكمية والوحدة والسعر والقيمة من سطر الأمر نفسه: فلا جدول أسعار ثانٍ يخالف الإجمالي."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_sale_order__is_customer_accepted
+msgid "The customer accepting is not the same as a colleague pressing Confirm. This says the customer did."
+msgstr "قبول العميل ليس كضغط زميل على «تأكيد». هذا يقول إن العميل فعل."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid "The cycle %s has no stages, so confirming would plan nothing."
+msgstr "الدورة %s بلا مراحل، فالتأكيد لا يخطّط شيئاً."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_cycle__is_default
+msgid "The cycle a new opportunity and a new quotation start with. A contractor builds the same kind of job most of the time, so picking it by hand on every one is a step that only ever gets forgotten."
+msgstr "الدورة التي تبدأ بها كل فرصة وكل عرض سعر جديد. المقاول ينفّذ النوع نفسه من الوظائف في معظم وقته، فاختيارها يدوياً في كل واحدة خطوة لا تُنسى إلا دائماً."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_project_milestone__cycle_stage_id
+msgid "The delivery cycle stage this milestone pays for."
+msgstr "مرحلة دورة التنفيذ التي تدفع هذه المرحلة مقابلها."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_project_task__cycle_stage_id
+msgid "The delivery cycle stage this task carries out."
+msgstr "مرحلة دورة التنفيذ التي تنفّذها هذه المهمة."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_sale_order_line__cycle_stage_id
+msgid "The delivery stage this line is paid on. Reaching that stage bills the line."
+msgstr "مرحلة التنفيذ التي يُدفع عليها هذا السطر. وبلوغها يفوتر السطر."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_cycle_chooser__cycle_id
+msgid "The kind of job this is."
+msgstr "نوع هذه الوظيفة."
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.sale_order_form_cycle
+msgid "The letter, email or order number"
+msgstr "الخطاب أو البريد أو رقم الأمر"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_sale_order__acceptance_reference
+msgid "The letter, email or order number the customer accepted with."
+msgstr "الخطاب أو البريد أو رقم الأمر الذي قبِل به العميل."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/construction_cycle.py:0
+msgid "The payment stages of %(name)s add up to %(total).2f%%. They must add up to 100%%, or the contract is either left part-certified or over-billed."
+msgstr "مراحل الدفع في %(name)s مجموعها %(total).2f%%. ويجب أن تساوي ١٠٠%%، وإلا بقي العقد مشهوداً جزئياً أو مفوتراً بالزيادة."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_task_check__attachment_ids
+msgid "The photo, test result or letter behind the tick."
+msgstr "الصورة أو نتيجة الاختبار أو الخطاب وراء التأشير."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_crm_lead__cycle_id
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_sale_order__opportunity_cycle_id
+msgid "The quotation made from this opportunity inherits it, and confirming that quotation writes the plan."
+msgstr "عرض السعر المصنوع من هذه الفرصة يرثها، وتأكيده يكتب الخطة."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_cycle_stage__payment_percent
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_project_task__payment_percent
+msgid "The share of the contract this stage pays for. It is what the payment schedule is built from on the quotation; from then on the line's own amount is what is billed, because that is the figure the customer agreed."
+msgstr "نسبة العقد التي تدفع هذه المرحلة مقابلها. ومنها يُبنى جدول الدفعات على عرض السعر؛ وبعدها تكون قيمة السطر نفسها هي ما يُفوتر، لأنها الرقم الذي وافق عليه العميل."
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_cycle_stage__checklist
+msgid "The works of this stage, one per line. They are copied onto the stage's task so the site reads them where the work is logged."
+msgstr "أعمال هذه المرحلة، عملاً في كل سطر. تُنسخ على مهمة المرحلة فيقرأها الموقع حيث يُسجّل العمل."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order.py:0
+msgid ""
+"These lines are paid on a stage but are not invoiced on milestones, so reaching the stage would bill nothing:\n"
+"%(lines)s"
+msgstr ""
+"هذه السطور تُدفع على مرحلة ولا تُفوتر على المراحل، فبلوغ المرحلة لا يفوتر شيئاً:\n"
+"%(lines)s"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.cycle_chooser_view_form
+msgid ""
+"This cycle has no quotation template, so the quotation\n"
+"                    opens empty and its items are entered by hand."
+msgstr ""
+"هذه الدورة بلا قالب عرض سعر، فيُفتح العرض\n"
+"                    فارغاً وتُدخل بنوده يدوياً."
+
+#. module: alessa_delivery_cycle
 #: model:ir.model.fields,field_description:alessa_delivery_cycle.field_project_task__boq_uom_id
 msgid "Unit"
 msgstr "الوحدة"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"استخدم هذه الكلمات في العنوان لتحديد المهام الجديدة:\n"
+"\n"
+"        30h تخصيص ٣٠ ساعة للمهمة\n"
+"        #tags وضع وسوم على المهمة\n"
+"        @user تعيين المهمة لمستخدم\n"
+"        ! أولوية متوسطة\n"
+"        !! أولوية عالية\n"
+"        !!! أولوية عاجلة\n"
+"\n"
+"        التزم بالصيغة والترتيب الصحيحين، مثل: تحسين شاشة الإعدادات 5h #feature #v16 @Mitchell !"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/wizard/cycle_chooser.py:0
+msgid "What kind of job is this?"
+msgstr "ما نوع هذه الوظيفة؟"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_project_task__qty_agreed
+msgid "What the customer agreed to pay for on this item, from the accepted quotation. Not typed here."
+msgstr "ما وافق العميل على دفعه مقابل هذا البند، من عرض السعر المقبول. لا يُكتب هنا."
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.cycle_chooser_view_form
+msgid "What this cycle brings"
+msgstr "ما تأتي به هذه الدورة"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_form_cycle
+msgid "What was found"
+msgstr "ما وُجد"
+
+#. module: alessa_delivery_cycle
+#: model:ir.model.fields,help:alessa_delivery_cycle.field_construction_task_check__note
+msgid "What was found, where it differs from the check."
+msgstr "ما وُجد، حيث يختلف عن الفحص."
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.sale_order_form_cycle
+msgid "Why this revision replaces the one before it"
+msgstr "لماذا يستبدل هذا الإصدار ما قبله"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_form_cycle
+msgid ""
+"checks are not ticked. The task will not close until\n"
+"                        they are: a task finished with blank checks says a\n"
+"                        supervisor accepted work nobody looked at."
+msgstr ""
+"فحصاً غير مؤشّر. والمهمة لا تُغلق حتى\n"
+"                        تُؤشّر: مهمة تُنهى بفحوص فارغة تقول إن\n"
+"                        مشرفاً قبِل عملاً لم ينظر إليه أحد."
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "id"
+msgstr "id"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "it has a contract"
+msgstr "له عقد"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "it has deliveries"
+msgstr "له تسليمات"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "it has invoices"
+msgstr "له فواتير"
+
+#. module: alessa_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_delivery_cycle.project_task_form_cycle
+msgid "of"
+msgstr "من"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "signature"
+msgstr "توقيع"
+
+#. module: alessa_delivery_cycle
+#. odoo-python
+#: code:addons/alessa_delivery_cycle/models/sale_order_revision.py:0
+msgid "the customer has accepted it"
+msgstr "العميل قبِله"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle.stage,checklist:alessa_delivery_cycle.stage_villa_design
+msgid ""
+"اعتماد المخططات المعمارية مع العميل بتوقيع\n"
+"اعتماد المخططات الإنشائية وتقرير التصميم\n"
+"اعتماد مخططات الكهرباء والصحي والتكييف\n"
+"تقديم الطلب للبلدية ومتابعة ملاحظاتها\n"
+"إصدار إجازة البناء وتثبيت تاريخها\n"
+"تسليم الموقع للمقاول بمحضر ونقاط إحداثيات\n"
+"اعتماد البرنامج الزمني ومخطط تنظيم الموقع"
+msgstr ""
+"اعتماد المخططات المعمارية مع العميل بتوقيع\n"
+"اعتماد المخططات الإنشائية وتقرير التصميم\n"
+"اعتماد مخططات الكهرباء والصحي والتكييف\n"
+"تقديم الطلب للبلدية ومتابعة ملاحظاتها\n"
+"إصدار إجازة البناء وتثبيت تاريخها\n"
+"تسليم الموقع للمقاول بمحضر ونقاط إحداثيات\n"
+"اعتماد البرنامج الزمني ومخطط تنظيم الموقع"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle.stage,checklist:alessa_delivery_cycle.stage_villa_structure
+msgid ""
+"اعتماد جدول حني الحديد وشهادات المصنع\n"
+"تسليح وصب الأعمدة بعد اعتماد القوالب والرأسية\n"
+"تسليح وصب السقف الأرضي بعد فحص الشدّات والمناسيب\n"
+"تسليح وصب السقف الأول بالأسلوب نفسه\n"
+"معالجة الخرسانة بالماء للمدة المعتمدة\n"
+"فحص المكعبات عند 7 و28 يوماً واعتماد النتائج\n"
+"فحص الهيكل من التعشيش والانحرافات قبل البلوك"
+msgstr ""
+"اعتماد جدول حني الحديد وشهادات المصنع\n"
+"تسليح وصب الأعمدة بعد اعتماد القوالب والرأسية\n"
+"تسليح وصب السقف الأرضي بعد فحص الشدّات والمناسيب\n"
+"تسليح وصب السقف الأول بالأسلوب نفسه\n"
+"معالجة الخرسانة بالماء للمدة المعتمدة\n"
+"فحص المكعبات عند 7 و28 يوماً واعتماد النتائج\n"
+"فحص الهيكل من التعشيش والانحرافات قبل البلوك"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle.stage,checklist:alessa_delivery_cycle.stage_villa_finishes
+msgid ""
+"اعتماد عينات الأرضيات والصبغ والأبواب قبل التوريد\n"
+"تركيب الأرضيات والسيراميك وفحص الاستواء والفواصل\n"
+"الدهانات: المعجون وطبقة الأساس وطبقتا التشطيب\n"
+"تركيب الأبواب والنوافذ وضبط الإغلاق\n"
+"تركيب الأدوات الصحية ومفاتيح الكهرباء وتجربتها\n"
+"التنظيف النهائي ومعالجة قائمة الملاحظات وتسليم المفتاح\n"
+"تسليم مخططات ما بعد التنفيذ وملف الضمانات"
+msgstr ""
+"اعتماد عينات الأرضيات والصبغ والأبواب قبل التوريد\n"
+"تركيب الأرضيات والسيراميك وفحص الاستواء والفواصل\n"
+"الدهانات: المعجون وطبقة الأساس وطبقتا التشطيب\n"
+"تركيب الأبواب والنوافذ وضبط الإغلاق\n"
+"تركيب الأدوات الصحية ومفاتيح الكهرباء وتجربتها\n"
+"التنظيف النهائي ومعالجة قائمة الملاحظات وتسليم المفتاح\n"
+"تسليم مخططات ما بعد التنفيذ وملف الضمانات"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle.stage,name:alessa_delivery_cycle.stage_villa_services
+msgid "الأعمال الكهربائية والصحية"
+msgstr "الأعمال الكهربائية والصحية"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle.stage,name:alessa_delivery_cycle.stage_villa_block
+msgid "البلوك واللياسة"
+msgstr "البلوك واللياسة"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle.stage,name:alessa_delivery_cycle.stage_villa_finishes
+msgid "التشطيبات والتسليم"
+msgstr "التشطيبات والتسليم"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle.stage,name:alessa_delivery_cycle.stage_villa_design
+msgid "التصميم واعتماد المخططات"
+msgstr "التصميم واعتماد المخططات"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle.stage,name:alessa_delivery_cycle.stage_villa_excavation
+msgid "الحفر والردم والأساسات"
+msgstr "الحفر والردم والأساسات"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle.stage,name:alessa_delivery_cycle.stage_villa_structure
+msgid "الهيكل الخرساني"
+msgstr "الهيكل الخرساني"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle.stage,checklist:alessa_delivery_cycle.stage_villa_block
+msgid ""
+"بناء البلوك الداخلي والخارجي وفحص الرأسية\n"
+"تنفيذ الجسور الرابطة وفواصل التمدد\n"
+"تأسيس الكهرباء والصحي داخل الجدران وتصويره\n"
+"اختبار ضغط المواسير قبل إغلاق التكسير\n"
+"طرطشة الجدران وفحص التصاقها\n"
+"اللياسة الداخلية وفحص الاستواء بالمسطرة\n"
+"اللياسة الخارجية ومعالجتها وفحصها من التشققات"
+msgstr ""
+"بناء البلوك الداخلي والخارجي وفحص الرأسية\n"
+"تنفيذ الجسور الرابطة وفواصل التمدد\n"
+"تأسيس الكهرباء والصحي داخل الجدران وتصويره\n"
+"اختبار ضغط المواسير قبل إغلاق التكسير\n"
+"طرطشة الجدران وفحص التصاقها\n"
+"اللياسة الداخلية وفحص الاستواء بالمسطرة\n"
+"اللياسة الخارجية ومعالجتها وفحصها من التشققات"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle.stage,checklist:alessa_delivery_cycle.stage_villa_excavation
+msgid ""
+"تقرير فحص التربة والمنسوب المعتمد للتأسيس\n"
+"الحفر حتى منسوب التأسيس وفحص أبعاده\n"
+"تدعيم الجوانب وسحب المياه الجوفية\n"
+"فرش الخرسانة العادية وفحص منسوبها\n"
+"تسليح القواعد والرقاب واعتماد الاستشاري قبل الصب\n"
+"صب القواعد وأخذ مكعبات الخرسانة\n"
+"العزل تحت الأرضيات، والردم والدك على طبقات بفحص الكثافة"
+msgstr ""
+"تقرير فحص التربة والمنسوب المعتمد للتأسيس\n"
+"الحفر حتى منسوب التأسيس وفحص أبعاده\n"
+"تدعيم الجوانب وسحب المياه الجوفية\n"
+"فرش الخرسانة العادية وفحص منسوبها\n"
+"تسليح القواعد والرقاب واعتماد الاستشاري قبل الصب\n"
+"صب القواعد وأخذ مكعبات الخرسانة\n"
+"العزل تحت الأرضيات، والردم والدك على طبقات بفحص الكثافة"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle.stage,checklist:alessa_delivery_cycle.stage_villa_services
+msgid ""
+"تمديد الكهرباء وتأسيس اللوحات ومطابقة الأحمال\n"
+"تأريض اللوحات وقياس مقاومة الأرضي\n"
+"تمديدات الصرف بالميول المعتمدة واختبار التصريف\n"
+"تمديدات التغذية واختبار الضغط\n"
+"تأسيس التكييف ومسارات الدكتات ونقاط التصريف\n"
+"اختبار الضغط والتسريب واعتماد نتائجه\n"
+"اعتماد الاستشاري على الأعمال المستورة قبل التشطيب"
+msgstr ""
+"تمديد الكهرباء وتأسيس اللوحات ومطابقة الأحمال\n"
+"تأريض اللوحات وقياس مقاومة الأرضي\n"
+"تمديدات الصرف بالميول المعتمدة واختبار التصريف\n"
+"تمديدات التغذية واختبار الضغط\n"
+"تأسيس التكييف ومسارات الدكتات ونقاط التصريف\n"
+"اختبار الضغط والتسريب واعتماد نتائجه\n"
+"اعتماد الاستشاري على الأعمال المستورة قبل التشطيب"
+
+#. module: alessa_delivery_cycle
+#: model:construction.cycle,name:alessa_delivery_cycle.cycle_villa
+msgid "دورة تنفيذ فيلا سكنية"
+msgstr "دورة تنفيذ فيلا سكنية"
 

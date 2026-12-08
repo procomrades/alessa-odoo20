@@ -24,17 +24,19 @@ Re-export the templates first if the code has changed:
 import glob
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
+from ar_descriptions import DESCRIPTIONS  # noqa: E402
 from ar_terms import TERMS  # noqa: E402
 
 HEADER = '''# Arabic (ar_001) for %(module)s.
-# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
-# dictionary, not this file.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\\n"
@@ -77,6 +79,44 @@ def parse(path):
     return entries
 
 
+def is_arabic(text):
+    """A source string already written in Arabic needs no translation.
+
+    Some of what we wrote is Arabic in the source: the villa templates'
+    items, the stage names, a report heading. Odoo still exports them as
+    msgids, and they would sit in the untranslated list forever looking
+    like work left undone.
+
+    Trade items keep a term of art in brackets - "صب خرسانة النظافة
+    (Blinding Concrete)", "(Raft Foundation)" - and that is how a Kuwaiti
+    site writes it, so a few Latin letters do not make a string English.
+    What counts is which script carries the sentence.
+    """
+    arabic = sum('؀' <= ch <= 'ۿ' for ch in text)
+    latin = sum(('a' <= ch <= 'z') or ('A' <= ch <= 'Z') for ch in text)
+    return arabic > latin
+
+
+DESCRIPTION = re.compile(r'ir\.module\.module,description:base\.module_(\w+)')
+
+
+def arabic_for(msgid, comments=()):
+    """The Arabic for one msgid, or None if we have not written it yet.
+
+    A module's long description is matched by module name rather than by
+    its English text. Those descriptions are the notes we keep on why a
+    module exists; they are rewritten often, and keying their Arabic to
+    the English would silently drop the translation every time a sentence
+    in the English changed. The Arabic in ar_descriptions.py is about the
+    module, not about that particular English wording.
+    """
+    for comment in comments:
+        found = DESCRIPTION.search(comment)
+        if found and DESCRIPTIONS.get(found.group(1)):
+            return DESCRIPTIONS[found.group(1)]
+    return TERMS.get(msgid) or (msgid if is_arabic(msgid) else None)
+
+
 def quote(text):
     """A po string, broken on newlines the way Odoo's own exports are."""
     if '\n' not in text:
@@ -95,10 +135,10 @@ def main():
     for template in sorted(glob.glob(os.path.join(ROOT, '*', 'i18n', '*.pot'))):
         module = template.split(os.sep)[-3]
         entries = parse(template)
-        done = [(c, m) for c, m in entries if TERMS.get(m)]
+        done = [(c, m) for c, m in entries if arabic_for(m, c)]
         total += len(entries)
         covered += len(done)
-        missing.update(m for _, m in entries if not TERMS.get(m))
+        missing.update(m for c, m in entries if not arabic_for(m, c))
         if only_missing:
             continue
         target = os.path.join(os.path.dirname(template), 'ar_001.po')
@@ -112,7 +152,8 @@ def main():
                 for comment in comments:
                     handle.write(comment + '\n')
                 handle.write('msgid %s\n' % quote(msgid))
-                handle.write('msgstr %s\n\n' % quote(TERMS[msgid]))
+                handle.write('msgstr %s\n\n'
+                             % quote(arabic_for(msgid, comments)))
         written += 1
         print(f"  {module}: {len(done)}/{len(entries)}")
 

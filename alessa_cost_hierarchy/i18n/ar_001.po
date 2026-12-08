@@ -1,6 +1,6 @@
 # Arabic (ar_001) for alessa_cost_hierarchy.
-# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
-# dictionary, not this file.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
@@ -15,10 +15,72 @@ msgstr ""
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: alessa_cost_hierarchy
+#: model:ir.module.module,description:base.module_alessa_cost_hierarchy
+msgid ""
+"\n"
+"Building and zone cost hierarchy\n"
+"================================\n"
+"\n"
+"A project is rarely one thing. A compound has buildings, a building has floors,\n"
+"a floor has sections. This adds that axis **underneath** the project without\n"
+"disturbing it:\n"
+"\n"
+"    project  ->  building or zone  ->  floor, section or phase\n"
+"\n"
+"Each node carries its own analytic account in a dedicated *Buildings & Zones*\n"
+"plan, so a cost can be booked to the project **and** the building at the same\n"
+"time: Odoo's analytic distribution already supports several plans at once, and\n"
+"this uses that rather than working around it.\n"
+"\n"
+"* Purchase order lines, vendor bill lines and journal items get a **Cost Node**\n"
+"  field that writes the node into the analytic distribution for you.\n"
+"* Timesheets and any other analytic entry can pick the building directly in the\n"
+"  Buildings column.\n"
+"* **Budget by node and account**, with actual and variance rolled **up** the\n"
+"  tree: a floor's cost counts towards its building and its project.\n"
+"* A pivot of budget against actual at any level of the hierarchy.\n"
+""
+msgstr ""
+"\n"
+"التسلسل التكلفي للمباني والمحاور\n"
+"================================\n"
+"محور تكلفة ثانٍ تحت المشروع - مبنى، محور، طابق، قسم - بميزانياته وفعليّه\n"
+"وفروقه مجمّعة صعوداً في الشجرة.\n"
+"\n"
+"والميزانية تعيش في إصدارات: الإصدار المعتمد لا يُعدّل ولا يُلغى اعتماده،\n"
+"وإنما يُعتمد إصدار جديد يحمل ما تغيّر، فيبقى ما اتُّفق عليه مقروءاً بعد\n"
+"سنة.\n"
+""
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node.py:0
+msgid "%(child)s belongs to %(a)s but its parent belongs to %(b)s. A hierarchy cannot span projects."
+msgstr "%(child)s يتبع %(a)s وأصله يتبع %(b)s. التسلسل لا يمتد بين مشروعين."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node_budget.py:0
+msgid "%(line)s puts a budget on %(node)s, which belongs to %(other)s, into a version of %(own)s."
+msgstr "%(line)s يضع ميزانية على %(node)s التابعة لـ%(other)s في إصدار لـ%(own)s."
+
+#. module: alessa_cost_hierarchy
 #. odoo-python
 #: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
 msgid "%(name)s cannot go from %(old)s to %(new)s. An approved budget is not un-approved: approve a new version instead."
 msgstr "%(name)s لا ينتقل من %(old)s إلى %(new)s. الميزانية المعتمدة لا يُلغى اعتمادها: اعتمد إصداراً جديداً."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
+msgid "%(name)s replaces %(current)s, so it has to say why."
+msgstr "%(name)s يستبدل %(current)s، فعليه أن يذكر السبب."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
+msgid "%(names)s %(verb)s already approved. A budget that was agreed is not edited: approve a new version instead."
+msgstr "%(names)s معتمدة بالفعل. الميزانية المتفق عليها لا تُعدّل: اعتمد إصداراً جديداً."
 
 #. module: alessa_cost_hierarchy
 #. odoo-python
@@ -31,6 +93,12 @@ msgstr "%s يحمل تكلفة بالفعل ولا يمكن حذفه. أرشفه
 #: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
 msgid "%s has no budget lines, so there is nothing to approve."
 msgstr "%s بلا سطور ميزانية، فلا شيء يُعتمد."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
+msgid "%s is a draft but carries an approval. Approval is recorded by approving, not entered."
+msgstr "%s مسوّدة وتحمل اعتماداً. الاعتماد يُسجّل بالاعتماد لا بالكتابة."
 
 #. module: alessa_cost_hierarchy
 #. odoo-python
@@ -77,6 +145,16 @@ msgstr "عقدة التكلفة لا تكون سلفاً لنفسها."
 #: model:ir.model.constraint,message:alessa_cost_hierarchy.constraint_construction_budget_version_one_effective
 msgid "A project can have only one budget version in force."
 msgstr "للمشروع إصدار ميزانية ساري واحد فقط."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_budget_version__line_ids
+msgid "A revision starts as a copy of the version it follows, so the change is made against what was agreed."
+msgstr "الإصدار يبدأ نسخة من الذي يليه، فيُجرى التغيير على ما اتُّفق عليه."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.module.module,summary:base.module_alessa_cost_hierarchy
+msgid "A second cost axis under the project - building, zone, floor, section - with budgets, actuals and variance rolled up the tree"
+msgstr "محور تكلفة ثانٍ تحت المشروع - مبنى، محور، طابق، قسم - بميزانياته وفعليّه وفروقه مجمّعة صعوداً في الشجرة"
 
 #. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_report__general_account_id
@@ -139,6 +217,11 @@ msgid "Analytic Account"
 msgstr "الحساب التحليلي"
 
 #. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_purchase_order__cost_node_id
+msgid "Applied to every line that has no node of its own."
+msgstr "يُطبّق على كل سطر بلا عقدة خاصة به."
+
+#. module: alessa_cost_hierarchy
 #: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.budget_version_view_form
 msgid "Approval"
 msgstr "الاعتماد"
@@ -167,6 +250,23 @@ msgstr "اعتمدها"
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__approved_on
 msgid "Approved on"
 msgstr "تاريخ الاعتماد"
+
+#. module: alessa_cost_hierarchy
+#: model:res.groups,comment:alessa_cost_hierarchy.group_budget_approver
+msgid ""
+"Approving a budget fixes what a project is\n"
+"                agreed to cost. Preparing one is a different job from\n"
+"                committing the company to it."
+msgstr ""
+"اعتماد الميزانية يثبّت ما اتُّفق\n"
+"                أن يكلّفه المشروع. وإعدادها عمل مختلف عن\n"
+"                إلزام الشركة به."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
+msgid "Approving a budget fixes what the project is agreed to cost, so it needs the budget approver right. Editing the project is not the same permission."
+msgstr "اعتماد الميزانية يثبّت ما اتُّفق أن يكلّفه المشروع، فيحتاج صلاحية معتمد الميزانيات. وتعديل المشروع ليس الصلاحية نفسها."
 
 #. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__message_attachment_count
@@ -233,6 +333,18 @@ msgstr "الميزانية مقابل الفعلي"
 #: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_node_report__node_type__building
 msgid "Building"
 msgstr "المبنى"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.module.module,shortdesc:base.module_alessa_cost_hierarchy
+msgid "Building & Zone Cost Hierarchy (التسلسل التكلفي للمباني والمحاور)"
+msgstr "التسلسل التكلفي للمباني والمحاور"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_account_move_line__cost_node_id
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node_mixin__cost_node_id
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_purchase_order_line__cost_node_id
+msgid "Building, zone or floor this cost belongs to. Setting it adds the node to the analytic distribution alongside the project."
+msgstr "المبنى أو المحور أو الطابق الذي تتبعه هذه التكلفة. تحديده يضيف العقدة إلى التوزيع التحليلي بجانب المشروع."
 
 #. module: alessa_cost_hierarchy
 #: model:account.analytic.plan,name:alessa_cost_hierarchy.plan_buildings
@@ -340,6 +452,11 @@ msgid "Costs on %s"
 msgstr "تكاليف %s"
 
 #. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node__analytic_account_id
+msgid "Created automatically in the Buildings & Zones plan."
+msgstr "تُنشأ تلقائياً في خطة المباني والمحاور."
+
+#. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__create_uid
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__create_uid
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__create_uid
@@ -435,6 +552,20 @@ msgstr "يحتوي رسائل"
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_purchase_order_line__id
 msgid "ID"
 msgstr "المعرّف"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_budget_version__message_needaction
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_budget_version__message_has_error
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_budget_version__message_has_sms_error
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node__message_has_error
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
 
 #. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__is_effective
@@ -588,6 +719,12 @@ msgid "Parent Path"
 msgstr "مسار الأصل"
 
 #. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_node__node_type__phase
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_node_report__node_type__phase
+msgid "Phase"
+msgstr "المرحلة"
+
+#. module: alessa_cost_hierarchy
 #: model:ir.model,name:alessa_cost_hierarchy.model_project_project
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__project_id
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__project_id
@@ -596,6 +733,16 @@ msgstr "مسار الأصل"
 #: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_search
 msgid "Project"
 msgstr "المشروع"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model,name:alessa_cost_hierarchy.model_construction_budget_version
+msgid "Project Budget Version"
+msgstr "إصدار ميزانية المشروع"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model,name:alessa_cost_hierarchy.model_construction_cost_node
+msgid "Project Cost Node"
+msgstr "عقدة تكلفة المشروع"
 
 #. module: alessa_cost_hierarchy
 #: model:ir.model,name:alessa_cost_hierarchy.model_purchase_order
@@ -608,8 +755,161 @@ msgid "Purchase Order Line"
 msgstr "سطر أمر شراء"
 
 #. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__rating_ids
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__reason
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.budget_version_view_form
+msgid "Reason for the change"
+msgstr "سبب التغيير"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__message_has_sms_error
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_node__node_type__section
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_node_report__node_type__section
+msgid "Section"
+msgstr "القسم"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__sequence
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node__code
+msgid "Short reference, e.g. B1 or L03."
+msgstr "مرجع قصير، مثل B1 أو L03."
+
+#. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__state
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__version_state
 msgid "State"
 msgstr "الحالة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_budget_version__state__superseded
+msgid "Superseded"
+msgstr "مُستبدل"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.constraint,message:alessa_cost_hierarchy.constraint_construction_cost_node_budget_unique_account
+msgid "That account already has a budget line on this node in this version."
+msgstr "هذا الحساب له سطر ميزانية على هذه العقدة في هذا الإصدار."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.constraint,message:alessa_cost_hierarchy.constraint_construction_cost_node_unique_code
+msgid "That cost node code is already used on this project."
+msgstr "رمز عقدة التكلفة مستخدم على هذا المشروع."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node.py:0
+msgid "The Buildings & Zones analytic plan is missing. Reinstall the module or recreate the plan."
+msgstr "خطة المباني والمحاور التحليلية مفقودة. أعد تثبيت الوحدة أو أنشئ الخطة."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node_budget__version_id
+msgid "The approved version this line belongs to. Lines carrying no version are the budget as it stood before versions existed; they are counted, and no approval has been invented for them."
+msgstr "الإصدار المعتمد الذي يتبعه هذا السطر. والسطور بلا إصدار هي الميزانية كما كانت قبل وجود الإصدارات؛ تُحسب، ولم يُختلق لها اعتماد."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/project_project.py:0
+msgid "The cost structure and budget were not copied: you do not have the right to keep a cost hierarchy. Ask someone who does to copy them onto this project."
+msgstr "لم يُنسخ هيكل التكلفة ولا الميزانية: لا تملك صلاحية إدارة تسلسل تكلفي. اطلب من يملكها أن ينسخهما على هذا المشروع."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_budget_version__sequence
+msgid "The order of versions on a project."
+msgstr "ترتيب الإصدارات على المشروع."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node_budget.py:0
+msgid "These budget lines belong to an approved version and cannot be changed. Approve a new version instead."
+msgstr "سطور الميزانية هذه تتبع إصداراً معتمداً ولا تُغيَّر. اعتمد إصداراً جديداً."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node_budget.py:0
+msgid "These budget lines belong to an approved version and cannot be deleted."
+msgstr "سطور الميزانية هذه تتبع إصداراً معتمداً ولا تُحذف."
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_search
+msgid "Top Level"
+msgstr "المستوى الأعلى"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.budget_version_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.budget_version_view_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_node.py:0
+msgid "Unsupported comparison on Variance."
+msgstr "مقارنة غير مدعومة على الفرق."
+
+#. module: alessa_cost_hierarchy
+#: model:res.groups,name:alessa_cost_hierarchy.group_cost_node_user
+msgid "Use Cost Nodes"
+msgstr "استخدام عقد التكلفة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__variance
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__variance
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_budget_view_list
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_list
+msgid "Variance"
+msgstr "الفرق"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.budget_version_view_form
+msgid "Why this version replaces the one before it"
+msgstr "لماذا يستبدل هذا الإصدار ما قبله"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_budget_version__reason
+msgid "Why this version replaces the one before it."
+msgstr "لماذا يستبدل هذا الإصدار ما قبله."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_node__node_type__zone
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_node_report__node_type__zone
+msgid "Zone / Area"
+msgstr "المحور / المنطقة"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_node_view_form
+msgid "e.g. Building B1"
+msgstr "مثل المبنى B1"
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
+msgid "was"
+msgstr "كان"
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
+msgid "were"
+msgstr "كانت"
 

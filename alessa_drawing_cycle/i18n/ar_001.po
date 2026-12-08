@@ -1,6 +1,6 @@
 # Arabic (ar_001) for alessa_drawing_cycle.
-# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
-# dictionary, not this file.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
@@ -13,6 +13,40 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_drawing_cycle
+#: model:ir.module.module,description:base.module_alessa_drawing_cycle
+msgid ""
+"\n"
+"Drawings, joined to the work they release\n"
+"=========================================\n"
+"\n"
+"The drawing register listed ten drawings and the task board listed\n"
+"thirty-seven items, and nothing connected them. On site they are the same\n"
+"question asked twice: the columns are not poured until the column\n"
+"reinforcement drawing comes back approved, and a register that records the\n"
+"approval while the board records the pour, with no link, lets a crew close\n"
+"work that was never released to be built.\n"
+"\n"
+"So a drawing says which delivery stage it serves, and whether it is\n"
+"mandatory for that stage. A task in that stage will not finish while a\n"
+"mandatory drawing of its own is still awaiting approval or has been\n"
+"rejected - and the outstanding ones are named.\n"
+"\n"
+"Approved with comments counts as approved, because that is what it is on\n"
+"site: the work proceeds and the comments are carried into the next\n"
+"revision.\n"
+""
+msgstr ""
+"\n"
+"المخططات، موصولة بالأعمال التي تفرج عنها\n"
+"========================================\n"
+"المرحلة تنتظر المخططات التي تسمح بتنفيذها. وتأكيد عرض سعر على الدورة يرفع\n"
+"المخططات المطلوبة مسوّدات على الوظيفة، فيحجز كل إلزامي منها أعمال مرحلته\n"
+"حتى يعود معتمداً.\n"
+"\n"
+"لأن المخطط الذي لم يتذكّر أحد رفعه مخطط لم يحجز شيئاً أبداً.\n"
+""
 
 #. module: alessa_drawing_cycle
 #. odoo-python
@@ -29,6 +63,12 @@ msgstr ""
 "%(detail)s\n"
 "\n"
 "الأعمال لم تُفرج للتنفيذ."
+
+#. module: alessa_drawing_cycle
+#. odoo-python
+#: code:addons/alessa_drawing_cycle/models/drawing_requirement.py:0
+msgid "<p>%(count)s drawing(s) raised as drafts, from what a job on %(cycle)s is required to produce. Each one holds its stage's work until it comes back approved.</p>"
+msgstr "<p>رُفع %(count)s مخطط كمسوّدات، من المطلوب إنتاجه في وظيفة على %(cycle)s. وكل واحد يحجز أعمال مرحلته حتى يعود معتمداً.</p>"
 
 #. module: alessa_drawing_cycle
 #: model:ir.model.fields,help:alessa_drawing_cycle.field_construction_drawing__is_mandatory
@@ -56,6 +96,21 @@ msgid "As-Built"
 msgstr "كما نُفّذ"
 
 #. module: alessa_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_cycle.cycle_stage_view_form_drawings
+msgid ""
+"Confirming a quotation on this cycle raises these as\n"
+"                    drafts on the job. Each mandatory one holds this stage's\n"
+"                    work until it comes back approved - a drawing nobody\n"
+"                    remembered to raise is a drawing that never blocked\n"
+"                    anything."
+msgstr ""
+"تأكيد عرض سعر على هذه الدورة يرفع هذه\n"
+"                    مسوّدات على الوظيفة. وكل إلزامي منها يحجز أعمال هذه\n"
+"                    المرحلة حتى يعود معتمداً - والمخطط الذي لم يتذكره\n"
+"                    أحد مخطط لم يحجز\n"
+"                    شيئاً أبداً."
+
+#. module: alessa_drawing_cycle
 #: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__create_uid
 msgid "Created by"
 msgstr "أنشأها"
@@ -69,6 +124,11 @@ msgstr "تاريخ الإنشاء"
 #: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__cycle_id
 msgid "Cycle"
 msgstr "الدورة"
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,help:alessa_drawing_cycle.field_construction_drawing_requirement__lead_days
+msgid "Days from the job starting by which this should be with the consultant. It sets the planned submission date, which is what the register measures lateness against."
+msgstr "عدد الأيام من بدء الوظيفة التي يجب أن يكون فيها هذا عند الاستشاري. وهو يحدّد تاريخ الإرسال المخطط، وعليه يقيس السجل التأخير."
 
 #. module: alessa_drawing_cycle
 #: model:ir.model,name:alessa_drawing_cycle.model_construction_cycle_stage
@@ -167,4 +227,99 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__write_date
 msgid "Last Updated on"
 msgstr "تاريخ آخر تحديث"
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing__is_released
+msgid "Released for construction"
+msgstr "مُفرج للتنفيذ"
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing__cycle_stage_id
+msgid "Releases Stage"
+msgstr "يفرج عن المرحلة"
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing__is_mandatory
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__is_mandatory
+msgid "Required to build"
+msgstr "مطلوب للتنفيذ"
+
+#. module: alessa_drawing_cycle
+#: model:ir.model,name:alessa_drawing_cycle.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields.selection,name:alessa_drawing_cycle.selection__construction_drawing_requirement__drawing_type__shop
+msgid "Shop Drawing"
+msgstr "مخطط تصنيعي"
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__stage_id
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__lead_days
+msgid "Submit within (days)"
+msgstr "الرفع خلال (أيام)"
+
+#. module: alessa_drawing_cycle
+#: model:ir.model,name:alessa_drawing_cycle.model_project_task
+msgid "Task"
+msgstr "المهمة"
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,help:alessa_drawing_cycle.field_construction_drawing__cycle_stage_id
+msgid "The delivery stage this drawing lets the site build. A stage with no drawing against it is not held by any."
+msgstr "مرحلة التنفيذ التي يفرج هذا المخطط عن تنفيذها. والمرحلة التي لا مخطط عليها لا يحجزها شيء."
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,help:alessa_drawing_cycle.field_construction_drawing_requirement__code
+msgid "The reference this drawing carries on every job, such as STR-101. The job's own prefix is not added: a register is read across jobs as well as within one."
+msgstr "المرجع الذي يحمله هذا المخطط في كل وظيفة، مثل STR-101. ولا تُضاف بادئة الوظيفة: السجل يُقرأ عبر الوظائف كما يُقرأ داخل الواحدة."
+
+#. module: alessa_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:alessa_drawing_cycle.project_task_form_drawings
+msgid ""
+"This work is not released to be built until these\n"
+"                        come back approved."
+msgstr ""
+"هذه الأعمال غير مُفرج عنها للتنفيذ حتى تعود هذه\n"
+"                        معتمدة."
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,field_description:alessa_drawing_cycle.field_construction_drawing_requirement__name
+msgid "Title"
+msgstr "العنوان"
+
+#. module: alessa_drawing_cycle
+#: model:ir.model.fields,help:alessa_drawing_cycle.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"استخدم هذه الكلمات في العنوان لتحديد المهام الجديدة:\n"
+"\n"
+"        30h تخصيص ٣٠ ساعة للمهمة\n"
+"        #tags وضع وسوم على المهمة\n"
+"        @user تعيين المهمة لمستخدم\n"
+"        ! أولوية متوسطة\n"
+"        !! أولوية عالية\n"
+"        !!! أولوية عاجلة\n"
+"\n"
+"        التزم بالصيغة والترتيب الصحيحين، مثل: تحسين شاشة الإعدادات 5h #feature #v16 @Mitchell !"
 

@@ -1,6 +1,6 @@
 # Arabic (ar_001) for alessa_project_lifecycle.
-# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
-# dictionary, not this file.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
@@ -13,6 +13,47 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_project_lifecycle
+#: model:ir.module.module,description:base.module_alessa_project_lifecycle
+msgid ""
+"\n"
+"From variation to closed books\n"
+"==============================\n"
+"\n"
+"The governing rule: technical completion, handover and financial closure\n"
+"are three separate states and none is derived from another.\n"
+"\n"
+"* **Variations** move the contract value and the item ceilings together,\n"
+"  and stamp the original agreed value once so a final account has something\n"
+"  to be compared against. An omission cannot remove work already certified.\n"
+"* **Handover** happens twice - provisionally, which starts the defects\n"
+"  liability period, and finally, which ends it. Neither is accepted over an\n"
+"  open snag.\n"
+"* **Retention** is released when the defects period has elapsed and the\n"
+"  snags are settled, not when somebody needs the cash.\n"
+"* **Closure** refuses to close over anything still open: retention held, a\n"
+"  certificate unposted, a purchase order with goods to come, a variation\n"
+"  awaiting a decision. Reopening is allowed, with a reason, on the record.\n"
+""
+msgstr ""
+"\n"
+"من أمر التغيير إلى إغلاق الدفاتر\n"
+"================================\n"
+"القاعدة الحاكمة: الإنجاز الفني، والتسليم، والإغلاق المالي ثلاث حالات\n"
+"منفصلة، ولا تُشتق واحدة من أخرى.\n"
+"\n"
+"* **أوامر التغيير** تحرّك قيمة العقد وسقوف البنود معاً، وتثبّت القيمة\n"
+"  الأصلية المتفق عليها مرة واحدة ليكون للحساب الختامي ما يُقارن به. والحذف\n"
+"  لا يُزيل عملاً شُهد به.\n"
+"* **التسليم** يحدث مرتين - أولياً، وبه تبدأ فترة الضمان، ونهائياً، وبه\n"
+"  تنتهي. ولا يُقبل أي منهما فوق ملاحظة مفتوحة.\n"
+"* **المحتبس** يُفك عند انتهاء فترة الضمان وتسوية الملاحظات، لا عند احتياج\n"
+"  أحدهم للنقد.\n"
+"* **الإغلاق** يرفض أن يُغلق فوق شيء ما زال مفتوحاً: محتبس محتجز، أو شهادة\n"
+"  غير مرحّلة، أو أمر شراء له مواد لم تصل، أو أمر تغيير ينتظر قراراً.\n"
+"  وإعادة الفتح مسموحة، بسبب، في السجل.\n"
+""
 
 #. module: alessa_project_lifecycle
 #. odoo-python
@@ -165,8 +206,20 @@ msgstr "<p>%(type)s قُبل في %(date)s: %(name)s.</p>"
 #. module: alessa_project_lifecycle
 #. odoo-python
 #: code:addons/alessa_project_lifecycle/models/closure.py:0
+msgid "<p>Project closed by %(user)s.</p><p>Original %(orig)s + variations %(var)s = %(final)s. Certified %(cert)s, cost %(cost)s, margin %(margin)s (%(pct).1f%%).</p>"
+msgstr "<p>أغلق %(user)s المشروع.</p><p>الأصلي %(orig)s + أوامر التغيير %(var)s = %(final)s. المشهود %(cert)s، التكلفة %(cost)s، الهامش %(margin)s (%(pct).1f%%).</p>"
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/closure.py:0
 msgid "<p>Project reopened by %(user)s: %(reason)s</p>"
 msgstr "<p>أعاد %(user)s فتح المشروع: %(reason)s</p>"
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/change_order.py:0
+msgid "<p>Variation %(name)s approved: %(amount)s.</p><p>Contract value %(before)s &rarr; %(after)s. Original agreed value %(orig)s is unchanged.</p><p>%(reason)s</p>"
+msgstr "<p>اعتُمد أمر التغيير %(name)s: %(amount)s.</p><p>قيمة العقد %(before)s &rarr; %(after)s. والقيمة الأصلية المتفق عليها %(orig)s لم تتغيّر.</p><p>%(reason)s</p>"
 
 #. module: alessa_project_lifecycle
 #: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.contract_view_form_lifecycle
@@ -313,6 +366,12 @@ msgstr "اعتمدها"
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_project_closure__variations_value
 msgid "Approved variations"
 msgstr "أوامر التغيير المعتمدة"
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/change_order.py:0
+msgid "Approving a variation changes the contract value, so it needs the variation approver right."
+msgstr "اعتماد أمر التغيير يغيّر قيمة العقد، فيحتاج صلاحية معتمد أوامر التغيير."
 
 #. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__message_attachment_count
@@ -529,6 +588,11 @@ msgid "Date"
 msgstr "التاريخ"
 
 #. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_change_order__time_extension_days
+msgid "Days added to the contract period. A variation that adds work without adding time is a decision somebody should make knowingly."
+msgstr "أيام تُضاف لمدة العقد. أمر تغيير يضيف عملاً دون وقت قرارٌ يجب أن يتخذه أحد وهو يعلم."
+
+#. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_snag__deadline
 msgid "Deadline"
 msgstr "الموعد النهائي"
@@ -660,6 +724,11 @@ msgid "Has Message"
 msgstr "يحتوي رسائل"
 
 #. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_handover__warranty_months
+msgid "How long the company carries the defects after handover. A demo default: the real period comes from each contract."
+msgstr "كم تحمل الشركة العيوب بعد التسليم. قيمة افتراضية للعرض: المدة الحقيقية تأتي من كل عقد."
+
+#. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__id
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order_line__id
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_contract__id
@@ -684,6 +753,26 @@ msgstr "الأيقونة"
 #: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_project_closure__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_change_order__message_needaction
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_handover__message_needaction
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_project_closure__message_needaction
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_snag__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_change_order__message_has_error
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_change_order__message_has_sms_error
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_handover__message_has_error
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_handover__message_has_sms_error
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_project_closure__message_has_error
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_project_closure__message_has_sms_error
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_snag__message_has_error
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_snag__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
 
 #. module: alessa_project_lifecycle
 #. odoo-python
@@ -759,6 +848,11 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_snag__write_date
 msgid "Last Updated on"
 msgstr "تاريخ آخر تحديث"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_change_order_line__boq_line_id
+msgid "Leave empty for work the contract does not carry yet."
+msgstr "اتركه فارغاً لعمل لا يحمله العقد بعد."
 
 #. module: alessa_project_lifecycle
 #: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.project_view_form_control
@@ -904,9 +998,21 @@ msgstr "عدد الرسائل الفاشلة التسليم"
 
 #. module: alessa_project_lifecycle
 #. odoo-python
+#: code:addons/alessa_project_lifecycle/models/change_order.py:0
+msgid "Only a draft change order can be submitted."
+msgstr "أمر التغيير المسوّد فقط يمكن رفعه."
+
+#. module: alessa_project_lifecycle
+#. odoo-python
 #: code:addons/alessa_project_lifecycle/models/handover.py:0
 msgid "Only a draft handover can be inspected."
 msgstr "التسليم المسوّد فقط يمكن فحصه."
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/change_order.py:0
+msgid "Only a submitted change order can be approved."
+msgstr "أمر التغيير المرفوع فقط يمكن اعتماده."
 
 #. module: alessa_project_lifecycle
 #: model:ir.model.fields.selection,name:alessa_project_lifecycle.selection__construction_snag__state__open
@@ -918,6 +1024,11 @@ msgstr "مفتوح"
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_handover__open_snag_count
 msgid "Open Snag Count"
 msgstr "عدد الملاحظات المفتوحة"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_project_project__commitment_remaining
+msgid "Ordered less received. What the vendors still owe us."
+msgstr "المطلوب ناقص المستلم. ما زال على المورّدين."
 
 #. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_project_project__commitment_remaining
@@ -951,10 +1062,65 @@ msgid "Project Closure"
 msgstr "الإغلاق المالي للمشروع"
 
 #. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.project_view_form_control
+msgid "Project Control"
+msgstr "ضبط المشروع"
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/project_project.py:0
+msgid "Project Control - %s"
+msgstr "ضبط المشروع - %s"
+
+#. module: alessa_project_lifecycle
+#: model:res.groups.privilege,name:alessa_project_lifecycle.res_groups_privilege_lifecycle
+msgid "Project Lifecycle"
+msgstr "دورة حياة المشروع"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields.selection,name:alessa_project_lifecycle.selection__construction_handover__handover_type__provisional
+msgid "Provisional handover"
+msgstr "التسليم الأولي"
+
+#. module: alessa_project_lifecycle
 #: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.project_view_form_commitment
 #: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.project_view_form_control
 msgid "Purchase commitment"
 msgstr "الالتزام الشرائي"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order_line__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_snag__raised_by
+msgid "Raised By"
+msgstr "رفعها"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__origin
+msgid "Raised by"
+msgstr "رفعها"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order_line__rate
+msgid "Rate"
+msgstr "السعر"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__rating_ids
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_handover__rating_ids
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_project_closure__rating_ids
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_snag__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__reason
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.change_order_view_form
+msgid "Reason"
+msgstr "السبب"
 
 #. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_project_project__received_not_invoiced
@@ -972,10 +1138,144 @@ msgid "Recognised revenue"
 msgstr "الإيراد المعترف به"
 
 #. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.change_order_view_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields.selection,name:alessa_project_lifecycle.selection__construction_change_order__state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.change_order_view_form
+msgid "Rejection"
+msgstr "الرفض"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__rejection_reason
+msgid "Rejection Reason"
+msgstr "سبب الرفض"
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.closure_view_form
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_project_closure__reopen_reason
+msgid "Reopen Reason"
+msgstr "سبب إعادة الفتح"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields.selection,name:alessa_project_lifecycle.selection__construction_project_closure__state__reopened
+msgid "Reopened"
+msgstr "مُعاد فتحه"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_project_closure__reopened_uid
+msgid "Reopened by"
+msgstr "أعاد فتحه"
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.closure_view_form
+msgid "Reopening"
+msgstr "إعادة الفتح"
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/closure.py:0
+msgid "Reopening a closed project needs the project closure right."
+msgstr "إعادة فتح مشروع مغلق تحتاج صلاحية الإغلاق."
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/closure.py:0
+msgid "Reopening a closed project says why, on the record."
+msgstr "إعادة فتح مشروع مغلق تذكر السبب، في السجل."
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_snag__responsible_uid
+msgid "Responsible"
+msgstr "المسؤول"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__activity_user_id
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_handover__activity_user_id
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_project_closure__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_project_closure__retention_outstanding
+msgid "Retention Outstanding"
+msgstr "المحتبس المتبقي"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model,name:alessa_project_lifecycle.model_construction_retention_release
+msgid "Retention Release"
+msgstr "فك احتباس"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__message_has_sms_error
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_handover__message_has_sms_error
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_project_closure__message_has_sms_error
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_snag__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order_line__sequence
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_snag__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_snag__subcontract_id
+msgid "Set when the defect belongs to a subcontractor's work, so the cost of putting it right is theirs to carry."
+msgstr "يُحدّد عندما يكون العيب من أعمال مقاول باطن، فتكون تكلفة إصلاحه عليه."
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_project_project__received_not_invoiced
+msgid "Signed, as Odoo accrues it: positive is goods awaiting a bill, negative is billed ahead of receipt - an adjustment owed, not a zero."
+msgstr "بالإشارة كما يستحقها أودو: الموجب مواد تنتظر فاتورة، والسالب فوترة سبقت الاستلام - تسوية واجبة، لا صفر."
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields.selection,name:alessa_project_lifecycle.selection__construction_change_order__origin__site
+msgid "Site condition"
+msgstr "حالة الموقع"
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.change_order_view_form
+msgid "Site instruction or letter number"
+msgstr "رقم توجيه الموقع أو الخطاب"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model,name:alessa_project_lifecycle.model_construction_snag
+msgid "Snag"
+msgstr "ملاحظة تسليم"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_handover__snag_count
+msgid "Snag Count"
+msgstr "عدد الملاحظات"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_handover__snag_ids
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.handover_view_form
+msgid "Snag List"
+msgstr "قائمة الملاحظات"
+
+#. module: alessa_project_lifecycle
 #: model:ir.actions.act_window,name:alessa_project_lifecycle.snag_action
 #: model:ir.ui.menu,name:alessa_project_lifecycle.menu_snags
 msgid "Snags"
 msgstr "ملاحظات التسليم"
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.snag_view_form
+msgid "Start"
+msgstr "البدء"
 
 #. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__state
@@ -984,6 +1284,26 @@ msgstr "ملاحظات التسليم"
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_snag__state
 msgid "State"
 msgstr "الحالة"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_change_order__activity_state
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_handover__activity_state
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_project_closure__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مضى\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_snag__subcontract_id
+msgid "Subcontractor"
+msgstr "مقاول الباطن"
 
 #. module: alessa_project_lifecycle
 #: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.change_order_view_form
@@ -1001,9 +1321,109 @@ msgid "Submitted by"
 msgstr "رفعها"
 
 #. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_contract__provisional_handover_id
+msgid "Taken over on"
+msgstr "تاريخ التسلّم"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_change_order_line__quantity
+msgid "The change in quantity. Negative removes work from the contract, which is an omission and just as much a variation."
+msgstr "التغيير في الكمية. السالب يحذف عملاً من العقد، وهو حذف وأمر تغيير بالقدر نفسه."
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/handover.py:0
+msgid "The defects liability period on %(name)s runs until %(until)s. A final handover before it ends releases the company from defects it still carries."
+msgstr "فترة الضمان على %(name)s تمتد إلى %(until)s. والتسليم النهائي قبل انتهائها يُعفي الشركة من عيوب ما زالت تحملها."
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/construction_contract.py:0
+msgid "The defects liability period runs until %(until)s. Releasing the retention before then gives up the only security the company holds over the defects."
+msgstr "فترة الضمان تمتد إلى %(until)s. وفك المحتبس قبلها تخلٍّ عن الضمانة الوحيدة التي تحملها الشركة على العيوب."
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_change_order__reference
+msgid "The letter, site instruction or variation order number this change came on."
+msgstr "الخطاب أو توجيه الموقع أو رقم أمر التغيير الذي جاء عليه هذا التغيير."
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_project_project__recognised_revenue
+msgid "The positive side of the same analytic account. Kept separate because a project's cost and its revenue both live there."
+msgstr "الجانب الموجب من الحساب التحليلي نفسه. يُفصل لأن تكلفة المشروع وإيراده يسكنان فيه معاً."
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.closure_view_form
+msgid "The project"
+msgstr "المشروع"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_contract__original_value
+msgid "The value agreed before any variation. Stamped the first time a variation is approved, and never overwritten after: the only figure worth comparing a final account against."
+msgstr "القيمة المتفق عليها قبل أي أمر تغيير. تُثبّت أول مرة يُعتمد فيها أمر تغيير، ولا تُكتب فوقها بعدها: وهي الرقم الوحيد الذي يستحق أن يُقارن به الحساب الختامي."
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/handover.py:0
+msgid "The works were never taken over provisionally, so there is no defects period to end. Raise the provisional handover first."
+msgstr "الأعمال لم تُتسلَّم أولياً، فلا فترة ضمان تنتهي. ارفع التسليم الأولي أولاً."
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.project_view_form_control
+msgid ""
+"These three are deliberately separate. Adding the\n"
+"                        remaining commitment to the goods received and not\n"
+"                        invoiced would count the same money twice: ordered\n"
+"                        less <b>received</b> is the commitment, and what has\n"
+"                        been received but not billed stands on its own. A\n"
+"                        negative figure means billed ahead of receipt - an\n"
+"                        adjustment owed, shown rather than hidden."
+msgstr ""
+"الثلاثة مفصولة بقصد. فإضافة\n"
+"                        الالتزام المتبقي إلى المواد المستلمة وغير\n"
+"                        المفوترة تحسب المال نفسه مرتين: المطلوب\n"
+"                        ناقص <b>المستلم</b> هو الالتزام، وما\n"
+"                        استُلم ولم يُفوتر يقف وحده. والرقم\n"
+"                        السالب يعني فوترة سبقت الاستلام -\n"
+"                        تسوية واجبة، تُعرض ولا تُخفى."
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__time_extension_days
+msgid "Time extension (days)"
+msgstr "تمديد المدة (أيام)"
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.change_order_view_form
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_change_order__activity_exception_decoration
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_handover__activity_exception_decoration
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_project_closure__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي المسجّل."
+
+#. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order_line__uom_id
 msgid "Unit"
 msgstr "الوحدة"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__line_ids
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.change_order_view_form
+msgid "Variation Items"
+msgstr "بنود أمر التغيير"
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.change_order_view_form
+msgid "Variation number"
+msgstr "رقم أمر التغيير"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_change_order__amount
+msgid "Variation value"
+msgstr "قيمة أمر التغيير"
 
 #. module: alessa_project_lifecycle
 #. odoo-python
@@ -1016,6 +1436,82 @@ msgid "Variations"
 msgstr "أوامر التغيير"
 
 #. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_contract__variations_pending
+msgid "Variations awaiting decision"
+msgstr "أوامر تغيير تنتظر قراراً"
+
+#. module: alessa_project_lifecycle
+#: model:ir.module.module,summary:base.module_alessa_project_lifecycle
+msgid "Variations, handover, defects liability and financial closure"
+msgstr "أوامر التغيير، والتسليم، وفترة الضمان، والإغلاق المالي"
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.snag_view_form
+msgid "Waive"
+msgstr "تجاوز"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields.selection,name:alessa_project_lifecycle.selection__construction_snag__state__waived
+msgid "Waived"
+msgstr "متجاوَز"
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.snag_view_form
+msgid "Waiver"
+msgstr "التجاوز"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_snag__waiver_reason
+msgid "Waiver Reason"
+msgstr "سبب التجاوز"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_change_order__reason
+msgid "What changed and why the contract has to move."
+msgstr "ما تغيّر ولماذا يجب أن تتحرك قيمة العقد."
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.change_order_view_form
+msgid "What changed, and why the contract has to move"
+msgstr "ما تغيّر، ولماذا يجب أن تتحرك قيمة العقد"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_project_closure__blocker_summary
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.closure_view_form
+msgid "What is still open"
+msgstr "ما زال مفتوحاً"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_project_project__recognised_cost
+msgid "What the books carry as this project's cost, from its analytic lines. Not the same as what has been invoiced."
+msgstr "ما تحمله الدفاتر كتكلفة لهذا المشروع، من سطوره التحليلية. وهو ليس ما فُوتر."
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.project_view_form_control
+msgid "Where it stands"
+msgstr "الموقف"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_snag__location
+msgid "Where on site the defect is."
+msgstr "موضع العيب في الموقع."
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_contract__lifecycle_stage
+msgid "Where the project stands"
+msgstr "موقف المشروع"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,help:alessa_project_lifecycle.field_construction_handover__consultant_id
+msgid "Who inspected the works and signed the certificate."
+msgstr "من فحص الأعمال ووقّع الشهادة."
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.closure_view_form
+msgid "Why a closed project is being reopened"
+msgstr "لماذا يُعاد فتح مشروع مغلق"
+
+#. module: alessa_project_lifecycle
 #: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_contract__task_total
 msgid "Work items"
 msgstr "بنود العمل"
@@ -1025,4 +1521,32 @@ msgstr "بنود العمل"
 #: code:addons/alessa_project_lifecycle/models/construction_contract.py:0
 msgid "Work on %s"
 msgstr "أعمال %s"
+
+#. module: alessa_project_lifecycle
+#: model_terms:ir.ui.view,arch_db:alessa_project_lifecycle.handover_view_form
+msgid "Works Handed Over"
+msgstr "الأعمال المُسلَّمة"
+
+#. module: alessa_project_lifecycle
+#: model:ir.model.fields,field_description:alessa_project_lifecycle.field_construction_handover__scope
+msgid "Works handed over"
+msgstr "الأعمال المُسلَّمة"
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/construction_contract.py:0
+msgid "contract_id"
+msgstr "contract_id"
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/closure.py:0
+msgid "retention of %(amount)s is still held"
+msgstr "محتبس بقيمة %(amount)s ما زال محتجزاً"
+
+#. module: alessa_project_lifecycle
+#. odoo-python
+#: code:addons/alessa_project_lifecycle/models/closure.py:0
+msgid "the works were never finally handed over"
+msgstr "الأعمال لم تُسلَّم نهائياً"
 

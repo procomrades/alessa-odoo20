@@ -1,6 +1,6 @@
 # Arabic (ar_001) for alessa_boq_cost_link.
-# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
-# dictionary, not this file.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
@@ -13,6 +13,46 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_boq_cost_link
+#: model:ir.module.module,description:base.module_alessa_boq_cost_link
+msgid ""
+"\n"
+"The bridge between what is sold and where its cost lands.\n"
+"\n"
+"A bill of quantities item is a selling line: a description, a quantity, a\n"
+"rate, and what the customer agreed to pay. A cost node is where cost is\n"
+"collected: a building, a floor, a phase, a section. They are not the same\n"
+"tree and are not assumed to be - the link only says which part of the works\n"
+"an item belongs to, so that what was sold for an item can be read beside what\n"
+"it cost.\n"
+"\n"
+"The link records; it never creates. Approving an item or posting a\n"
+"certificate still produces exactly the entries it produced before.\n"
+"\n"
+"It installs by itself wherever both sides are present, and nowhere else: a\n"
+"company that bills contracts without keeping a cost hierarchy is unaffected.\n"
+""
+msgstr ""
+"\n"
+"الجسر بين ما يُباع وأين تسقط تكلفته\n"
+"===================================\n"
+"بند جدول الكميات سطر بيع: وصف، وكمية، وسعر، وما وافق العميل على دفعه.\n"
+"وعقدة التكلفة هي حيث تُجمع التكلفة: مبنى، طابق، مرحلة، قسم. وهما ليستا\n"
+"الشجرة نفسها ولا يُفترض ذلك - الربط يقول فقط أي جزء من الأعمال يتبعه\n"
+"البند، ليُقرأ ما بِيع بالبند بجانب ما كلّف.\n"
+"\n"
+"والربط يسجّل، ولا ينشئ شيئاً: اعتماد بند أو ترحيل شهادة ما زال يُنتج\n"
+"القيود نفسها بالضبط.\n"
+"\n"
+"وتُثبّت نفسها حيث يوجد الطرفان، ولا في غير ذلك.\n"
+""
+
+#. module: alessa_boq_cost_link
+#. odoo-python
+#: code:addons/alessa_boq_cost_link/models/construction_contract_boq.py:0
+msgid "%(item)s points at a cost node on %(other)s, but the contract delivers %(own)s."
+msgstr "%(item)s يشير إلى عقدة تكلفة على %(other)s، والعقد ينفّذ %(own)s."
 
 #. module: alessa_boq_cost_link
 #: model:ir.module.module,shortdesc:base.module_alessa_boq_cost_link
@@ -48,4 +88,14 @@ msgstr "الفعلي على العقدة"
 #: model:ir.model.fields,field_description:alessa_boq_cost_link.field_construction_contract_boq__cost_node_budget
 msgid "Node Budget"
 msgstr "ميزانية العقدة"
+
+#. module: alessa_boq_cost_link
+#: model:ir.module.module,summary:base.module_alessa_boq_cost_link
+msgid "Say where a contract item's cost is collected"
+msgstr "قل أين تُجمع تكلفة بند العقد"
+
+#. module: alessa_boq_cost_link
+#: model:ir.model.fields,help:alessa_boq_cost_link.field_construction_contract_boq__cost_node_id
+msgid "Which part of the works this item belongs to. It records where the cost is collected; it does not create cost."
+msgstr "أي جزء من الأعمال يتبعه هذا البند. يسجّل أين تُجمع التكلفة، ولا ينشئ تكلفة."
 

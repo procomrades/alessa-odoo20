@@ -1,6 +1,6 @@
 # Arabic (ar_001) for alessa_work_inspection.
-# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
-# dictionary, not this file.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
@@ -13,6 +13,33 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_work_inspection
+#: model:ir.module.module,description:base.module_alessa_work_inspection
+msgid ""
+"\n"
+"Quality control on measured work\n"
+"================================\n"
+"\n"
+"An inspection covers a quantity of an item of work, so a rejection holds\n"
+"that quantity and no more: the part that passed is certified while the part\n"
+"that failed is held. Re-inspection and an approved waiver are both recorded,\n"
+"and the original finding stays on file.\n"
+"\n"
+"The rule is enforced on approving and on posting a payment certificate, in\n"
+"the model, so an import or a server action cannot walk past it.\n"
+""
+msgstr ""
+"\n"
+"ضبط الجودة على الأعمال المقيسة\n"
+"==============================\n"
+"الفحص يغطي كمية من بند عمل، فالرفض يحجز تلك الكمية ولا أكثر: الجزء الناجح\n"
+"يُشهد به، والجزء الراسب يُحجز. وتُسجّل إعادة الفحص والتجاوز المعتمد كلاهما،\n"
+"وتبقى الملاحظة الأصلية في الملف.\n"
+"\n"
+"والقاعدة مفروضة عند اعتماد شهادة الدفع وعند ترحيلها، في النموذج نفسه، فلا\n"
+"يتجاوزها استيراد ولا إجراء خادم.\n"
+""
 
 #. module: alessa_work_inspection
 #. odoo-python
@@ -71,6 +98,12 @@ msgstr "%(ref)s %(qty)s %(state)s"
 #: code:addons/alessa_work_inspection/models/work_inspection.py:0
 msgid "%s has not been inspected yet, so there is nothing to re-inspect."
 msgstr "%s لم يُفحص بعد، فلا شيء يُعاد فحصه."
+
+#. module: alessa_work_inspection
+#. odoo-python
+#: code:addons/alessa_work_inspection/models/work_inspection.py:0
+msgid "<p><b>Rejected work has already been certified.</b></p><p>%(ref)s rejects %(qty)s of %(item)s, and %(certified)s of that item is on a posted certificate. The posted certificate is unchanged and will not be edited.</p><p>Finding: %(finding)s</p><p>This needs a decision: raise a correction certificate to reduce the measure, recover it against the next one, or waive the rejection with a reason.</p>"
+msgstr "<p><b>العمل المرفوض مشهود به بالفعل.</b></p><p>%(ref)s يرفض %(qty)s من %(item)s، و%(certified)s من هذا البند على شهادة مرحّلة. والشهادة المرحّلة لم تتغيّر ولن تُعدّل.</p><p>الملاحظة: %(finding)s</p><p>وهذا يحتاج قراراً: ارفع شهادة تصحيح لتخفيض القياس، أو استرده على التالية، أو تجاوز الرفض بسبب مكتوب.</p>"
 
 #. module: alessa_work_inspection
 #: model:ir.model.fields,help:alessa_work_inspection.field_construction_work_inspection__is_superseded
@@ -188,10 +221,31 @@ msgid "Has Message"
 msgstr "يحتوي رسائل"
 
 #. module: alessa_work_inspection
+#: model:ir.model.fields,help:alessa_work_inspection.field_construction_work_inspection__quantity
+msgid "How much of the item this inspection covers. A finding applies to this quantity, not to the whole item."
+msgstr "كم يغطي هذا الفحص من البند. الملاحظة تنطبق على هذه الكمية لا على البند كله."
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,help:alessa_work_inspection.field_construction_work_inspection__already_certified_qty
+msgid "How much of this item is already on a posted certificate. Work rejected after it was paid for is a claim to settle, not an edit to make."
+msgstr "كم من هذا البند على شهادة مرحّلة بالفعل. والعمل المرفوض بعد دفعه مطالبة تُسوّى، لا تعديل يُجرى."
+
+#. module: alessa_work_inspection
 #: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_payment_certificate__id
 #: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__id
 msgid "ID"
 msgstr "المعرّف"
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,help:alessa_work_inspection.field_construction_work_inspection__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,help:alessa_work_inspection.field_construction_work_inspection__message_has_error
+#: model:ir.model.fields,help:alessa_work_inspection.field_construction_work_inspection__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
 
 #. module: alessa_work_inspection
 #: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__inspector_uid
@@ -202,6 +256,11 @@ msgstr "فحصها"
 #: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__inspection_on
 msgid "Inspection On"
 msgstr "تاريخ الفحص"
+
+#. module: alessa_work_inspection
+#: model:ir.module.module,summary:base.module_alessa_work_inspection
+msgid "Inspection holds the quantity it covers, not the whole item"
+msgstr "الفحص يحجز الكمية التي يغطيها، لا البند كله"
 
 #. module: alessa_work_inspection
 #: model:ir.model,name:alessa_work_inspection.model_construction_payment_certificate
@@ -232,6 +291,12 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__write_date
 msgid "Last Updated on"
 msgstr "تاريخ آخر تحديث"
+
+#. module: alessa_work_inspection
+#. odoo-python
+#: code:addons/alessa_work_inspection/models/work_inspection.py:0
+msgid "Letting rejected work through needs the inspection waiver right. Inspecting and waiving are not the same permission."
+msgstr "تمرير العمل المرفوض يحتاج صلاحية تجاوز الفحص. الفحص والتجاوز ليسا صلاحية واحدة."
 
 #. module: alessa_work_inspection
 #: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__is_mandatory
@@ -285,6 +350,12 @@ msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل الفاشلة التسليم"
 
 #. module: alessa_work_inspection
+#. odoo-python
+#: code:addons/alessa_work_inspection/models/work_inspection.py:0
+msgid "Only a rejected inspection is waived. %(name)s is %(state)s."
+msgstr "لا يُتجاوز إلا فحص مرفوض. %(name)s في حالة %(state)s."
+
+#. module: alessa_work_inspection
 #: model_terms:ir.ui.view,arch_db:alessa_work_inspection.work_inspection_view_form
 msgid "Pass"
 msgstr "ناجح"
@@ -300,9 +371,72 @@ msgid "Project"
 msgstr "المشروع"
 
 #. module: alessa_work_inspection
+#: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__quantity
+msgid "Quantity Inspected"
+msgstr "الكمية المفحوصة"
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: alessa_work_inspection
+#: model_terms:ir.ui.view,arch_db:alessa_work_inspection.work_inspection_view_form
+msgid "Re-inspect"
+msgstr "إعادة فحص"
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__next_inspection_ids
+msgid "Re-inspected by"
+msgstr "أعاد الفحص"
+
+#. module: alessa_work_inspection
+#. odoo-python
+#: code:addons/alessa_work_inspection/models/work_inspection.py:0
+msgid "Re-inspection %s raised for the same quantity."
+msgstr "رُفعت إعادة الفحص %s للكمية نفسها."
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__previous_inspection_id
+msgid "Re-inspection of"
+msgstr "إعادة فحص لـ"
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__waiver_reason
+msgid "Reason for the waiver"
+msgstr "سبب التجاوز"
+
+#. module: alessa_work_inspection
 #: model_terms:ir.ui.view,arch_db:alessa_work_inspection.work_inspection_view_form
 msgid "Reference"
 msgstr "المرجع"
+
+#. module: alessa_work_inspection
+#: model_terms:ir.ui.view,arch_db:alessa_work_inspection.work_inspection_view_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields.selection,name:alessa_work_inspection.selection__construction_work_inspection__state__failed
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: alessa_work_inspection
+#. odoo-python
+#: code:addons/alessa_work_inspection/models/work_inspection.py:0
+msgid "Rejected work already certified: %s"
+msgstr "أعمال مرفوضة مشهود بها: %s"
+
+#. module: alessa_work_inspection
+#. odoo-python
+#: code:addons/alessa_work_inspection/models/work_inspection.py:0
+msgid "Rejection waived by %(user)s: %(reason)s"
+msgstr "تجاوز %(user)s الرفض: %(reason)s"
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
 
 #. module: alessa_work_inspection
 #: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__state
@@ -310,9 +444,75 @@ msgid "State"
 msgstr "الحالة"
 
 #. module: alessa_work_inspection
+#: model:ir.model.fields,help:alessa_work_inspection.field_construction_work_inspection__document_reference
+msgid "The inspection request, test report or consultant's letter this finding came on."
+msgstr "طلب الفحص أو تقرير الاختبار أو خطاب الاستشاري الذي جاءت عليه الملاحظة."
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,help:alessa_work_inspection.field_construction_work_inspection__batch_reference
+msgid "The pour, delivery or batch the quantity belongs to."
+msgstr "الصبّة أو التسليمة أو الدفعة التي تتبعها الكمية."
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,help:alessa_work_inspection.field_construction_work_inspection__task_id
+msgid "The work on site this inspection covers."
+msgstr "الأعمال بالموقع التي يغطيها هذا الفحص."
+
+#. module: alessa_work_inspection
 #: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__uom_id
 msgid "Unit"
 msgstr "الوحدة"
+
+#. module: alessa_work_inspection
+#: model:res.groups,name:alessa_work_inspection.group_inspection_waiver
+msgid "Waive Work Inspections"
+msgstr "تجاوز فحوص الأعمال"
+
+#. module: alessa_work_inspection
+#: model_terms:ir.ui.view,arch_db:alessa_work_inspection.work_inspection_view_form
+msgid "Waive the Rejection"
+msgstr "تجاوز الرفض"
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__waiver_uid
+msgid "Waived by"
+msgstr "تجاوزه"
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields.selection,name:alessa_work_inspection.selection__construction_work_inspection__state__waived
+msgid "Waived by approval"
+msgstr "متجاوَز باعتماد"
+
+#. module: alessa_work_inspection
+#: model_terms:ir.ui.view,arch_db:alessa_work_inspection.work_inspection_view_form
+msgid "Waiver"
+msgstr "التجاوز"
+
+#. module: alessa_work_inspection
+#: model_terms:ir.ui.view,arch_db:alessa_work_inspection.work_inspection_view_form
+msgid "What the inspector found"
+msgstr "ما وجده الفاحص"
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,help:alessa_work_inspection.field_construction_work_inspection__finding
+msgid "What the inspector found."
+msgstr "ما وجده الفاحص."
+
+#. module: alessa_work_inspection
+#: model_terms:ir.ui.view,arch_db:alessa_work_inspection.work_inspection_view_form
+msgid "Why the rejected work is accepted anyway"
+msgstr "لماذا يُقبل العمل المرفوض رغم ذلك"
+
+#. module: alessa_work_inspection
+#: model:ir.model.fields,field_description:alessa_work_inspection.field_construction_work_inspection__task_id
+msgid "Work"
+msgstr "العمل"
+
+#. module: alessa_work_inspection
+#: model:ir.model,name:alessa_work_inspection.model_construction_work_inspection
+#: model:res.groups.privilege,name:alessa_work_inspection.res_groups_privilege_work_inspection
+msgid "Work Inspection"
+msgstr "فحص أعمال"
 
 #. module: alessa_work_inspection
 #: model:ir.actions.act_window,name:alessa_work_inspection.work_inspection_action

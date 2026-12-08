@@ -1257,3 +1257,1254 @@ GATES = {
 }
 
 TERMS.update(GATES)
+
+
+# ----------------------------------------------------------------------
+# Fourth pass: the rest of the labels, states, columns and short helps,
+# across every module. Strings that are already Arabic in the source map
+# to themselves, so the coverage figure counts them as done rather than
+# leaving them to look untranslated.
+# ----------------------------------------------------------------------
+LABELS = {
+    # certificates and billing
+    "Payment certificate": "شهادة دفع مرحلية",
+    "Payment certificate %(name)s - %(project)s":
+        "شهادة دفع %(name)s - %(project)s",
+    "Payment stages raise payment certificates":
+        "مراحل الدفع ترفع شهادات دفع",
+    "Payment stages total %": "إجمالي نسب مراحل الدفع",
+    "Payments": "الدفعات",
+    "Percentage of Completion": "نسبة الإنجاز",
+    "Period": "الفترة",
+    "Period Amount": "قيمة الفترة",
+    "Previous Qty": "الكمية السابقة",
+    "Previous<br/>السابقة": "السابقة",
+    "This Period<br/>الحالية": "الحالية",
+    "Rate<br/>السعر": "السعر",
+    "Unit<br/>الوحدة": "الوحدة",
+    "Previously Recognised": "المعترف به سابقاً",
+    "Prepare Certificates": "إعداد الشهادات",
+    "Prepared By": "أعدّها",
+    "Prepared by": "أعدّها",
+    "Only an approved certificate can be posted.":
+        "الشهادة المعتمدة فقط يمكن ترحيلها.",
+    "Only a draft change order can be submitted.":
+        "أمر التغيير المسوّد فقط يمكن رفعه.",
+    "Only a sent transmittal can be acknowledged.":
+        "الإحالة المرسلة فقط يمكن إقرار استلامها.",
+    "Posting Date": "تاريخ الترحيل",
+    "Post": "ترحيل",
+    "Posted journal items only": "البنود المرحّلة فقط",
+    "Position": "الموقف",
+    "Profit or Loss": "الأرباح والخسائر",
+    "Result for the period": "نتيجة الفترة",
+    "Trial Balance": "ميزان المراجعة",
+    "Revenue (IFRS 15)": "الإيراد (المعيار ١٥)",
+    "Revenue Earned": "الإيراد المستحق",
+    "Revenue Recognised": "الإيراد المعترف به",
+    "Revenue To Recognise": "الإيراد الواجب الاعتراف به",
+    "Revenue recognised but not yet certified.":
+        "إيراد معترف به ولم يُشهد به بعد.",
+    "Recognition": "الاعتراف",
+    "Recompute": "إعادة الحساب",
+    "Reversal of %s": "عكس %s",
+    "Retention %": "نسبة المحتبس",
+    "Retention Held": "المحتبس المحتجز",
+    "Retention Outstanding": "المحتبس المتبقي",
+    "Retention Payable": "محتبس دائن",
+    "Retention Payable - Subcontractors": "محتبس دائن - مقاولو الباطن",
+    "Retention Receivable": "محتبس مدين",
+    "Retention Release": "فك احتباس",
+    "Retention Released": "المحتبس المفكوك",
+    "Still Held": "ما زال محتجزاً",
+    "retention of %(amount)s is still held":
+        "محتبس بقيمة %(amount)s ما زال محتجزاً",
+    "Remaining Amount": "القيمة المتبقية",
+    "Remaining Qty": "الكمية المتبقية",
+    "Work This Period": "أعمال الفترة",
+    "Work this period / أعمال الفترة": "أعمال الفترة",
+    "Materials on site / مواد بالموقع": "مواد بالموقع",
+    "Tax": "الضريبة",
+    "VAT": "ضريبة القيمة المضافة",
+    "Total": "الإجمالي",
+    "Unit Price": "سعر الوحدة",
+    "Quantity": "الكمية",
+    "Rate": "السعر",
+    "Section": "القسم",
+    "Sheet": "الورقة",
+    "Scale": "المقياس",
+    "Sequence": "الترتيب",
+    "Priority": "الأولوية",
+    "Print": "طباعة",
+    "Send": "إرسال",
+    "Sent": "مرسلة",
+    "Type": "النوع",
+    "Title": "العنوان",
+    "When": "متى",
+    "Where": "أين",
+    "Reason": "السبب",
+    "Terms": "الشروط",
+    "Start": "البدء",
+    "Stage": "المرحلة",
+    "Stages": "المراحل",
+    "Stage Count": "عدد المراحل",
+    "Stage Reached": "المرحلة مبلوغة",
+    "Reach when tasks close": "تُبلغ عند إغلاق المهام",
+    "Phase": "المرحلة",
+    "Planned": "مخطط",
+    "Running": "جارٍ",
+    "Unscheduled": "غير مجدول",
+    "Status Board": "لوحة الحالة",
+    "Reporting": "التقارير",
+    "Share %": "النسبة",
+    "Share of direct cost": "نسبة من التكلفة المباشرة",
+    "Share of revenue": "نسبة من الإيراد",
+    "Variance": "الفرق",
+    "Top Level": "المستوى الأعلى",
+    "Use Cost Nodes": "استخدام عقد التكلفة",
+    "Project Account": "حساب المشروع",
+    "Project Budget Version": "إصدار ميزانية المشروع",
+    "Project Control": "ضبط المشروع",
+    "Project Control - %s": "ضبط المشروع - %s",
+    "Project Cost Node": "عقدة تكلفة المشروع",
+    "Project Cost Roll-up": "تجميع تكلفة المشروع",
+    "Project Lifecycle": "دورة حياة المشروع",
+    "Project Milestone": "مرحلة المشروع",
+    "Project: %s": "المشروع: %s",
+    "Projects": "المشاريع",
+    "Project / Site": "المشروع / الموقع",
+    "Site / Area": "الموقع / المنطقة",
+    "Zone / Area": "المحور / المنطقة",
+    "The project": "المشروع",
+    "Where the project stands": "موقف المشروع",
+    "Where it stands": "الموقف",
+    "What is still open": "ما زال مفتوحاً",
+    "What this cycle brings": "ما تأتي به هذه الدورة",
+    "Pool": "المجمع",
+    "Pool Accounts": "حسابات المجمع",
+    "Prepare Allocations": "إعداد التوزيعات",
+    "Review and Post Allocations": "مراجعة التوزيعات وترحيلها",
+    "Review & Approve": "مراجعة واعتماد",
+    "Reviewed By": "راجعها",
+    "Reviewed by": "راجعها",
+    "%(company)s | %(start)s to %(end)s | %(cur)s":
+        "%(company)s | من %(start)s إلى %(end)s | %(cur)s",
+    "%(name)s - overhead allocation %(start)s to %(end)s":
+        "%(name)s - توزيع مصاريف من %(start)s إلى %(end)s",
+
+    # petty cash
+    "Petty Cash": "النثرية",
+    "Petty Cash Account": "حساب النثرية",
+    "Petty Cash Custodies": "أمانات النثرية",
+    "Petty Cash Custody": "أمانة نثرية",
+    "Petty Cash Top-up": "تعزيز النثرية",
+    "Petty Cash Voucher": "سند نثرية",
+    "Petty Cash Vouchers": "سندات النثرية",
+    "Site Petty Cash": "نثرية الموقع",
+    "Site Petty Cash (نثرية الموقع)": "نثرية الموقع",
+    "Topup": "تعزيز",
+    "Voucher": "السند",
+    "Vouchers": "السندات",
+    "Settle": "تسوية",
+    "Settled": "مسوّى",
+    "Settled Total": "إجمالي المسوّى",
+    "Un-settle": "فك التسوية",
+    "Return Balance to Bank": "إرجاع الرصيد للبنك",
+    "Return to Bank": "إرجاع للبنك",
+    "Returned": "مُرجع",
+    "Returned Total": "إجمالي المُرجع",
+    "returned to bank": "مُرجع للبنك",
+    "custody funded": "الأمانة ممولة",
+    "There is nothing left to return.": "لا شيء بقي للإرجاع.",
+    "The amount must be positive.": "القيمة يجب أن تكون موجبة.",
+    "The float limit cannot be negative.": "حد العهدة لا يكون سالباً.",
+    "Cannot return %(amt)s: the custody only holds %(bal)s.":
+        "لا يمكن إرجاع %(amt)s: الأمانة تحمل %(bal)s فقط.",
+    "Cannot settle %(amt)s: the custody only holds %(bal)s.":
+        "لا يمكن تسوية %(amt)s: الأمانة تحمل %(bal)s فقط.",
+    "%(name)s still holds %(bal)s. Return it to the bank before closing the "
+    "custody.":
+        "%(name)s ما زالت تحمل %(bal)s. أرجعها للبنك قبل إغلاق الأمانة.",
+    "Transfer": "تحويل",
+    "Receipt": "سند قبض",
+    "Receipts": "سندات القبض",
+    "Received": "مستلم",
+    "Received In": "مستلم في",
+
+    # drawings, revisions and transmittals
+    "Drawing Register: chase overdue submissions":
+        "سجل المخططات: متابعة الإرسالات المتأخرة",
+    "Planned Submission": "الإرسال المخطط",
+    "Planned Submission Date": "تاريخ الإرسال المخطط",
+    "Submitted Date": "تاريخ الرفع",
+    "Submission Overdue": "الإرسال متأخر",
+    "Submit within (days)": "الرفع خلال (أيام)",
+    "Review Due": "المراجعة مستحقة",
+    "Review Due Date": "تاريخ استحقاق المراجعة",
+    "Review Overdue": "المراجعة متأخرة",
+    "Review Period (days)": "مدة المراجعة (أيام)",
+    "Raise Next Revision": "رفع الإصدار التالي",
+    "Revision": "الإصدار",
+    "Revisions": "الإصدارات",
+    "Revisions & Submittals": "الإصدارات والإرسالات",
+    "Revisions of %s": "إصدارات %s",
+    "Revision Count": "عدد الإصدارات",
+    "Revision Number": "رقم الإصدار",
+    "Revision Reason": "سبب الإصدار",
+    "Revision of": "إصدار من",
+    "Revised by": "عدّله",
+    "Revs": "الإصدارات",
+    "Rev.": "إصدار",
+    "R0": "ص٠",
+    "Revision %(number)s of %(name)s.": "الإصدار %(number)s من %(name)s.",
+    "Replaced by revision %(number)s, %(name)s.":
+        "استُبدل بالإصدار %(number)s، %(name)s.",
+    "Superseded": "مُستبدل",
+    "What changed": "ما تغيّر",
+    "What changed in this revision.": "ما تغيّر في هذا الإصدار.",
+    "Why this revision replaces the one before it":
+        "لماذا يستبدل هذا الإصدار ما قبله",
+    "Why this version replaces the one before it":
+        "لماذا يستبدل هذا الإصدار ما قبله",
+    "Why this version replaces the one before it.":
+        "لماذا يستبدل هذا الإصدار ما قبله.",
+    "%(name)s replaces %(current)s, so it has to say why.":
+        "%(name)s يستبدل %(current)s، فعليه أن يذكر السبب.",
+    "%(name)s cannot be replaced: %(what)s. Revising it would cancel work "
+    "that is already under way.":
+        "%(name)s لا يمكن استبداله: %(what)s. تعديله يلغي أعمالاً جارية بالفعل.",
+    "%(name)s is required on %(req)s, before it was raised on %(raised)s.":
+        "%(name)s مطلوب في %(req)s، قبل رفعه في %(raised)s.",
+    "%(name)s was required by %(date)s and is still %(status)s.":
+        "%(name)s كان مطلوباً بتاريخ %(date)s وما زال %(status)s.",
+    "Shop Drawing": "مخطط تصنيعي",
+    "Shop Drawings": "المخططات التصنيعية",
+    "Released for construction": "مُفرج للتنفيذ",
+    "Releases Stage": "يفرج عن المرحلة",
+    "Required to build": "مطلوب للتنفيذ",
+    "Structural": "إنشائي",
+    "Plumbing": "صحي",
+    "Sheet Size": "مقاس الورقة",
+    "Transmittal": "إحالة مخططات",
+    "Transmittal Line": "سطر إحالة",
+    "Transmittals": "الإحالات",
+    "Purpose": "الغرض",
+    "The consultant or client who answered.": "الاستشاري أو العميل الذي أجاب.",
+    "When this drawing is due to be submitted.":
+        "متى يُستحق رفع هذا المخطط.",
+    "Short reference, e.g. B1 or L03.": "مرجع قصير، مثل B1 أو L03.",
+    "e.g. ARC-101": "مثل ARC-101",
+    "e.g. Block B, level 3": "مثل بلوك B، الدور الثالث",
+    "e.g. Blockwork": "مثل أعمال البلوك",
+    "e.g. Building B1": "مثل المبنى B1",
+    "e.g. Head office": "مثل المركز الرئيسي",
+
+    # inspections and snags
+    "Work Inspection": "فحص أعمال",
+    "Quantity Inspected": "الكمية المفحوصة",
+    "Re-inspect": "إعادة فحص",
+    "Re-inspected by": "أعاد الفحص",
+    "Re-inspection of": "إعادة فحص لـ",
+    "Reject": "رفض",
+    "Rejected": "مرفوض",
+    "Rejection": "الرفض",
+    "Rejection Reason": "سبب الرفض",
+    "Rejected work already certified: %s": "أعمال مرفوضة مشهود بها: %s",
+    "Rejection waived by %(user)s: %(reason)s":
+        "تجاوز %(user)s الرفض: %(reason)s",
+    "Record the reason for rejecting %s.": "سجّل سبب رفض %s.",
+    "Record why %s is being rejected.": "سجّل لماذا يُرفض %s.",
+    "Reason, required before rejecting": "السبب، مطلوب قبل الرفض",
+    "Waive": "تجاوز",
+    "Waive Work Inspections": "تجاوز فحوص الأعمال",
+    "Waive the Rejection": "تجاوز الرفض",
+    "Waived": "متجاوَز",
+    "Waived by": "تجاوزه",
+    "Waived by approval": "متجاوَز باعتماد",
+    "Waiver": "التجاوز",
+    "Waiver Reason": "سبب التجاوز",
+    "Reason for the waiver": "سبب التجاوز",
+    "Why the rejected work is accepted anyway":
+        "لماذا يُقبل العمل المرفوض رغم ذلك",
+    "What the inspector found": "ما وجده الفاحص",
+    "What the inspector found.": "ما وجده الفاحص.",
+    "What was found": "ما وُجد",
+    "The work on site this inspection covers.":
+        "الأعمال بالموقع التي يغطيها هذا الفحص.",
+    "You may not approve at the %s stage.":
+        "لا يحق لك الاعتماد في مرحلة %s.",
+    "Snag": "ملاحظة تسليم",
+    "Snag Count": "عدد الملاحظات",
+    "Snag List": "قائمة الملاحظات",
+    "Where on site the defect is.": "موضع العيب في الموقع.",
+    "Site condition": "حالة الموقع",
+
+    # handover, variations and closure
+    "Provisional handover": "التسليم الأولي",
+    "Taken over on": "تاريخ التسلّم",
+    "Works Handed Over": "الأعمال المُسلَّمة",
+    "Works handed over": "الأعمال المُسلَّمة",
+    "the works were never finally handed over":
+        "الأعمال لم تُسلَّم نهائياً",
+    "the customer has accepted it": "العميل قبِله",
+    "the client": "العميل",
+    "it has a contract": "له عقد",
+    "it has deliveries": "له تسليمات",
+    "it has invoices": "له فواتير",
+    "Signed Off By": "صادق عليها",
+    "Signed online": "موقَّع إلكترونياً",
+    "signature": "توقيع",
+    "Signature: _________________": "التوقيع: _________________",
+    "Record Customer Acceptance": "تسجيل قبول العميل",
+    "The letter, email or order number": "الخطاب أو البريد أو رقم الأمر",
+    "Variation Items": "بنود أمر التغيير",
+    "Variation number": "رقم أمر التغيير",
+    "Variation value": "قيمة أمر التغيير",
+    "Variations awaiting decision": "أوامر تغيير تنتظر قراراً",
+    "Reason for the change": "سبب التغيير",
+    "Time extension (days)": "تمديد المدة (أيام)",
+    "Site instruction or letter number": "رقم توجيه الموقع أو الخطاب",
+    "Reopen": "إعادة فتح",
+    "Reopen Reason": "سبب إعادة الفتح",
+    "Reopened": "مُعاد فتحه",
+    "Reopened by": "أعاد فتحه",
+    "Reopening": "إعادة الفتح",
+    "Why a closed project is being reopened":
+        "لماذا يُعاد فتح مشروع مغلق",
+    "Reset to Draft": "إرجاع إلى مسوّدة",
+    "Produce Pack": "إنتاج الحزمة",
+    "Produced on": "تاريخ الإنتاج",
+    "Produced: %s": "أُنتجت: %s",
+    "Product Moves (Stock Move Line)": "حركات المواد",
+    "The period starts after it ends.": "الفترة تبدأ بعد انتهائها.",
+
+    # subcontracts
+    "Subcontract": "عقد باطن",
+    "Subcontracting": "التعاقد من الباطن",
+    "Subcontracting Cost": "تكلفة الباطن",
+    "Subcontractor": "مقاول الباطن",
+    "Subcontractors": "مقاولو الباطن",
+    "Subcontractor Advance": "دفعة مقدمة لمقاول الباطن",
+    "Subcontractor Certificate Line": "سطر شهادة مقاول الباطن",
+    "Subcontractor Payment Certificate": "شهادة دفع لمقاول الباطن",
+    "Subcontractor Retention Release": "فك احتباس مقاول الباطن",
+    "Subcontractor Retention Releases": "فك احتباس مقاولي الباطن",
+    "Subcontract Bill of Quantities Line": "سطر جدول كميات عقد الباطن",
+    "Sub Project Budget": "ميزانية المشروع الفرعي",
+    "Scope of the subcontract": "نطاق عقد الباطن",
+    "What the subcontractor is engaged to do.":
+        "ما تعاقد عليه مقاول الباطن.",
+
+    # requests and purchasing
+    "Raise Requests": "رفع الطلبات",
+    "Raised By": "رفعها",
+    "Raised by": "رفعها",
+    "Request": "الطلب",
+    "Request Line": "سطر الطلب",
+    "Requests": "الطلبات",
+    "Requested": "مطلوب",
+    "Requested by": "طلبها",
+    "Requested quantity must be positive.": "الكمية المطلوبة يجب أن تكون موجبة.",
+    "Requests for Quotation": "طلبات عروض الأسعار",
+    "Request for quotation raised: %s": "رُفع طلب عرض سعر: %s",
+    "RFQ Wizard Line": "سطر معالج طلب العرض",
+    "Required By": "مطلوب بتاريخ",
+    "Qty Ordered": "الكمية المطلوبة",
+    "Qty Received": "الكمية المستلمة",
+    "Qty Remaining": "الكمية المتبقية",
+    "Qty Requested": "الكمية المرغوبة",
+    "Urgency": "الاستعجال",
+    "Urgent": "عاجل",
+    "Procurement": "المشتريات",
+    "Procurement Approval": "اعتماد المشتريات",
+    "Project Manager": "مدير المشروع",
+    "Project Manager Approval": "اعتماد مدير المشروع",
+    "Project Manager Sign-off": "مصادقة مدير المشروع",
+    "Quantity Surveyor": "مساح الكميات",
+    "Second approval level.": "ثاني مستوى اعتماد.",
+    "Responsible": "المسؤول",
+    "Responsible User": "المستخدم المسؤول",
+    "Recorded by": "سجّلها",
+    "The site request this order answers.":
+        "طلب الموقع الذي يجيبه هذا الأمر.",
+    "The kind of job this is.": "نوع هذه الوظيفة.",
+    "What kind of job is this?": "ما نوع هذه الوظيفة؟",
+    "Used for any line with no vendor of its own.":
+        "يُستخدم لأي سطر بلا مورّد خاص به.",
+    "Applied to every line that has no node of its own.":
+        "يُطبّق على كل سطر بلا عقدة خاصة به.",
+    "Vendor": "المورّد",
+    "Vendor Bill": "فاتورة مورّد",
+    "Selected quotation": "العرض المختار",
+    "Terms being compared": "الشروط المقارنة",
+    "The choice": "الاختيار",
+    "Why this quotation": "لماذا هذا العرض",
+    "Why this quotation and not the others": "لماذا هذا العرض لا غيره",
+    "%(name)s is already %(state)s, so there is nothing left to choose.":
+        "%(name)s في حالة %(state)s، فلا شيء بقي ليُختار.",
+    "Schedule at list prices": "الجدول بأسعار القائمة",
+    "Priced from": "مُسعّر من",
+    "Quotation Template": "قالب عرض السعر",
+    "Sale Order": "أمر البيع",
+    "Sales Order": "أمر البيع",
+    "Sales Order Line": "سطر أمر البيع",
+    "Task": "المهمة",
+    "Task Check": "فحص المهمة",
+    "Work": "العمل",
+    "Work order - %s": "أمر عمل - %s",
+    "The contract value must be positive.": "قيمة العقد يجب أن تكون موجبة.",
+    "The order of versions on a project.": "ترتيب الإصدارات على المشروع.",
+    "This company has no warehouse to put it in.":
+        "هذه الشركة بلا مستودع يُوضع فيه.",
+    "Unsupported comparison on Variance.": "مقارنة غير مدعومة على الفرق.",
+    "Unsupported search on Overdue.": "بحث غير مدعوم على المتأخر.",
+    "Unsupported search on Submission Overdue.":
+        "بحث غير مدعوم على تأخر الإرسال.",
+    "Wizard": "المعالج",
+    "Ratings": "التقييمات",
+    "SMS Delivery error": "خطأ في تسليم الرسالة النصية",
+    "m³": "م³",
+
+    # fragments the messages are assembled from
+    "is": "هو",
+    "are": "هي",
+    "was": "كان",
+    "were": "كانت",
+    "it": "هو",
+    "its": "ـه",
+    "them": "ـها",
+    "their": "ـها",
+    "of": "من",
+
+    # technical names the exporter picks up from view attributes
+    "advance_percent": "advance_percent",
+    "recovery_percent": "recovery_percent",
+    "manual_progress": "manual_progress",
+    "contract_id": "contract_id",
+    "project_id": "project_id",
+    "id": "id",
+
+    # source strings that are already Arabic
+    "الأساس": "الأساس",
+    "البلوك واللياسة": "البلوك واللياسة",
+    "البند": "البند",
+    "التشطيبات والتسليم": "التشطيبات والتسليم",
+    "الحفر والردم والأساسات": "الحفر والردم والأساسات",
+    "الهيكل الخرساني": "الهيكل الخرساني",
+    "حزمة تقارير التدقيق": "حزمة تقارير التدقيق",
+    "دورة تنفيذ فيلا سكنية": "دورة تنفيذ فيلا سكنية",
+    "سجل المخططات": "سجل المخططات",
+    "شهادة دفع مرحلية": "شهادة دفع مرحلية",
+    "محضر تسليم مخططات": "محضر تسليم مخططات",
+}
+
+TERMS.update(LABELS)
+
+
+# ----------------------------------------------------------------------
+# Fifth pass: the helps and refusals a person reads mid-task - the
+# tooltips under a field and the sentences that explain why something was
+# stopped. These carry the reasoning, so they are translated as prose
+# rather than word for word.
+# ----------------------------------------------------------------------
+HELPS = {
+    "%(child)s belongs to %(a)s but its parent belongs to %(b)s. A hierarchy "
+    "cannot span projects.":
+        "%(child)s يتبع %(a)s وأصله يتبع %(b)s. التسلسل لا يمتد بين مشروعين.",
+    "%(item)s points at a cost node on %(other)s, but the contract delivers "
+    "%(own)s.":
+        "%(item)s يشير إلى عقدة تكلفة على %(other)s، والعقد ينفّذ %(own)s.",
+    "%(line)s puts a budget on %(node)s, which belongs to %(other)s, into a "
+    "version of %(own)s.":
+        "%(line)s يضع ميزانية على %(node)s التابعة لـ%(other)s في إصدار "
+        "لـ%(own)s.",
+    "%(name)s is not waiting for %(stage)s approval.":
+        "%(name)s لا ينتظر اعتماد %(stage)s.",
+    "%(names)s %(verb)s already approved. A budget that was agreed is not "
+    "edited: approve a new version instead.":
+        "%(names)s معتمدة بالفعل. الميزانية المتفق عليها لا تُعدّل: اعتمد "
+        "إصداراً جديداً.",
+    "%(other)s of this chain is already accepted. A customer accepts one "
+    "revision, not two: the accepted one is the agreement.":
+        "%(other)s من هذه السلسلة مقبول بالفعل. العميل يقبل إصداراً واحداً لا "
+        "اثنين: المقبول هو الاتفاق.",
+    "%s is a draft but carries an approval. Approval is recorded by "
+    "approving, not entered.":
+        "%s مسوّدة وتحمل اعتماداً. الاعتماد يُسجّل بالاعتماد لا بالكتابة.",
+    "<p>Construction records written: project %(project)s, sub project "
+    "%(site)s, %(phases)s WBS phase(s) and work order(s).</p>":
+        "<p>كُتبت سجلات تطبيق المقاولات: المشروع %(project)s، المشروع الفرعي "
+        "%(site)s، و%(phases)s مرحلة وأمر عمل.</p>",
+    "A revision starts as a copy of the version it follows, so the change is "
+    "made against what was agreed.":
+        "الإصدار يبدأ نسخة من الذي يليه، فيُجرى التغيير على ما اتُّفق عليه.",
+    "A second cost axis under the project - building, zone, floor, section - "
+    "with budgets, actuals and variance rolled up the tree":
+        "محور تكلفة ثانٍ تحت المشروع - مبنى، محور، طابق، قسم - بميزانياته "
+        "وفعليّه وفروقه مجمّعة صعوداً في الشجرة",
+    "Advances paid out. Recovering one on a certificate credits this account, "
+    "so the advance is actually extinguished.":
+        "الدفعات المقدمة المصروفة. استردادها على شهادة يُقيّد هذا الحساب "
+        "دائناً، فتُقفل الدفعة فعلاً.",
+    "Advances received from customers. Recovering an advance on a payment "
+    "certificate debits this account, closing the liability.":
+        "الدفعات المقدمة المستلمة من العملاء. استرداد الدفعة على شهادة دفع "
+        "يُقيّد هذا الحساب مديناً، فيُقفل الالتزام.",
+    "Allocate %% must be above 0 and at most 100 (got %s).":
+        "نسبة التوزيع يجب أن تكون أكبر من ٠ وحتى ١٠٠ (الوارد %s).",
+    "Allocate head-office cost pools onto projects at period end, with a "
+    "review step and a direct/indirect cost roll-up":
+        "توزيع مجمعات مصاريف المركز الرئيسي على المشاريع في نهاية الفترة، "
+        "بخطوة مراجعة وتجميع للتكلفة المباشرة وغير المباشرة",
+    "Amounts withheld by the customer. An asset: the customer still owes "
+    "them. Never a deduction from revenue.":
+        "مبالغ يحتبسها العميل. وهي أصل: العميل ما زال مديناً بها. وليست خصماً "
+        "من الإيراد أبداً.",
+    "Approving a variation changes the contract value, so it needs the "
+    "variation approver right.":
+        "اعتماد أمر التغيير يغيّر قيمة العقد، فيحتاج صلاحية معتمد أوامر "
+        "التغيير.",
+    "Building & Zone Cost Hierarchy (التسلسل التكلفي للمباني والمحاور)":
+        "التسلسل التكلفي للمباني والمحاور",
+    "Building, zone or floor this cost belongs to. Setting it adds the node "
+    "to the analytic distribution alongside the project.":
+        "المبنى أو المحور أو الطابق الذي تتبعه هذه التكلفة. تحديده يضيف "
+        "العقدة إلى التوزيع التحليلي بجانب المشروع.",
+    "Created automatically in the Buildings & Zones plan.":
+        "تُنشأ تلقائياً في خطة المباني والمحاور.",
+    "Credited only by the percentage-of-completion entry.":
+        "لا يُقيّد دائناً إلا بقيد نسبة الإنجاز.",
+    "Days added to the contract period. A variation that adds work without "
+    "adding time is a decision somebody should make knowingly.":
+        "أيام تُضاف لمدة العقد. أمر تغيير يضيف عملاً دون وقت قرارٌ يجب أن "
+        "يتخذه أحد وهو يعلم.",
+    "Delivery plan written from %(cycle)s: %(stages)s stages.":
+        "كُتبت خطة التنفيذ من %(cycle)s: %(stages)s مرحلة.",
+    "Drawing Register & Transmittals (سجل المخططات ومحضر التسليم)":
+        "سجل المخططات ومحاضر التسليم",
+    "Each project's share is debited here, carrying the project's analytic "
+    "account.":
+        "نصيب كل مشروع يُقيّد هنا مديناً، حاملاً الحساب التحليلي للمشروع.",
+    "Everything certified is credited here. Billing never touches revenue.":
+        "كل ما يُشهد به يُقيّد هنا دائناً. والفوترة لا تمس الإيراد.",
+    "Final approval, and turns the request into an RFQ.":
+        "الاعتماد النهائي، ويحوّل الطلب إلى طلب عرض سعر.",
+    "Free-issued client material, kept out of our books and off other jobs":
+        "مواد المالك المسلّمة مجاناً، خارج دفاترنا وبعيدة عن وظائف أخرى",
+    "Funding %(amt)s would take the custody to %(new)s, above its float limit "
+    "of %(lim)s.":
+        "تمويل %(amt)s يرفع الأمانة إلى %(new)s، فوق حد عهدتها %(lim)s.",
+    "Goods ordered from this request are received here, so they arrive at the "
+    "site that asked for them.":
+        "المواد المطلوبة من هذا الطلب تُستلم هنا، فتصل إلى الموقع الذي طلبها.",
+    "How long the company carries the defects after handover. A demo default: "
+    "the real period comes from each contract.":
+        "كم تحمل الشركة العيوب بعد التسليم. قيمة افتراضية للعرض: المدة "
+        "الحقيقية تأتي من كل عقد.",
+    "How many checks this stage puts on each of its task cards.":
+        "كم فحصاً تضع هذه المرحلة على كل بطاقة من مهامها.",
+    "How much of the item is built, measured on site. This is what a "
+    "certificate measures, so it is recorded once, here.":
+        "كم نُفّذ من البند، مقيساً بالموقع. وهذا ما تقيسه الشهادة، فيُسجّل مرة "
+        "واحدة، هنا.",
+    "How much of the item this inspection covers. A finding applies to this "
+    "quantity, not to the whole item.":
+        "كم يغطي هذا الفحص من البند. الملاحظة تنطبق على هذه الكمية لا على "
+        "البند كله.",
+    "IFRS 15 percentage-of-completion, interim payment certificates, "
+    "retention and customer advances for Kuwaiti contracting":
+        "نسبة الإنجاز وفق المعيار ١٥، وشهادات الدفع المرحلية، والمحتبس، "
+        "ودفعات العملاء المقدمة، للمقاولات الكويتية",
+    "If checked, new messages require your attention.":
+        "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك.",
+    "If checked, some messages have a delivery error.":
+        "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم.",
+    "Inspection holds the quantity it covers, not the whole item":
+        "الفحص يحجز الكمية التي يغطيها، لا البند كله",
+    "Kuwaiti contracting chart of accounts (KWD) for Alessa group demos":
+        "دليل حسابات المقاولات الكويتية (د.ك) لعروض مجموعة العيسي",
+    "Leave empty for work the contract does not carry yet.":
+        "اتركه فارغاً لعمل لا يحمله العقد بعد.",
+    "Leave empty to use every project with an analytic account.":
+        "اتركه فارغاً ليشمل كل مشروع له حساب تحليلي.",
+    "Letting rejected work through needs the inspection waiver right. "
+    "Inspecting and waiving are not the same permission.":
+        "تمرير العمل المرفوض يحتاج صلاحية تجاوز الفحص. الفحص والتجاوز ليسا "
+        "صلاحية واحدة.",
+    "Links what was ordered back to what the site asked for, so requested, "
+    "ordered and received quantities stay comparable.":
+        "يربط ما طُلب شراؤه بما طلبه الموقع، فتبقى الكميات المرغوبة والمطلوبة "
+        "والمستلمة قابلة للمقارنة.",
+    "MOCI Audit Pack (حزمة تقارير التدقيق — وزارة التجارة والصناعة)":
+        "حزمة تقارير التدقيق — وزارة التجارة والصناعة",
+    "Marking %(task)s reached certifies %(pct).2f%% of the contract, so it is "
+    "a project manager's to mark.":
+        "تأشير بلوغ %(task)s يشهد بـ%(pct).2f%% من العقد، فهو من عمل مدير "
+        "المشروع.",
+    "Material Requests (مسار طلب المواد قبل أمر الشراء)":
+        "طلبات المواد - المسار قبل أمر الشراء",
+    "Materials delivered but not yet built in. An asset until consumed.":
+        "مواد مسلّمة ولم تُنفَّذ بعد. أصل حتى تُستهلك.",
+    "Materials delivered to site but not yet built in. An asset until "
+    "consumed.":
+        "مواد وصلت الموقع ولم تُنفَّذ بعد. أصل حتى تُستهلك.",
+    "Materials held off site. Recorded for information; not valued in this "
+    "certificate.":
+        "مواد محفوظة خارج الموقع. تُسجّل للعلم؛ ولا تُقيَّم في هذه الشهادة.",
+    "Measure at least one bill of quantities item.":
+        "اقس بنداً واحداً على الأقل من جدول الكميات.",
+    "Ministry of Commerce and Industry — وزارة التجارة والصناعة":
+        "وزارة التجارة والصناعة",
+    "Moving a client's material between jobs needs the client material "
+    "authoriser right.":
+        "نقل مواد المالك بين الوظائف يحتاج صلاحية مصرّح مواد المالك.",
+    "Net assets (assets less liabilities and equity)":
+        "صافي الأصول (الأصول ناقص الالتزامات وحقوق الملكية)",
+    "No %(label)s account is configured for %(company)s.\n\nSet it in "
+    "Accounting ‣ Configuration ‣ Settings ‣ Contracting.":
+        "لا حساب %(label)s محدّد لـ%(company)s.\n\nحدّده في المحاسبة ‣ "
+        "الإعدادات ‣ التهيئة ‣ المقاولات.",
+    "No %(label)s account is configured for %(company)s.\n\nSet it in "
+    "Accounting ‣ Configuration ‣ Settings ‣ Subcontracting.":
+        "لا حساب %(label)s محدّد لـ%(company)s.\n\nحدّده في المحاسبة ‣ "
+        "الإعدادات ‣ التهيئة ‣ التعاقد من الباطن.",
+    "No asset register installed; summarised from the chart of accounts":
+        "لا سجل أصول مثبّت؛ ملخّص من دليل الحسابات",
+    "No drawings are on the register yet: the work cannot be released to be "
+    "built until they are approved.":
+        "لا مخططات على السجل بعد: لا تُفرج الأعمال للتنفيذ حتى تُعتمد.",
+    "No float limit is defined for %(name)s. Set one before funding the "
+    "custody.":
+        "لا حد عهدة محدّد لـ%(name)s. حدّده قبل تمويل الأمانة.",
+    "No item on %s could be matched to a payment stage. Arrange the quotation "
+    "in sections, one per stage, and build it again.":
+        "لا بند في %s يطابق مرحلة دفع. رتّب عرض السعر في أقسام، قسماً لكل "
+        "مرحلة، ثم ابنه من جديد.",
+    "No open contract on %s, so the stage cannot be certified.":
+        "لا عقد مفتوح على %s، فلا يمكن الشهادة بالمرحلة.",
+    "No project has an analytic account to carry a share.":
+        "لا مشروع له حساب تحليلي يحمل نصيباً.",
+    "No vendor for: %s. Set a vendor on the line or a default above.":
+        "لا مورّد لـ%s. حدّد مورّداً على السطر أو افتراضياً أعلاه.",
+    "Nothing has been bought against this job yet: compare vendors and raise "
+    "the first order.":
+        "لم يُشترَ شيء على هذه الوظيفة بعد: قارن المورّدين وارفع أول أمر.",
+    "Nothing on the board is measured yet. Record what is built on the tasks, "
+    "and the certificate follows.":
+        "لا شيء على اللوح مقيس بعد. سجّل المنفَّذ على المهام، والشهادة تتبع.",
+    "Nothing to allocate: the selected pools hold no cost between %(start)s "
+    "and %(end)s.":
+        "لا شيء للتوزيع: المجمعات المختارة لا تحمل تكلفة بين %(start)s "
+        "و%(end)s.",
+    "One bilingual Excel workbook for the external auditor: statements, trial "
+    "balance, ledger, ageing, assets and the audit trail":
+        "ملف إكسل واحد ثنائي اللغة للمدقق الخارجي: القوائم، وميزان المراجعة، "
+        "ودفتر الأستاذ، والأعمار، والأصول، ومسار التدقيق",
+    "One confirmation fills the Construction app too":
+        "تأكيد واحد يملأ تطبيق المقاولات أيضاً",
+    "Only a certificate approved by all three stages can be certified.":
+        "الشهادة المعتمدة من المراحل الثلاث فقط يمكن تصديقها.",
+    "Only a draft recognition entry can be posted.":
+        "قيد الاعتراف المسوّد فقط يمكن ترحيله.",
+    "Only a draft retention release can be posted.":
+        "فك الاحتباس المسوّد فقط يمكن ترحيله.",
+    "Only a rejected inspection is waived. %(name)s is %(state)s.":
+        "لا يُتجاوز إلا فحص مرفوض. %(name)s في حالة %(state)s.",
+    "Only a submitted certificate can be approved.":
+        "الشهادة المرفوعة فقط يمكن اعتمادها.",
+    "Only a submitted change order can be approved.":
+        "أمر التغيير المرفوع فقط يمكن اعتماده.",
+    "Only an approved request can be turned into an RFQ.":
+        "الطلب المعتمد فقط يمكن تحويله إلى طلب عرض سعر.",
+    "Order of revisions. The highest is the current one.":
+        "ترتيب الإصدارات. الأعلى هو الحالي.",
+    "Ordered less received. What the vendors still owe us.":
+        "المطلوب ناقص المستلم. ما زال على المورّدين.",
+    "Overhead Allocation (توزيع المصاريف غير المباشرة على المشاريع)":
+        "توزيع المصاريف غير المباشرة على المشاريع",
+    "Payment stage: %(pct).2f%% of the contract is certified when this stage "
+    "is marked reached.\n\n":
+        "مرحلة دفع: يُشهد بـ%(pct).2f%% من العقد عند تأشير بلوغها.\n\n",
+    "Petty cash custody per site or project: float, top-up, vouchers, "
+    "settlement and close":
+        "أمانة نثرية لكل موقع أو مشروع: العهدة، والتعزيز، والسندات، والتسوية، "
+        "والإغلاق",
+    "Positive figures are costs borne by the project.":
+        "الأرقام الموجبة تكاليف يحملها المشروع.",
+    "Posted journal items only — القيود المرحّلة فقط": "القيود المرحّلة فقط",
+    "Price the work first: the schedule is a share of it.":
+        "سعّر العمل أولاً: الجدول نسبة منه.",
+    "Project %(project)s opened for this job: a cycle plans onto a project, "
+    "and this order had none.":
+        "فُتح المشروع %(project)s لهذه الوظيفة: الدورة تخطّط على مشروع، وهذا "
+        "الأمر لم يكن له مشروع.",
+    "Purchase orders are visible to the purchasing team. The ordered and "
+    "received quantities on this request are shown above.":
+        "أوامر الشراء ظاهرة لفريق المشتريات. والكميات المطلوبة والمستلمة على "
+        "هذا الطلب معروضة أعلاه.",
+    "Raise material requests from site. No approval rights.":
+        "رفع طلبات المواد من الموقع. بلا صلاحيات اعتماد.",
+    "Re-inspection %s raised for the same quantity.":
+        "رُفعت إعادة الفحص %s للكمية نفسها.",
+    "Reaching this stage raises a payment certificate.":
+        "بلوغ هذه المرحلة يرفع شهادة دفع.",
+    "Recognising %(amt)s would take total revenue above the contract value of "
+    "%(val)s.":
+        "الاعتراف بـ%(amt)s يرفع إجمالي الإيراد فوق قيمة العقد %(val)s.",
+    "Record the consultant's comments on %s before approving with comments.":
+        "سجّل ملاحظات الاستشاري على %s قبل الاعتماد مع ملاحظات.",
+    "Recording a customer's acceptance needs a salesperson's right.":
+        "تسجيل قبول العميل يحتاج صلاحية مندوب البيع.",
+    "Recovering an advance on a certificate debits this account, closing the "
+    "liability.":
+        "استرداد الدفعة المقدمة على شهادة يُقيّد هذا الحساب مديناً، فيُقفل "
+        "الالتزام.",
+    "Reopening a closed project needs the project closure right.":
+        "إعادة فتح مشروع مغلق تحتاج صلاحية الإغلاق.",
+    "Reopening a closed project says why, on the record.":
+        "إعادة فتح مشروع مغلق تذكر السبب، في السجل.",
+    "Retention / المحتجزات\n                                            (":
+        "المحتبس\n                                            (",
+    "Retention withheld from subcontractors. A liability: it is still owed to "
+    "them.":
+        "محتبس محتجز من مقاولي الباطن. التزام: ما زال مستحقاً لهم.",
+    "Revenue earned to date less revenue already recognised.":
+        "الإيراد المستحق حتى تاريخه ناقص المعترف به.",
+    "Revenue recognised but not yet certified to the customer.":
+        "إيراد معترف به ولم يُشهد به للعميل بعد.",
+    "Say how the customer accepted: signed, in writing, or verbally and "
+    "recorded.":
+        "قل كيف قبِل العميل: بالتوقيع، أو كتابةً، أو شفهياً ومثبّتاً.",
+    "Say where a contract item's cost is collected":
+        "قل أين تُجمع تكلفة بند العقد",
+    "Say which client owns the material before making the store: stock with "
+    "no owner is the company's own.":
+        "حدّد مالك المواد قبل إنشاء المخزن: المخزون بلا مالك هو ملك الشركة.",
+    "Say why this quotation was chosen. The file has to answer that question "
+    "later without the person who decided.":
+        "قل لماذا اختير هذا العرض. الملف يجب أن يجيب لاحقاً بدون صاحب القرار.",
+    "Set when the defect belongs to a subcontractor's work, so the cost of "
+    "putting it right is theirs to carry.":
+        "يُحدّد عندما يكون العيب من أعمال مقاول باطن، فتكون تكلفة إصلاحه عليه.",
+    "Share of each certificate applied against the advance. Left at zero it "
+    "follows the advance percentage.":
+        "نسبة من كل شهادة تُطبّق على الدفعة المقدمة. إن تُركت صفراً تتبع نسبة "
+        "الدفعة المقدمة.",
+    "Share of each certificate's gross value applied against the advance. "
+    "Left at zero it defaults to the advance percentage.":
+        "نسبة من إجمالي كل شهادة تُطبّق على الدفعة المقدمة. إن تُركت صفراً "
+        "فالافتراضي نسبة الدفعة المقدمة.",
+    "Short code used in drawing numbers, e.g. ARC.":
+        "رمز قصير يُستخدم في أرقام المخططات، مثل ARC.",
+    "Site spending is normally charged to work in progress.":
+        "مصروف الموقع يُحمّل عادةً على الأعمال تحت التنفيذ.",
+    "Status based on activities\nOverdue: Due date is already passed\nToday: "
+    "Activity date is today\nPlanned: Future activities.":
+        "الحالة بحسب الأنشطة\nمتأخر: تاريخ الاستحقاق مضى\nاليوم: تاريخ النشاط "
+        "اليوم\nمخطط: أنشطة مستقبلية.",
+    "Subcontractor Payment Certificates (شهادات الدفع المرحلية لمقاولي "
+    "الباطن)":
+        "شهادات الدفع المرحلية لمقاولي الباطن",
+    "Subcontracts with a bill of quantities, monthly interim payment "
+    "certificates, retention, advance recovery and materials on site":
+        "عقود باطن بجدول كميات، وشهادات دفع مرحلية شهرية، ومحتبس، واسترداد "
+        "دفعة مقدمة، ومواد بالموقع",
+    "That account already has a budget line on this node in this version.":
+        "هذا الحساب له سطر ميزانية على هذه العقدة في هذا الإصدار.",
+    "That cost node code is already used on this project.":
+        "رمز عقدة التكلفة مستخدم على هذا المشروع.",
+    "That drawing number is already used on this project.":
+        "رقم المخطط مستخدم على هذا المشروع.",
+    "That revision already exists for this drawing.":
+        "هذا الإصدار موجود لهذا المخطط.",
+    "The Buildings & Zones analytic plan is missing. Reinstall the module or "
+    "recreate the plan.":
+        "خطة المباني والمحاور التحليلية مفقودة. أعد تثبيت الوحدة أو أنشئ الخطة.",
+    "The change in quantity. Negative removes work from the contract, which "
+    "is an omission and just as much a variation.":
+        "التغيير في الكمية. السالب يحذف عملاً من العقد، وهو حذف وأمر تغيير "
+        "بالقدر نفسه.",
+    "The client who owns the free-issued material. Stock carrying an owner is "
+    "excluded from the company's valuation.":
+        "العميل المالك للمواد المسلّمة مجاناً. المخزون الذي يحمل مالكاً "
+        "مستثنى من تقييم الشركة.",
+    "The consultant or client receiving the drawings.":
+        "الاستشاري أو العميل المستلم للمخططات.",
+    "The customer accepting is not the same as a colleague pressing Confirm. "
+    "This says the customer did.":
+        "قبول العميل ليس كضغط زميل على «تأكيد». هذا يقول إن العميل فعل.",
+    "The cycle %s has no stages, so confirming would plan nothing.":
+        "الدورة %s بلا مراحل، فالتأكيد لا يخطّط شيئاً.",
+    "The defects period ended on %(date)s and %(amount)s of retention is "
+    "still held":
+        "انتهت فترة الضمان في %(date)s وما زال محتبس بقيمة %(amount)s محتجزاً",
+    "The delivery cycle stage this milestone pays for.":
+        "مرحلة دورة التنفيذ التي تدفع هذه المرحلة مقابلها.",
+    "The delivery cycle stage this task carries out.":
+        "مرحلة دورة التنفيذ التي تنفّذها هذه المهمة.",
+    "The delivery stage this drawing lets the site build. A stage with no "
+    "drawing against it is not held by any.":
+        "مرحلة التنفيذ التي يفرج هذا المخطط عن تنفيذها. والمرحلة التي لا مخطط "
+        "عليها لا يحجزها شيء.",
+    "The delivery stage this line is paid on. Reaching that stage bills the "
+    "line.":
+        "مرحلة التنفيذ التي يُدفع عليها هذا السطر. وبلوغها يفوتر السطر.",
+    "The drawing number as it appears on the sheet.":
+        "رقم المخطط كما يظهر على الورقة.",
+    "The expense accounts whose balance in the period makes up this pool.":
+        "حسابات المصروف التي يشكّل رصيدها في الفترة هذا المجمع.",
+    "The headcount driver needs timesheets installed.":
+        "محرّك عدد العاملين يحتاج الجداول الزمنية مثبّتة.",
+    "The inspection request, test report or consultant's letter this finding "
+    "came on.":
+        "طلب الفحص أو تقرير الاختبار أو خطاب الاستشاري الذي جاءت عليه الملاحظة.",
+    "The letter, email or order number the customer accepted with.":
+        "الخطاب أو البريد أو رقم الأمر الذي قبِل به العميل.",
+    "The letter, site instruction or variation order number this change came "
+    "on.":
+        "الخطاب أو توجيه الموقع أو رقم أمر التغيير الذي جاء عليه هذا التغيير.",
+    "The order whose confirmation wrote this contract and its plan.":
+        "الأمر الذي كتب تأكيده هذا العقد وخطته.",
+    "The photo, test result or letter behind the tick.":
+        "الصورة أو نتيجة الاختبار أو الخطاب وراء التأشير.",
+    "The positive side of the same analytic account. Kept separate because a "
+    "project's cost and its revenue both live there.":
+        "الجانب الموجب من الحساب التحليلي نفسه. يُفصل لأن تكلفة المشروع "
+        "وإيراده يسكنان فيه معاً.",
+    "The posted certificate whose measure was wrong.":
+        "الشهادة المرحّلة التي كان قياسها خطأً.",
+    "The pour, delivery or batch the quantity belongs to.":
+        "الصبّة أو التسليمة أو الدفعة التي تتبعها الكمية.",
+    "The quotation made from this opportunity inherits it, and confirming "
+    "that quotation writes the plan.":
+        "عرض السعر المصنوع من هذه الفرصة يرثها، وتأكيده يكتب الخطة.",
+    "The task this item is built under. Opening it shows who measured the "
+    "quantity and what was checked.":
+        "المهمة التي يُنفَّذ هذا البند تحتها. فتحها يُظهر من قاس الكمية وما "
+        "فُحص.",
+    "The works of this stage, one per line. They are copied onto the stage's "
+    "task so the site reads them where the work is logged.":
+        "أعمال هذه المرحلة، عملاً في كل سطر. تُنسخ على مهمة المرحلة فيقرأها "
+        "الموقع حيث يُسجّل العمل.",
+    "The works were never taken over provisionally, so there is no defects "
+    "period to end. Raise the provisional handover first.":
+        "الأعمال لم تُتسلَّم أولياً، فلا فترة ضمان تنتهي. ارفع التسليم الأولي "
+        "أولاً.",
+    "The xlsxwriter library is not available on this server, so the Excel "
+    "register cannot be produced. The PDF register still works.":
+        "مكتبة xlsxwriter غير متاحة على هذا الخادم، فلا يمكن إنتاج سجل "
+        "الإكسل. وسجل PDF ما زال يعمل.",
+    "The xlsxwriter library is not available on this server, so the audit "
+    "pack cannot be produced.":
+        "مكتبة xlsxwriter غير متاحة على هذا الخادم، فلا يمكن إنتاج حزمة "
+        "التدقيق.",
+    "There are no posted entries between %(start)s and %(end)s, so there is "
+    "nothing to hand the auditor.":
+        "لا قيود مرحّلة بين %(start)s و%(end)s، فلا شيء يُسلَّم للمدقق.",
+    "There is nothing to recognise: revenue already recognised equals revenue "
+    "earned at %(pct).2f%% completion.":
+        "لا شيء للاعتراف به: الإيراد المعترف به يساوي المستحق عند إنجاز "
+        "%(pct).2f%%.",
+    "These budget lines belong to an approved version and cannot be changed. "
+    "Approve a new version instead.":
+        "سطور الميزانية هذه تتبع إصداراً معتمداً ولا تُغيَّر. اعتمد إصداراً "
+        "جديداً.",
+    "These budget lines belong to an approved version and cannot be deleted.":
+        "سطور الميزانية هذه تتبع إصداراً معتمداً ولا تُحذف.",
+    "These lines are paid on a stage but are not invoiced on milestones, so "
+    "reaching the stage would bill nothing:\n%(lines)s":
+        "هذه السطور تُدفع على مرحلة ولا تُفوتر على المراحل، فبلوغ المرحلة لا "
+        "يفوتر شيئاً:\n%(lines)s",
+    "This certificate certifies nothing. Measure a quantity for this period, "
+    "or record material delivered to site.":
+        "هذه الشهادة لا تشهد بشيء. اقس كمية لهذه الفترة، أو سجّل مواد وصلت "
+        "الموقع.",
+    "This cycle has no quotation template, so the quotation\n"
+    "                    opens empty and its items are entered by hand.":
+        "هذه الدورة بلا قالب عرض سعر، فيُفتح العرض\n"
+        "                    فارغاً وتُدخل بنوده يدوياً.",
+    "This period's work is negative: cumulative quantities cannot fall below "
+    "what was already certified.":
+        "أعمال هذه الفترة سالبة: الكميات التراكمية لا تنزل تحت ما شُهد به.",
+    "This transfer touches a project's free-issued client material, so it "
+    "carries no cost into the company's books.":
+        "هذا التحويل يمس مواد مالك مسلّمة مجاناً لمشروع، فلا يحمل تكلفة إلى "
+        "دفاتر الشركة.",
+    "This work is not released to be built until these\n"
+    "                        come back approved.":
+        "هذه الأعمال غير مُفرج عنها للتنفيذ حتى تعود هذه\n"
+        "                        معتمدة.",
+}
+
+TERMS.update(HELPS)
+
+
+# ----------------------------------------------------------------------
+# Sixth pass: the long helps - the ones that carry a reason rather than a
+# definition. These are where the system explains itself, so they are
+# translated as the argument they make, not phrase by phrase.
+# ----------------------------------------------------------------------
+REASONS = {
+    "Total certified value of the contract, excluding variations.":
+        "إجمالي القيمة المشهودة للعقد، دون أوامر التغيير.",
+    "Used when the completion method is Milestones.":
+        "يُستخدم عندما تكون طريقة الإنجاز بالمراحل.",
+    "Used when the pool is split by manual weights.":
+        "يُستخدم عندما يُقسّم المجمع بأوزان يدوية.",
+    "Variations, handover, defects liability and financial closure":
+        "أوامر التغيير، والتسليم، وفترة الضمان، والإغلاق المالي",
+    "Two villa quotation templates, their items, and a cubic metre":
+        "قالبا عروض لفلل سكنية، وبنودهما، ووحدة المتر المكعب",
+    "Why a vendor's quotation was chosen, who chose it, and when":
+        "لماذا اختير عرض المورّد، ومن اختاره، ومتى",
+    "Shop, issued-for-construction and as-built drawings with revisions, "
+    "submittal approval, transmittals, overdue alerts and register reports":
+        "المخططات التصنيعية والمُفرج عنها للتنفيذ وكما نُفّذت، بإصداراتها، "
+        "واعتماد الإرسالات، ومحاضر التسليم، وتنبيهات التأخير، وتقارير السجل",
+    "Site material requests with engineer, project manager and procurement "
+    "approval, converted into linked purchase orders with quantity tracking":
+        "طلبات مواد الموقع باعتماد المهندس ومدير المشروع والمشتريات، تُحوّل "
+        "إلى أوامر شراء مرتبطة بتتبّع الكميات",
+    "What changed and why the contract has to move.":
+        "ما تغيّر ولماذا يجب أن تتحرك قيمة العقد.",
+    "What changed, and why the contract has to move":
+        "ما تغيّر، ولماذا يجب أن تتحرك قيمة العقد",
+    "What was found, where it differs from the check.":
+        "ما وُجد، حيث يختلف عن الفحص.",
+    "Who inspected the works and signed the certificate.":
+        "من فحص الأعمال ووقّع الشهادة.",
+    "Where on the project the materials are needed.":
+        "أين تُطلب المواد في المشروع.",
+    "Work certified to subcontractors is charged here.":
+        "الأعمال المشهودة لمقاولي الباطن تُحمّل هنا.",
+    "You are not allowed to approve at the %s level.":
+        "لا يحق لك الاعتماد على مستوى %s.",
+    "Type of the exception activity on record.":
+        "نوع النشاط الاستثنائي المسجّل.",
+    "What the customer agreed to pay for on this item, from the accepted "
+    "quotation. Not typed here.":
+        "ما وافق العميل على دفعه مقابل هذا البند، من عرض السعر المقبول. لا "
+        "يُكتب هنا.",
+    "What the books carry as this project's cost, from its analytic lines. "
+    "Not the same as what has been invoiced.":
+        "ما تحمله الدفاتر كتكلفة لهذا المشروع، من سطوره التحليلية. وهو ليس ما "
+        "فُوتر.",
+    "Which part of the works this item belongs to. It records where the cost "
+    "is collected; it does not create cost.":
+        "أي جزء من الأعمال يتبعه هذا البند. يسجّل أين تُجمع التكلفة، ولا ينشئ "
+        "تكلفة.",
+    "Where this project's free-issued client material is held. One per "
+    "project, because ownership alone cannot tell two of the same client's "
+    "jobs apart.":
+        "أين تُحفظ مواد المالك المسلّمة مجاناً لهذا المشروع. واحد لكل مشروع، "
+        "لأن الملكية وحدها لا تفرّق بين وظيفتين للعميل نفسه.",
+    "Approving a budget fixes what the project is agreed to cost, so it needs "
+    "the budget approver right. Editing the project is not the same "
+    "permission.":
+        "اعتماد الميزانية يثبّت ما اتُّفق أن يكلّفه المشروع، فيحتاج صلاحية "
+        "معتمد الميزانيات. وتعديل المشروع ليس الصلاحية نفسها.",
+    "Approving a budget fixes what a project is\n"
+    "                agreed to cost. Preparing one is a different job from\n"
+    "                committing the company to it.":
+        "اعتماد الميزانية يثبّت ما اتُّفق\n"
+        "                أن يكلّفه المشروع. وإعدادها عمل مختلف عن\n"
+        "                إلزام الشركة به.",
+    "Days from the job starting by which this should be with the consultant. "
+    "It sets the planned submission date, which is what the register "
+    "measures lateness against.":
+        "عدد الأيام من بدء الوظيفة التي يجب أن يكون فيها هذا عند الاستشاري. "
+        "وهو يحدّد تاريخ الإرسال المخطط، وعليه يقيس السجل التأخير.",
+    "Everything certified to the customer is credited here. Billing never "
+    "touches revenue, which is what prevents revenue being recognised twice.":
+        "كل ما يُشهد به للعميل يُقيّد هنا دائناً. والفوترة لا تمس الإيراد "
+        "أبداً، وهذا ما يمنع الاعتراف بالإيراد مرتين.",
+    "How much of this item is already on a posted certificate. Work rejected "
+    "after it was paid for is a claim to settle, not an edit to make.":
+        "كم من هذا البند على شهادة مرحّلة بالفعل. والعمل المرفوض بعد دفعه "
+        "مطالبة تُسوّى، لا تعديل يُجرى.",
+    "How reaching a payment stage bills the customer. A contractor certifies "
+    "value against a contract; a fit-out invoices the order line the stage "
+    "pays for.":
+        "كيف يفوتر بلوغ مرحلة الدفع العميل. المقاول يشهد بقيمة على عقد؛ "
+        "والتجهيز الداخلي يفوتر سطر الأمر الذي تدفع المرحلة مقابله.",
+    "Linked partner (optional). Usually created when converting the lead. You "
+    "can find a partner by its Name, TIN, Email or Internal Reference.":
+        "الشريك المرتبط (اختياري). يُنشأ عادةً عند تحويل الفرصة. ويمكن إيجاد "
+        "الشريك بالاسم أو الرقم الضريبي أو البريد أو المرجع الداخلي.",
+    "Material the client free-issues is held here under\n"
+    "                        their ownership: it stays out of the company's "
+    "stock\n                        valuation, and it cannot be moved onto "
+    "another job\n                        without an authorised transfer. "
+    "Creating the store\n                        moves nothing and changes "
+    "nobody's ownership.":
+        "المواد التي يسلّمها العميل مجاناً تُحفظ هنا\n"
+        "                        تحت ملكيته: تبقى خارج تقييم مخزون "
+        "الشركة،\n                        ولا يمكن نقلها إلى وظيفة "
+        "أخرى\n                        دون تحويل مصرّح. وإنشاء "
+        "المخزن\n                        لا ينقل شيئاً ولا يغيّر ملكية أحد.",
+    "Movement schedule read from posted entries. Classification between "
+    "operating, investing and financing is the accountant's judgement.":
+        "جدول حركة مقروء من القيود المرحّلة. والتصنيف بين التشغيلي "
+        "والاستثماري والتمويلي اجتهاد المحاسب.",
+    "The Cash Movement sheet is a movement schedule read from the ledger. "
+    "Classifying cash flows between operating, investing and financing "
+    "remains the accountant's judgement.":
+        "ورقة الحركة النقدية جدول حركة مقروء من دفتر الأستاذ. وتصنيف "
+        "التدفقات بين التشغيلي والاستثماري والتمويلي يبقى اجتهاد المحاسب.",
+    "No task on %(project)s carries an item reference and an agreed quantity, "
+    "so there is nothing to measure. A board planned from an accepted "
+    "quotation does.":
+        "لا مهمة على %(project)s تحمل مرجع بند وكمية متفق عليها، فلا شيء "
+        "يُقاس. واللوح المخطط من عرض سعر مقبول يحملهما.",
+    "One bilingual workbook for the external auditor: statements,\n"
+    "                    trial balance, ledger, ageing, assets and the audit "
+    "trail —\n                    all read from posted entries.":
+        "ملف واحد ثنائي اللغة للمدقق الخارجي: القوائم،\n"
+        "                    وميزان المراجعة، ودفتر الأستاذ، والأعمار، "
+        "والأصول، ومسار التدقيق —\n                    كلها مقروءة من القيود "
+        "المرحّلة.",
+    "One per line. Every task card in this stage is raised\n"
+    "                        carrying them, and refuses to close while any "
+    "is\n                        unticked - so the checklist is a record of "
+    "what was\n                        checked, by whom, not a note in a "
+    "description.":
+        "واحد في كل سطر. كل بطاقة مهمة في هذه المرحلة تُرفع\n"
+        "                        حاملةً لها، وترفض الإغلاق وأي منها\n"
+        "                        غير مؤشّر - فتكون القائمة سجلاً لما\n"
+        "                        فُحص، وبمن فحصه، لا ملاحظة في وصف.",
+    "Confirming a quotation on this cycle raises these as\n"
+    "                    drafts on the job. Each mandatory one holds this "
+    "stage's\n                    work until it comes back approved - a "
+    "drawing nobody\n                    remembered to raise is a drawing "
+    "that never blocked\n                    anything.":
+        "تأكيد عرض سعر على هذه الدورة يرفع هذه\n"
+        "                    مسوّدات على الوظيفة. وكل إلزامي منها يحجز أعمال "
+        "هذه\n                    المرحلة حتى يعود معتمداً - والمخطط الذي لم "
+        "يتذكره\n                    أحد مخطط لم يحجز\n                    "
+        "شيئاً أبداً.",
+    "Pool %(pool)s uses %(driver)s, but every project measures zero on it in "
+    "this period, so there is no defensible way to split %(amount)s.":
+        "المجمع %(pool)s يستخدم %(driver)s، وكل المشاريع تقيس صفراً عليه في "
+        "هذه الفترة، فلا طريقة يمكن الدفاع عنها لتقسيم %(amount)s.",
+    "Revenue recognised less value certified. Positive is a contract asset "
+    "(work done but not yet billed); negative is a contract liability (billed "
+    "ahead of the work).":
+        "الإيراد المعترف به ناقص القيمة المشهودة. الموجب أصل عقد (عمل أُنجز "
+        "ولم يُفوتر)؛ والسالب التزام عقد (فوترة سبقت العمل).",
+    "Share of the pool to spread. Below 100 leaves the rest at head office, "
+    "which is normal when part of the cost is genuinely corporate.":
+        "نسبة المجمع التي تُوزّع. وما دون ١٠٠ يترك الباقي في المركز الرئيسي، "
+        "وهو طبيعي عندما يكون جزء من التكلفة مركزياً فعلاً.",
+    "Signed, as Odoo accrues it: positive is goods awaiting a bill, negative "
+    "is billed ahead of receipt - an adjustment owed, not a zero.":
+        "بالإشارة كما يستحقها أودو: الموجب مواد تنتظر فاتورة، والسالب فوترة "
+        "سبقت الاستلام - تسوية واجبة، لا صفر.",
+    "Take each item's quantity from the task the site                        "
+    "       updates, instead of typing the same measurement                  "
+    "             a second time.":
+        "خذ كمية كل بند من المهمة التي يحدّثها                               "
+        "الموقع، بدل كتابة القياس نفسه                               مرة "
+        "ثانية.",
+    "The approved version this line belongs to. Lines carrying no version are "
+    "the budget as it stood before versions existed; they are counted, and no "
+    "approval has been invented for them.":
+        "الإصدار المعتمد الذي يتبعه هذا السطر. والسطور بلا إصدار هي الميزانية "
+        "كما كانت قبل وجود الإصدارات؛ تُحسب، ولم يُختلق لها اعتماد.",
+    "The bill of quantities a job of this kind is priced from. A quotation "
+    "raised from an opportunity carrying this cycle opens with it already "
+    "loaded, so the estimator prices the items instead of typing them.":
+        "جدول الكميات الذي تُسعّر منه وظيفة من هذا النوع. وعرض السعر المرفوع "
+        "من فرصة تحمل هذه الدورة يُفتح وهو محمّل، فيسعّر المقدِّر البنود بدل "
+        "كتابتها.",
+    "The bill of quantities of %(name)s totals %(boq)s against a contract "
+    "value of %(value)s. On a lump sum contract the schedule of values must "
+    "equal the contract.":
+        "جدول كميات %(name)s مجموعه %(boq)s مقابل قيمة عقد %(value)s. وفي "
+        "العقد المقطوع يجب أن يساوي جدول القيم العقد.",
+    "The bill of quantities reference the customer sees, such as A1 or 2.3. "
+    "The quantity, unit, rate and amount are the order line's own: there is "
+    "no second price table to disagree with the total.":
+        "مرجع جدول الكميات الذي يراه العميل، مثل A1 أو 2.3. والكمية والوحدة "
+        "والسعر والقيمة من سطر الأمر نفسه: فلا جدول أسعار ثانٍ يخالف الإجمالي.",
+    "The ceiling for this custody. Funding is refused while it is zero: that "
+    "control stopped an unlimited custody being funded in testing.":
+        "سقف هذه الأمانة. ويُرفض التمويل وهو صفر: هذا الضبط أوقف تمويل أمانة "
+        "بلا حد في الاختبار.",
+    "The cost structure and budget were not copied: you do not have the right "
+    "to keep a cost hierarchy. Ask someone who does to copy them onto this "
+    "project.":
+        "لم يُنسخ هيكل التكلفة ولا الميزانية: لا تملك صلاحية إدارة تسلسل "
+        "تكلفي. اطلب من يملكها أن ينسخهما على هذا المشروع.",
+    "The cycle a new opportunity and a new quotation start with. A contractor "
+    "builds the same kind of job most of the time, so picking it by hand on "
+    "every one is a step that only ever gets forgotten.":
+        "الدورة التي تبدأ بها كل فرصة وكل عرض سعر جديد. المقاول ينفّذ النوع "
+        "نفسه من الوظائف في معظم وقته، فاختيارها يدوياً في كل واحدة خطوة لا "
+        "تُنسى إلا دائماً.",
+    "The defects liability period on %(name)s runs until %(until)s. A final "
+    "handover before it ends releases the company from defects it still "
+    "carries.":
+        "فترة الضمان على %(name)s تمتد إلى %(until)s. والتسليم النهائي قبل "
+        "انتهائها يُعفي الشركة من عيوب ما زالت تحملها.",
+    "The defects liability period runs until %(until)s. Releasing the "
+    "retention before then gives up the only security the company holds over "
+    "the defects.":
+        "فترة الضمان تمتد إلى %(until)s. وفك المحتبس قبلها تخلٍّ عن الضمانة "
+        "الوحيدة التي تحملها الشركة على العيوب.",
+    "The payment stages of %(name)s add up to %(total).2f%%. They must add up "
+    "to 100%%, or the contract is either left part-certified or over-billed.":
+        "مراحل الدفع في %(name)s مجموعها %(total).2f%%. ويجب أن تساوي "
+        "١٠٠%%، وإلا بقي العقد مشهوداً جزئياً أو مفوتراً بالزيادة.",
+    "The reason this quotation was chosen over the alternatives compared with "
+    "it - price, delivery, terms, or a condition the others could not meet.":
+        "سبب اختيار هذا العرض على البدائل المقارنة به - السعر أو التسليم أو "
+        "الشروط أو شرط لم تستطع غيره الوفاء به.",
+    "The reference this drawing carries on every job, such as STR-101. The "
+    "job's own prefix is not added: a register is read across jobs as well as "
+    "within one.":
+        "المرجع الذي يحمله هذا المخطط في كل وظيفة، مثل STR-101. ولا تُضاف "
+        "بادئة الوظيفة: السجل يُقرأ عبر الوظائف كما يُقرأ داخل الواحدة.",
+    "The share of the contract this stage pays for. It is what the payment "
+    "schedule is built from on the quotation; from then on the line's own "
+    "amount is what is billed, because that is the figure the customer "
+    "agreed.":
+        "نسبة العقد التي تدفع هذه المرحلة مقابلها. ومنها يُبنى جدول الدفعات "
+        "على عرض السعر؛ وبعدها تكون قيمة السطر نفسها هي ما يُفوتر، لأنها "
+        "الرقم الذي وافق عليه العميل.",
+    "The terms this contract was agreed on, copied from the accepted "
+    "quotation. Changing the company's terms template afterwards does not "
+    "change an agreement already made.":
+        "الشروط التي اتُّفق عليها هذا العقد، منسوخة من عرض السعر المقبول. "
+        "وتغيير قالب شروط الشركة بعدها لا يغيّر اتفاقاً عُقد.",
+    "The value agreed before any variation. Stamped the first time a "
+    "variation is approved, and never overwritten after: the only figure "
+    "worth comparing a final account against.":
+        "القيمة المتفق عليها قبل أي أمر تغيير. تُثبّت أول مرة يُعتمد فيها أمر "
+        "تغيير، ولا تُكتب فوقها بعدها: وهي الرقم الوحيد الذي يستحق أن يُقارن "
+        "به الحساب الختامي.",
+    "These three are deliberately separate. Adding the\n"
+    "                        remaining commitment to the goods received and "
+    "not\n                        invoiced would count the same money twice: "
+    "ordered\n                        less <b>received</b> is the commitment, "
+    "and what has\n                        been received but not billed "
+    "stands on its own. A\n                        negative figure means "
+    "billed ahead of receipt - an\n                        adjustment owed, "
+    "shown rather than hidden.":
+        "الثلاثة مفصولة بقصد. فإضافة\n"
+        "                        الالتزام المتبقي إلى المواد المستلمة "
+        "وغير\n                        المفوترة تحسب المال نفسه مرتين: "
+        "المطلوب\n                        ناقص <b>المستلم</b> هو الالتزام، "
+        "وما\n                        استُلم ولم يُفوتر يقف وحده. "
+        "والرقم\n                        السالب يعني فوترة سبقت الاستلام "
+        "-\n                        تسوية واجبة، تُعرض ولا تُخفى.",
+    "This period's value is negative. An ordinary certificate cannot reduce "
+    "what was certified: raise a correction, which credits the difference and "
+    "leaves the posted certificate untouched.":
+        "قيمة هذه الفترة سالبة. والشهادة العادية لا تخفّض ما شُهد به: ارفع "
+        "تصحيحاً، يُقيّد الفرق دائناً ويترك الشهادة المرحّلة كما هي.",
+    "Total value of work executed from the start of the contract to the end "
+    "of this period. Measured from the bill of quantities where the contract "
+    "has one; typed where it has not.":
+        "إجمالي قيمة الأعمال المنفَّذة من بداية العقد إلى نهاية هذه الفترة. "
+        "تُقاس من جدول الكميات حيث يملك العقد جدولاً؛ وتُكتب حيث لا يملك.",
+    "A certificate that corrects an over-measure on an earlier one. It may "
+    "reduce the cumulative figure, and it is billed as a credit note. The "
+    "certificate it corrects is left untouched.":
+        "شهادة تصحّح قياساً زائداً على شهادة سابقة. يمكنها أن تخفّض الرقم "
+        "التراكمي، وتُفوتر كإشعار دائن. والشهادة التي تصحّحها تُترك كما هي.",
+    "checks are not ticked. The task will not close until\n"
+    "                        they are: a task finished with blank checks says "
+    "a\n                        supervisor accepted work nobody looked at.":
+        "فحصاً غير مؤشّر. والمهمة لا تُغلق حتى\n"
+        "                        تُؤشّر: مهمة تُنهى بفحوص فارغة تقول "
+        "إن\n                        مشرفاً قبِل عملاً لم ينظر إليه أحد.",
+    "%(label)s (%(code)s) is of receivable type. Odoo allows only the "
+    "payment-term line to be receivable on a customer invoice, so this "
+    "account must be another current asset.":
+        "%(label)s (%(code)s) من نوع مدين. وأودو لا يسمح إلا لسطر شرط الدفع "
+        "أن يكون مديناً على فاتورة العميل، فيجب أن يكون هذا الحساب أصلاً "
+        "متداولاً آخر.",
+    "%(names)s %(verb)s already confirmed. Choosing this quotation would not "
+    "undo that, and nothing here will cancel a committed order: settle it "
+    "with the vendor first.":
+        "%(names)s مؤكدة بالفعل. واختيار هذا العرض لا يعكس ذلك، ولا شيء هنا "
+        "يلغي أمراً مُلتزماً به: سوّه مع المورّد أولاً.",
+    "%(names)s already carries the customer's recorded acceptance. It is the "
+    "evidence and is not edited: if it was recorded wrongly, say so in the "
+    "chatter and raise a revision.":
+        "%(names)s يحمل قبول العميل المسجّل. وهو الإثبات ولا يُعدّل: إن سُجّل "
+        "خطأً فقل ذلك في المحادثة وارفع تعديلاً.",
+    "%(pools)s was already allocated for an overlapping period by %(run)s "
+    "(%(start)s to %(end)s). Allocating again would double the charge to the "
+    "projects.":
+        "%(pools)s وُزّع لفترة متقاطعة بالدورة %(run)s (من %(start)s إلى "
+        "%(end)s). والتوزيع ثانيةً يضاعف التحميل على المشاريع.",
+    "<p>%(count)s drawing(s) raised as drafts, from what a job on %(cycle)s "
+    "is required to produce. Each one holds its stage's work until it comes "
+    "back approved.</p>":
+        "<p>رُفع %(count)s مخطط كمسوّدات، من المطلوب إنتاجه في وظيفة على "
+        "%(cycle)s. وكل واحد يحجز أعمال مرحلته حتى يعود معتمداً.</p>",
+    "<p>%(loc)s created for %(owner)s. Receive the free-issued material into "
+    "it with the Owner set, and it stays out of the company's valuation.</p>":
+        "<p>أُنشئ %(loc)s لـ%(owner)s. استلم المواد المسلّمة مجاناً فيه مع "
+        "تحديد المالك، فتبقى خارج تقييم الشركة.</p>",
+    "<p>%(loc)s created for %(owner)s.</p><p><b>The Consignment setting is "
+    "not switched on.</b> Until it is, the Owner field does not appear and "
+    "the material cannot be marked as the client's - it would be valued as "
+    "ours. Enable it in Inventory settings.</p>":
+        "<p>أُنشئ %(loc)s لـ%(owner)s.</p><p><b>إعداد الأمانة غير مُفعّل.</b> "
+        "وحتى يُفعّل، لا يظهر حقل المالك ولا يمكن تأشير المواد كملك للعميل - "
+        "وستُقيَّم كملكنا. فعّله في إعدادات المخزون.</p>",
+    "<p><b>Rejected work has already been certified.</b></p><p>%(ref)s "
+    "rejects %(qty)s of %(item)s, and %(certified)s of that item is on a "
+    "posted certificate. The posted certificate is unchanged and will not be "
+    "edited.</p><p>Finding: %(finding)s</p><p>This needs a decision: raise a "
+    "correction certificate to reduce the measure, recover it against the "
+    "next one, or waive the rejection with a reason.</p>":
+        "<p><b>العمل المرفوض مشهود به بالفعل.</b></p><p>%(ref)s يرفض %(qty)s "
+        "من %(item)s، و%(certified)s من هذا البند على شهادة مرحّلة. والشهادة "
+        "المرحّلة لم تتغيّر ولن تُعدّل.</p><p>الملاحظة: "
+        "%(finding)s</p><p>وهذا يحتاج قراراً: ارفع شهادة تصحيح لتخفيض القياس، "
+        "أو استرده على التالية، أو تجاوز الرفض بسبب مكتوب.</p>",
+    "<p>Chosen over %(count)s alternative(s) by %(user)s.</p><p>Reason: "
+    "%(reason)s</p><p>This records the choice. The order is not confirmed by "
+    "it.</p>":
+        "<p>اختاره %(user)s على %(count)s عرضاً بديلاً.</p><p>السبب: "
+        "%(reason)s</p><p>وهذا يسجّل الاختيار. ولا يُؤكَّد الأمر به.</p>",
+    "<p>Payment schedule set on the bill of quantities. Nothing was added or "
+    "removed: each item now says which stage it is paid on.</p><ul>%s</ul>":
+        "<p>ضُبط جدول الدفعات على جدول الكميات. ولم يُضف شيء ولم يُحذف: كل "
+        "بند يقول الآن على أي مرحلة يُدفع.</p><ul>%s</ul>",
+    "<p>Project closed by %(user)s.</p><p>Original %(orig)s + variations "
+    "%(var)s = %(final)s. Certified %(cert)s, cost %(cost)s, margin "
+    "%(margin)s (%(pct).1f%%).</p>":
+        "<p>أغلق %(user)s المشروع.</p><p>الأصلي %(orig)s + أوامر التغيير "
+        "%(var)s = %(final)s. المشهود %(cert)s، التكلفة %(cost)s، الهامش "
+        "%(margin)s (%(pct).1f%%).</p>",
+    "<p>Variation %(name)s approved: %(amount)s.</p><p>Contract value "
+    "%(before)s &rarr; %(after)s. Original agreed value %(orig)s is "
+    "unchanged.</p><p>%(reason)s</p>":
+        "<p>اعتُمد أمر التغيير %(name)s: %(amount)s.</p><p>قيمة العقد "
+        "%(before)s &rarr; %(after)s. والقيمة الأصلية المتفق عليها %(orig)s "
+        "لم تتغيّر.</p><p>%(reason)s</p>",
+    "Use these keywords in the title to set new tasks:\n\n"
+    "        30h Allocate 30 hours to the task\n"
+    "        #tags Set tags on the task\n"
+    "        @user Assign the task to a user\n"
+    "        ! Set the task a medium priority\n"
+    "        !! Set the task a high priority\n"
+    "        !!! Set the task a urgent priority\n\n"
+    "        Make sure to use the right format and order e.g. Improve the "
+    "configuration screen 5h #feature #v16 @Mitchell !":
+        "استخدم هذه الكلمات في العنوان لتحديد المهام الجديدة:\n\n"
+        "        30h تخصيص ٣٠ ساعة للمهمة\n"
+        "        #tags وضع وسوم على المهمة\n"
+        "        @user تعيين المهمة لمستخدم\n"
+        "        ! أولوية متوسطة\n"
+        "        !! أولوية عالية\n"
+        "        !!! أولوية عاجلة\n\n"
+        "        التزم بالصيغة والترتيب الصحيحين، مثل: تحسين شاشة الإعدادات "
+        "5h #feature #v16 @Mitchell !",
+}
+
+TERMS.update(REASONS)

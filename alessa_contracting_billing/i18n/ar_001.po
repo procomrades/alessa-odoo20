@@ -1,6 +1,6 @@
 # Arabic (ar_001) for alessa_contracting_billing.
-# Built by setup/i18n/build_ar.py from setup/i18n/ar_terms.py - edit the
-# dictionary, not this file.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
@@ -15,6 +15,58 @@ msgstr ""
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: alessa_contracting_billing
+#: model:ir.module.module,description:base.module_alessa_contracting_billing
+msgid ""
+"\n"
+"Contracting billing and revenue recognition\n"
+"===========================================\n"
+"\n"
+"Built so that the three accounting defects proven by operational testing of a\n"
+"comparable Kuwaiti contracting implementation cannot occur:\n"
+"\n"
+"1. **Revenue is never recognised twice.** Progress billing does not touch the\n"
+"   revenue account at all. A payment certificate credits the *contract\n"
+"   liability* account; revenue is recognised only by the percentage-of-completion\n"
+"   entry. The revenue balance therefore always equals\n"
+"   ``percentage complete x contract value``.\n"
+"\n"
+"2. **Retention is an asset, not a deduction from revenue.** Amounts withheld by\n"
+"   the customer are debited to *retention receivable*, because the customer\n"
+"   still owes them.\n"
+"\n"
+"3. **Advance recovery closes the advance liability.** Recovering an advance on a\n"
+"   certificate debits *customer advances*, so the liability is extinguished\n"
+"   rather than left open forever.\n"
+"\n"
+"It also caps what the earlier system left uncapped: retention cannot be\n"
+"collected twice, an advance cannot be recovered beyond what was received, and\n"
+"cumulative certified value cannot exceed the contract value.\n"
+""
+msgstr ""
+"\n"
+"فوترة المقاولات والاعتراف بالإيراد\n"
+"==================================\n"
+"مبنية بحيث لا تقع العيوب المحاسبية الثلاثة التي أثبتها الاختبار التشغيلي\n"
+"لتطبيق مقاولات كويتي مماثل:\n"
+"\n"
+"١. **لا يُعترف بالإيراد مرتين.** فوترة التقدّم لا تمس حساب الإيراد إطلاقاً.\n"
+"   شهادة الدفع تُقيّد *التزام العقد* دائناً؛ والإيراد لا يُعترف به إلا بقيد\n"
+"   نسبة الإنجاز. فيبقى رصيد الإيراد مساوياً دائماً لـ«نسبة الإنجاز × قيمة\n"
+"   العقد».\n"
+"\n"
+"٢. **المحتبس أصل، لا خصم من الإيراد.** ما يحتبسه العميل يُقيّد مديناً في\n"
+"   *المحتبس المدين*، لأن العميل ما زال مديناً به.\n"
+"\n"
+"٣. **استرداد الدفعة المقدمة يُقفل التزامها.** استرداد الدفعة على شهادة\n"
+"   يُقيّد *دفعات العملاء المقدمة* مديناً، فيُقفل الالتزام بدل أن يبقى\n"
+"   مفتوحاً للأبد.\n"
+"\n"
+"وتضع سقوفاً حيث تركها النظام السابق مفتوحة: المحتبس لا يُحصّل مرتين،\n"
+"والدفعة المقدمة لا تُسترد بأكثر مما استُلم، والقيمة المشهودة التراكمية لا\n"
+"تتجاوز قيمة العقد.\n"
+""
+
+#. module: alessa_contracting_billing
 #. odoo-python
 #: code:addons/alessa_contracting_billing/models/construction_certificate_line.py:0
 msgid "%(item)s: %(qty)s is less than the %(prev)s already certified. An ordinary certificate cannot go backwards: raise a correction certificate, which credits the difference and leaves the posted one untouched."
@@ -25,6 +77,12 @@ msgstr "%(item)s: %(qty)s أقل من %(prev)s المشهود سابقاً. ال
 #: code:addons/alessa_contracting_billing/models/construction_certificate_line.py:0
 msgid "%(item)s: measured %(qty)s against a contract quantity of %(contract)s. Raise a variation rather than certifying beyond the contract."
 msgstr "%(item)s: المقيس %(qty)s مقابل كمية تعاقدية %(contract)s. ارفع أمر تغيير بدل الشهادة بما يتجاوز العقد."
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_payment_certificate.py:0
+msgid "%(label)s (%(code)s) is of receivable type. Odoo allows only the payment-term line to be receivable on a customer invoice, so this account must be another current asset."
+msgstr "%(label)s (%(code)s) من نوع مدين. وأودو لا يسمح إلا لسطر شرط الدفع أن يكون مديناً على فاتورة العميل، فيجب أن يكون هذا الحساب أصلاً متداولاً آخر."
 
 #. module: alessa_contracting_billing
 #. odoo-python
@@ -112,6 +170,11 @@ msgid ""
 msgstr ""
 "<span class=\"o_stat_text\">فاتورة</span>\n"
 "                                <span class=\"o_stat_text\">العميل</span>"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_payment_certificate__is_correction
+msgid "A certificate that corrects an over-measure on an earlier one. It may reduce the cumulative figure, and it is billed as a credit note. The certificate it corrects is left untouched."
+msgstr "شهادة تصحّح قياساً زائداً على شهادة سابقة. يمكنها أن تخفّض الرقم التراكمي، وتُفوتر كإشعار دائن. والشهادة التي تصحّحها تُترك كما هي."
 
 #. module: alessa_contracting_billing
 #. odoo-python
@@ -226,11 +289,23 @@ msgid "Advances"
 msgstr "الدفعات المقدمة"
 
 #. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_res_company__contract_advance_liability_account_id
+#: model:ir.model.fields,help:alessa_contracting_billing.field_res_config_settings__contract_advance_liability_account_id
+msgid "Advances received from customers. Recovering an advance on a payment certificate debits this account, closing the liability."
+msgstr "الدفعات المقدمة المستلمة من العملاء. استرداد الدفعة على شهادة دفع يُقيّد هذا الحساب مديناً، فيُقفل الالتزام."
+
+#. module: alessa_contracting_billing
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract_boq__amount
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_customer_advance__amount
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_retention_release__amount
 msgid "Amount"
 msgstr "القيمة"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_res_company__contract_retention_receivable_account_id
+#: model:ir.model.fields,help:alessa_contracting_billing.field_res_config_settings__contract_retention_receivable_account_id
+msgid "Amounts withheld by the customer. An asset: the customer still owes them. Never a deduction from revenue."
+msgstr "مبالغ يحتبسها العميل. وهي أصل: العميل ما زال مديناً بها. وليست خصماً من الإيراد أبداً."
 
 #. module: alessa_contracting_billing
 #: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.res_config_settings_view_form_contracting
@@ -570,6 +645,13 @@ msgid "Created on"
 msgstr "تاريخ الإنشاء"
 
 #. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_res_company__contract_revenue_account_id
+#: model:ir.model.fields,help:alessa_contracting_billing.field_res_config_settings__contract_revenue_account_id
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.res_config_settings_view_form_contracting
+msgid "Credited only by the percentage-of-completion entry."
+msgstr "لا يُقيّد دائناً إلا بقيد نسبة الإنجاز."
+
+#. module: alessa_contracting_billing
 #: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.payment_certificate_view_form
 msgid "Cumulative"
 msgstr "تراكمي"
@@ -693,6 +775,17 @@ msgid "Estimated Cost"
 msgstr "التكلفة المقدّرة"
 
 #. module: alessa_contracting_billing
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.res_config_settings_view_form_contracting
+msgid "Everything certified is credited here. Billing never touches revenue."
+msgstr "كل ما يُشهد به يُقيّد هنا دائناً. والفوترة لا تمس الإيراد."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_res_company__contract_liability_account_id
+#: model:ir.model.fields,help:alessa_contracting_billing.field_res_config_settings__contract_liability_account_id
+msgid "Everything certified to the customer is credited here. Billing never touches revenue, which is what prevents revenue being recognised twice."
+msgstr "كل ما يُشهد به للعميل يُقيّد هنا دائناً. والفوترة لا تمس الإيراد أبداً، وهذا ما يمنع الاعتراف بالإيراد مرتين."
+
+#. module: alessa_contracting_billing
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__message_follower_ids
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_customer_advance__message_follower_ids
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate__message_follower_ids
@@ -733,6 +826,11 @@ msgid "ID"
 msgstr "المعرّف"
 
 #. module: alessa_contracting_billing
+#: model:ir.module.module,summary:base.module_alessa_contracting_billing
+msgid "IFRS 15 percentage-of-completion, interim payment certificates, retention and customer advances for Kuwaiti contracting"
+msgstr "نسبة الإنجاز وفق المعيار ١٥، وشهادات الدفع المرحلية، والمحتبس، ودفعات العملاء المقدمة، للمقاولات الكويتية"
+
+#. module: alessa_contracting_billing
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__activity_exception_icon
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate__activity_exception_icon
 msgid "Icon"
@@ -743,6 +841,29 @@ msgstr "الأيقونة"
 #: model:ir.model.fields,help:alessa_contracting_billing.field_construction_payment_certificate__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_contract__message_needaction
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_customer_advance__message_needaction
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_payment_certificate__message_needaction
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_retention_release__message_needaction
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_revenue_recognition__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_contract__message_has_error
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_contract__message_has_sms_error
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_customer_advance__message_has_error
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_customer_advance__message_has_sms_error
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_payment_certificate__message_has_error
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_payment_certificate__message_has_sms_error
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_retention_release__message_has_error
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_retention_release__message_has_sms_error
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_revenue_recognition__message_has_error
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_revenue_recognition__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
 
 #. module: alessa_contracting_billing
 #: model:ir.model.fields.selection,name:alessa_contracting_billing.selection__construction_contract__state__open
@@ -898,6 +1019,18 @@ msgstr "نوع النشاط التالي"
 
 #. module: alessa_contracting_billing
 #. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_contract.py:0
+msgid ""
+"No %(label)s account is configured for %(company)s.\n"
+"\n"
+"Set it in Accounting ‣ Configuration ‣ Settings ‣ Contracting."
+msgstr ""
+"لا حساب %(label)s محدّد لـ%(company)s.\n"
+"\n"
+"حدّده في المحاسبة ‣ الإعدادات ‣ التهيئة ‣ المقاولات."
+
+#. module: alessa_contracting_billing
+#. odoo-python
 #: code:addons/alessa_contracting_billing/models/construction_retention.py:0
 msgid "No default account on journal %s."
 msgstr "لا حساب افتراضي على اليومية %s."
@@ -969,6 +1102,30 @@ msgid "Only a draft certificate can be submitted."
 msgstr "الشهادة المسوّدة فقط يمكن رفعها."
 
 #. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_revenue_recognition.py:0
+msgid "Only a draft recognition entry can be posted."
+msgstr "قيد الاعتراف المسوّد فقط يمكن ترحيله."
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_retention.py:0
+msgid "Only a draft retention release can be posted."
+msgstr "فك الاحتباس المسوّد فقط يمكن ترحيله."
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_payment_certificate.py:0
+msgid "Only a submitted certificate can be approved."
+msgstr "الشهادة المرفوعة فقط يمكن اعتمادها."
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_payment_certificate.py:0
+msgid "Only an approved certificate can be posted."
+msgstr "الشهادة المعتمدة فقط يمكن ترحيلها."
+
+#. module: alessa_contracting_billing
 #: model:ir.model,name:alessa_contracting_billing.model_construction_payment_certificate_line
 msgid "Payment Certificate Line"
 msgstr "سطر شهادة دفع"
@@ -981,6 +1138,22 @@ msgid "Payment Certificates"
 msgstr "شهادات الدفع المرحلية"
 
 #. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_payment_certificate.py:0
+msgid "Payment certificate %(name)s - %(project)s"
+msgstr "شهادة دفع %(name)s - %(project)s"
+
+#. module: alessa_contracting_billing
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.revenue_recognition_view_form
+msgid "Percentage of Completion"
+msgstr "نسبة الإنجاز"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate_line__period_amount
+msgid "Period Amount"
+msgstr "قيمة الفترة"
+
+#. module: alessa_contracting_billing
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate__period_end
 msgid "Period End"
 msgstr "نهاية الفترة"
@@ -991,6 +1164,14 @@ msgid "Period Start"
 msgstr "بداية الفترة"
 
 #. module: alessa_contracting_billing
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.customer_advance_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.payment_certificate_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.retention_release_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.revenue_recognition_view_form
+msgid "Post"
+msgstr "ترحيل"
+
+#. module: alessa_contracting_billing
 #: model:ir.model.fields.selection,name:alessa_contracting_billing.selection__construction_customer_advance__state__posted
 #: model:ir.model.fields.selection,name:alessa_contracting_billing.selection__construction_payment_certificate__state__posted
 #: model:ir.model.fields.selection,name:alessa_contracting_billing.selection__construction_retention_release__state__posted
@@ -999,9 +1180,19 @@ msgid "Posted"
 msgstr "مرحّلة"
 
 #. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate_line__previous_qty
+msgid "Previous Qty"
+msgstr "الكمية السابقة"
+
+#. module: alessa_contracting_billing
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate__previous_amount
 msgid "Previously Certified"
 msgstr "المشهود سابقاً"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_revenue_recognition__previously_recognised
+msgid "Previously Recognised"
+msgstr "المعترف به سابقاً"
 
 #. module: alessa_contracting_billing
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__project_id
@@ -1010,9 +1201,79 @@ msgid "Project"
 msgstr "المشروع"
 
 #. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract_boq__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract_boq__rate
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate_line__rate
+msgid "Rate"
+msgstr "السعر"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__rating_ids
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_customer_advance__rating_ids
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate__rating_ids
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_retention_release__rating_ids
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_revenue_recognition__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_customer_advance__journal_id
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_retention_release__journal_id
+msgid "Received In"
+msgstr "مستلم في"
+
+#. module: alessa_contracting_billing
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_revenue_recognition__amount
 msgid "Recognised This Period"
 msgstr "المعترف به هذه الفترة"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_revenue_recognition.py:0
+msgid "Recognising %(amt)s would take total revenue above the contract value of %(val)s."
+msgstr "الاعتراف بـ%(amt)s يرفع إجمالي الإيراد فوق قيمة العقد %(val)s."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__recognition_ids
+msgid "Recognition"
+msgstr "الاعتراف"
+
+#. module: alessa_contracting_billing
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.revenue_recognition_view_form
+msgid "Recompute"
+msgstr "إعادة الحساب"
+
+#. module: alessa_contracting_billing
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.res_config_settings_view_form_contracting
+msgid "Recovering an advance on a certificate debits this account, closing the liability."
+msgstr "استرداد الدفعة المقدمة على شهادة يُقيّد هذا الحساب مديناً، فيُقفل الالتزام."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract_boq__remaining_amount
+msgid "Remaining Amount"
+msgstr "القيمة المتبقية"
+
+#. module: alessa_contracting_billing
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.construction_contract_view_form
+msgid "Reset to Draft"
+msgstr "إرجاع إلى مسوّدة"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__activity_user_id
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_contract.py:0
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__retention_percent
+msgid "Retention %"
+msgstr "نسبة المحتبس"
 
 #. module: alessa_contracting_billing
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate__retention_amount
@@ -1020,11 +1281,58 @@ msgid "Retention Amount"
 msgstr "قيمة المحتبس"
 
 #. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__retention_held
+msgid "Retention Held"
+msgstr "المحتبس المحتجز"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__retention_outstanding
+msgid "Retention Outstanding"
+msgstr "المحتبس المتبقي"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_payment_certificate.py:0
+#: code:addons/alessa_contracting_billing/models/construction_retention.py:0
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_res_company__contract_retention_receivable_account_id
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_res_config_settings__contract_retention_receivable_account_id
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.res_config_settings_view_form_contracting
+msgid "Retention Receivable"
+msgstr "محتبس مدين"
+
+#. module: alessa_contracting_billing
+#: model:ir.model,name:alessa_contracting_billing.model_construction_retention_release
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__retention_release_ids
+msgid "Retention Release"
+msgstr "فك احتباس"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__retention_released
+msgid "Retention Released"
+msgstr "المحتبس المفكوك"
+
+#. module: alessa_contracting_billing
 #: model:ir.actions.act_window,name:alessa_contracting_billing.retention_release_action
 #: model:ir.ui.menu,name:alessa_contracting_billing.menu_retention_releases
 #: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.construction_contract_view_form
 msgid "Retention Releases"
 msgstr "فك الاحتباس"
+
+#. module: alessa_contracting_billing
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.construction_contract_view_form
+msgid "Revenue (IFRS 15)"
+msgstr "الإيراد (المعيار ١٥)"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__revenue_earned
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_revenue_recognition__revenue_earned
+msgid "Revenue Earned"
+msgstr "الإيراد المستحق"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__revenue_recognised
+msgid "Revenue Recognised"
+msgstr "الإيراد المعترف به"
 
 #. module: alessa_contracting_billing
 #: model:ir.actions.act_window,name:alessa_contracting_billing.revenue_recognition_action
@@ -1035,6 +1343,57 @@ msgid "Revenue Recognition"
 msgstr "الاعتراف بالإيراد"
 
 #. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__revenue_to_recognise
+msgid "Revenue To Recognise"
+msgstr "الإيراد الواجب الاعتراف به"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_revenue_recognition__amount
+msgid "Revenue earned to date less revenue already recognised."
+msgstr "الإيراد المستحق حتى تاريخه ناقص المعترف به."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_res_company__contract_asset_account_id
+#: model:ir.model.fields,help:alessa_contracting_billing.field_res_config_settings__contract_asset_account_id
+msgid "Revenue recognised but not yet certified to the customer."
+msgstr "إيراد معترف به ولم يُشهد به للعميل بعد."
+
+#. module: alessa_contracting_billing
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.res_config_settings_view_form_contracting
+msgid "Revenue recognised but not yet certified."
+msgstr "إيراد معترف به ولم يُشهد به بعد."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_contract__contract_position
+msgid "Revenue recognised less value certified. Positive is a contract asset (work done but not yet billed); negative is a contract liability (billed ahead of the work)."
+msgstr "الإيراد المعترف به ناقص القيمة المشهودة. الموجب أصل عقد (عمل أُنجز ولم يُفوتر)؛ والسالب التزام عقد (فوترة سبقت العمل)."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__message_has_sms_error
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_customer_advance__message_has_sms_error
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate__message_has_sms_error
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_retention_release__message_has_sms_error
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_revenue_recognition__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract_boq__sequence
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate_line__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_contract__recovery_percent
+msgid "Share of each certificate's gross value applied against the advance. Left at zero it defaults to the advance percentage."
+msgstr "نسبة من إجمالي كل شهادة تُطبّق على الدفعة المقدمة. إن تُركت صفراً فالافتراضي نسبة الدفعة المقدمة."
+
+#. module: alessa_contracting_billing
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.construction_contract_view_form
+msgid "Start"
+msgstr "البدء"
+
+#. module: alessa_contracting_billing
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract__state
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_customer_advance__state
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate__state
@@ -1043,6 +1402,25 @@ msgstr "الاعتراف بالإيراد"
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_revenue_recognition__state
 msgid "State"
 msgstr "الحالة"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_contract__activity_state
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_payment_certificate__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مضى\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_retention_release__retention_outstanding
+msgid "Still Held"
+msgstr "ما زال محتجزاً"
 
 #. module: alessa_contracting_billing
 #: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.payment_certificate_view_form
@@ -1060,11 +1438,71 @@ msgid "Submitted by"
 msgstr "رفعها"
 
 #. module: alessa_contracting_billing
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.construction_contract_view_form
+msgid "Terms"
+msgstr "الشروط"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_contract.py:0
+msgid "The bill of quantities of %(name)s totals %(boq)s against a contract value of %(value)s. On a lump sum contract the schedule of values must equal the contract."
+msgstr "جدول كميات %(name)s مجموعه %(boq)s مقابل قيمة عقد %(value)s. وفي العقد المقطوع يجب أن يساوي جدول القيم العقد."
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_contract.py:0
+msgid "The contract value must be positive."
+msgstr "قيمة العقد يجب أن تكون موجبة."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_payment_certificate__corrected_certificate_id
+msgid "The posted certificate whose measure was wrong."
+msgstr "الشهادة المرحّلة التي كان قياسها خطأً."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_contract__terms
+msgid "The terms this contract was agreed on, copied from the accepted quotation. Changing the company's terms template afterwards does not change an agreement already made."
+msgstr "الشروط التي اتُّفق عليها هذا العقد، منسوخة من عرض السعر المقبول. وتغيير قالب شروط الشركة بعدها لا يغيّر اتفاقاً عُقد."
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_revenue_recognition.py:0
+msgid "There is nothing to recognise: revenue already recognised equals revenue earned at %(pct).2f%% completion."
+msgstr "لا شيء للاعتراف به: الإيراد المعترف به يساوي المستحق عند إنجاز %(pct).2f%%."
+
+#. module: alessa_contracting_billing
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate__gross_amount
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_payment_certificate_line__period_qty
 #: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.payment_certificate_view_form
 msgid "This Period"
 msgstr "هذه الفترة"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_payment_certificate.py:0
+msgid "This period's value is negative. An ordinary certificate cannot reduce what was certified: raise a correction, which credits the difference and leaves the posted certificate untouched."
+msgstr "قيمة هذه الفترة سالبة. والشهادة العادية لا تخفّض ما شُهد به: ارفع تصحيحاً، يُقيّد الفرق دائناً ويترك الشهادة المرحّلة كما هي."
+
+#. module: alessa_contracting_billing
+#: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.construction_contract_view_form
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_contract__contract_value
+msgid "Total certified value of the contract, excluding variations."
+msgstr "إجمالي القيمة المشهودة للعقد، دون أوامر التغيير."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_payment_certificate__cumulative_amount
+msgid "Total value of work executed from the start of the contract to the end of this period. Measured from the bill of quantities where the contract has one; typed where it has not."
+msgstr "إجمالي قيمة الأعمال المنفَّذة من بداية العقد إلى نهاية هذه الفترة. تُقاس من جدول الكميات حيث يملك العقد جدولاً؛ وتُكتب حيث لا يملك."
+
+#. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_contract__activity_exception_decoration
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_payment_certificate__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي المسجّل."
 
 #. module: alessa_contracting_billing
 #: model:ir.model.fields,field_description:alessa_contracting_billing.field_construction_contract_boq__uom_id
@@ -1073,7 +1511,66 @@ msgid "Unit"
 msgstr "الوحدة"
 
 #. module: alessa_contracting_billing
+#: model:ir.model.fields,help:alessa_contracting_billing.field_construction_contract__manual_progress
+msgid "Used when the completion method is Milestones."
+msgstr "يُستخدم عندما تكون طريقة الإنجاز بالمراحل."
+
+#. module: alessa_contracting_billing
 #: model_terms:ir.ui.view,arch_db:alessa_contracting_billing.payment_certificate_view_form
 msgid "Valuation"
 msgstr "التقييم"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_contract.py:0
+msgid "advance_percent"
+msgstr "advance_percent"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_payment_certificate.py:0
+msgid "it"
+msgstr "هو"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_payment_certificate.py:0
+msgid "its"
+msgstr "ـه"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_contract.py:0
+msgid "manual_progress"
+msgstr "manual_progress"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_contract.py:0
+msgid "recovery_percent"
+msgstr "recovery_percent"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_payment_certificate.py:0
+msgid "their"
+msgstr "ـها"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_payment_certificate.py:0
+msgid "them"
+msgstr "ـها"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_payment_certificate.py:0
+msgid "was"
+msgstr "كان"
+
+#. module: alessa_contracting_billing
+#. odoo-python
+#: code:addons/alessa_contracting_billing/models/construction_payment_certificate.py:0
+msgid "were"
+msgstr "كانت"
 
