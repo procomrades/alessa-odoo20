@@ -28,7 +28,7 @@ It records and compares; it creates no cost and changes no price. It
 installs by itself wherever estimating and contract billing are both
 present, and nowhere else.
     """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'author': "Pro Comrades",
     'website': "https://procomrades.com",
     'category': 'Accounting/Accounting',

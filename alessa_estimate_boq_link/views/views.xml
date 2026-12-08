@@ -13,9 +13,14 @@
                    position="after">
                 <field name="estimated_unit_cost" optional="hide"
                        readonly="1"/>
-                <field name="estimated_cost" optional="show" readonly="1"
+                <!-- not optional. A column the browser remembers whether to
+                     show starts hidden for everyone who used this screen
+                     before the column existed - which is everyone whose
+                     contracts matter. The two figures the feature is for
+                     are always on the row. -->
+                <field name="estimated_cost" readonly="1"
                        sum="التكلفة المقدَّرة"/>
-                <field name="estimated_margin" optional="show" readonly="1"
+                <field name="estimated_margin" readonly="1"
                        sum="الربح المقدَّر"
                        decoration-danger="estimated_margin &lt; 0"/>
                 <field name="estimated_margin_percent" optional="hide"
