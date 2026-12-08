@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="template_view_form" model="ir.ui.view">
+        <field name="name">construction.estimate.template.form</field>
+        <field name="model">construction.estimate.template</field>
+        <field name="arch" type="xml">
+            <form string="قالب تقدير">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="فيلا سكنية مفتاح كامل"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="cycle_id" options="{'no_create': True}"/>
+                            <field name="markup_percent"/>
+                        </group>
+                        <group>
+                            <field name="item_count"/>
+                            <field name="line_count"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="ما يصلح له هذا القالب"/>
+                    <notebook>
+                        <page string="المحرّكات" name="drivers">
+                            <div class="alert alert-info" role="status">
+                                الأسئلة التي يُسألها المقدِّر عند بدء تقدير
+                                جديد. تُنشأ على التقدير بقيمتها الافتراضية،
+                                فيصحّحها لمشروعه.
+                            </div>
+                            <field name="driver_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="default_value"/>
+                                    <field name="uom_id" options="{'no_create': True}"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="البنود" name="items">
+                            <field name="item_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="cycle_stage_id" optional="show"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id" optional="show"/>
+                                    <field name="is_provisional" optional="show"/>
+                                </list>
+                                <form string="بند القالب">
+                                    <group>
+                                        <group>
+                                            <field name="code"/>
+                                            <field name="name"/>
+                                            <field name="cycle_stage_id"/>
+                                        </group>
+                                        <group>
+                                            <field name="quantity"/>
+                                            <field name="uom_id"/>
+                                            <field name="markup_percent"/>
+                                            <field name="is_provisional"/>
+                                        </group>
+                                    </group>
+                                    <field name="description"/>
+                                    <separator string="سطور التكلفة"/>
+                                    <field name="cost_ids">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="element"/>
+                                            <field name="name"/>
+                                            <field name="partner_id" optional="show"/>
+                                            <field name="driver_code"/>
+                                            <field name="coefficient"/>
+                                            <field name="divisor"/>
+                                            <field name="quantity"/>
+                                            <field name="uom_name"/>
+                                            <field name="unit_cost"/>
+                                            <field name="waste_percent" optional="hide"/>
+                                            <field name="currency_id" column_invisible="1"/>
+                                        </list>
+                                    </field>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="template_view_list" model="ir.ui.view">
+        <field name="name">construction.estimate.template.list</field>
+        <field name="model">construction.estimate.template</field>
+        <field name="arch" type="xml">
+            <list string="قوالب التقدير">
+                <field name="name"/>
+                <field name="cycle_id"/>
+                <field name="item_count"/>
+                <field name="line_count"/>
+                <field name="markup_percent"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="template_action" model="ir.actions.act_window">
+        <field name="name">قوالب التقدير</field>
+        <field name="res_model">construction.estimate.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">اصنع قالباً</p>
+            <p>القالب يحمل البنود وسطورها ومعاملات كمياتها بلا أرقام
+               مشروع. والتقدير التالي يُنشأ منه بإدخال مسطح البناء وحده.</p>
+        </field>
+    </record>
+</odoo>

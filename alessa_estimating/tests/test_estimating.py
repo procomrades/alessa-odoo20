@@ -1,0 +1,196 @@
+
+from odoo.exceptions import UserError
+from odoo.tests.common import TransactionCase, tagged
+
+
+@tagged('post_install', '-at_install')
+class TestEstimating(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.estimator = cls.env['res.users'].create({
+            'name': "مقدِّر الاختبار", 'login': 'test.estimator',
+            'group_ids': [(6, 0, [
+                cls.env.ref('base.group_user').id,
+                cls.env.ref('alessa_estimating.group_estimator').id])],
+        })
+        cls.manager = cls.env['res.users'].create({
+            'name': "معتمد الاختبار", 'login': 'test.estimate.approver',
+            'group_ids': [(6, 0, [
+                cls.env.ref('base.group_user').id,
+                cls.env.ref(
+                    'alessa_estimating.group_estimate_approver').id,
+                # offering a price to a customer is a salesperson's act
+                cls.env.ref('sales_team.group_sale_salesman').id])],
+        })
+        cls.customer = cls.env['res.partner'].create({'name': "عميل اختبار"})
+
+    def _estimate(self, **values):
+        base = {
+            'title': "فيلا اختبار",
+            'partner_id': self.customer.id,
+            'markup_percent': 25.0,
+            'driver_ids': [(0, 0, {
+                'code': 'BUILT', 'name': "مسطح البناء", 'value': 960.0})],
+        }
+        base.update(values)
+        return self.env['construction.estimate'].with_user(
+            self.estimator).create(base)
+
+    # ------------------------------------------------------------------
+    def test_a_driven_quantity_follows_its_driver(self):
+        """960 ÷ 16 is sixty tons, and it stays true when 960 changes."""
+        estimate = self._estimate()
+        driver = estimate.driver_ids[0]
+        item = self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'code': 'BOQ-003',
+            'name': "أعمال الخرسانة المسلحة",
+        })
+        line = self.env['construction.estimate.cost'].create({
+            'item_id': item.id, 'element': 'material',
+            'name': "توريد حديد تسليح", 'driver_id': driver.id,
+            'coefficient': 1.0, 'divisor': 16.0, 'unit_cost': 210.0,
+        })
+        self.assertAlmostEqual(line.quantity, 60.0, places=3)
+        self.assertAlmostEqual(line.amount, 12600.0, places=3)
+        self.assertFalse(line.is_manual_qty)
+
+        # the second villa is priced by changing one number
+        driver.value = 1200.0
+        line.invalidate_recordset()
+        self.assertAlmostEqual(line.quantity, 75.0, places=3)
+
+    def test_a_typed_quantity_is_left_alone(self):
+        """A count of doors is not a function of floor area."""
+        estimate = self._estimate()
+        item = self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'name': "أعمال الأبواب"})
+        line = self.env['construction.estimate.cost'].create({
+            'item_id': item.id, 'element': 'subcontract',
+            'name': "أبواب داخلية", 'quantity': 35.0, 'unit_cost': 70.0,
+        })
+        self.assertTrue(line.is_manual_qty)
+        self.assertAlmostEqual(line.amount, 2450.0, places=3)
+
+    def test_waste_is_cost_and_markup_is_on_top_of_it(self):
+        estimate = self._estimate()
+        item = self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'name': "بند", 'quantity': 10.0})
+        self.env['construction.estimate.cost'].create({
+            'item_id': item.id, 'element': 'material', 'name': "مادة",
+            'quantity': 100.0, 'unit_cost': 1.0, 'waste_percent': 5.0,
+        })
+        item.invalidate_recordset()
+        self.assertAlmostEqual(item.cost_subtotal, 105.0, places=3)
+        self.assertAlmostEqual(item.sell_subtotal, 131.25, places=3)
+        self.assertAlmostEqual(item.unit_rate, 13.125, places=3)
+        estimate.invalidate_recordset()
+        # 25% on cost is 20% of the selling price, and the estimate says
+        # both rather than letting a reader guess which one it means.
+        self.assertAlmostEqual(estimate.margin_percent, 20.0, places=3)
+
+    def test_a_provisional_item_carries_no_price(self):
+        estimate = self._estimate()
+        priced = self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'name': "مُسعَّر"})
+        self.env['construction.estimate.cost'].create({
+            'item_id': priced.id, 'element': 'material', 'name': "مادة",
+            'quantity': 1.0, 'unit_cost': 1000.0})
+        later = self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'name': "يُسعَّر لاحقاً",
+            'is_provisional': True})
+        self.env['construction.estimate.cost'].create({
+            'item_id': later.id, 'element': 'services', 'name': "تدعيم",
+            'quantity': 1.0, 'unit_cost': 9999.0})
+        estimate.invalidate_recordset()
+        self.assertAlmostEqual(estimate.cost_total, 1000.0, places=3)
+        self.assertAlmostEqual(estimate.sell_total, 1250.0, places=3)
+        self.assertEqual(estimate.provisional_count, 1)
+
+    def test_the_estimator_cannot_approve_their_own_estimate(self):
+        estimate = self._estimate()
+        item = self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'name': "بند"})
+        self.env['construction.estimate.cost'].create({
+            'item_id': item.id, 'element': 'material', 'name': "مادة",
+            'quantity': 1.0, 'unit_cost': 100.0})
+        with self.assertRaises(UserError):
+            estimate.with_user(self.estimator).action_approve()
+        estimate.with_user(self.manager).action_approve()
+        self.assertEqual(estimate.state, 'approved')
+        self.assertTrue(estimate.name.startswith('EST/'))
+
+    def test_an_estimate_worth_nothing_is_not_approved(self):
+        estimate = self._estimate()
+        self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'name': "بند بلا تكلفة"})
+        with self.assertRaises(UserError):
+            estimate.with_user(self.manager).action_approve()
+
+    def test_a_template_prices_the_next_job_from_one_number(self):
+        template = self.env['construction.estimate.template'].create({
+            'name': "فيلا مفتاح كامل",
+            'markup_percent': 25.0,
+            'driver_ids': [(0, 0, {
+                'code': 'BUILT', 'name': "مسطح البناء",
+                'default_value': 960.0})],
+            'item_ids': [(0, 0, {
+                'code': 'BOQ-003', 'name': "خرسانة",
+                'cost_ids': [(0, 0, {
+                    'element': 'material', 'name': "حديد",
+                    'driver_code': 'BUILT', 'coefficient': 1.0,
+                    'divisor': 16.0, 'unit_cost': 210.0})],
+            })],
+        })
+        estimate = self.env['construction.estimate'].with_user(
+            self.estimator).create({
+                'title': "فيلا ثانية", 'partner_id': self.customer.id,
+                'template_id': template.id})
+        estimate.action_load_template()
+        self.assertEqual(len(estimate.item_ids), 1)
+        self.assertAlmostEqual(estimate.cost_total, 12600.0, places=3)
+
+        # one number, and the whole estimate follows it
+        estimate.driver_ids.filtered(lambda d: d.code == 'BUILT').value = 480.0
+        estimate.invalidate_recordset()
+        self.assertAlmostEqual(estimate.cost_total, 6300.0, places=3)
+
+    def test_a_template_is_not_loaded_over_existing_items(self):
+        template = self.env['construction.estimate.template'].create({
+            'name': "قالب", 'item_ids': [(0, 0, {'name': "بند"})]})
+        estimate = self._estimate(template_id=template.id)
+        self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'name': "بند مكتوب بيد المقدِّر"})
+        with self.assertRaises(UserError):
+            estimate.action_load_template()
+
+    def test_the_quotation_carries_the_estimate_s_price(self):
+        estimate = self._estimate()
+        item = self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'code': 'BOQ-001',
+            'name': "تجهيز الموقع", 'quantity': 1.0})
+        self.env['construction.estimate.cost'].create({
+            'item_id': item.id, 'element': 'general', 'name': "حارس",
+            'quantity': 18.0, 'unit_cost': 150.0})
+        estimate.with_user(self.manager).action_approve()
+        estimate.with_user(self.manager).action_make_quotation()
+        order = estimate.order_id
+        self.assertTrue(order)
+        self.assertEqual(estimate.state, 'quoted')
+        self.assertAlmostEqual(order.amount_untaxed, estimate.sell_total,
+                               places=3)
+        with self.assertRaises(UserError):
+            estimate.with_user(self.manager).action_make_quotation()
+
+    def test_a_quoted_estimate_does_not_go_back_to_draft(self):
+        estimate = self._estimate()
+        item = self.env['construction.estimate.item'].create({
+            'estimate_id': estimate.id, 'name': "بند"})
+        self.env['construction.estimate.cost'].create({
+            'item_id': item.id, 'element': 'material', 'name': "مادة",
+            'quantity': 1.0, 'unit_cost': 100.0})
+        estimate.with_user(self.manager).action_approve()
+        estimate.with_user(self.manager).action_make_quotation()
+        with self.assertRaises(UserError):
+            estimate.action_reset()

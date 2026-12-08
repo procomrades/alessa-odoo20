@@ -2703,3 +2703,22 @@ CERTIFICATE = {
 }
 
 TERMS.update(CERTIFICATE)
+
+
+# ----------------------------------------------------------------------
+# التقدير: وحدة كُتبت بالعربية أصلاً، فلم يبق منها إلا ما يولّده أودو
+# (أسماء الحقول المحسوبة) واسم الوحدة ووصفها القصير.
+# ----------------------------------------------------------------------
+ESTIMATING = {
+    "Alessa Estimating": "التقدير",
+    "Build the price from the cost, before the contract exists":
+        "ابنِ السعر من التكلفة، قبل أن يوجد العقد",
+    "Estimate": "التقدير",
+    "Display Description": "الوصف المعروض",
+    "Item Count": "عدد البنود",
+    "Line Count": "عدد سطور التكلفة",
+    "<span class=\"o_stat_text\">عرض السعر</span>":
+        "<span class=\"o_stat_text\">عرض السعر</span>",
+}
+
+TERMS.update(ESTIMATING)

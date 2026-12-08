@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="estimate_view_form" model="ir.ui.view">
+        <field name="name">construction.estimate.form</field>
+        <field name="model">construction.estimate</field>
+        <field name="arch" type="xml">
+            <form string="تقدير">
+                <header>
+                    <button name="action_load_template" type="object"
+                            string="تحميل القالب" class="btn-secondary"
+                            invisible="state != 'draft' or not template_id"/>
+                    <button name="action_approve" type="object"
+                            string="اعتماد" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_make_quotation" type="object"
+                            string="إخراج عرض السعر" class="btn-primary"
+                            invisible="state != 'approved'"/>
+                    <button name="action_reset" type="object"
+                            string="إرجاع إلى مسوّدة"
+                            invisible="state in ('draft', 'quoted')"/>
+                    <button name="action_lost" type="object" string="خسر"
+                            invisible="state in ('quoted', 'lost')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,approved,quoted"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_order" type="object"
+                                class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not order_id">
+                            <span class="o_stat_text">عرض السعر</span>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <h2><field name="title" placeholder="فيلا سكنية — ٩٦٠ م²"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="opportunity_id"/>
+                            <field name="date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="cycle_id" options="{'no_create': True}"/>
+                            <field name="template_id" options="{'no_create': True}"
+                                   readonly="state != 'draft'"/>
+                            <field name="markup_percent"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="محرّكات الكميات" name="drivers">
+                            <div class="alert alert-info" role="status">
+                                الأرقام التي يُبنى عليها التقدير كله. غيّر
+                                مسطح البناء هنا، فتتغيّر كل كمية مشتقّة منه:
+                                الحديد والخرسانة والطابوق والأصباغ.
+                            </div>
+                            <field name="driver_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="value"/>
+                                    <field name="uom_id" options="{'no_create': True}"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="البنود" name="items">
+                            <field name="item_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="cycle_stage_id" optional="show"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id" optional="show"/>
+                                    <field name="is_provisional" optional="show"/>
+                                    <field name="cost_subtotal" sum="التكلفة"/>
+                                    <field name="markup_percent" optional="hide"/>
+                                    <field name="unit_rate"/>
+                                    <field name="sell_subtotal" sum="للعميل"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                                <form string="بند">
+                                    <group>
+                                        <group>
+                                            <field name="code"/>
+                                            <field name="name"/>
+                                            <field name="cycle_stage_id"/>
+                                            <field name="product_id"/>
+                                        </group>
+                                        <group>
+                                            <field name="quantity"/>
+                                            <field name="uom_id"/>
+                                            <field name="markup_percent"
+                                                   placeholder="افتراضي التقدير"/>
+                                            <field name="is_provisional"/>
+                                            <field name="currency_id" invisible="1"/>
+                                        </group>
+                                    </group>
+                                    <field name="description" placeholder="وصف البند"/>
+                                    <div class="alert alert-warning" role="status"
+                                         invisible="not is_provisional">
+                                        بند متفق على نطاقه ولم يُسعَّر. لا يدخل
+                                        في الإجمالي، ويظهر للعميل كبند يُسعَّر
+                                        عند اعتماد نطاقه.
+                                    </div>
+                                    <separator string="سطور التكلفة"/>
+                                    <field name="cost_ids">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="element"/>
+                                            <field name="name"/>
+                                            <field name="partner_id" optional="show"/>
+                                            <field name="driver_id"
+                                                   options="{'no_create': True}"/>
+                                            <field name="coefficient" optional="hide"/>
+                                            <field name="divisor" optional="hide"/>
+                                            <field name="quantity"
+                                                   readonly="not is_manual_qty"/>
+                                            <field name="uom_name"/>
+                                            <field name="unit_cost"/>
+                                            <field name="waste_percent" optional="hide"/>
+                                            <field name="amount" sum="التكلفة"/>
+                                            <field name="is_manual_qty" column_invisible="1"/>
+                                            <field name="estimate_id" column_invisible="1"/>
+                                            <field name="currency_id" column_invisible="1"/>
+                                        </list>
+                                    </field>
+                                    <group class="oe_subtotal_footer oe_right">
+                                        <field name="cost_subtotal"/>
+                                        <field name="sell_subtotal"/>
+                                        <field name="unit_rate"/>
+                                    </group>
+                                </form>
+                            </field>
+
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="cost_total"/>
+                                <field name="markup_total"/>
+                                <field name="sell_total" class="oe_subtotal_footer_separator"/>
+                                <field name="margin_percent" widget="percentage"/>
+                            </group>
+                            <div class="text-muted" style="clear: both;">
+                                نسبة الربح علاوة على التكلفة؛ والهامش هو ما
+                                تبقى من قيمة البيع. ٢٥٪ على التكلفة تساوي
+                                ٢٠٪ من البيع، وخلطهما هو ما يجعل مقاولاً
+                                يظن أنه ربح أكثر مما ربح.
+                            </div>
+                        </page>
+
+                        <page string="التكلفة بعناصرها" name="elements">
+                            <field name="item_ids" readonly="1" nolabel="1">
+                                <list default_order="sequence">
+                                    <field name="name"/>
+                                    <field name="cost_subtotal" sum="الإجمالي"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <group>
+                        <group>
+                            <field name="prepared_uid"/>
+                            <field name="approved_uid"/>
+                            <field name="approved_on"/>
+                        </group>
+                        <group>
+                            <field name="provisional_count"/>
+                            <field name="order_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="estimate_view_list" model="ir.ui.view">
+        <field name="name">construction.estimate.list</field>
+        <field name="model">construction.estimate</field>
+        <field name="arch" type="xml">
+            <list string="التقديرات">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="partner_id"/>
+                <field name="date"/>
+                <field name="cost_total" sum="التكلفة"/>
+                <field name="sell_total" sum="للعميل"/>
+                <field name="margin_percent" widget="percentage" optional="show"/>
+                <field name="provisional_count" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'quoted'"
+                       decoration-info="state == 'approved'"
+                       decoration-danger="state == 'lost'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="estimate_view_search" model="ir.ui.view">
+        <field name="name">construction.estimate.search</field>
+        <field name="model">construction.estimate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="title"/>
+                <field name="partner_id"/>
+                <filter name="draft" string="مسوّدة"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="approved" string="معتمد"
+                        domain="[('state', '=', 'approved')]"/>
+                <filter name="provisional" string="فيه بنود تُسعَّر لاحقاً"
+                        domain="[('provisional_count', '>', 0)]"/>
+                <group>
+                    <filter name="by_partner" string="العميل"
+                            context="{'group_by': 'partner_id'}"/>
+                    <filter name="by_state" string="الحالة"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="estimate_action" model="ir.actions.act_window">
+        <field name="name">التقديرات</field>
+        <field name="res_model">construction.estimate</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">قدّر أول مشروع</p>
+            <p>التقدير يبني السعر من التكلفة: سطور بعناصرها، وكميات
+               تُشتق من مسطح البناء، ونسبة ربح لكل بند. ومنه يخرج عرض
+               السعر.</p>
+        </field>
+    </record>
+</odoo>
