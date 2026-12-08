@@ -68,7 +68,7 @@
                     <notebook>
                         <page string="Variation Items" name="items">
                             <field name="line_ids">
-                                <list editable="bottom">
+                                <list editable="bottom" limit="200">
                                     <field name="sequence" widget="handle"/>
                                     <field name="boq_line_id"/>
                                     <field name="code"/>

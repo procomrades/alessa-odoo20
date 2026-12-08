@@ -63,7 +63,7 @@
                     <notebook>
                         <page string="Allocation">
                             <field name="line_ids" readonly="state not in ('draft','computed')">
-                                <list editable="bottom" create="false">
+                                <list editable="bottom" create="false" limit="200">
                                     <field name="pool_id" readonly="1"/>
                                     <field name="driver" readonly="1"/>
                                     <field name="project_id" readonly="1"/>

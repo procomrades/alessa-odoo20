@@ -69,7 +69,7 @@
                     <notebook>
                         <page string="Bill of Quantities">
                             <field name="boq_line_ids">
-                                <list editable="bottom">
+                                <list editable="bottom" limit="200">
                                     <field name="sequence" widget="handle"/>
                                     <field name="code"/>
                                     <field name="name"/>

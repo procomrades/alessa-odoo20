@@ -30,7 +30,7 @@ cumulative certified value cannot exceed the contract value.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.2.1.3',
+    'version': '20.0.2.1.4',
     'depends': ['account', 'project', 'analytic'],
     'data': [
         'security/ir.access.csv',

@@ -79,7 +79,7 @@
                         <page string="Measured Items" name="measured"
                               invisible="not contract_id">
                             <field name="line_ids">
-                                <list editable="bottom">
+                                <list editable="bottom" limit="200">
                                     <field name="sequence" widget="handle"/>
                                     <field name="boq_line_id"
                                            domain="[('contract_id', '=', parent.contract_id)]"/>

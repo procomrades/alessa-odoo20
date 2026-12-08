@@ -71,7 +71,7 @@
 
                         <page string="البنود" name="items">
                             <field name="item_ids">
-                                <list>
+                                <list limit="200">
                                     <field name="sequence" widget="handle"/>
                                     <field name="code"/>
                                     <field name="name"/>
@@ -112,7 +112,7 @@
                                     </div>
                                     <separator string="سطور التكلفة"/>
                                     <field name="cost_ids">
-                                        <list editable="bottom">
+                                        <list editable="bottom" limit="200">
                                             <field name="sequence" widget="handle"/>
                                             <field name="element"/>
                                             <field name="name"/>

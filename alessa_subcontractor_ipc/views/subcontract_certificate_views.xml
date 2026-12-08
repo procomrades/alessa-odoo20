@@ -110,7 +110,7 @@
                         <page string="Measurement">
                             <field name="line_ids"
                                    readonly="state in ('posted','cancel')">
-                                <list editable="bottom">
+                                <list editable="bottom" limit="200">
                                     <field name="sequence" widget="handle"/>
                                     <field name="boq_line_id"
                                            domain="[('subcontract_id','=',parent.subcontract_id)]"/>

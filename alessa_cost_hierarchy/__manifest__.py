@@ -28,7 +28,7 @@ this uses that rather than working around it.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.1.0.3',
+    'version': '20.0.1.0.4',
     'depends': ['account', 'project', 'analytic', 'purchase'],
     'data': [
         'security/cost_hierarchy_groups.xml',

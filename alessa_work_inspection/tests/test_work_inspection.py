@@ -242,6 +242,48 @@ class TestWorkInspection(TransactionCase):
         self.assertEqual(rejected.already_certified_qty, 0.0)
         self.assertFalse(self.contract.activity_ids)
 
+    def test_the_schedule_shows_what_inspection_is_holding(self):
+        """The figure on the screen is the figure that refuses the measure.
+
+        It is read through the same helper the refusal calls, so the two
+        cannot disagree - a screen that contradicts the refusal is worse
+        than a screen that says nothing. Tested by asserting that the
+        certifiable quantity is accepted and a measure above it is refused.
+        The step is half a unit, not a thousandth: a quantity is stored at
+        the product's own precision, so a thousandth is rounded away before
+        the rule ever sees it - which is how this test first passed the
+        over-measure it meant to refuse.
+        """
+        total = self.boq.quantity
+        self.boq.invalidate_recordset()
+        self.assertAlmostEqual(self.boq.inspection_held_qty, 0.0, 3)
+        self.assertAlmostEqual(self.boq.certifiable_qty, total, 3)
+
+        failed = self._inspection(2.0)
+        failed.finding = "تعشيش في الخرسانة"
+        failed.action_fail()
+        pending = self._inspection(3.0)
+        self.boq.invalidate_recordset()
+
+        self.assertAlmostEqual(self.boq.inspection_held_qty, 5.0, 3,
+                               "the schedule does not show what is held")
+        self.assertAlmostEqual(self.boq.certifiable_qty, total - 5.0, 3)
+        self.assertEqual(self.boq.inspection_open_count, 2)
+
+        # the number shown is the ceiling the rule enforces
+        ok = self._certificate(self.boq.certifiable_qty)
+        ok._check_inspections_allow_the_measure()
+
+        over = self._certificate(self.boq.certifiable_qty + 0.5)
+        with self.assertRaises(UserError):
+            over._check_inspections_allow_the_measure()
+
+        # a waiver releases it, and the screen follows
+        pending.action_pass()
+        self.boq.invalidate_recordset()
+        self.assertAlmostEqual(self.boq.inspection_held_qty, 2.0, 3)
+        self.assertEqual(self.boq.inspection_open_count, 1)
+
     def _approver(self):
         """Somebody other than the submitter, as the certificate requires."""
         existing = self.env['res.users'].search(
