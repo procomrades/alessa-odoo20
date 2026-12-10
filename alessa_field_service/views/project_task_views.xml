@@ -29,6 +29,18 @@
                        statusbar_visible="draft,scheduled,dispatched,progress,done"/>
             </xpath>
             <xpath expr="//notebook" position="before">
+                <!-- The Complete button is in the header, the worksheet on
+                     one page and the signature on another, so a technician
+                     standing in a customer's kitchen pressed it and learned
+                     then what was missing. This says it beside the button,
+                     from the same list the refusal reads. -->
+                <div class="alert alert-warning" role="status"
+                     invisible="not is_fsm or fsm_state != 'progress'
+                                or not fsm_completion_blockers">
+                    <strong>لا يمكن إنهاء الزيارة بعد:</strong>
+                    <field name="fsm_completion_blockers" nolabel="1"
+                           readonly="1"/>
+                </div>
                 <group invisible="not is_fsm">
                     <group string="Visit">
                         <field name="is_fsm" invisible="1"/>
@@ -55,6 +67,8 @@
                     <group>
                         <field name="fsm_worksheet_template_id"/>
                         <field name="fsm_worksheet_done" readonly="1"/>
+                        <field name="fsm_outstanding_count" readonly="1"
+                               invisible="not fsm_outstanding_count"/>
                     </group>
                     <field name="fsm_worksheet_line_ids">
                         <list editable="bottom">

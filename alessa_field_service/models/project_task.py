@@ -53,6 +53,11 @@ class ProjectTask(models.Model):
                                                 string="Worksheet")
     fsm_worksheet_line_ids = fields.One2many('fsm.worksheet.line', 'task_id')
     fsm_worksheet_done = fields.Boolean(compute='_compute_worksheet_done')
+    fsm_outstanding_count = fields.Integer(
+        compute='_compute_worksheet_done', store=True,
+        string="فحوص لم تُجَب")
+    fsm_completion_blockers = fields.Html(
+        compute='_compute_completion_blockers', string="ما يمنع الإنهاء")
     fsm_material_ids = fields.One2many('fsm.material.line', 'task_id')
     fsm_material_cost = fields.Monetary(compute='_compute_material_cost',
                                         currency_field='company_currency_id')
@@ -77,9 +82,52 @@ class ProjectTask(models.Model):
     @api.depends('fsm_worksheet_line_ids.answer_done')
     def _compute_worksheet_done(self):
         for task in self:
-            outstanding = task.fsm_worksheet_line_ids.filtered(
-                lambda l: l.required and not l.answer_done)
+            outstanding = task._fsm_outstanding_checks()
             task.fsm_worksheet_done = not outstanding
+            task.fsm_outstanding_count = len(outstanding)
+
+    def _fsm_outstanding_checks(self):
+        """The required checks still unanswered.
+
+        One source for the screen and for the refusal. This filter existed
+        twice - here and inside the error that action_complete raises - and
+        two copies of a rule are two answers: the day they drift, the
+        technician is told the visit is ready and then refused.
+        """
+        self.ensure_one()
+        return self.fsm_worksheet_line_ids.filtered(
+            lambda l: l.required and not l.answer_done)
+
+    def _fsm_completion_blockers(self):
+        """Everything that will refuse this visit, in plain words.
+
+        A technician standing in a customer's kitchen pressed Complete and
+        learned then: the worksheet lives on another page of the form and
+        the signature on a third. What stops the visit closing now says so
+        before he presses it.
+        """
+        self.ensure_one()
+        blockers = []
+        outstanding = self._fsm_outstanding_checks()
+        if outstanding:
+            blockers.append(_(
+                "%(count)s فحصاً إلزامياً لم يُجَب: %(items)s",
+                count=len(outstanding),
+                items="، ".join(outstanding.mapped('name')[:5])))
+        if not self.fsm_signature:
+            blockers.append(_(
+                "لا توقيع من العميل. التوقيع هو إثبات أن الزيارة حدثت."))
+        return blockers
+
+    @api.depends('fsm_worksheet_line_ids.answer_done',
+                 'fsm_worksheet_line_ids.required', 'fsm_signature',
+                 'fsm_state')
+    def _compute_completion_blockers(self):
+        for task in self:
+            blockers = task._fsm_completion_blockers() if task.is_fsm else []
+            task.fsm_completion_blockers = (
+                "<ul>%s</ul>" % "".join("<li>%s</li>" % b for b in blockers)
+                if blockers else False)
 
     @api.depends('fsm_material_ids.subtotal')
     def _compute_material_cost(self):
@@ -145,17 +193,14 @@ class ProjectTask(models.Model):
         for task in self:
             if task.fsm_state != 'progress':
                 raise UserError(_("%s is not in progress.", task.name))
-            outstanding = task.fsm_worksheet_line_ids.filtered(
-                lambda l: l.required and not l.answer_done)
-            if outstanding:
+            # read from the same place the form shows, so the two cannot
+            # disagree about what is missing
+            blockers = task._fsm_completion_blockers()
+            if blockers:
                 raise UserError(_(
-                    "%(task)s still has %(count)s worksheet check(s) outstanding: "
-                    "%(items)s", task=task.name, count=len(outstanding),
-                    items=", ".join(outstanding.mapped('name')[:5])))
-            if not task.fsm_signature:
-                raise UserError(_(
-                    "%s has not been signed by the customer. The signature is "
-                    "the evidence the visit happened.", task.name))
+                    "%(task)s لا يمكن إنهاؤه:\n\n%(blockers)s",
+                    task=task.name,
+                    blockers="\n".join("• %s" % b for b in blockers)))
             task.fsm_material_ids._post_cost()
             task.write({'fsm_state': 'done',
                         'fsm_ended_on': task.fsm_ended_on or fields.Datetime.now()})

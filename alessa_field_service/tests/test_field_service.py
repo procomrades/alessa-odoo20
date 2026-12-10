@@ -235,3 +235,41 @@ class TestFieldService(TransactionCase):
         self.assertEqual(task.partner_id, self.customer)
         order.invalidate_recordset()
         self.assertEqual(order.fsm_task_count, 1)
+
+    def test_the_form_says_what_complete_will_refuse(self):
+        """The banner and the refusal read one list, so they agree.
+
+        The filter for outstanding checks existed twice - in the compute and
+        inside the error - and two copies of a rule are two answers. The
+        test walks the visit and asserts the screen's list empties exactly
+        as the refusal lifts.
+        """
+        task = self._visit()
+        task.action_schedule()
+        task.action_dispatch()
+        task.action_start()
+
+        blockers = task._fsm_completion_blockers()
+        self.assertEqual(len(blockers), 2,
+                         "the form does not name both things that refuse it")
+        self.assertTrue(task.fsm_completion_blockers,
+                        "the banner is empty while the visit cannot close")
+        self.assertGreater(task.fsm_outstanding_count, 0)
+        with self.assertRaises(UserError):
+            task.action_complete()
+
+        self._answer_all(task)
+        task.invalidate_recordset()
+        self.assertEqual(task.fsm_outstanding_count, 0)
+        self.assertEqual(len(task._fsm_completion_blockers()), 1,
+                         "only the signature should be left")
+        with self.assertRaises(UserError):
+            task.action_complete()
+
+        self._sign(task)
+        task.invalidate_recordset()
+        self.assertFalse(task._fsm_completion_blockers())
+        self.assertFalse(task.fsm_completion_blockers,
+                         "the banner still shows on a visit that can close")
+        task.action_complete()
+        self.assertEqual(task.fsm_state, 'done')
