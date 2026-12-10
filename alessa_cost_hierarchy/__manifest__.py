@@ -28,7 +28,7 @@ this uses that rather than working around it.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.1.0.5',
+    'version': '20.0.1.0.6',
     'depends': ['account', 'project', 'analytic', 'purchase'],
     'data': [
         'security/cost_hierarchy_groups.xml',
@@ -38,10 +38,15 @@ this uses that rather than working around it.
         'views/cost_node_views.xml',
         'views/cost_node_budget_views.xml',
         'views/budget_version_views.xml',
-        'views/menus.xml',
         'views/cost_node_report_views.xml',
         'views/purchase_views.xml',
         'views/account_move_views.xml',
+        # last: a menu can only point at an action that is already loaded.
+        # This sat before cost_node_report_views.xml and the module could
+        # not be installed on a new database at all - invisible on the
+        # three that already had it, because the action existed there by
+        # the time the menu was re-read.
+        'views/menus.xml',
     ],
     'license': 'LGPL-3',
     'post_init_hook': 'post_init_hook',
