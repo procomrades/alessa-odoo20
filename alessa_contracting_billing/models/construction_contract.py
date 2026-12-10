@@ -1,6 +1,6 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools import float_compare, float_is_zero
+from odoo.tools import float_compare, float_is_zero, formatLang
 
 # A record that has not drawn its sequence yet carries a placeholder. The
 # check for it must not depend on anybody's language: the placeholder is
@@ -80,6 +80,16 @@ class ConstructionContract(models.Model):
     advance_received = fields.Monetary(compute='_compute_certificate_totals')
     advance_recovered = fields.Monetary(compute='_compute_certificate_totals')
     advance_outstanding = fields.Monetary(compute='_compute_certificate_totals')
+
+    # --- what the header's buttons will refuse ----------------------------
+    certified_count = fields.Integer(compute='_compute_standing',
+                                     string="Certificates certified")
+    in_flight_count = fields.Integer(compute='_compute_standing',
+                                     string="Certificates in approval")
+    close_blockers = fields.Html(
+        compute='_compute_close_blockers', string="Standing in the way",
+        help="What closing or reopening this contract will refuse, and what "
+             "it would leave behind.")
 
     # --- revenue position -------------------------------------------------
     revenue_recognised = fields.Monetary(compute='_compute_revenue_position')
@@ -227,10 +237,116 @@ class ConstructionContract(models.Model):
         self.write({'state': 'open'})
 
     def action_close(self):
+        for contract in self:
+            blockers = contract._close_blockers()
+            if blockers:
+                raise UserError(_(
+                    "%(name)s cannot be closed yet:\n\n%(blockers)s",
+                    name=contract.name,
+                    blockers="\n".join("- %s" % b for b in blockers)))
+            warnings = contract._close_warnings()
+            if warnings:
+                contract.message_post(body=_(
+                    "<p>Closed with money still open:</p><ul>%s</ul>",
+                    "".join("<li>%s</li>" % w for w in warnings)))
         self.write({'state': 'closed'})
 
     def action_draft(self):
+        """Back to draft, where the schedule of values is editable again.
+
+        Measured on a live contract: one with a posted certificate against
+        it went to draft on a button press, and straight to closed on the
+        next. Neither method had a guard of any kind, and the schedule is
+        edited in place on this form - behind a certificate that has raised
+        a customer invoice.
+        """
+        for contract in self:
+            blockers = contract._draft_blockers()
+            if blockers:
+                raise UserError(_(
+                    "%(name)s cannot go back to draft:\n\n%(blockers)s",
+                    name=contract.name,
+                    blockers="\n".join("- %s" % b for b in blockers)))
+            contract.message_post(body=_(
+                "Returned to draft from %(state)s. The schedule of values "
+                "is editable again.", state=contract.state))
         self.write({'state': 'draft'})
+
+    # ------------------------------------------------------------------
+    # what the buttons will refuse, read by the form and by the refusals
+    # ------------------------------------------------------------------
+    @api.depends('certificate_ids.state')
+    def _compute_standing(self):
+        for contract in self:
+            contract.certified_count = len(contract.certificate_ids.filtered(
+                lambda c: c.state == 'posted'))
+            contract.in_flight_count = len(contract.certificate_ids.filtered(
+                lambda c: c.state not in ('posted', 'cancel')))
+
+    @api.depends('state', 'certificate_ids.state', 'retention_outstanding',
+                 'advance_outstanding')
+    def _compute_close_blockers(self):
+        for contract in self:
+            parts = []
+            for heading, items in (
+                    (_("Closing is refused:"), contract._close_blockers()),
+                    (_("Reopening is refused:"), contract._draft_blockers()),
+                    (_("Closing would leave this behind:"),
+                     contract._close_warnings())):
+                if items:
+                    parts.append("<p>%s</p><ul>%s</ul>" % (
+                        heading, "".join("<li>%s</li>" % i for i in items)))
+            contract.close_blockers = "".join(parts) or False
+
+    def _close_blockers(self):
+        """A certificate still in approval must not be stranded by a close."""
+        self.ensure_one()
+        if self.state != 'open':
+            return []
+        in_flight = self.certificate_ids.filtered(
+            lambda c: c.state not in ('posted', 'cancel'))
+        if not in_flight:
+            return []
+        return [_(
+            "%(count)s certificate(s) are still awaiting approval: "
+            "%(names)s. Post or cancel them first - closing would leave a "
+            "measure waiting for an approval nobody is looking for.",
+            count=len(in_flight),
+            names=", ".join(in_flight.mapped('name')))]
+
+    def _close_warnings(self):
+        """Money that outlives the work: said, not refused."""
+        self.ensure_one()
+        if self.state != 'open':
+            return []
+        warnings = []
+        if self.retention_outstanding:
+            warnings.append(_(
+                "%(amount)s of retention is still held by the customer.",
+                amount=self._money(self.retention_outstanding)))
+        if self.advance_outstanding:
+            warnings.append(_(
+                "%(amount)s of the advance is still unrecovered.",
+                amount=self._money(self.advance_outstanding)))
+        return warnings
+
+    def _draft_blockers(self):
+        self.ensure_one()
+        if self.state == 'draft':
+            return []
+        certified = self.certificate_ids.filtered(lambda c: c.state == 'posted')
+        if not certified:
+            return []
+        return [_(
+            "%(count)s certificate(s) have been certified to the customer "
+            "(%(names)s), and invoiced. Draft would make the schedule of "
+            "values editable again, behind money already billed.",
+            count=len(certified),
+            names=", ".join(certified.mapped('name')))]
+
+    def _money(self, amount):
+        self.ensure_one()
+        return formatLang(self.env, amount, currency_obj=self.currency_id)
 
 
     @api.depends('boq_line_ids.amount')

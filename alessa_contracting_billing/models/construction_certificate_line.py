@@ -26,9 +26,14 @@ class ConstructionPaymentCertificateLine(models.Model):
                                   string="BoQ Item", ondelete='restrict')
     name = fields.Char(related='boq_line_id.name', string="Description")
     uom_id = fields.Many2one(related='boq_line_id.uom_id')
-    contract_qty = fields.Float(related='boq_line_id.quantity',
-                                string="Contract Qty")
-    rate = fields.Monetary(related='boq_line_id.rate')
+    # frozen alongside the amounts, not read live off the schedule: a posted
+    # certificate showed the current rate next to the amount it had frozen
+    # and the invoice it had raised. Measured on a live contract: a rate of
+    # 3,500 doubled, and the posted certificate then read 7,000 beside its
+    # own 3,500.
+    contract_qty = fields.Float(compute='_compute_terms', store=True,
+                                digits='Product Unit', string="Contract Qty")
+    rate = fields.Monetary(compute='_compute_terms', store=True)
 
     cumulative_qty = fields.Float(string="Cumulative Qty", digits='Product Unit')
     previous_qty = fields.Float(compute='_compute_quantities', store=True,
@@ -37,6 +42,16 @@ class ConstructionPaymentCertificateLine(models.Model):
                               string="This Period", digits='Product Unit')
     cumulative_amount = fields.Monetary(compute='_compute_quantities', store=True)
     period_amount = fields.Monetary(compute='_compute_quantities', store=True)
+
+    @api.depends('boq_line_id.rate', 'boq_line_id.quantity',
+                 'certificate_id.state')
+    def _compute_terms(self):
+        for line in self:
+            if line.certificate_id.state in ('posted', 'cancel'):
+                # frozen: these are the terms the customer was billed on
+                continue
+            line.rate = line.boq_line_id.rate
+            line.contract_qty = line.boq_line_id.quantity
 
     @api.depends('cumulative_qty', 'rate', 'boq_line_id',
                  'certificate_id.date', 'certificate_id.state')

@@ -143,3 +143,82 @@ class TestContractBoq(TransactionCase):
         later.action_submit(); later.action_approve(); later.action_post()
         cert.invalidate_recordset()
         self.assertAlmostEqual(cert.cumulative_amount, before, 3)
+
+    # --- the schedule cannot move behind money already billed -------------
+    def test_a_certified_item_locks_its_rate_and_quantity(self):
+        """Measured on a live contract before this was fixed.
+
+        A rate of 3,500 was doubled on an item with a posted certificate
+        against it. The edit was accepted; the item then claimed 7,000
+        certified against a certificate frozen at 3,500 and a customer
+        invoice raised for 3,500; and the posted certificate's own line
+        showed the new rate beside its old amount.
+        """
+        contract = self._contract()
+        excavation = contract.boq_line_ids[0]
+        cert = self._certificate(contract, [(excavation, 200.0)])
+        cert.action_submit(); cert.action_approve(); cert.action_post()
+        billed = cert.line_ids[0].cumulative_amount
+        with self.assertRaises(ValidationError):
+            excavation.rate = excavation.rate * 2
+        with self.assertRaises(ValidationError):
+            excavation.quantity = 100.0          # 200 already certified
+        excavation.invalidate_recordset()
+        self.assertAlmostEqual(excavation.certified_amount, billed, 3,
+                               "the item reads the certificate, not its rate")
+        self.assertAlmostEqual(cert.line_ids[0].rate,
+                               billed / 200.0, 3,
+                               "and the document keeps the rate it billed at")
+
+    def test_an_uncertified_item_is_still_priced_freely(self):
+        contract = self._contract()
+        excavation, concrete = contract.boq_line_ids[0], contract.boq_line_ids[1]
+        cert = self._certificate(contract, [(excavation, 200.0)])
+        cert.action_submit(); cert.action_approve(); cert.action_post()
+        concrete.rate = concrete.rate + 10.0     # nothing certified on it
+        self.assertEqual(concrete.certified_amount, 0.0)
+
+    def test_a_contract_with_a_certificate_in_approval_is_not_closed(self):
+        contract = self._contract()
+        cert = self._certificate(contract, [(contract.boq_line_ids[0], 200.0)])
+        cert.action_submit()
+        contract.invalidate_recordset()
+        self.assertEqual(contract.in_flight_count, 1)
+        self.assertIn(cert.name, contract.close_blockers or '',
+                      "the form names it before the press")
+        with self.assertRaises(UserError):
+            contract.action_close()
+        cert.action_approve(); cert.action_post()
+        contract.invalidate_recordset()
+        contract.action_close()
+        self.assertEqual(contract.state, 'closed')
+
+    def test_a_certified_contract_does_not_go_back_to_draft(self):
+        """Measured live: it went to draft, then closed, on two presses."""
+        contract = self._contract()
+        cert = self._certificate(contract, [(contract.boq_line_ids[0], 200.0)])
+        cert.action_submit(); cert.action_approve(); cert.action_post()
+        contract.invalidate_recordset()
+        self.assertEqual(contract.certified_count, 1)
+        self.assertTrue(contract._draft_blockers())
+        with self.assertRaises(UserError):
+            contract.action_draft()
+        self.assertEqual(contract.state, 'open')
+
+    def test_an_uncertified_contract_still_goes_back_to_draft(self):
+        contract = self._contract()
+        self.assertFalse(contract.certified_count)
+        contract.action_draft()
+        self.assertEqual(contract.state, 'draft')
+
+    def test_closing_with_retention_held_is_allowed_and_recorded(self):
+        """Retention outlives the work: a warning, not a refusal."""
+        contract = self._contract()
+        cert = self._certificate(contract, [(contract.boq_line_ids[0], 400.0)])
+        cert.action_submit(); cert.action_approve(); cert.action_post()
+        contract.invalidate_recordset()
+        self.assertTrue(contract.retention_outstanding)
+        self.assertTrue(contract.close_blockers,
+                        "the banner says what closing leaves behind")
+        contract.action_close()
+        self.assertEqual(contract.state, 'closed')

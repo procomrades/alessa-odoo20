@@ -30,10 +30,17 @@
                             class="btn-primary" invisible="state != 'draft'"/>
                     <button name="action_close" type="object" string="Close"
                             invisible="state != 'open'"/>
+                    <!-- withdrawn once anything is certified to the customer:
+                         draft makes the schedule of values editable again,
+                         behind an invoice. The banner says so. -->
                     <button name="action_draft" type="object" string="Reset to Draft"
-                            invisible="state == 'draft'"/>
+                            invisible="state == 'draft' or certified_count"/>
                     <field name="state" widget="statusbar"/>
                 </header>
+                <div class="alert alert-warning" role="status"
+                     invisible="not close_blockers">
+                    <field name="close_blockers" readonly="1" nolabel="1"/>
+                </div>
                 <sheet>
                     <div class="oe_title">
                         <h1><field name="name" placeholder="Contract reference"/></h1>
@@ -45,6 +52,8 @@
                             <field name="partner_id"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="currency_id" invisible="1"/>
+                            <!-- read by the header's modifiers -->
+                            <field name="certified_count" invisible="1"/>
                             <field name="date_start"/>
                             <field name="date_end"/>
                         </group>
@@ -92,10 +101,18 @@
                                     <field name="code"/>
                                     <field name="name"/>
                                     <field name="uom_id"/>
-                                    <field name="quantity"/>
-                                    <field name="rate"/>
+                                    <!-- an item with work certified against
+                                         it locks its own quantity and rate:
+                                         both are in a customer invoice. New
+                                         lines can still be added, because a
+                                         variation is ordinary work. -->
+                                    <field name="quantity"
+                                           readonly="certified_qty > 0"/>
+                                    <field name="rate"
+                                           readonly="certified_qty > 0"/>
                                     <field name="amount" sum="Total"/>
                                     <field name="certified_qty" readonly="1"/>
+                                    <field name="certified_amount" readonly="1"/>
                                     <field name="certified_percent" readonly="1" optional="show"/>
                                     <field name="remaining_amount" readonly="1"
                                            optional="hide"/>

@@ -65,8 +65,13 @@ class ConstructionContractBoq(models.Model):
                 key=lambda l: l.certificate_id._sort_key())[-1:]
             qty = latest.cumulative_qty if latest else 0.0
             line.certified_qty = qty
-            line.certified_amount = float_round(
-                qty * line.rate, precision_rounding=line.currency_id.rounding or 0.001)
+            # the value on the certificate, not this item's value at today's
+            # rate. It was qty times line.rate, and the rate is editable:
+            # measured on a live contract, doubling a rate of 3,500 left the
+            # item claiming 7,000 certified against a posted certificate
+            # frozen at 3,500 and a customer invoice raised for 3,500.
+            line.certified_amount = (
+                latest.cumulative_amount if latest else 0.0)
             line.certified_percent = (
                 qty / line.quantity * 100.0 if line.quantity else 0.0)
             line.remaining_amount = line.amount - line.certified_amount
@@ -77,3 +82,32 @@ class ConstructionContractBoq(models.Model):
             if float_compare(line.quantity, 0.0, precision_digits=3) < 0:
                 raise ValidationError(_(
                     "%s cannot carry a negative quantity.", line.name))
+            # a quantity below what has been certified leaves the item
+            # claiming more than 100% complete and a negative balance
+            if float_compare(line.quantity, line.certified_qty,
+                             precision_digits=3) < 0:
+                raise ValidationError(_(
+                    "%(item)s: the contract quantity cannot be cut to "
+                    "%(qty)s when %(certified)s has already been certified "
+                    "to the customer. Raise a variation instead.",
+                    item=line.name, qty=line.quantity,
+                    certified=line.certified_qty))
+
+    @api.constrains('rate')
+    def _check_rate_not_moved_under_certified_work(self):
+        """A rate certified to the customer is in an invoice, so it is fixed.
+
+        The certificate freezes its own amounts and posts a customer
+        invoice. Re-rating the item afterwards moved only the schedule, so
+        the contract's certified position and the revenue in the ledger
+        disagreed - and the posted certificate showed the new rate beside
+        the old amount. A re-rate is a variation, which raises the contract
+        through its own route.
+        """
+        for line in self:
+            if float_compare(line.certified_qty, 0.0, precision_digits=3) > 0:
+                raise ValidationError(_(
+                    "%(item)s: the rate cannot be changed once %(certified)s "
+                    "has been certified to the customer. Raise a variation, "
+                    "which keeps what was billed at the rate it was billed "
+                    "at.", item=line.name, certified=line.certified_qty))
