@@ -12,6 +12,11 @@
 # spent believing restarts that never happened. Whatever holds the port is
 # what has to go, whatever it calls itself.
 #
+# This replaced setup/start_servers.sh, which did the same job and which I
+# did not notice before writing this: it killed by `pkill -f odoo-alessa.conf`,
+# the pattern that misses a server started from another directory, and it
+# trusted the HTTP 200 it read. Its one better idea, --db-filter, is kept.
+#
 # It runs in the foreground and keeps running: the three servers are its
 # children, so closing it closes them. Background it if you want the shell
 # back.
@@ -68,8 +73,10 @@ ours=()
 for row in $COMPANIES; do
     set -- $=row
     print "$1 on $2"
-    $PY odoo/odoo-bin -c $CONF -d $1 --http-port=$2 --gevent-port=$3 \
-        > $LOGS/$1.log 2>&1 &
+    # --db-filter: the login page goes straight into this database instead
+    # of asking which one, which matters when three are up at once
+    $PY odoo/odoo-bin -c $CONF -d $1 --db-filter="^$1\$" \
+        --http-port=$2 --gevent-port=$3 > $LOGS/$1.log 2>&1 &
     ours+=($!)
 done
 
@@ -90,7 +97,8 @@ for row in $COMPANIES; do
         print "  $1  http://127.0.0.1:$2  ANSWERED BY PID $holder, NOT OURS"
         failed=1
     else
-        print "  $1  http://127.0.0.1:$2  $code"
+        local bad=$(grep -ciE "critical|traceback" $LOGS/$1.log 2>/dev/null)
+        print "  $1  http://127.0.0.1:$2  $code  (أخطاء السجل: ${bad:-0})"
         [[ "$code" == "200" ]] || failed=1
     fi
 done
