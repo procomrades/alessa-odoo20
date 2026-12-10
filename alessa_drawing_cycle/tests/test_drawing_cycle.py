@@ -96,6 +96,71 @@ class TestDrawingCycle(TransactionCase):
         self.assertEqual(task.blocking_drawing_count, 0)
         task.with_user(self.foreman).write({'state': '1_done'})
 
+    def test_an_approval_that_finished_work_stands_on_is_not_reopened(self):
+        """Measured on the live database before this was fixed.
+
+        An approved revision, returned months earlier, with nine tasks
+        already closed in the stage it released, went back to draft on one
+        press. The consultant's answer date was wiped, the drawing stopped
+        being released, and the tasks the drawings were holding went from
+        34 to 43 - nine of them already finished. The register then said
+        work had been built against a drawing never released to be built.
+        """
+        task = self._task()
+        drawing = self._drawing('STR-CYCLE-06')
+        revision = drawing.revision_ids[0]
+        revision.state = 'approved'
+        drawing.invalidate_recordset()
+        task.invalidate_recordset()
+        task.with_user(self.foreman).write({'state': '1_done'})
+
+        revision.invalidate_recordset()
+        self.assertTrue(revision._reset_blockers(),
+                        "the closed task is in the way")
+        self.assertIn(task.name, revision.reset_blockers or '',
+                      "and the form names it before the press")
+        with self.assertRaises(UserError):
+            revision.action_reset_draft()
+        self.assertEqual(revision.state, 'approved')
+        self.assertTrue(drawing.is_released, "still released, as built")
+
+    def test_an_approval_with_no_finished_work_is_reopened_and_recorded(self):
+        task = self._task()
+        drawing = self._drawing('STR-CYCLE-07')
+        revision = drawing.revision_ids[0]
+        revision.state = 'approved'
+        revision.returned_date = '2026-01-15'
+        drawing.invalidate_recordset()
+        self.assertFalse(revision._reset_blockers(),
+                         "nothing has been built on it")
+        revision.action_reset_draft()
+        self.assertEqual(revision.state, 'draft')
+        self.assertFalse(revision.returned_date)
+        self.assertTrue(
+            any('2026' in (m.body or '') for m in revision.message_ids),
+            "the cleared answer date is on the record")
+        task.invalidate_recordset()
+        self.assertEqual(task.blocking_drawing_count, 1,
+                         "and the work is held again, correctly")
+
+    def test_an_old_revision_holds_nothing(self):
+        """Only the revision the drawing currently stands on matters."""
+        task = self._task()
+        drawing = self._drawing('STR-CYCLE-08')
+        first = drawing.revision_ids[0]
+        first.state = 'approved'
+        drawing.invalidate_recordset()
+        task.invalidate_recordset()
+        task.with_user(self.foreman).write({'state': '1_done'})
+        second = self.env['construction.drawing.revision'].create({
+            'drawing_id': drawing.id, 'name': 'R1', 'sequence': 1,
+            'state': 'approved'})
+        drawing.invalidate_recordset()
+        self.assertEqual(drawing.current_revision_id, second)
+        first.invalidate_recordset()
+        self.assertFalse(first._reset_blockers(),
+                         "R0 is history; R1 is what the work stands on")
+
     def test_the_count_can_be_filtered_on(self):
         """The badge invites the filter, so the filter has to work.
 

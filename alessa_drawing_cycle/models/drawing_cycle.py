@@ -84,6 +84,21 @@ class ProjectTask(models.Model):
             task.blocking_drawing_ids = [fields.Command.set(drawings.ids)]
             task.blocking_drawing_count = len(drawings)
 
+    @api.model
+    def _finished_in_stage(self, project, stage):
+        """The finished work a drawing's release stands behind.
+
+        Read as the system, like the gate above it: whether work has been
+        closed is not a fact about who is asking.
+        """
+        if not (project and stage):
+            return self.browse()
+        return self.sudo().search([
+            ('project_id', '=', project.id),
+            ('cycle_stage_id', '=', stage.id),
+            ('state', 'in', FINISHED),
+        ])
+
     def _assert_drawings_released(self):
         """Work that was never released to be built is not finished work.
 
@@ -113,3 +128,34 @@ class ProjectTask(models.Model):
             self.filtered(
                 lambda t: t.state not in FINISHED)._assert_drawings_released()
         return super().write(vals)
+
+
+class ConstructionDrawingRevision(models.Model):
+    """What a revision's answer is holding up, before it is reopened.
+
+    The register knows the consultant answered. Only the cycle knows that
+    nine columns were poured on the strength of that answer, so the rule
+    lives here and reaches the register through the hook it publishes.
+    """
+    _inherit = 'construction.drawing.revision'
+
+    def _reset_blockers(self):
+        blockers = super()._reset_blockers()
+        if self.state not in RELEASED:
+            return blockers
+        drawing = self.drawing_id
+        if not drawing.is_mandatory or drawing.current_revision_id != self:
+            # an old revision is history, and an information drawing
+            # releases nothing: neither holds any work up
+            return blockers
+        finished = self.env['project.task']._finished_in_stage(
+            drawing.project_id, drawing.cycle_stage_id)
+        if finished:
+            blockers.append(_(
+                "%(count)s task(s) in %(stage)s have already been closed on "
+                "the strength of this approval: %(names)s. Reopening it would "
+                "say that finished work was never released to be built. Raise "
+                "the next revision instead.",
+                count=len(finished), stage=drawing.cycle_stage_id.name,
+                names=", ".join(finished.mapped('display_name')[:5])))
+        return blockers

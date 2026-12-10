@@ -39,11 +39,18 @@
                     <button name="action_next_revision" type="object"
                             string="Raise Next Revision"
                             invisible="state not in ('approved_comments', 'rejected')"/>
+                    <!-- withdrawn where finished work stands on this
+                         approval: the banner below says so, and Raise Next
+                         Revision is the way through -->
                     <button name="action_reset_draft" type="object" string="Reset to Draft"
-                            invisible="state == 'draft'"/>
+                            invisible="state == 'draft' or reset_blockers"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="draft,submitted,approved"/>
                 </header>
+                <div class="alert alert-warning" role="status"
+                     invisible="not reset_blockers">
+                    <field name="reset_blockers" readonly="1" nolabel="1"/>
+                </div>
                 <sheet>
                     <widget name="web_ribbon" title="Review Overdue" bg_color="text-bg-danger"
                             invisible="not is_review_overdue"/>

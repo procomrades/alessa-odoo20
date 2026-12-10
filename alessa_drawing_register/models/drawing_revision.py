@@ -50,6 +50,10 @@ class ConstructionDrawingRevision(models.Model):
 
     is_review_overdue = fields.Boolean(compute='_compute_is_review_overdue',
                                        string="Review Overdue")
+    reset_blockers = fields.Html(
+        compute='_compute_reset_blockers', string="Standing in the way",
+        help="What reopening this revision will refuse, read from the same "
+             "helper the refusal raises from.")
 
     _unique_revision = models.Constraint(
         'unique(drawing_id, name)',
@@ -137,7 +141,53 @@ class ConstructionDrawingRevision(models.Model):
                     "Record the reason for rejecting %s.", rev.display_name))
         self._record_outcome('rejected')
 
+    def _reset_blockers(self):
+        """What refuses a return to draft, in plain words.
+
+        Empty here on purpose. This module knows a revision and the answer
+        the consultant gave; what that answer released on site is the
+        delivery cycle's business, and alessa_drawing_cycle adds its rule
+        through this hook rather than the register learning about tasks.
+        """
+        self.ensure_one()
+        return []
+
+    @api.depends('state', 'returned_date')
+    def _compute_reset_blockers(self):
+        for rev in self:
+            blockers = rev._reset_blockers() if rev.state != 'draft' else []
+            rev.reset_blockers = (
+                "<ul>%s</ul>" % "".join("<li>%s</li>" % b for b in blockers)
+                if blockers else False)
+
     def action_reset_draft(self):
+        """Reopen a revision, and say what is being erased.
+
+        It was a bare write. Measured on the live database: an approved
+        revision, returned months ago, with nine tasks already closed in
+        the stage it released, went back to draft on one press. The date
+        the consultant answered was wiped, the drawing stopped being
+        released, and the number of tasks the drawings were holding went
+        from 34 to 43 - nine of them already finished. The register then
+        said work had been built against a drawing that was never released.
+
+        A keying mistake still has to be correctable, so this is not
+        refused outright; it is refused where finished work depends on the
+        release, and otherwise recorded.
+        """
+        for rev in self:
+            blockers = rev._reset_blockers()
+            if blockers:
+                raise UserError(_(
+                    "%(name)s cannot go back to draft:\n\n%(blockers)s",
+                    name=rev.display_name,
+                    blockers="\n".join("- %s" % b for b in blockers)))
+            if rev.state != 'draft':
+                rev.message_post(body=_(
+                    "Reopened from %(state)s. The answer recorded on "
+                    "%(date)s is cleared.",
+                    state=dict(REVISION_STATES).get(rev.state, rev.state),
+                    date=rev.returned_date or _("no date")))
         self.write({'state': 'draft', 'returned_date': False})
 
     def action_next_revision(self):
