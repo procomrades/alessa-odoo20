@@ -28,7 +28,7 @@ cannot be allocated twice for the same pool.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.1.0.3',
+    'version': '20.0.1.0.4',
     'depends': ['account', 'project', 'analytic'],
     'data': [
         'security/overhead_groups.xml',
@@ -40,5 +40,6 @@ cannot be allocated twice for the same pool.
         'views/menus.xml',
     ],
     'license': 'LGPL-3',
+    'post_init_hook': 'post_init_hook',
     'installable': True,
 }

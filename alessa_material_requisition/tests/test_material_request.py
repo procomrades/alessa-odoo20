@@ -261,3 +261,27 @@ class TestMaterialRequest(TransactionCase):
         req.invalidate_recordset()
         with self.assertRaises(UserError):
             req.action_cancel()
+
+    def test_the_administrator_can_open_it_and_not_walk_the_chain(self):
+        """The grant that made the module usable must not undo its chain.
+
+        All four groups shipped empty and nothing else grants
+        material.request, so no user in the system - the administrator
+        included - could open a single requisition. He now holds all four
+        levels, which is not permission to approve his own request nor to
+        approve twice: that is checked on the record, against who raised it
+        and who has already signed.
+        """
+        admin = self.env.ref('base.user_admin')
+        for xmlid in ('group_material_request_user',
+                      'group_material_request_engineer',
+                      'group_material_request_manager',
+                      'group_material_request_procurement'):
+            self.assertTrue(
+                admin.has_group(f'alessa_material_requisition.{xmlid}'),
+                f"the administrator cannot open the module: {xmlid}")
+
+        request = self._request(user=admin)
+        request.with_user(admin).action_submit()
+        with self.assertRaises(UserError):
+            request.with_user(admin).action_approve_engineer()

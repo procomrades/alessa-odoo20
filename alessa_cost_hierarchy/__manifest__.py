@@ -28,7 +28,7 @@ this uses that rather than working around it.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.1.0.4',
+    'version': '20.0.1.0.5',
     'depends': ['account', 'project', 'analytic', 'purchase'],
     'data': [
         'security/cost_hierarchy_groups.xml',
@@ -44,5 +44,6 @@ this uses that rather than working around it.
         'views/account_move_views.xml',
     ],
     'license': 'LGPL-3',
+    'post_init_hook': 'post_init_hook',
     'installable': True,
 }

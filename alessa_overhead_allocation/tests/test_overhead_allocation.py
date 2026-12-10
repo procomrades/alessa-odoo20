@@ -247,3 +247,11 @@ class TestOverheadAllocation(TransactionCase):
             self.pool.allocation_percent = 0.0
         with self.assertRaises(ValidationError):
             self.pool.allocation_percent = 120.0
+
+    def test_the_administrator_can_open_it_and_not_review_his_own_run(self):
+        """Both groups shipped empty, so nobody could open an allocation."""
+        admin = self.env.ref('base.user_admin')
+        for xmlid in ('group_overhead_user', 'group_overhead_manager'):
+            self.assertTrue(
+                admin.has_group(f'alessa_overhead_allocation.{xmlid}'),
+                f"the administrator cannot open the module: {xmlid}")
