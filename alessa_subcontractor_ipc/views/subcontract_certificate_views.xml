@@ -92,10 +92,20 @@
                             <field name="materials_off_site"
                                    readonly="state in ('posted','cancel')"/>
                             <field name="gross_amount" readonly="1"/>
+                            <!-- the ceiling this certificate is measured
+                                 against, beside the cumulative figure it
+                                 limits: it was enforced and never shown -->
+                            <field name="subcontract_value" readonly="1"/>
+                            <field name="subcontract_balance" readonly="1"/>
                         </group>
                         <group string="Deductions">
                             <field name="retention_amount" readonly="1"/>
+                            <field name="retention_outstanding" readonly="1"/>
                             <field name="advance_recovery" readonly="1"/>
+                            <!-- the balance the recovery is taken from and
+                                 capped by: a deduction shown without the
+                                 balance behind it cannot be checked -->
+                            <field name="advance_outstanding" readonly="1"/>
                             <field name="net_payable" readonly="1"
                                    class="oe_subtotal_footer_separator"/>
                         </group>

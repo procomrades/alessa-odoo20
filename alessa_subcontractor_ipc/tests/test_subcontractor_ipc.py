@@ -314,3 +314,31 @@ class TestSubcontractorIpc(TransactionCase):
                                  prepared_by=self.clerk)
         cert.with_user(self.clerk).action_submit()
         self.assertEqual(cert.state, 'qs')
+
+    def test_the_ceiling_that_refuses_is_on_the_certificate(self):
+        """The subcontract's position, on the document that moves it.
+
+        The rule compares the cumulative value against the subcontract
+        value, and that value was the one figure the screen never showed: a
+        certificate was measured, submitted, and refused by a number the
+        person measuring could not see. The fields are related to the
+        subcontract, so the figure shown is the figure the rule uses.
+        """
+        cert = self._certificate([(self.sub.boq_line_ids[0], 100.0)])
+        self.assertAlmostEqual(cert.subcontract_value,
+                               self.sub.contract_value, 3)
+        self.assertAlmostEqual(cert.advance_outstanding,
+                               self.sub.advance_outstanding, 3)
+        self.assertAlmostEqual(cert.retention_outstanding,
+                               self.sub.retention_outstanding, 3)
+
+        # measured to the ceiling: accepted
+        at_ceiling = self._certificate(
+            [(line, line.quantity) for line in self.sub.boq_line_ids])
+        self.assertAlmostEqual(at_ceiling.cumulative_work,
+                               at_ceiling.subcontract_value, 3)
+
+        # and above it: refused, by the figure now on screen
+        with self.assertRaises(ValidationError):
+            self._certificate([(self.sub.boq_line_ids[0],
+                                self.sub.boq_line_ids[0].quantity + 10.0)])

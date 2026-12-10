@@ -76,6 +76,30 @@ class ConstructionSubcontractCertificate(models.Model):
                                        tracking=True)
     net_payable = fields.Monetary(compute='_compute_amounts', store=True, tracking=True)
 
+    # The subcontract's own position, read through to the document that
+    # moves it. The rule that refuses this certificate compares the
+    # cumulative value against the subcontract value, and the subcontract
+    # value was the one figure the screen never showed: a certificate was
+    # measured, submitted, and refused by a number the person measuring
+    # could not see. Related, not recomputed - the subcontract already
+    # knows all of this, and a second copy is a second answer.
+    subcontract_value = fields.Monetary(
+        related='subcontract_id.contract_value', string="قيمة عقد الباطن")
+    subcontract_certified = fields.Monetary(
+        related='subcontract_id.certified_to_date',
+        string="المعتمد حتى اليوم")
+    subcontract_balance = fields.Monetary(
+        related='subcontract_id.balance_to_complete',
+        string="المتبقي للإكمال")
+    advance_outstanding = fields.Monetary(
+        related='subcontract_id.advance_outstanding',
+        string="الدفعة المقدمة القائمة",
+        help="ما لم يُستردّ من الدفعة المقدمة. الاسترداد في هذه الشهادة "
+             "محسوبٌ منه ومحدودٌ به.")
+    retention_outstanding = fields.Monetary(
+        related='subcontract_id.retention_outstanding',
+        string="المحتبس القائم")
+
     qs_uid = fields.Many2one('res.users', string="Quantity Surveyor", readonly=True,
                              copy=False, tracking=True)
     pm_uid = fields.Many2one('res.users', string="Project Manager", readonly=True,
