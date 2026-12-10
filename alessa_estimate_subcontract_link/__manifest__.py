@@ -25,7 +25,7 @@ subcontractors must not let each of them claim the whole of it.
 
 It records and compares. It changes no rate, no certificate, and no entry.
     """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'author': "Pro Comrades",
     'website': "https://procomrades.com",
     'category': 'Accounting/Accounting',

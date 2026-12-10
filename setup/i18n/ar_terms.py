@@ -515,6 +515,8 @@ TERMS = {
 MORE = {
     # the records and their models
     "Alessa - BoQ to Cost Node": "ربط جدول الكميات بعقد التكلفة",
+    "Alessa - Estimate to Contract Schedule": "من التقدير إلى جدول العقد",
+    "Alessa - Estimate to Subcontract": "من التقدير إلى عقد الباطن",
     "Alessa Construction Bridge": "جسر تطبيق المقاولات",
     "Alessa Kuwait Villa Quotation Templates": "قوالب عروض الفلل - الكويت",
     "Alessa Owner Materials": "مواد المالك",
@@ -2014,6 +2016,10 @@ HELPS = {
         "قل كيف قبِل العميل: بالتوقيع، أو كتابةً، أو شفهياً ومثبّتاً.",
     "Say where a contract item's cost is collected":
         "قل أين تُجمع تكلفة بند العقد",
+    "Carry what each item was estimated to cost into the contract":
+        "انقل ما قُدّرت به تكلفة كل بند إلى العقد",
+    "Certify a subcontractor against what his trade was priced at":
+        "اعتمد لمقاول الباطن على ما سُعّرت به مهنته",
     "Say which client owns the material before making the store: stock with "
     "no owner is the company's own.":
         "حدّد مالك المواد قبل إنشاء المخزن: المخزون بلا مالك هو ملك الشركة.",

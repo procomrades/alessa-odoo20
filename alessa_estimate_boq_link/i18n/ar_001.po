@@ -1,0 +1,201 @@
+# Arabic (ar_001) for alessa_estimate_boq_link.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.module.module,description:base.module_alessa_estimate_boq_link
+msgid ""
+"\n"
+"What the estimate knew, where the works will need it.\n"
+"\n"
+"An estimate builds every item's rate up from nine cost elements. The\n"
+"quotation it produces carries the rate and the item code, and the contract's\n"
+"schedule of values is built from those lines - so the selling side of the\n"
+"estimate already arrives intact. The cost side does not arrive at all. The\n"
+"moment the order is confirmed, the figure the company priced the villa on\n"
+"stops being reachable from the job: the schedule says this item sells for\n"
+"8,400, and nothing anywhere says it was expected to cost 6,720.\n"
+"\n"
+"That is the one figure the works need most. A contract is lost item by item,\n"
+"not in total, and it is lost quietly: the item that overruns is covered by\n"
+"another that came in under, and the total still looks like the total until\n"
+"the last certificate. Putting the estimated cost beside the rate on the very\n"
+"schedule the work is measured against is what makes the overrun visible\n"
+"while there is still work left to manage.\n"
+"\n"
+"What is carried is the cost per unit, not the total. A quantity negotiated\n"
+"down after the estimate would make a carried total a lie; the unit cost\n"
+"survives the negotiation, and the schedule says plainly when the quantity it\n"
+"is now applied to is not the quantity that was estimated.\n"
+"\n"
+"It records and compares; it creates no cost and changes no price. It\n"
+"installs by itself wherever estimating and contract billing are both\n"
+"present, and nowhere else.\n"
+""
+msgstr ""
+"\n"
+"ما عرفه التقدير، حيث تحتاجه الأعمال\n"
+"===================================\n"
+"التقدير يبني سعر كل بند من تسعة عناصر تكلفة. وعرض السعر الخارج منه يحمل\n"
+"السعر ورمز البند، ومنه يُبنى جدول قيم العقد - فالجانب البيعي من التقدير\n"
+"يصل سليماً. أما جانب التكلفة فلا يصل أصلاً: لحظة تأكيد الأمر يصبح الرقم\n"
+"الذي سعّرت الشركة الفيلا على أساسه غير قابل للوصول من الوظيفة؛ الجدول\n"
+"يقول إن البند يُباع بـ٨٤٠٠، ولا شيء في أي مكان يقول إن تكلفته كانت\n"
+"مُقدّرة بـ٦٧٢٠.\n"
+"\n"
+"وهذا هو الرقم الذي تحتاجه الأعمال أكثر من غيره. فالعقد يُخسر بنداً بنداً\n"
+"لا جملةً، ويُخسر بهدوء: البند الذي يتجاوز يغطّيه بندٌ جاء أقل، ويبقى\n"
+"الإجمالي كما هو حتى الشهادة الأخيرة. ووضع التكلفة المقدّرة بجانب السعر\n"
+"في الجدول نفسه الذي تُقاس عليه الأعمال هو ما يجعل التجاوز مرئياً وما زال\n"
+"في العمل ما يُدار.\n"
+"\n"
+"والمنقول هو تكلفة الوحدة لا الإجمالي. فالكمية التي تُفاوض بعد التقدير\n"
+"تجعل الإجمالي المنقول كذبة؛ أما تكلفة الوحدة فتبقى بعد المفاوضة، والجدول\n"
+"يقول صراحةً إن الكمية المطبّقة الآن ليست الكمية التي قُدّرت.\n"
+"\n"
+"تسجّل وتقارن؛ لا تُنشئ تكلفة ولا تغيّر سعراً. وتُثبّت نفسها حيث يوجد\n"
+"التقدير وفوترة العقود كلاهما، ولا تُثبّت في غير ذلك.\n"
+""
+
+#. module: alessa_estimate_boq_link
+#. odoo-python
+#: code:addons/alessa_estimate_boq_link/models/estimate.py:0
+msgid "%(count)s بنداً في جدول كميات %(contracts)s مُسعّرة من بنود هذا التقدير. التقدير الذي يُقاس عليه عقد قائم لم يُخسر."
+msgstr "%(count)s بنداً في جدول كميات %(contracts)s مُسعّرة من بنود هذا التقدير. التقدير الذي يُقاس عليه عقد قائم لم يُخسر."
+
+#. module: alessa_estimate_boq_link
+#. odoo-python
+#: code:addons/alessa_estimate_boq_link/models/construction_contract_boq.py:0
+msgid "%s لا تحمل تكلفة وحدة سالبة."
+msgstr "%s لا تحمل تكلفة وحدة سالبة."
+
+#. module: alessa_estimate_boq_link
+#: model:ir.module.module,shortdesc:base.module_alessa_estimate_boq_link
+msgid "Alessa - Estimate to Contract Schedule"
+msgstr "من التقدير إلى جدول العقد"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.module.module,summary:base.module_alessa_estimate_boq_link
+msgid "Carry what each item was estimated to cost into the contract"
+msgstr "انقل ما قُدّرت به تكلفة كل بند إلى العقد"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model,name:alessa_estimate_boq_link.model_construction_contract
+msgid "Construction Contract"
+msgstr "عقد مقاولة"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model,name:alessa_estimate_boq_link.model_construction_contract_boq
+msgid "Contract Bill of Quantities"
+msgstr "جدول كميات العقد"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract__display_name
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract_boq__display_name
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_estimate__display_name
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_sale_order__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract__id
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract_boq__id
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_estimate__id
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_sale_order__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model,name:alessa_estimate_boq_link.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract__estimated_cost_total
+msgid "إجمالي تكلفة التقدير"
+msgstr "إجمالي تكلفة التقدير"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,help:alessa_estimate_boq_link.field_construction_contract_boq__estimate_item_id
+msgid "البند الذي بُني منه سعر هذا البند في مرحلة التقدير."
+msgstr "البند الذي بُني منه سعر هذا البند في مرحلة التقدير."
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract_boq__estimate_id
+msgid "التقدير"
+msgstr "التقدير"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,help:alessa_estimate_boq_link.field_construction_contract_boq__estimated_unit_cost
+msgid "التكلفة التي قُدِّرت للوحدة الواحدة عند التسعير. محفوظة كما كانت يوم التوقيع، لا مقروءة من التقدير: التقدير يُنسخ ويُعاد تسعيره، وما وُقِّع عليه العقد لا يتغيّر معه."
+msgstr "التكلفة التي قُدِّرت للوحدة الواحدة عند التسعير. محفوظة كما كانت يوم التوقيع، لا مقروءة من التقدير: التقدير يُنسخ ويُعاد تسعيره، وما وُقِّع عليه العقد لا يتغيّر معه."
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract_boq__estimated_margin
+msgid "الربح المقدَّر"
+msgstr "الربح المقدَّر"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,help:alessa_estimate_boq_link.field_construction_contract_boq__estimated_quantity
+msgid "الكمية التي كانت في التقدير قبل التفاوض."
+msgstr "الكمية التي كانت في التقدير قبل التفاوض."
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract_boq__estimated_quantity
+msgid "الكمية المقدَّرة"
+msgstr "الكمية المقدَّرة"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract_boq__is_quantity_renegotiated
+msgid "الكمية تغيّرت بعد التقدير"
+msgstr "الكمية تغيّرت بعد التقدير"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract_boq__estimate_item_id
+msgid "بند التقدير"
+msgstr "بند التقدير"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model,name:alessa_estimate_boq_link.model_construction_estimate
+msgid "تقدير تكلفة"
+msgstr "تقدير تكلفة"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract_boq__estimated_cost
+#: model_terms:ir.ui.view,arch_db:alessa_estimate_boq_link.contract_form_estimated_cost
+msgid "تكلفة التقدير"
+msgstr "تكلفة التقدير"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract_boq__estimated_unit_cost
+msgid "تكلفة الوحدة في التقدير"
+msgstr "تكلفة الوحدة في التقدير"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract__estimated_margin_total
+#: model_terms:ir.ui.view,arch_db:alessa_estimate_boq_link.contract_form_estimated_cost
+msgid "ربح التقدير"
+msgstr "ربح التقدير"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract_boq__estimated_margin_percent
+msgid "هامش الربح %"
+msgstr "هامش الربح %"
+
+#. module: alessa_estimate_boq_link
+#: model:ir.model.fields,field_description:alessa_estimate_boq_link.field_construction_contract__estimated_margin_percent
+msgid "هامش ربح التقدير %"
+msgstr "هامش ربح التقدير %"
+

@@ -365,10 +365,9 @@ class ConstructionEstimateDriver(models.Model):
     value = fields.Float(string="القيمة", digits='Product Unit')
     uom_id = fields.Many2one('uom.uom', string="الوحدة")
 
-    _sql_constraints = [
-        ('code_per_estimate', 'unique(estimate_id, code)',
-         "رمز المحرّك مستخدم مرتين في التقدير نفسه."),
-    ]
+    _code_per_estimate = models.Constraint(
+        'unique(estimate_id, code)',
+        "رمز المحرّك مستخدم مرتين في التقدير نفسه.")
 
 
 class ConstructionEstimateItem(models.Model):

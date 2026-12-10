@@ -79,6 +79,10 @@ def parse(path):
     return entries
 
 
+# %s, %d, %(name)s - the Latin a placeholder's name must be written in
+PLACEHOLDER = re.compile(r'%(?:\([^)]*\))?[-#0-9. +]*[a-zA-Z]')
+
+
 def is_arabic(text):
     """A source string already written in Arabic needs no translation.
 
@@ -91,7 +95,15 @@ def is_arabic(text):
     (Blinding Concrete)", "(Raft Foundation)" - and that is how a Kuwaiti
     site writes it, so a few Latin letters do not make a string English.
     What counts is which script carries the sentence.
+
+    Format placeholders are struck out before counting. A placeholder's name
+    is written in Latin because Python requires it, and it says nothing
+    about the language of the sentence around it: "حُمِّل %(count)s بنداً من
+    %(estimate)s بمخصّص %(total)s." is Arabic throughout, yet its three
+    placeholders carry 21 Latin letters against the sentence's 19 Arabic
+    ones, so it was counted as English and sat in the untranslated list.
     """
+    text = PLACEHOLDER.sub('', text)
     arabic = sum('؀' <= ch <= 'ۿ' for ch in text)
     latin = sum(('a' <= ch <= 'z') or ('A' <= ch <= 'Z') for ch in text)
     return arabic > latin
