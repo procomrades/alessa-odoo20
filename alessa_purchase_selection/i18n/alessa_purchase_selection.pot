@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261021\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 05:58+0000\n"
-"PO-Revision-Date: 2026-12-08 05:58+0000\n"
+"POT-Creation-Date: 2026-12-10 12:20+0000\n"
+"PO-Revision-Date: 2026-12-10 12:20+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -42,6 +42,15 @@ msgstr ""
 #. module: alessa_purchase_selection
 #. odoo-python
 #: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid ""
+"%(name)s cannot be chosen yet:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
 msgid "%(name)s is already %(state)s, so there is nothing left to choose."
 msgstr ""
 
@@ -68,8 +77,8 @@ msgstr ""
 #: code:addons/alessa_purchase_selection/models/purchase_order.py:0
 msgid ""
 "%(names)s %(verb)s already confirmed. Choosing this quotation would not undo"
-" that, and nothing here will cancel a committed order: settle it with the "
-"vendor first."
+" that, and nothing here cancels a committed order: settle it with the vendor"
+" first."
 msgstr ""
 
 #. module: alessa_purchase_selection
@@ -130,21 +139,41 @@ msgid "ID"
 msgstr ""
 
 #. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid ""
+"No reason is recorded for the choice. The file has to answer later, without "
+"the person who decided, why this quotation was taken."
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__can_choose
+msgid "Open to being chosen"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__is_comparison
+msgid "Part of a comparison"
+msgstr ""
+
+#. module: alessa_purchase_selection
 #: model:ir.model,name:alessa_purchase_selection.model_purchase_order
 msgid "Purchase Order"
 msgstr ""
 
 #. module: alessa_purchase_selection
-#. odoo-python
-#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
-msgid ""
-"Say why this quotation was chosen. The file has to answer that question "
-"later without the person who decided."
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__other_quotation_ids
+msgid "Quotations compared with this one"
 msgstr ""
 
 #. module: alessa_purchase_selection
 #: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__is_selected
 msgid "Selected quotation"
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__selection_blockers
+msgid "Standing in the way"
 msgstr ""
 
 #. module: alessa_purchase_selection
@@ -158,10 +187,40 @@ msgid "The choice"
 msgstr ""
 
 #. module: alessa_purchase_selection
+#: model:ir.model.fields,help:alessa_purchase_selection.field_purchase_order__other_quotation_ids
+msgid ""
+"The other quotations in this comparison. Not alternative_po_ids, which "
+"includes this order itself."
+msgstr ""
+
+#. module: alessa_purchase_selection
 #: model:ir.model.fields,help:alessa_purchase_selection.field_purchase_order__selection_reason
 msgid ""
 "The reason this quotation was chosen over the alternatives compared with it "
 "- price, delivery, terms, or a condition the others could not meet."
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,help:alessa_purchase_selection.field_purchase_order__can_choose
+msgid ""
+"There is something to compare, nothing has been chosen yet, and this "
+"quotation is still a quotation."
+msgstr ""
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid ""
+"This quotation is being compared against %(count)s other quotation(s) and "
+"none has been chosen yet. Confirm refuses it until the choice and its reason"
+" are recorded."
+msgstr ""
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,help:alessa_purchase_selection.field_purchase_order__selection_blockers
+msgid ""
+"What will refuse a choice here, read from the same helper the refusal itself"
+" raises from."
 msgstr ""
 
 #. module: alessa_purchase_selection

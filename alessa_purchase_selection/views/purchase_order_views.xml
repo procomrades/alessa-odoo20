@@ -6,15 +6,32 @@
         <field name="inherit_id" ref="purchase.purchase_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//button[@name='button_confirm'][1]" position="before">
+                <!-- can_choose, not a condition spelled out again here: the
+                     button offered itself whenever alternative_po_ids was
+                     non-empty, and that field holds this order, so a
+                     quotation left alone in a group offered a choice it
+                     then refused for having nothing to compare. -->
                 <button name="action_select_quotation" type="object"
                         string="Choose This Quotation"
-                        invisible="not alternative_po_ids or is_selected
-                                   or state not in ('draft', 'sent')"/>
+                        invisible="not can_choose"/>
+            </xpath>
+
+            <xpath expr="//sheet" position="before">
+                <!-- Confirm will refuse an undecided comparison, and Choose
+                     will refuse one with no reason or with an alternative
+                     already committed. Both reasons were only ever reachable
+                     by pressing the button: the reason field sits on a
+                     separate page, and a committed alternative is somebody
+                     else's doing and no amount of typing clears it. -->
+                <div class="alert alert-warning" role="status"
+                     invisible="not selection_blockers">
+                    <field name="selection_blockers" readonly="1" nolabel="1"/>
+                </div>
             </xpath>
 
             <xpath expr="//page[@name='products']" position="after">
                 <page string="Comparison" name="comparison"
-                      invisible="not alternative_po_ids and not is_selected">
+                      invisible="not is_comparison and not is_selected">
                     <group>
                         <group string="The choice">
                             <field name="is_selected" readonly="1"/>
@@ -37,7 +54,11 @@
                                    invisible="not material_request_id"/>
                         </group>
                     </group>
-                    <field name="alternative_po_ids" readonly="1">
+                    <!-- other_quotation_ids: alternative_po_ids listed this
+                         order among its own alternatives, so a comparison of
+                         two vendors read as three rows, one of them itself. -->
+                    <field name="other_quotation_ids" readonly="1"
+                           nolabel="1">
                         <list>
                             <field name="name"/>
                             <field name="partner_id"/>

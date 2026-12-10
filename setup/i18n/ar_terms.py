@@ -1643,6 +1643,36 @@ LABELS = {
     "Vendor": "المورّد",
     "Vendor Bill": "فاتورة مورّد",
     "Selected quotation": "العرض المختار",
+    "Quotations compared with this one": "العروض المقارنة بهذا العرض",
+    "The other quotations in this comparison. Not alternative_po_ids, which "
+    "includes this order itself.":
+        "العروض الأخرى في هذه المقارنة. ليست alternative_po_ids التي تضم هذا "
+        "الأمر نفسه.",
+    "There is something to compare, nothing has been chosen yet, and this "
+    "quotation is still a quotation.":
+        "هناك ما يُقارن، ولم يُختر شيء بعد، وهذا العرض ما زال عرضاً.",
+    "What will refuse a choice here, read from the same helper the refusal "
+    "itself raises from.":
+        "ما يرفض الاختيار هنا، مقروءاً من المصدر نفسه الذي يرفع منه الرفض.",
+    "Part of a comparison": "داخل مقارنة",
+    "Open to being chosen": "قابل للاختيار",
+    "Standing in the way": "ما يمنع الاختيار",
+    "This quotation is being compared against %(count)s other quotation(s) "
+    "and none has been chosen yet. Confirm refuses it until the choice and "
+    "its reason are recorded.":
+        "هذا العرض يُقارن بـ %(count)s عرضاً آخر ولم يُختر أي منها بعد. "
+        "والتأكيد يرفضه حتى يُسجّل الاختيار وسببه.",
+    "No reason is recorded for the choice. The file has to answer later, "
+    "without the person who decided, why this quotation was taken.":
+        "لا سبب مسجّل للاختيار. على الملف أن يجيب لاحقاً، بغير من قرّر، "
+        "لماذا أُخذ هذا العرض.",
+    "%(names)s %(verb)s already confirmed. Choosing this quotation would not "
+    "undo that, and nothing here cancels a committed order: settle it with "
+    "the vendor first.":
+        "%(names)s مؤكَّد سلفاً. اختيار هذا العرض لا ينقض ذلك، ولا شيء هنا "
+        "يلغي أمراً مُلتزماً به: سوِّه مع المورّد أولاً.",
+    "%(name)s cannot be chosen yet:\n\n%(blockers)s":
+        "%(name)s لا يمكن اختياره بعد:\n\n%(blockers)s",
     "Terms being compared": "الشروط المقارنة",
     "The choice": "الاختيار",
     "Why this quotation": "لماذا هذا العرض",

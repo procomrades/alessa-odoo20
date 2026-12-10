@@ -60,13 +60,23 @@ class TestPurchaseSelection(TransactionCase):
 
     # --- the decision is recorded ------------------------------------------
     def test_the_alternatives_exclude_the_order_itself(self):
-        """A domain on a related field filters the view, not the value."""
+        """The domain on that related field excludes nothing, anywhere.
+
+        It was recorded here as filtering the view and not the value. It
+        does neither: measured on a group of two, the form's own read
+        returns this order among its alternatives just as Python does.
+        """
         a, b, c = self._three_quotations()
         self.assertIn(a.id, a.alternative_po_ids.ids,
                       "standard Odoo's field does include self in Python")
+        read = a.web_read({'alternative_po_ids': {'fields': {'name': {}}}})
+        self.assertIn(a.id, [r['id'] for r in read[0]['alternative_po_ids']],
+                      "and the form is served the same value")
         self.assertEqual(a.alternative_count, 2,
                          "two others, not three")
         self.assertNotIn(a.id, a._other_quotations().ids)
+        self.assertNotIn(a.id, a.other_quotation_ids.ids,
+                         "the field the comparison list reads")
 
     def test_a_choice_needs_a_reason(self):
         a, b, c = self._three_quotations()
@@ -150,3 +160,82 @@ class TestPurchaseSelection(TransactionCase):
         a.action_select_quotation()
         with self.assertRaises(UserError):
             a.action_select_quotation()
+
+    # --- what the screen says, and what the buttons then do ----------------
+    def test_a_quotation_left_alone_in_a_group_is_not_deadlocked(self):
+        """Three sent, two vendors never answered, their drafts deleted.
+
+        Confirm gated on alternative_po_ids, which still held this order
+        itself, so it refused an undecided comparison; Choose refused a
+        comparison with nothing to compare. The order could not be taken
+        forward at all, and nothing on the form explained why.
+        """
+        lone = self._rfq(self.vendors[0], 100.0)
+        self.env['purchase.order.group'].create({
+            'order_ids': [Command.set(lone.ids)]})
+        lone.invalidate_recordset()
+        self.assertTrue(lone.alternative_po_ids,
+                        "the group leaves the field holding this order")
+        self.assertFalse(lone.other_quotation_ids,
+                         "but there is nothing to compare it with")
+        self.assertFalse(lone.can_choose, "so no choice is offered")
+        self.assertFalse(lone.is_comparison, "and no comparison is claimed")
+        lone.button_confirm()
+        self.assertEqual(lone.state, 'purchase',
+                         "a lone quotation goes forward like any other")
+
+    def test_the_form_names_the_blockers_the_refusal_raises(self):
+        """Asserted against the helper, not against English.
+
+        These databases run in Arabic, so the banner and the error box both
+        come back translated. Comparing them with each other - and with the
+        list both are built from - is what the claim actually is: the screen
+        says what the refusal will say.
+        """
+        a, b, c = self._three_quotations()
+        self.assertTrue(a.can_choose)
+        blockers = a._selection_blockers()
+        self.assertEqual(len(blockers), 1, "the reason is missing")
+        for blocker in blockers:
+            self.assertIn(blocker, a.selection_blockers or '',
+                          "the form names it before the press")
+        with self.assertRaises(UserError) as caught:
+            a.action_select_quotation()
+        for blocker in blockers:
+            self.assertIn(blocker, str(caught.exception),
+                          "and the refusal says the same thing")
+        a.selection_reason = "Only vendor who could deliver before the pour"
+        a.invalidate_recordset()
+        self.assertFalse(a._selection_blockers(),
+                         "nothing stands in the way now")
+        self.assertNotIn("<ul>", a.selection_blockers or '',
+                         "no blocker list left on the banner")
+        self.assertTrue(a.selection_blockers,
+                        "but it still says the choice is unrecorded")
+        a.action_select_quotation()
+        self.assertTrue(a.is_selected)
+
+    def test_a_committed_alternative_is_named_before_the_press(self):
+        """The one blocker no amount of typing clears."""
+        a, b, c = self._three_quotations()
+        b.selection_reason = "Cheapest"
+        b.action_select_quotation()
+        self._confirm_keeping_alternatives(b)
+        a.selection_reason = "Changed our minds"
+        a.invalidate_recordset()
+        self.assertIn(b.name, a.selection_blockers or '',
+                      "the form names the committed order, not the error box")
+
+    def test_an_order_outside_a_comparison_says_nothing(self):
+        lone = self._rfq(self.vendors[0], 100.0)
+        self.assertFalse(lone.can_choose)
+        self.assertFalse(lone.selection_blockers,
+                         "no banner on an ordinary purchase order")
+
+    def test_the_banner_clears_once_the_choice_is_made(self):
+        a, b, c = self._three_quotations()
+        a.selection_reason = "Delivery"
+        a.action_select_quotation()
+        a.invalidate_recordset()
+        self.assertFalse(a.can_choose, "there is nothing left to choose")
+        self.assertFalse(a.selection_blockers)

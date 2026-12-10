@@ -24,7 +24,7 @@ wait on the company's decision.
     'author': 'Pro Comrades',
     'website': 'https://procomrades.com',
     'category': 'Inventory/Purchase',
-    'version': '20.0.2.0.0',
+    'version': '20.0.2.1.0',
     'depends': ['purchase_alternative', 'alessa_material_requisition'],
     'data': [
         'views/purchase_order_views.xml',

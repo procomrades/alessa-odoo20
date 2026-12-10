@@ -51,6 +51,18 @@ msgstr ""
 #. module: alessa_purchase_selection
 #. odoo-python
 #: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid ""
+"%(name)s cannot be chosen yet:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يمكن اختياره بعد:\n"
+"\n"
+"%(blockers)s"
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
 msgid "%(name)s is already %(state)s, so there is nothing left to choose."
 msgstr "%(name)s في حالة %(state)s، فلا شيء بقي ليُختار."
 
@@ -69,8 +81,8 @@ msgstr "%(name)s اختاره %(user)s في %(when)s. القرار المتخذ 
 #. module: alessa_purchase_selection
 #. odoo-python
 #: code:addons/alessa_purchase_selection/models/purchase_order.py:0
-msgid "%(names)s %(verb)s already confirmed. Choosing this quotation would not undo that, and nothing here will cancel a committed order: settle it with the vendor first."
-msgstr "%(names)s مؤكدة بالفعل. واختيار هذا العرض لا يعكس ذلك، ولا شيء هنا يلغي أمراً مُلتزماً به: سوّه مع المورّد أولاً."
+msgid "%(names)s %(verb)s already confirmed. Choosing this quotation would not undo that, and nothing here cancels a committed order: settle it with the vendor first."
+msgstr "%(names)s مؤكَّد سلفاً. اختيار هذا العرض لا ينقض ذلك، ولا شيء هنا يلغي أمراً مُلتزماً به: سوِّه مع المورّد أولاً."
 
 #. module: alessa_purchase_selection
 #. odoo-python
@@ -125,20 +137,40 @@ msgid "ID"
 msgstr "المعرّف"
 
 #. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid "No reason is recorded for the choice. The file has to answer later, without the person who decided, why this quotation was taken."
+msgstr "لا سبب مسجّل للاختيار. على الملف أن يجيب لاحقاً، بغير من قرّر، لماذا أُخذ هذا العرض."
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__can_choose
+msgid "Open to being chosen"
+msgstr "قابل للاختيار"
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__is_comparison
+msgid "Part of a comparison"
+msgstr "داخل مقارنة"
+
+#. module: alessa_purchase_selection
 #: model:ir.model,name:alessa_purchase_selection.model_purchase_order
 msgid "Purchase Order"
 msgstr "أمر شراء"
 
 #. module: alessa_purchase_selection
-#. odoo-python
-#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
-msgid "Say why this quotation was chosen. The file has to answer that question later without the person who decided."
-msgstr "قل لماذا اختير هذا العرض. الملف يجب أن يجيب لاحقاً بدون صاحب القرار."
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__other_quotation_ids
+msgid "Quotations compared with this one"
+msgstr "العروض المقارنة بهذا العرض"
 
 #. module: alessa_purchase_selection
 #: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__is_selected
 msgid "Selected quotation"
 msgstr "العرض المختار"
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,field_description:alessa_purchase_selection.field_purchase_order__selection_blockers
+msgid "Standing in the way"
+msgstr "ما يمنع الاختيار"
 
 #. module: alessa_purchase_selection
 #: model_terms:ir.ui.view,arch_db:alessa_purchase_selection.purchase_order_view_form_selection
@@ -151,9 +183,30 @@ msgid "The choice"
 msgstr "الاختيار"
 
 #. module: alessa_purchase_selection
+#: model:ir.model.fields,help:alessa_purchase_selection.field_purchase_order__other_quotation_ids
+msgid "The other quotations in this comparison. Not alternative_po_ids, which includes this order itself."
+msgstr "العروض الأخرى في هذه المقارنة. ليست alternative_po_ids التي تضم هذا الأمر نفسه."
+
+#. module: alessa_purchase_selection
 #: model:ir.model.fields,help:alessa_purchase_selection.field_purchase_order__selection_reason
 msgid "The reason this quotation was chosen over the alternatives compared with it - price, delivery, terms, or a condition the others could not meet."
 msgstr "سبب اختيار هذا العرض على البدائل المقارنة به - السعر أو التسليم أو الشروط أو شرط لم تستطع غيره الوفاء به."
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,help:alessa_purchase_selection.field_purchase_order__can_choose
+msgid "There is something to compare, nothing has been chosen yet, and this quotation is still a quotation."
+msgstr "هناك ما يُقارن، ولم يُختر شيء بعد، وهذا العرض ما زال عرضاً."
+
+#. module: alessa_purchase_selection
+#. odoo-python
+#: code:addons/alessa_purchase_selection/models/purchase_order.py:0
+msgid "This quotation is being compared against %(count)s other quotation(s) and none has been chosen yet. Confirm refuses it until the choice and its reason are recorded."
+msgstr "هذا العرض يُقارن بـ %(count)s عرضاً آخر ولم يُختر أي منها بعد. والتأكيد يرفضه حتى يُسجّل الاختيار وسببه."
+
+#. module: alessa_purchase_selection
+#: model:ir.model.fields,help:alessa_purchase_selection.field_purchase_order__selection_blockers
+msgid "What will refuse a choice here, read from the same helper the refusal itself raises from."
+msgstr "ما يرفض الاختيار هنا، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
 
 #. module: alessa_purchase_selection
 #: model:ir.module.module,summary:base.module_alessa_purchase_selection
