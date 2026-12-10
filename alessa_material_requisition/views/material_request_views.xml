@@ -64,6 +64,18 @@
                            statusbar_visible="draft,engineer,manager,procurement,approved"/>
                 </header>
                 <sheet>
+                    <!-- The orders that refuse a cancel are read with sudo
+                         because a site storekeeper holds no purchase rights.
+                         Without this he is refused by something he cannot
+                         see - and the stat button counts quotations too,
+                         which refuse nothing. -->
+                    <div class="alert alert-info" role="status"
+                         invisible="not confirmed_order_count">
+                        هذا الطلب على <field name="confirmed_order_count"
+                        readonly="1" nolabel="1" class="oe_inline"/>
+                        أمر شراء مؤكَّد، فلا يُلغى ولا يُعاد إلى مسوّدة.
+                        ألغِ الأمر أولاً.
+                    </div>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_purchase_orders" type="object"
                                 class="oe_stat_button" icon="fa-shopping-cart"

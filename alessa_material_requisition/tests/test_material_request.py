@@ -285,3 +285,76 @@ class TestMaterialRequest(TransactionCase):
         request.with_user(admin).action_submit()
         with self.assertRaises(UserError):
             request.with_user(admin).action_approve_engineer()
+
+    # ------------------------------------------------------------------
+    # failure 4: the chain was erasable by the person it checks
+    # ------------------------------------------------------------------
+    def test_the_storekeeper_cannot_wipe_a_full_approval(self):
+        """Reset to Draft had no guard at all.
+
+        No state check, no right, no record. The storekeeper who raises a
+        requisition could take one the engineer, the project manager and
+        procurement had all signed, press this, and the three stamps were
+        gone - then edit the quantities and send it round again. The chain
+        that exists to check him was erasable by him.
+        """
+        req = self._request(user=self.storekeeper)
+        req.with_user(self.storekeeper).action_submit()
+        self._approve_all(req)
+        self.assertEqual(req.state, 'approved')
+        with self.assertRaises(UserError):
+            req.with_user(self.storekeeper).action_reset_draft()
+        self.assertEqual(req.state, 'approved')
+        self.assertTrue(req.engineer_uid and req.manager_uid
+                        and req.procurement_uid,
+                        "the approval stamps were cleared")
+
+    def test_unwinding_a_full_approval_is_recorded(self):
+        """Procurement may unwind it, and what was cleared is written down."""
+        req = self._request(user=self.storekeeper)
+        req.with_user(self.storekeeper).action_submit()
+        self._approve_all(req)
+        before = len(req.message_ids)
+        req.with_user(self.buyer).action_reset_draft()
+        self.assertEqual(req.state, 'draft')
+        self.assertFalse(req.engineer_uid)
+        self.assertGreater(len(req.message_ids), before,
+                           "the reset left no trace in the chatter")
+        body = req.message_ids[0].body
+        for name in (self.engineer.display_name, self.manager.display_name,
+                     self.buyer.display_name):
+            self.assertIn(name, body,
+                          "the note does not name the approvals it cleared")
+
+    def test_an_in_flight_request_still_goes_back_for_correction(self):
+        """The ordinary loop is untouched: nothing is approved to protect."""
+        req = self._request(user=self.storekeeper)
+        req.with_user(self.storekeeper).action_submit()
+        self.assertEqual(req.state, 'engineer')
+        req.with_user(self.storekeeper).action_reset_draft()
+        self.assertEqual(req.state, 'draft')
+
+    def test_the_count_that_refuses_a_cancel_is_the_one_shown(self):
+        """Only confirmed orders refuse it; quotations refuse nothing."""
+        req = self._request(user=self.storekeeper)
+        req.with_user(self.storekeeper).action_submit()
+        self._approve_all(req)
+        order = self.env['purchase.order'].create({
+            'partner_id': self.vendor.id,
+            'order_line': [Command.create({
+                'product_id': self.steel.id, 'product_qty': 5,
+                'price_unit': 10.0,
+                'material_request_line_id': req.line_ids[0].id,
+            })],
+        })
+        req.invalidate_recordset()
+        self.assertEqual(req.purchase_order_count, 1)
+        self.assertEqual(req.confirmed_order_count, 0,
+                         "a quotation was counted as a block")
+        order.button_confirm()
+        req.invalidate_recordset()
+        self.assertEqual(req.confirmed_order_count, 1)
+        with self.assertRaises(UserError):
+            req.with_user(self.buyer).action_cancel()
+        with self.assertRaises(UserError):
+            req.with_user(self.buyer).action_reset_draft()

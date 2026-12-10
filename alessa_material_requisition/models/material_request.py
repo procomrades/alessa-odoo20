@@ -86,6 +86,11 @@ class MaterialRequest(models.Model):
         string="Purchase Orders")
     purchase_order_count = fields.Integer(compute='_compute_purchase_orders',
                                           compute_sudo=True)
+    confirmed_order_count = fields.Integer(
+        compute='_compute_purchase_orders', compute_sudo=True,
+        string="أوامر شراء مؤكَّدة",
+        help="الأوامر المؤكَّدة وحدها هي ما يمنع إلغاء الطلب. عدد الأوامر "
+             "الكلي يضمّ طلبات عروض لم تُؤكَّد بعد ولا تمنع شيئاً.")
 
     qty_requested = fields.Float(compute='_compute_totals', compute_sudo=True,
                                  digits='Product Unit')
@@ -123,6 +128,11 @@ class MaterialRequest(models.Model):
                 lambda o: o.state != 'cancel')
             req.purchase_order_ids = orders
             req.purchase_order_count = len(orders)
+            # only a confirmed order refuses a cancel; the total count
+            # includes quotations that refuse nothing, so showing the total
+            # beside a rule that uses this one explained nothing
+            req.confirmed_order_count = len(orders.filtered(
+                lambda o: o.state in ('purchase', 'done')))
 
     @api.depends('line_ids.product_qty', 'line_ids.qty_ordered',
                  'line_ids.qty_received')
@@ -269,10 +279,77 @@ class MaterialRequest(models.Model):
             req.state = 'cancel'
 
     def action_reset_draft(self):
-        self.write({
-            'state': 'draft', 'engineer_uid': False, 'manager_uid': False,
-            'procurement_uid': False, 'rejection_reason': False,
-        })
+        """Send a request back to draft, and say what that erased.
+
+        This had no guard of any kind: no state, no right, no record. The
+        storekeeper who raises a requisition could take one that the
+        engineer, the project manager and procurement had all signed, press
+        this, and the three stamps were gone - then edit the quantities and
+        send it round again. The chain that exists to check him was
+        erasable by him, which made it decorative in the one case it
+        matters.
+
+        What is allowed now:
+
+        * An in-flight or rejected request goes back for correction by
+          whoever raised it or by any approver. That is the ordinary loop.
+        * A fully approved request is only unwound by somebody holding the
+          final approval, because unwinding it withdraws a commitment the
+          company has already made.
+        * Never once it is on a purchase order. The order is the commitment;
+          the request behind it is not rewritten.
+
+        And in every case the approvals cleared are named in the chatter, so
+        the trail survives the reset. An approval that can vanish without a
+        trace is not an approval.
+        """
+        for req in self:
+            if req.state == 'draft':
+                continue
+            orders = req.sudo().purchase_order_ids
+            if orders:
+                raise UserError(_(
+                    "%(name)s is on %(orders)s. A request that has been "
+                    "ordered is not sent back to draft: cancel the order "
+                    "first, or raise a new request.",
+                    name=req.name,
+                    orders=", ".join(orders.mapped('name'))))
+            if req.state == 'approved' and not self.env.su and not \
+                    self.env.user.has_group(
+                        'alessa_material_requisition.'
+                        'group_material_request_procurement'):
+                raise UserError(_(
+                    "%(name)s is fully approved. Withdrawing approvals that "
+                    "have already been given needs the procurement "
+                    "approval right.", name=req.name))
+
+            cleared = [
+                label for field, label in (
+                    ('engineer_uid', _("engineer")),
+                    ('manager_uid', _("project manager")),
+                    ('procurement_uid', _("procurement")))
+                if req[field]
+            ]
+            stamps = ", ".join(
+                f"{label} ({req[field].display_name})"
+                for field, label in (
+                    ('engineer_uid', _("engineer")),
+                    ('manager_uid', _("project manager")),
+                    ('procurement_uid', _("procurement")))
+                if req[field])
+            req.write({
+                'state': 'draft', 'engineer_uid': False, 'manager_uid': False,
+                'procurement_uid': False, 'rejection_reason': False,
+            })
+            if cleared:
+                req.message_post(body=_(
+                    "Sent back to draft by %(user)s. Approvals cleared: "
+                    "%(stamps)s. They must be given again.",
+                    user=self.env.user.display_name, stamps=stamps))
+            else:
+                req.message_post(body=_(
+                    "Sent back to draft by %(user)s.",
+                    user=self.env.user.display_name))
 
     # ------------------------------------------------------------------
     # purchasing
