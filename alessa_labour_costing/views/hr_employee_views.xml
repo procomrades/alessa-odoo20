@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_form_labour" model="ir.ui.view">
+        <field name="name">hr.employee.form.site.labour</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='job_title']" position="after">
+                <field name="site_trade"/>
+            </xpath>
+            <!-- the rate goes where Odoo keeps the employee's own cost, and
+                 the group sits on the field: an inherited view may not carry
+                 groups on the record itself. The fields are restricted at the
+                 model too, so this only keeps them off the form for anybody
+                 who could not read them anyway. -->
+            <xpath expr="//field[@name='hourly_cost']" position="after">
+                <field name="site_hourly_rate" groups="hr.group_hr_user"/>
+                <field name="site_daily_rate" groups="hr.group_hr_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_list_labour" model="ir.ui.view">
+        <field name="name">hr.employee.list.site.labour</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='job_title']" position="after">
+                <field name="site_trade" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

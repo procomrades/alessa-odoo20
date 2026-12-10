@@ -63,6 +63,20 @@ These are version facts, verified here, not style preferences:
   in `post_init_hook` plus a `migrations/<version>/post-*.py`.
 - Tests run as superuser, so a gate guarded by `if self.env.su: return` is
   skipped unless the test uses `with_user()`.
+- **A stored compute must assign every record it is given.** A method that
+  `continue`s past a record — the obvious way to freeze a figure — leaves the
+  field unassigned, and Odoo writes `0.0`. It looks right until something
+  retriggers the recompute, and then the frozen figure is zero rather than
+  what it was. Freeze by reading the value off the document that holds it
+  (the posted line, the generated timesheet), not by skipping the write.
+- **An inherited view cannot carry `group_ids` on the record.** Put
+  `groups="..."` on the fields inside the inheritance instead; the record-level
+  field raises `ValidationError` at load and the module will not install.
+- **Rules in `ir.access.csv` combine permissively.** Two rows for the same
+  model, group and operation are OR'd, so an unrestricted row beside a
+  domain-restricted one leaves no restriction at all. A row that reads like a
+  guard but sits next to an open one is worse than no row: delete it, or make
+  the open row carry the domain.
 
 ## Money: KWD, three decimals
 

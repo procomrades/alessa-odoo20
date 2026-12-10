@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cost_node_view_form_labour" model="ir.ui.view">
+        <field name="name">construction.cost.node.form.labour</field>
+        <field name="model">construction.cost.node</field>
+        <field name="inherit_id" ref="alessa_cost_hierarchy.cost_node_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='actual_own']" position="after">
+                <field name="actual_labour"/>
+                <field name="actual_labour_hours"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

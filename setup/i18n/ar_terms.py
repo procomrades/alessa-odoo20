@@ -515,6 +515,22 @@ TERMS = {
 MORE = {
     # the records and their models
     "Alessa - BoQ to Cost Node": "ربط جدول الكميات بعقد التكلفة",
+    "Alessa - Site Labour Costing": "تكلفة عمالة الموقع",
+    "Site hours reach the cost node they were worked on":
+        "ساعات الموقع تصل إلى عقدة التكلفة التي عملت عليها",
+    "Site Labour": "عمالة الموقع",
+    "Record Site Labour": "تسجيل عمالة الموقع",
+    "Manage Site Labour": "إدارة عمالة الموقع",
+    "Daily Site Labour Sheet": "كشف عمالة الموقع اليومي",
+    "Daily Site Labour Line": "سطر كشف عمالة الموقع",
+    "Writes the daily crew sheet. Records hours;\n                does not set "
+    "what an hour costs.":
+        "يكتب كشف العمالة اليومي. يسجّل الساعات، ولا يحدّد سعر الساعة.",
+    "Confirms and cancels a crew sheet, which is\n                what puts "
+    "labour cost on the job and takes it off again.":
+        "يعتمد الكشف ويلغيه، وهو ما يضع تكلفة العمالة على العمل ويرفعها عنه.",
+    "Employee": "العامل",
+    "Timesheet Count": "عدد سطور الجدول الزمني",
     "Alessa - Estimate to Contract Schedule": "من التقدير إلى جدول العقد",
     "Alessa - Estimate to Subcontract": "من التقدير إلى عقد الباطن",
     "Alessa Construction Bridge": "جسر تطبيق المقاولات",

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="timesheet_view_list_labour" model="ir.ui.view">
+        <field name="name">account.analytic.line.list.cost.node</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_id']" position="after">
+                <field name="cost_node_id"
+                       domain="[('project_id', '=', project_id)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

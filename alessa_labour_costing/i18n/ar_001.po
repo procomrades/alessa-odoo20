@@ -1,0 +1,796 @@
+# Arabic (ar_001) for alessa_labour_costing.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_labour_costing
+#: model:ir.module.module,description:base.module_alessa_labour_costing
+msgid ""
+"\n"
+"Labour, on the node it was spent on\n"
+"===================================\n"
+"A contracting job's cost is materials, subcontractors and labour. Two of\n"
+"those already reach the cost hierarchy: a purchase line and a journal line\n"
+"both carry a cost node, and the node's actual cost reads every analytic line\n"
+"on its account. Labour did not arrive at all. Hours were recorded against\n"
+"the project, which is one axis, and the question the site asks - what did\n"
+"the north elevation's steel fixing cost - had no answer.\n"
+"\n"
+"What this adds is deliberately small, because the machinery already exists:\n"
+"\n"
+"* the **site rate** on the employee, and his **trade**, so a day's hours can\n"
+"  be priced the way the site prices them rather than at a head-office\n"
+"  average;\n"
+"* the **cost node** on the timesheet line, written into the Buildings and\n"
+"  Zones column that the node's own rollup already reads;\n"
+"* a **daily crew sheet** - كشف عمالة الموقع اليومي - so a timekeeper enters\n"
+"  one crew, one node, one day in one screen instead of a timesheet at a\n"
+"  time.\n"
+"\n"
+"It introduces no second way of carrying cost. Odoo values a timesheet as\n"
+"`-unit_amount * _hourly_cost()`, and `_hourly_cost()` is overridden to read\n"
+"the site rate; everything downstream - the analytic line, the node's actual,\n"
+"the project's cost - is Odoo's own and unchanged. The node needed no new\n"
+"rollup. What it gained is a labour figure of its own, so labour reads beside\n"
+"materials rather than inside one undivided total.\n"
+""
+msgstr ""
+"\n"
+"العمالة، على العقدة التي صُرفت عليها\n"
+"====================================\n"
+"تكلفة العمل المقاوَل ثلاثة: مواد، ومقاولو باطن، وعمالة. اثنتان منها تصلان\n"
+"شجرة التكلفة أصلاً: سطر الشراء وسطر القيد كلاهما يحمل عقدة تكلفة، وفعلي\n"
+"العقدة يقرأ كل سطر تحليلي على حسابها. أما العمالة فلم تكن تصل أبداً.\n"
+"الساعات تُسجّل على المشروع، وهو محور واحد، والسؤال الذي يسأله الموقع - كم\n"
+"كلّفت حدادة الواجهة الشمالية - لم يكن له جواب.\n"
+"\n"
+"وما تضيفه هذه الوحدة قليل بقصد، لأن الآلة موجودة:\n"
+"\n"
+"* **سعر الموقع** على العامل، و**مهنته**، فتُسعَّر ساعات اليوم كما يسعّرها\n"
+"  الموقع لا بمتوسط المركز الرئيسي؛\n"
+"* **عقدة التكلفة** على سطر الجدول الزمني، مكتوبةً في عمود «المباني\n"
+"  والمحاور» الذي يقرأه فعلي العقدة أصلاً؛\n"
+"* **كشف عمالة يومي** ليُدخل أمين الوقت طقماً كاملاً وعقدةً واحدة ويوماً\n"
+"  واحداً في شاشة واحدة، لا سطر جدول زمني في كل مرة.\n"
+"\n"
+"ولا تُنشئ طريقاً ثانياً لحمل التكلفة. أودو يُقيّم سطر الجدول الزمني بـ\n"
+"`-unit_amount * _hourly_cost()`، و`_hourly_cost()` مُستبدَلة لتقرأ سعر\n"
+"الموقع؛ وكل ما بعدها - السطر التحليلي، وفعلي العقدة، وتكلفة المشروع - هو\n"
+"آلة أودو نفسها بلا تغيير. والعقدة لم تحتج تجميعاً جديداً؛ ما كسبته رقمٌ\n"
+"للعمالة وحدها، فتُقرأ العمالة بجانب المواد لا داخل إجمالي واحد.\n"
+""
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "%(count)s من العمالة بلا ساعات: %(names)s."
+msgstr "%(count)s من العمالة بلا ساعات: %(names)s."
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "%(count)s من العمالة بلا سعر ساعة، لا بالموقع ولا في الموارد البشرية: %(names)s. ساعاتهم ستُحمَّل بصفر."
+msgstr "%(count)s من العمالة بلا سعر ساعة، لا بالموقع ولا في الموارد البشرية: %(names)s. ساعاتهم ستُحمَّل بصفر."
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "%(count)s من سطور الجدول الزمني مُصدّقة، فلا يرفعها الإلغاء. ارفع التصديق عنها أولاً."
+msgstr "%(count)s من سطور الجدول الزمني مُصدّقة، فلا يرفعها الإلغاء. ارفع التصديق عنها أولاً."
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "%(name)s كتب %(count)s من سطور الجدول الزمني. ألغِ الكشف - فيرفعها - ثم انسخه إن احتجت تصحيحه."
+msgstr "%(name)s كتب %(count)s من سطور الجدول الزمني. ألغِ الكشف - فيرفعها - ثم انسخه إن احتجت تصحيحه."
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid ""
+"%(name)s لا يُعتمد:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يُعتمد:\n"
+"\n"
+"%(blockers)s"
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "%(name)s مُسجَّل له %(hours)s ساعة في يوم واحد."
+msgstr "%(name)s مُسجَّل له %(hours)s ساعة في يوم واحد."
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/account_analytic_line.py:0
+msgid "%(node)s عقدة تكلفة تابعة لـ%(owner)s، والسطر على %(project)s. العقدة تتبع مشروعاً واحداً."
+msgstr "%(node)s عقدة تكلفة تابعة لـ%(owner)s، والسطر على %(project)s. العقدة تتبع مشروعاً واحداً."
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "%s - ساعات إضافية"
+msgstr "%s - ساعات إضافية"
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "%s ليس مسوّدة."
+msgstr "%s ليس مسوّدة."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: alessa_labour_costing
+#: model:ir.module.module,shortdesc:base.module_alessa_labour_costing
+msgid "Alessa - Site Labour Costing"
+msgstr "تكلفة عمالة الموقع"
+
+#. module: alessa_labour_costing
+#: model:ir.model,name:alessa_labour_costing.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "سطر تحليلي"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__company_id
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: alessa_labour_costing
+#: model:res.groups,comment:alessa_labour_costing.group_labour_manager
+msgid ""
+"Confirms and cancels a crew sheet, which is\n"
+"                what puts labour cost on the job and takes it off again."
+msgstr "يعتمد الكشف ويلغيه، وهو ما يضع تكلفة العمالة على العمل ويرفعها عنه."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__create_uid
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__create_date
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__currency_id
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: alessa_labour_costing
+#: model:ir.model,name:alessa_labour_costing.model_construction_daily_labour_line
+msgid "Daily Site Labour Line"
+msgstr "سطر كشف عمالة الموقع"
+
+#. module: alessa_labour_costing
+#: model:ir.model,name:alessa_labour_costing.model_construction_daily_labour
+msgid "Daily Site Labour Sheet"
+msgstr "كشف عمالة الموقع اليومي"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_cost_node__display_name
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__display_name
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__display_name
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_hr_employee__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_labour_costing
+#: model:ir.model,name:alessa_labour_costing.model_hr_employee
+msgid "Employee"
+msgstr "العامل"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_cost_node__id
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__id
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__id
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_hr_employee__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__message_has_error
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__write_uid
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__write_date
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: alessa_labour_costing
+#: model:res.groups,name:alessa_labour_costing.group_labour_manager
+msgid "Manage Site Labour"
+msgstr "إدارة عمالة الموقع"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط التالي"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: alessa_labour_costing
+#: model:res.groups.privilege,placeholder:alessa_labour_costing.res_groups_privilege_site_labour
+msgid "No"
+msgstr "لا"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: alessa_labour_costing
+#: model:ir.model,name:alessa_labour_costing.model_construction_cost_node
+msgid "Project Cost Node"
+msgstr "عقدة تكلفة المشروع"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: alessa_labour_costing
+#: model:res.groups,name:alessa_labour_costing.group_labour_timekeeper
+msgid "Record Site Labour"
+msgstr "تسجيل عمالة الموقع"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__sheet_id
+msgid "Sheet"
+msgstr "الورقة"
+
+#. module: alessa_labour_costing
+#: model:res.groups.privilege,name:alessa_labour_costing.res_groups_privilege_site_labour
+msgid "Site Labour"
+msgstr "عمالة الموقع"
+
+#. module: alessa_labour_costing
+#: model:ir.module.module,summary:base.module_alessa_labour_costing
+msgid "Site hours reach the cost node they were worked on"
+msgstr "ساعات الموقع تصل إلى عقدة التكلفة التي عملت عليها"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مضى\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__timesheet_count
+msgid "Timesheet Count"
+msgstr "عدد سطور الجدول الزمني"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي المسجّل."
+
+#. module: alessa_labour_costing
+#: model:res.groups,comment:alessa_labour_costing.group_labour_timekeeper
+msgid ""
+"Writes the daily crew sheet. Records hours;\n"
+"                does not set what an hour costs."
+msgstr "يكتب كشف العمالة اليومي. يسجّل الساعات، ولا يحدّد سعر الساعة."
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "id"
+msgstr "id"
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "أُلغي الكشف وأُزيلت ساعاته."
+msgstr "أُلغي الكشف وأُزيلت ساعاته."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__total_cost
+msgid "إجمالي التكلفة"
+msgstr "إجمالي التكلفة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__total_hours
+msgid "إجمالي الساعات"
+msgstr "إجمالي الساعات"
+
+#. module: alessa_labour_costing
+#: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_form
+msgid "إرجاع إلى مسوّدة"
+msgstr "إرجاع إلى مسوّدة"
+
+#. module: alessa_labour_costing
+#: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_form
+msgid "إلغاء"
+msgstr "إلغاء"
+
+#. module: alessa_labour_costing
+#: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_form
+msgid "اعتماد"
+msgstr "اعتماد"
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "اعتُمد: %(count)s عاملاً، %(hours)s ساعة، %(cost)s."
+msgstr "اعتُمد: %(count)s عاملاً، %(hours)s ساعة، %(cost)s."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__date
+msgid "التاريخ"
+msgstr "التاريخ"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__cost
+#: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_list
+msgid "التكلفة"
+msgstr "التكلفة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__cost_node_id
+msgid "الجزء الذي عملت عليه هذه العمالة اليوم. يُطبّق على كل سطور الكشف، ويجوز لسطر أن يخالفه."
+msgstr "الجزء الذي عملت عليه هذه العمالة اليوم. يُطبّق على كل سطور الكشف، ويجوز لسطر أن يخالفه."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_account_analytic_line__cost_node_id
+msgid "الجزء من المشروع الذي صُرفت عليه هذه الساعات: مبنى، أو محور، أو دور، أو قسم."
+msgstr "الجزء من المشروع الذي صُرفت عليه هذه الساعات: مبنى، أو محور، أو دور، أو قسم."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__state
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__state
+msgid "الحالة"
+msgstr "الحالة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__hours
+#: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_list
+msgid "الساعات"
+msgstr "الساعات"
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "الساعات الإضافية لا تكون سالبة."
+msgstr "الساعات الإضافية لا تكون سالبة."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_account_analytic_line__labour_cost_kwd
+msgid "الساعات في سعر ساعة العامل بالموقع. وهي نفس المبلغ المحمّل على الحساب التحليلي، موجَبةً للقراءة."
+msgstr "الساعات في سعر ساعة العامل بالموقع. وهي نفس المبلغ المحمّل على الحساب التحليلي، موجَبةً للقراءة."
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "الساعات لا تكون سالبة."
+msgstr "الساعات لا تكون سالبة."
+
+#. module: alessa_labour_costing
+#: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_form
+msgid "الطقم، الموقع، الطقس"
+msgstr "الطقم، الموقع، الطقس"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__employee_id
+msgid "العامل"
+msgstr "العامل"
+
+#. module: alessa_labour_costing
+#: model:ir.model.constraint,message:alessa_labour_costing.constraint_construction_daily_labour_line_unique_employee_per_sheet
+msgid "العامل مُسجَّل مرتين في الكشف نفسه."
+msgstr "العامل مُسجَّل مرتين في الكشف نفسه."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__line_ids
+#: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_list
+msgid "العمالة"
+msgstr "العمالة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_account_analytic_line__daily_labour_id
+msgid "الكشف اليومي الذي كتب هذا السطر. السطر المكتوب بكشف يُرفع بإلغائه، فلا تبقى ساعات على العمل بعد إلغاء كشفها."
+msgstr "الكشف اليومي الذي كتب هذا السطر. السطر المكتوب بكشف يُرفع بإلغائه، فلا تبقى ساعات على العمل بعد إلغاء كشفها."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__project_id
+msgid "المشروع"
+msgstr "المشروع"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__task_id
+msgid "المهمة"
+msgstr "المهمة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__task_id
+msgid "المهمة التي تُحمَّل عليها الساعات. تُشترط لأن الجدول الزمني في أودو يُسجّل على مهمة."
+msgstr "المهمة التي تُحمَّل عليها الساعات. تُشترط لأن الجدول الزمني في أودو يُسجّل على مهمة."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_account_analytic_line__site_trade
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__site_trade
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_hr_employee__site_trade
+msgid "المهنة"
+msgstr "المهنة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_account_analytic_line__site_trade
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour_line__site_trade
+#: model:ir.model.fields,help:alessa_labour_costing.field_hr_employee__site_trade
+msgid "المهنة التي تُحمَّل بها ساعاته على العمل."
+msgstr "المهنة التي تُحمَّل بها ساعاته على العمل."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields.selection,name:alessa_labour_costing.selection__hr_employee__site_trade__mason
+msgid "بنّاء"
+msgstr "بنّاء"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_account_analytic_line__labour_cost_kwd
+msgid "تكلفة العمالة"
+msgstr "تكلفة العمالة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_hr_employee__site_hourly_rate
+msgid "تكلفة ساعة العمل على المشروع. إن تُرك صفراً استُخدمت تكلفة الساعة المسجّلة في الموارد البشرية."
+msgstr "تكلفة ساعة العمل على المشروع. إن تُرك صفراً استُخدمت تكلفة الساعة المسجّلة في الموارد البشرية."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour_line__cost_node_id
+msgid "تُترك فارغة فتتبع عقدة الكشف. وتُملأ حين يعمل رجل من الطقم على جزء آخر في اليوم نفسه."
+msgstr "تُترك فارغة فتتبع عقدة الكشف. وتُملأ حين يعمل رجل من الطقم على جزء آخر في اليوم نفسه."
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "جديد"
+msgstr "جديد"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields.selection,name:alessa_labour_costing.selection__hr_employee__site_trade__steel_fixer
+msgid "حدّاد مسلّح"
+msgstr "حدّاد مسلّح"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__overtime_hours
+msgid "ساعات إضافية"
+msgstr "ساعات إضافية"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_cost_node__actual_labour_hours
+msgid "ساعات العمل"
+msgstr "ساعات العمل"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_account_analytic_line__daily_labour_line_id
+msgid "سطر الكشف"
+msgstr "سطر الكشف"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_account_analytic_line__daily_labour_line_id
+msgid "سطر الكشف الذي كتب هذه الساعات. الكشف يقرأ تكلفته من هنا بعد الاعتماد، فلا يحمل رقماً ثانياً يحتاج تجميداً."
+msgstr "سطر الكشف الذي كتب هذه الساعات. الكشف يقرأ تكلفته من هنا بعد الاعتماد، فلا يحمل رقماً ثانياً يحتاج تجميداً."
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__timesheet_ids
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__timesheet_ids
+#: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_form
+msgid "سطور الجدول الزمني"
+msgstr "سطور الجدول الزمني"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__rate
+msgid "سعر الساعة"
+msgstr "سعر الساعة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_hr_employee__site_hourly_rate
+msgid "سعر الساعة بالموقع"
+msgstr "سعر الساعة بالموقع"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_hr_employee__site_daily_rate
+msgid "سعر الساعة مضروباً في ساعات يوم العمل، للقراءة فقط."
+msgstr "سعر الساعة مضروباً في ساعات يوم العمل، للقراءة فقط."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_hr_employee__site_daily_rate
+msgid "سعر اليوم بالموقع"
+msgstr "سعر اليوم بالموقع"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields.selection,name:alessa_labour_costing.selection__hr_employee__site_trade__plumber
+msgid "صحّي"
+msgstr "صحّي"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__crew_count
+msgid "عدد العمالة"
+msgstr "عدد العمالة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_account_analytic_line__cost_node_id
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__cost_node_id
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__cost_node_id
+msgid "عقدة التكلفة"
+msgstr "عقدة التكلفة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_cost_node__actual_labour
+msgid "فعلي العمالة"
+msgstr "فعلي العمالة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_account_analytic_line__daily_labour_id
+msgid "كشف العمالة"
+msgstr "كشف العمالة"
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "كشف العمالة يُكتب عن يوم مضى أو عن اليوم، لا عن %(date)s."
+msgstr "كشف العمالة يُكتب عن يوم مضى أو عن اليوم، لا عن %(date)s."
+
+#. module: alessa_labour_costing
+#: model:ir.ui.menu,name:alessa_labour_costing.menu_daily_labour
+msgid "كشف عمالة الموقع"
+msgstr "كشف عمالة الموقع"
+
+#. module: alessa_labour_costing
+#: model:ir.actions.act_window,name:alessa_labour_costing.daily_labour_action
+msgid "كشف عمالة الموقع اليومي"
+msgstr "كشف عمالة الموقع اليومي"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields.selection,name:alessa_labour_costing.selection__hr_employee__site_trade__electrician
+msgid "كهربائي"
+msgstr "كهربائي"
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "لا عمالة في الكشف."
+msgstr "لا عمالة في الكشف."
+
+#. module: alessa_labour_costing
+#. odoo-python
+#: code:addons/alessa_labour_costing/models/daily_labour.py:0
+msgid "لا مهمة. الجدول الزمني في أودو يُسجّل على مهمة، فبغيرها لا تُحمَّل الساعات على شيء."
+msgstr "لا مهمة. الجدول الزمني في أودو يُسجّل على مهمة، فبغيرها لا تُحمَّل الساعات على شيء."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_cost_node__actual_labour
+msgid "ما صُرف على هذه العقدة من ساعات عمل، من نفس السطور التحليلية التي يقرأها الفعلي الكلي."
+msgstr "ما صُرف على هذه العقدة من ساعات عمل، من نفس السطور التحليلية التي يقرأها الفعلي الكلي."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__confirm_blockers
+msgid "ما يرفضه الاعتماد، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+msgstr "ما يرفضه الاعتماد، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__confirm_blockers
+msgid "ما يمنع الاعتماد"
+msgstr "ما يمنع الاعتماد"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields.selection,name:alessa_labour_costing.selection__hr_employee__site_trade__foreman
+msgid "مراقب"
+msgstr "مراقب"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields.selection,name:alessa_labour_costing.selection__hr_employee__site_trade__helper
+msgid "مساعد"
+msgstr "مساعد"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields.selection,name:alessa_labour_costing.selection__construction_daily_labour__state__draft
+msgid "مسوّدة"
+msgstr "مسوّدة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__note
+#: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_form
+msgid "ملاحظات"
+msgstr "ملاحظات"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__note
+msgid "ملاحظة"
+msgstr "ملاحظة"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields.selection,name:alessa_labour_costing.selection__construction_daily_labour__state__cancel
+msgid "ملغى"
+msgstr "ملغى"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields.selection,name:alessa_labour_costing.selection__construction_daily_labour__state__confirmed
+msgid "مُعتمد"
+msgstr "مُعتمد"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields.selection,name:alessa_labour_costing.selection__hr_employee__site_trade__carpenter
+msgid "نجّار مسلّح"
+msgstr "نجّار مسلّح"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_cost_node__labour_percent
+msgid "نسبة العمالة من الفعلي %"
+msgstr "نسبة العمالة من الفعلي %"
+

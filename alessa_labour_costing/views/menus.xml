@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_daily_labour"
+              name="كشف عمالة الموقع"
+              action="daily_labour_action"
+              parent="hr_timesheet.timesheet_menu_root"
+              sequence="25"
+              groups="alessa_labour_costing.group_labour_timekeeper"/>
+</odoo>
