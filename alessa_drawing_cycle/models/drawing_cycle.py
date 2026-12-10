@@ -36,7 +36,34 @@ class ProjectTask(models.Model):
         'construction.drawing', string="Drawings awaited",
         compute='_compute_blocking_drawings')
     blocking_drawing_count = fields.Integer(
-        compute='_compute_blocking_drawings', string="Drawings not approved")
+        compute='_compute_blocking_drawings', string="Drawings not approved",
+        search='_search_blocking_drawing_count')
+
+    def _search_blocking_drawing_count(self, operator, value):
+        """Make "show me what the drawings are holding" a filter.
+
+        The count is deliberately not stored: it would go stale, because it
+        does not depend on the drawings' own state - approving a drawing
+        would leave a stored count claiming the work is still held. The
+        price of that is a field with no SQL behind it, which a domain
+        cannot touch: filtering on it raised rather than filtered, the same
+        trap that stopped the MoCI pack generating. So the search is written
+        out, over the drawings themselves.
+        """
+        if operator not in ('=', '!=', '>', '<=') or value not in (0, False):
+            raise NotImplementedError(
+                "blocking_drawing_count can only be filtered against zero")
+        Drawing = self.env['construction.drawing'].sudo()
+        pairs = {(d.project_id.id, d.cycle_stage_id.id)
+                 for d in Drawing.search([('is_mandatory', '=', True),
+                                          ('is_released', '=', False),
+                                          ('cycle_stage_id', '!=', False)])}
+        blocked = self.sudo().browse()
+        for project_id, stage_id in pairs:
+            blocked |= self.sudo().search([('project_id', '=', project_id),
+                                           ('cycle_stage_id', '=', stage_id)])
+        has_some = operator in ('>', '!=')
+        return [('id', 'in' if has_some else 'not in', blocked.ids)]
 
     @api.depends('cycle_stage_id', 'project_id')
     def _compute_blocking_drawings(self):

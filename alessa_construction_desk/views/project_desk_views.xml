@@ -141,10 +141,12 @@
                 <field name="qty_remaining" readonly="1"/>
                 <field name="progress_percent"
                        readonly="1"/>
-                <field name="check_open" readonly="1" string="Checks open"
-                       optional="show"/>
+                <!-- not optional: both of these refuse the measure being
+                     typed, and an optional column added after the screen
+                     was first used starts hidden for everybody who used it -->
+                <field name="check_open" readonly="1" string="Checks open"/>
                 <field name="blocking_drawing_count" readonly="1"
-                       string="Drawings awaited" optional="show"/>
+                       string="Drawings awaited"/>
             </list>
         </field>
     </record>

@@ -24,7 +24,7 @@ revision.
     'author': 'Pro Comrades',
     'website': 'https://procomrades.com',
     'category': 'Services/Project',
-    'version': '20.0.3.0.1',
+    'version': '20.0.3.0.2',
     'depends': ['alessa_drawing_register', 'alessa_delivery_cycle'],
     'data': ['security/ir.access.csv', 'views/views.xml'],
     'license': 'LGPL-3',

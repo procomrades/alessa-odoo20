@@ -98,4 +98,26 @@
         </field>
     </record>
 
+
+    <record id="task_card_drawings_awaited" model="ir.ui.view">
+        <field name="name">project.task.card.drawings.awaited</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_card"/>
+        <field name="arch" type="xml">
+            <!-- On the card, because the card is where the work is closed.
+                 Dragging it to a finished column is refused when a mandatory
+                 drawing for that stage is not approved - and the count that
+                 refuses it lived on the task form and on an optional column
+                 of the measure list, so the crew met it only as an error
+                 after the drag. -->
+            <xpath expr="//field[@name='name']" position="after">
+                <span t-if="record.blocking_drawing_count.raw_value"
+                      class="badge text-bg-warning ms-1"
+                      title="رسومات لم تُعتمد بعد، فالعمل غير مُفرَج عنه للتنفيذ">
+                    <i class="fa fa-file-o me-1" role="img"/>
+                    <field name="blocking_drawing_count"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
 </odoo>

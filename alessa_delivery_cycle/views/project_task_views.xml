@@ -111,4 +111,23 @@
         </field>
     </record>
 
+
+    <record id="task_card_checks_open" model="ir.ui.view">
+        <field name="name">project.task.card.checks.open</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_card"/>
+        <field name="arch" type="xml">
+            <!-- The other gate on closing the work, for the same reason:
+                 the checklist refuses the close, and its count was not on
+                 the card the crew drags. -->
+            <xpath expr="//field[@name='name']" position="after">
+                <span t-if="record.check_open.raw_value"
+                      class="badge text-bg-warning ms-1"
+                      title="فحوص لم تُؤشَّر بعد">
+                    <i class="fa fa-check-square-o me-1" role="img"/>
+                    <field name="check_open"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
 </odoo>
