@@ -173,6 +173,65 @@ class TestDrawingRegister(TransactionCase):
         self.assertEqual(trn.state, 'acknowledged')
         self.assertEqual(trn.acknowledged_date, self.today)
 
+    def _sent_transmittal(self, *codes):
+        revisions = [self._revision(self._drawing(code=c)) for c in codes]
+        trn = self.env['construction.transmittal'].create({
+            'project_id': self.project.id,
+            'partner_id': self.consultant.id,
+            'line_ids': [(0, 0, {'revision_id': r.id}) for r in revisions],
+        })
+        trn.action_send()
+        return trn, revisions
+
+    def test_an_answered_transmittal_is_not_withdrawn(self):
+        """The consultant's answer is the proof the drawings went out."""
+        trn, (r1, r2) = self._sent_transmittal('ARC-311', 'ARC-312')
+        r1.action_approve()
+        trn.invalidate_recordset()
+        self.assertTrue(trn._withdraw_blockers())
+        self.assertIn(r1.display_name, trn.withdraw_blockers or '',
+                      "the form names it before the press")
+        with self.assertRaises(UserError):
+            trn.action_cancel()
+        with self.assertRaises(UserError):
+            trn.action_draft()
+        self.assertEqual(trn.state, 'sent')
+
+    def test_withdrawing_an_unanswered_note_says_what_it_leaves_standing(self):
+        """Measured on the live database before this was fixed.
+
+        TRN/2026/0003, sent, two drawings submitted on 3 and 5 December,
+        was cancelled and then redrafted by two calls. Both revisions kept
+        their submission dates and their running review clocks, so the
+        register said the drawings had never been issued while the
+        consultant's time to answer was still counting down, and nothing
+        was written anywhere.
+        """
+        trn, (r1, r2) = self._sent_transmittal('ARC-313', 'ARC-314')
+        self.assertFalse(trn._withdraw_blockers())
+        trn.action_cancel()
+        self.assertEqual(trn.state, 'cancel')
+        self.assertEqual(r1.state, 'submitted',
+                         "cancelling does not un-submit what was handed over")
+        self.assertTrue(
+            any(r1.display_name in (m.body or '') for m in trn.message_ids),
+            "but the record says the submission still stands")
+
+    def test_redrafting_clears_an_acknowledgement(self):
+        trn, (r1,) = self._sent_transmittal('ARC-315')
+        trn.action_acknowledge()
+        trn.acknowledged_by = 'Consultant front desk'
+        self.assertTrue(trn.acknowledged_date)
+        trn.action_draft()
+        self.assertEqual(trn.state, 'draft')
+        self.assertFalse(trn.acknowledged_date,
+                         "a draft note has not been received")
+        self.assertFalse(trn.acknowledged_by)
+        self.assertTrue(
+            any('Consultant front desk' in (m.body or '')
+                for m in trn.message_ids),
+            "and what was cleared is on the record")
+
     def test_empty_transmittal_cannot_be_sent(self):
         trn = self.env['construction.transmittal'].create({
             'project_id': self.project.id, 'partner_id': self.consultant.id})
