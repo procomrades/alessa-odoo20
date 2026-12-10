@@ -18,11 +18,19 @@
                     <button name="action_reset" type="object"
                             string="إرجاع إلى مسوّدة"
                             invisible="state in ('draft', 'quoted')"/>
+                    <!-- كان الزر يختفي على كل تقدير «محوّل إلى عرض»، وهذه
+                         قاعدة أخشن من الصحيحة: العرض الذي رفضه العميل هو
+                         الخسارة بعينها. القاعدة واحدة الآن، في الموديل،
+                         وهي التي تُخفي الزر وهي التي ترفض. -->
                     <button name="action_lost" type="object" string="خسر"
-                            invisible="state in ('quoted', 'lost')"/>
+                            invisible="state == 'lost' or lost_blockers"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="draft,approved,quoted"/>
                 </header>
+                <div class="alert alert-warning" role="status"
+                     invisible="not lost_blockers">
+                    <field name="lost_blockers" readonly="1" nolabel="1"/>
+                </div>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_order" type="object"

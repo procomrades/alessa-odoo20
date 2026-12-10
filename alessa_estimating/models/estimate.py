@@ -142,6 +142,10 @@ class ConstructionEstimate(models.Model):
                                   string="تاريخ الاعتماد")
     order_id = fields.Many2one('sale.order', string="عرض السعر", readonly=True,
                                copy=False)
+    lost_blockers = fields.Html(
+        compute='_compute_lost_blockers', string="ما يمنع تسجيله خاسراً",
+        help="ما يرفضه زر «خسر»، مقروءاً من المصدر نفسه الذي يرفع منه "
+             "الرفض.")
 
     @api.depends('item_ids.cost_subtotal', 'item_ids.sell_subtotal',
                  'item_ids.is_provisional')
@@ -203,7 +207,46 @@ class ConstructionEstimate(models.Model):
             estimate.write({'state': 'draft', 'approved_uid': False,
                             'approved_on': False})
 
+    def _lost_blockers(self):
+        """ما يرفض تسجيل التقدير خاسراً.
+
+        القياس على قاعدة البيانات الحيّة: EST/2026/0081، حالته «محوّل إلى
+        عرض»، وعرضه S02756 مؤكَّد بيعاً، وستة عشر بنداً في جدول كميات العقد
+        مُسعّرة من بنوده. سُجّل خاسراً بنداء واحد، فصار السجل يقول إن مناقصة
+        خسرناها يُبنى عقدها ويُفوتر.
+
+        الوحدة التي تربط التقدير بجدول العقد تضيف قاعدتها عبر هذا المَعلَق،
+        فلا يتعلّم هذا الملف شيئاً عن العقود.
+        """
+        self.ensure_one()
+        order = self.order_id
+        if order and order.state in ('sale', 'done'):
+            return [_(
+                "عرضه %(order)s مؤكَّد بيعاً: العمل رُبح لا خُسر.",
+                order=order.name)]
+        return []
+
+    @api.depends('state', 'order_id.state')
+    def _compute_lost_blockers(self):
+        for estimate in self:
+            blockers = (estimate._lost_blockers()
+                        if estimate.state != 'lost' else [])
+            estimate.lost_blockers = (
+                "<ul>%s</ul>" % "".join("<li>%s</li>" % b for b in blockers)
+                if blockers else False)
+
     def action_lost(self):
+        for estimate in self:
+            blockers = estimate._lost_blockers()
+            if blockers:
+                raise UserError(_(
+                    "%(name)s لا يُسجَّل خاسراً:\n\n%(blockers)s",
+                    name=estimate.name,
+                    blockers="\n".join("• %s" % b for b in blockers)))
+            estimate.message_post(body=_(
+                "سُجّل خاسراً وهو في حالة %(state)s.",
+                state=dict(estimate._fields['state'].selection).get(
+                    estimate.state, estimate.state)))
         self.write({'state': 'lost'})
 
     # ------------------------------------------------------------------

@@ -1,4 +1,5 @@
 from odoo import Command
+from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -177,3 +178,39 @@ class TestEstimateBoqLink(TransactionCase):
             lambda l: l.display_type == 'line_section')
         for section in sections:
             self.assertFalse(section.estimate_item_id)
+
+    # ------------------------------------------------------------------
+    def test_an_estimate_a_live_contract_is_measured_on_is_not_lost(self):
+        """Measured on the live database before this was fixed.
+
+        EST/2026/0081, quoted, its quotation S02756 confirmed as a sale,
+        and sixteen contract schedule lines priced from its items. One call
+        to action_lost and the register said a tender we had won was lost.
+        """
+        estimate = self._estimate()
+        contract = self._contract_from(estimate)
+        priced = contract.boq_line_ids.filtered('estimate_item_id')
+        self.assertTrue(priced, "the contract is priced from the estimate")
+
+        estimate.invalidate_recordset()
+        blockers = estimate.sudo()._lost_blockers()
+        self.assertEqual(len(blockers), 2,
+                         "the confirmed order and the priced contract")
+        self.assertIn(contract.name, estimate.sudo().lost_blockers or '',
+                      "the form names the contract before the press")
+        with self.assertRaises(UserError):
+            estimate.sudo().action_lost()
+        self.assertEqual(estimate.state, 'quoted')
+
+    def test_a_quotation_the_customer_refused_is_lost(self):
+        """The case the form used to hide, which is the whole point of it."""
+        estimate = self._estimate()
+        estimate.with_user(self.estimator).action_make_quotation()
+        self.assertEqual(estimate.state, 'quoted')
+        self.assertFalse(estimate.sudo()._lost_blockers(),
+                         "nothing was won: the quotation is not confirmed")
+        estimate.sudo().action_lost()
+        self.assertEqual(estimate.state, 'lost')
+        self.assertTrue(
+            any('خاسر' in (m.body or '') for m in estimate.message_ids),
+            "and it is on the record")
