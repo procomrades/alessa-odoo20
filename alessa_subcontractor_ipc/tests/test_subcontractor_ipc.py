@@ -371,3 +371,88 @@ class TestSubcontractorIpc(TransactionCase):
         cert.with_user(self.qs).action_approve_qs()
         with self.assertRaises(UserError):
             cert.with_user(self.qs).action_approve_pm()
+
+    # ------------------------------------------------------------------
+    # the schedule cannot move behind certified money, and the screen
+    # says what the buttons will refuse
+    # ------------------------------------------------------------------
+    def test_a_certified_item_locks_its_rate_and_quantity(self):
+        """The fault that made four figures disagree at once.
+
+        Measured before the fix: the rate went from 8 to 16 with 1,000
+        certified, and the posted certificate then read 1,000 x 16 beside
+        the 8,000 it had frozen, while the item claimed 16,000 certified
+        against a subcontract that had certified 8,000.
+        """
+        cert = self._walk_through(self._certificate([(self.blockwork, 1000.0)]))
+        self.assertEqual(cert.work_amount, 8000.0)
+        with self.assertRaises(ValidationError):
+            self.blockwork.rate = 16.0
+        with self.assertRaises(ValidationError):
+            self.blockwork.quantity = 100.0
+        self.blockwork.invalidate_recordset()
+        self.assertEqual(self.blockwork.certified_amount, 8000.0,
+                         "the item reads the certificate, not its own rate")
+        self.assertEqual(cert.line_ids[0].rate, 8.0,
+                         "and the document keeps the rate it was paid at")
+
+    def test_the_certified_value_is_the_one_on_the_document(self):
+        """An uncertified line stays editable, and re-pricing it is fine."""
+        self._walk_through(self._certificate([(self.blockwork, 1000.0)]))
+        self.plaster.rate = 4.0          # nothing certified against it yet
+        self.assertEqual(self.plaster.certified_amount, 0.0)
+        self.assertEqual(self.sub.contract_value, 8000.0 + 8000.0)
+        self.assertEqual(self.sub.certified_to_date,
+                         self.blockwork.certified_amount,
+                         "the subcontract and the item agree")
+
+    def test_a_subcontract_with_a_certificate_in_flight_is_not_closed(self):
+        cert = self._certificate([(self.blockwork, 400.0)])
+        cert.action_submit()
+        self.sub.invalidate_recordset()
+        self.assertEqual(self.sub.in_flight_count, 1)
+        self.assertIn(cert.name, self.sub.close_blockers or '',
+                      "the form names it before the press")
+        with self.assertRaises(UserError):
+            self.sub.action_close()
+        cert.with_user(self.qs).action_approve_qs()
+        cert.with_user(self.pm).action_approve_pm()
+        cert.with_user(self.finance).action_approve_finance()
+        cert.with_user(self.finance).action_post()
+        self.sub.invalidate_recordset()
+        self.sub.action_close()
+        self.assertEqual(self.sub.state, 'closed')
+
+    def test_closing_with_retention_held_is_allowed_and_recorded(self):
+        """Retention outlives the work, so this is a warning, not a refusal."""
+        self._walk_through(self._certificate([(self.blockwork, 1000.0)]))
+        self.sub.invalidate_recordset()
+        self.assertTrue(self.sub.retention_outstanding)
+        self.assertTrue(self.sub.close_blockers,
+                        "the banner says what closing leaves behind")
+        self.sub.action_close()
+        self.assertEqual(self.sub.state, 'closed')
+        self.assertTrue(
+            any("retention" in (m.body or '').lower()
+                or "الضمان" in (m.body or '') for m in self.sub.message_ids),
+            "and the chatter records that it was left open")
+
+    def test_a_certified_subcontract_does_not_go_back_to_draft(self):
+        """Reset to Draft had no guard, and the schedule is edited in place."""
+        self._walk_through(self._certificate([(self.blockwork, 1000.0)]))
+        self.sub.invalidate_recordset()
+        self.assertEqual(self.sub.certified_count, 1)
+        self.assertTrue(self.sub.boq_locked)
+        self.assertTrue(self.sub._draft_blockers())
+        with self.assertRaises(UserError):
+            self.sub.action_draft()
+        self.assertEqual(self.sub.state, 'open')
+
+    def test_an_uncertified_subcontract_still_goes_back_to_draft(self):
+        self.assertFalse(self.sub.certified_count)
+        self.sub.action_draft()
+        self.assertEqual(self.sub.state, 'draft')
+        self.assertTrue(
+            any("draft" in (m.body or '').lower()
+                or "مسوّدة" in (m.body or '') for m in self.sub.message_ids),
+            "and it is recorded, because the schedule is open again")

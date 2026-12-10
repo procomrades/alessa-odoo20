@@ -379,8 +379,14 @@ class ConstructionSubcontractCertificateLine(models.Model):
                                   string="BoQ Item", ondelete='restrict')
     name = fields.Char(related='boq_line_id.name', string="Description")
     uom_id = fields.Many2one(related='boq_line_id.uom_id')
-    contract_qty = fields.Float(related='boq_line_id.quantity', string="Contract Qty")
-    rate = fields.Monetary(related='boq_line_id.rate')
+    # frozen with the amounts, not read live off the bill of quantities: a
+    # posted certificate showed the CURRENT rate beside the amount it had
+    # frozen, so a rate edited from 10 to 20 left the document reading
+    # "50 x 20 = 500" on its own face. The amounts were already safe; the
+    # document was contradicting itself.
+    contract_qty = fields.Float(compute='_compute_terms', store=True,
+                                digits='Product Unit', string="Contract Qty")
+    rate = fields.Monetary(compute='_compute_terms', store=True)
     previous_qty = fields.Float(compute='_compute_quantities', store=True,
                                 digits='Product Unit', string="Previous Qty")
     cumulative_qty = fields.Float(digits='Product Unit', string="Cumulative Qty")
@@ -388,6 +394,15 @@ class ConstructionSubcontractCertificateLine(models.Model):
                               digits='Product Unit', string="This Period")
     cumulative_amount = fields.Monetary(compute='_compute_quantities', store=True)
     period_amount = fields.Monetary(compute='_compute_quantities', store=True)
+
+    @api.depends('boq_line_id.rate', 'boq_line_id.quantity', 'state')
+    def _compute_terms(self):
+        for line in self:
+            if line.state in ('posted', 'cancel'):
+                # frozen: these are the terms the money was measured against
+                continue
+            line.rate = line.boq_line_id.rate
+            line.contract_qty = line.boq_line_id.quantity
 
     @api.depends('cumulative_qty', 'rate', 'boq_line_id', 'state')
     def _compute_quantities(self):

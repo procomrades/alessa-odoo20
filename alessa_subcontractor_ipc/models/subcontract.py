@@ -1,6 +1,6 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools import float_compare, float_round
+from odoo.tools import float_compare, float_round, formatLang
 
 # A record that has not drawn its sequence yet carries a placeholder. The
 # check for it must not depend on anybody's language: the placeholder is
@@ -63,6 +63,19 @@ class ConstructionSubcontract(models.Model):
     state = fields.Selection([('draft', "Draft"), ('open', "In Progress"),
                               ('closed', "Closed")], default='draft', tracking=True)
 
+    certified_count = fields.Integer(compute='_compute_standing',
+                                     string="Certificates certified")
+    in_flight_count = fields.Integer(compute='_compute_standing',
+                                     string="Certificates in flight")
+    boq_locked = fields.Boolean(
+        compute='_compute_standing', string="Bill of quantities locked",
+        help="Money has been certified against this bill of quantities, so "
+             "its quantities and rates are no longer the company's to edit.")
+    close_blockers = fields.Html(
+        compute='_compute_close_blockers', string="Standing in the way",
+        help="What closing or re-opening this subcontract will refuse, and "
+             "what it would leave behind.")
+
     @api.depends('project_id')
     def _compute_analytic(self):
         for sub in self:
@@ -96,6 +109,107 @@ class ConstructionSubcontract(models.Model):
                 sub.advance_ids.filtered(lambda a: a.state == 'posted').mapped('amount'))
             sub.advance_outstanding = sub.advance_paid - sub.advance_recovered
             sub.balance_to_complete = sub.contract_value - sub.certified_to_date
+
+    @api.depends('certificate_ids.state')
+    def _compute_standing(self):
+        for sub in self:
+            certified = sub.certificate_ids.filtered(
+                lambda c: c.state == 'posted')
+            sub.certified_count = len(certified)
+            sub.in_flight_count = len(sub.certificate_ids.filtered(
+                lambda c: c.state not in ('posted', 'cancel')))
+            sub.boq_locked = bool(certified)
+
+    @api.depends('state', 'certificate_ids.state', 'retention_outstanding',
+                 'advance_outstanding')
+    def _compute_close_blockers(self):
+        """The banner, from the same two helpers the refusals raise from."""
+        for sub in self:
+            parts = []
+            for heading, blockers in (
+                    (_("Closing is refused:"), sub._close_blockers()),
+                    (_("Reopening is refused:"), sub._draft_blockers()),
+                    (_("Closing would leave this behind:"),
+                     sub._close_warnings())):
+                if blockers:
+                    parts.append("<p>%s</p><ul>%s</ul>" % (
+                        heading,
+                        "".join("<li>%s</li>" % b for b in blockers)))
+            sub.close_blockers = "".join(parts) or False
+
+    def _close_blockers(self):
+        """What refuses a close.
+
+        A certificate still in the approval chain is the one thing closing
+        must not strand: the subcontract leaves the open list, and a
+        quantity surveyor's measure sits waiting for an approval nobody is
+        looking for any more.
+        """
+        self.ensure_one()
+        if self.state != 'open':
+            return []
+        blockers = []
+        in_flight = self.certificate_ids.filtered(
+            lambda c: c.state not in ('posted', 'cancel'))
+        if in_flight:
+            blockers.append(_(
+                "%(count)s certificate(s) are still in the approval chain: "
+                "%(names)s. Post or cancel them first - closing would leave "
+                "a measure waiting for an approval nobody is looking for.",
+                count=len(in_flight),
+                names=", ".join(in_flight.mapped('name'))))
+        return blockers
+
+    def _close_warnings(self):
+        """What closing leaves open, which is not the same as refusing it.
+
+        Retention is released after the defects period, often long after the
+        last certificate, and an advance can outlive the work too. Neither
+        is a reason to refuse a close; both are a reason to say so, because
+        a closed subcontract leaves the list the money is chased from.
+        """
+        self.ensure_one()
+        if self.state != 'open':
+            return []
+        warnings = []
+        if self.retention_outstanding:
+            warnings.append(_(
+                "%(amount)s of retention is still held and not released.",
+                amount=self._money(self.retention_outstanding)))
+        if self.advance_outstanding:
+            warnings.append(_(
+                "%(amount)s of the advance is still unrecovered.",
+                amount=self._money(self.advance_outstanding)))
+        return warnings
+
+    def _money(self, amount):
+        self.ensure_one()
+        return formatLang(self.env, amount, currency_obj=self.currency_id)
+
+    def _draft_blockers(self):
+        """What refuses a return to draft.
+
+        Reset to Draft had no guard at all, and the bill of quantities is
+        edited in place on this form. So a subcontract with certified money
+        against it could be put back to draft and its quantities and rates
+        changed underneath that money. Measured: the contract quantity went
+        from 100 to 10 with 50 already certified and posted, and nothing
+        refused it.
+        """
+        self.ensure_one()
+        if self.state == 'draft':
+            return []
+        blockers = []
+        certified = self.certificate_ids.filtered(lambda c: c.state == 'posted')
+        if certified:
+            blockers.append(_(
+                "%(count)s certificate(s) have been certified against this "
+                "bill of quantities (%(names)s). Draft would make its "
+                "quantities and rates editable again, behind money already "
+                "paid.",
+                count=len(certified),
+                names=", ".join(certified.mapped('name'))))
+        return blockers
 
     @api.constrains('retention_percent', 'advance_percent', 'recovery_percent')
     def _check_percentages(self):
@@ -134,9 +248,38 @@ class ConstructionSubcontract(models.Model):
         self.write({'state': 'open'})
 
     def action_close(self):
+        for sub in self:
+            blockers = sub._close_blockers()
+            if blockers:
+                raise UserError(_(
+                    "%(name)s cannot be closed yet:\n\n%(blockers)s",
+                    name=sub.title,
+                    blockers="\n".join("- %s" % b for b in blockers)))
+            warnings = sub._close_warnings()
+            if warnings:
+                sub.message_post(body=_(
+                    "<p>Closed with money still open:</p><ul>%s</ul>",
+                    "".join("<li>%s</li>" % w for w in warnings)))
         self.write({'state': 'closed'})
 
     def action_draft(self):
+        """Back to draft, where the bill of quantities is editable again.
+
+        Which is why it is refused once anything has been certified. This
+        had no guard of any kind: a subcontract with certified money against
+        it went back to draft on a button press, and the bill of quantities
+        is edited in place on the same form.
+        """
+        for sub in self:
+            blockers = sub._draft_blockers()
+            if blockers:
+                raise UserError(_(
+                    "%(name)s cannot go back to draft:\n\n%(blockers)s",
+                    name=sub.title,
+                    blockers="\n".join("- %s" % b for b in blockers)))
+            sub.message_post(body=_(
+                "Returned to draft from %(state)s. The bill of quantities "
+                "is editable again.", state=sub.state))
         self.write({'state': 'draft'})
 
 
@@ -173,6 +316,15 @@ class ConstructionSubcontractBoq(models.Model):
                  'subcontract_id.certificate_ids.line_ids.cumulative_qty',
                  'quantity', 'rate')
     def _compute_certified(self):
+        """Certified value read from the certificates, never re-priced here.
+
+        It was the certified quantity times this line's CURRENT rate. Edit
+        the rate after a certificate is posted and the item claimed a
+        certified value the ledger had never seen: measured 1,000 against a
+        subcontract that had certified 500. The certificates freeze their
+        own amounts when they post, so the one on the document is the one
+        that was paid.
+        """
         CertLine = self.env['construction.subcontract.certificate.line']
         for line in self:
             posted = CertLine.search([
@@ -181,7 +333,8 @@ class ConstructionSubcontractBoq(models.Model):
             ])
             qty = max(posted.mapped('cumulative_qty') or [0.0])
             line.certified_qty = qty
-            line.certified_amount = qty * line.rate
+            line.certified_amount = max(
+                posted.mapped('cumulative_amount') or [0.0])
             line.remaining_qty = line.quantity - qty
 
     @api.constrains('quantity', 'rate')
@@ -189,3 +342,36 @@ class ConstructionSubcontractBoq(models.Model):
         for line in self:
             if float_compare(line.quantity, 0.0, precision_digits=3) < 0:
                 raise ValidationError(_("A bill of quantities line cannot be negative."))
+            # a contract quantity below what has been certified leaves the
+            # item claiming a negative balance to complete: measured, 100
+            # became 10 with 50 certified and nothing refused it
+            if float_compare(line.quantity, line.certified_qty,
+                             precision_digits=3) < 0:
+                raise ValidationError(_(
+                    "%(item)s: the contract quantity cannot be cut to "
+                    "%(qty)s when %(certified)s has already been certified. "
+                    "Raise a variation instead.",
+                    item=line.name, qty=line.quantity,
+                    certified=line.certified_qty))
+
+    @api.constrains('rate')
+    def _check_rate_not_moved_under_certified_work(self):
+        """The screen locks a certified line's rate, so the model must too.
+
+        The form marks it readonly, and a readonly column is a courtesy:
+        an import, a server action or a list edited through another view
+        writes straight past it. Keeping the rule in one place is the whole
+        point - the half that is only on screen is the half that is not
+        there at all.
+
+        Re-rating work already certified is a variation, not an edit: the
+        certificates keep what they were paid at, so the two would read
+        side by side with nothing to say which the contract is worth.
+        """
+        for line in self:
+            if float_compare(line.certified_qty, 0.0, precision_digits=3) > 0:
+                raise ValidationError(_(
+                    "%(item)s: the rate cannot be changed once %(certified)s "
+                    "has been certified against it. Raise a variation, which "
+                    "keeps what was already paid at the rate it was paid at.",
+                    item=line.name, certified=line.certified_qty))
