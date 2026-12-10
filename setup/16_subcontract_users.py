@@ -1,10 +1,12 @@
 """Create one demo user per subcontractor-certificate role. Idempotent.
 
-The four groups ship empty, and admin is in none of them, so the subcontractor
-certificate screens cannot be opened at all. Segregation of duties is enforced
-in code — the user who prepares a certificate may not certify it — so a single
-user cannot stand in for the whole chain. Each user here holds exactly one
-level, which is what makes the four-eyes workflow demonstrable on screen.
+The four groups ship empty. The administrator is granted all four by the
+module's own hook, so the screens can be opened and supported - but holding
+them is not permission to sign twice: segregation of duties is enforced in
+code, on the record, so the user who prepares a certificate may not certify
+it and whoever signs one level may not sign another. A single user therefore
+cannot stand in for the whole chain. Each user here holds exactly one level,
+which is what makes the four-eyes workflow demonstrable on screen.
 
 Run:  odoo shell -d <db> < 16_subcontract_users.py
 """

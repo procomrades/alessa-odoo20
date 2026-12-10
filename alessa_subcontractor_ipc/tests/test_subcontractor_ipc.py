@@ -342,3 +342,32 @@ class TestSubcontractorIpc(TransactionCase):
         with self.assertRaises(ValidationError):
             self._certificate([(self.sub.boq_line_ids[0],
                                 self.sub.boq_line_ids[0].quantity + 10.0)])
+
+    def test_the_administrator_can_open_it_and_still_not_sign_it_twice(self):
+        """The grant that made the screens readable must not undo the chain.
+
+        The four groups shipped empty and the administrator was in none of
+        them, so a certificate could not be read by the person who installs
+        and supports the system. He now holds all four levels - and holding
+        them is not permission to approve his own work, nor to approve twice.
+        That is checked on the record, against who prepared it and who has
+        already signed, so four distinct people are still required.
+        """
+        admin = self.env.ref('base.user_admin')
+        for xmlid in ('group_subcontract_user', 'group_subcontract_qs',
+                      'group_subcontract_pm', 'group_subcontract_finance'):
+            self.assertTrue(
+                admin.has_group(f'alessa_subcontractor_ipc.{xmlid}'),
+                f"the administrator cannot open the screens: {xmlid}")
+
+        cert = self._certificate([(self.sub.boq_line_ids[0], 100.0)],
+                                 prepared_by=admin)
+        cert.with_user(admin).action_submit()
+        # he prepared it, so he may not approve it at any level
+        with self.assertRaises(UserError):
+            cert.with_user(admin).action_approve_qs()
+
+        # and somebody who signed one level may not sign another
+        cert.with_user(self.qs).action_approve_qs()
+        with self.assertRaises(UserError):
+            cert.with_user(self.qs).action_approve_pm()

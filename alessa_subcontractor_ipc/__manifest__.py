@@ -29,7 +29,7 @@ subcontractor was paid against.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Accounting/Accounting',
-    'version': '20.0.1.4.0',
+    'version': '20.0.1.4.1',
     'depends': ['account', 'project', 'analytic'],
     'data': [
         'security/subcontract_groups.xml',
@@ -43,5 +43,6 @@ subcontractor was paid against.
         'views/menus.xml',
     ],
     'license': 'LGPL-3',
+    'post_init_hook': 'post_init_hook',
     'installable': True,
 }
