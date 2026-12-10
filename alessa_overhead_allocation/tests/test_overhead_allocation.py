@@ -209,6 +209,67 @@ class TestOverheadAllocation(TransactionCase):
             second.with_context(lang='en_US').action_compute()
         self.assertIn('already allocated', str(caught.exception))
 
+    def test_a_posted_run_does_not_go_back_to_draft(self):
+        """The double-charge path, measured on the live database.
+
+        action_draft was a bare write from any state. A posted run went to
+        draft on one call: the reviewer's stamp was cleared, the journal
+        entry stayed posted, and the clash guard - which looked only for
+        runs in state 'posted' - then saw nothing, so the same month could
+        be charged to every project a second time. The form already hid the
+        button; the rule was only on the form, so anything that was not the
+        form walked straight through it.
+        """
+        run = self._run()
+        run.action_compute()
+        run.with_user(self.controller).action_approve()
+        run.with_user(self.controller).action_post()
+        self.assertEqual(run.state, 'posted')
+        self.assertEqual(run.move_id.state, 'posted')
+
+        with self.assertRaises(UserError):
+            run.action_draft()
+        self.assertEqual(run.state, 'posted', "and the stamp is still there")
+        self.assertTrue(run.approved_uid)
+
+    def test_the_clash_guard_does_not_rely_on_the_run_saying_posted(self):
+        """Belt and braces at the layer that protects money.
+
+        Even with the reset refused, a guard that reads a field a button can
+        change is a guard with a trapdoor under it. It looks at the ledger
+        now: a run whose entry is posted blocks the period whatever the run
+        itself claims to be.
+        """
+        first = self._run()
+        first.action_compute()
+        first.with_user(self.controller).action_approve()
+        first.with_user(self.controller).action_post()
+        # write the state the bare reset used to produce, going round
+        # action_draft the way an import does
+        first.invalidate_recordset()
+        first.write({'state': 'draft'})
+        self.assertEqual(first.move_id.state, 'posted')
+
+        second = self._run()
+        with self.assertRaises(UserError) as caught:
+            second.with_context(lang='en_US').action_compute()
+        self.assertIn('already allocated', str(caught.exception),
+                      "the posted entry still blocks the period")
+
+    def test_resetting_an_unposted_run_is_recorded(self):
+        run = self._run()
+        run.action_compute()
+        run.with_user(self.controller).action_approve()
+        reviewer = run.approved_uid
+        self.assertTrue(reviewer)
+        run.action_draft()
+        self.assertEqual(run.state, 'draft')
+        self.assertFalse(run.approved_uid, "the stamp is cleared")
+        self.assertTrue(
+            any(reviewer.display_name in (m.body or '')
+                for m in run.message_ids),
+            "and the chatter says whose review was cleared")
+
     def test_preparer_cannot_approve_their_own_run(self):
         run = self.env['construction.overhead.allocation'].with_user(
             self.accountant).create({

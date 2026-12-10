@@ -193,15 +193,30 @@ class ConstructionOverheadAllocation(models.Model):
             run.write({'state': 'posted', 'move_id': move.id})
 
     def _check_not_already_posted(self):
-        """A period must not be allocated twice for the same pool."""
+        """A period must not be allocated twice for the same pool.
+
+        The clash is looked for by what is in the ledger, not only by what
+        the run says about itself. Reading state alone made this guard
+        depend on a field a button could change: a posted run reset to
+        draft left its journal entry posted and became invisible here, so
+        the same month could be charged again.
+
+        Searched as the system, because it reaches into the journal entry
+        and the person computing a run need not be able to read one. A
+        guard that returns "no clash" because the reader lacks access is
+        worse than no guard: whether a period has already been charged is a
+        fact about the company, not about who is looking.
+        """
         self.ensure_one()
-        clash = self.search([
+        clash = self.sudo().search([
             ('id', '!=', self.id),
-            ('state', '=', 'posted'),
             ('company_id', '=', self.company_id.id),
             ('date_from', '<=', self.date_to),
             ('date_to', '>=', self.date_from),
             ('pool_ids', 'in', self.pool_ids.ids),
+            '|',
+                ('state', '=', 'posted'),
+                ('move_id.state', '=', 'posted'),
         ], limit=1)
         if clash:
             overlapping = clash.pool_ids & self.pool_ids
@@ -220,7 +235,33 @@ class ConstructionOverheadAllocation(models.Model):
             run.state = 'cancel'
 
     def action_draft(self):
-        self.write({'state': 'draft', 'approved_uid': False})
+        """Back to draft, which is refused once the cost is in the ledger.
+
+        This was a bare write from any state at all. Measured on the live
+        database: a posted run went to draft on one press, its reviewer's
+        stamp was cleared, its journal entry stayed posted - and
+        _check_not_already_posted, which only looks for runs in state
+        'posted', then saw nothing. The same period could be allocated and
+        posted a second time, charging every project twice, with nothing
+        written anywhere to say the first run had been reset.
+
+        Reversing a posted run is action_cancel, which puts the journal
+        entry back before it changes the run.
+        """
+        for run in self:
+            if run.state == 'posted':
+                raise UserError(_(
+                    "%(name)s is posted: %(move)s carries the allocated cost "
+                    "in the ledger. Cancel the run, which reverses the entry "
+                    "first - a draft run with a posted entry behind it can be "
+                    "allocated again and charge every project twice.",
+                    name=run.name, move=run.move_id.display_name))
+            cleared = run.approved_uid
+            run.write({'state': 'draft', 'approved_uid': False})
+            run.message_post(body=(
+                _("Returned to draft. The review by %s is cleared and must "
+                  "be given again.", cleared.display_name) if cleared
+                else _("Returned to draft.")))
 
     # ------------------------------------------------------------------
     def _create_move(self):
