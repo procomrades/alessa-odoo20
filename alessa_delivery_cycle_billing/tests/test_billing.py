@@ -105,6 +105,45 @@ class TestDeliveryCycleBilling(TransactionCase):
         self.assertAlmostEqual(
             cert.cumulative_amount, 120000.0 * task.payment_percent / 100.0, 2)
 
+    def test_ticking_the_milestone_checkmark_raises_the_certificate(self):
+        """The gesture that used to mark a stage billed without billing it.
+
+        Odoo's milestone list reaches a stage with one click on is_reached.
+        That click wrote the field and nothing else: the stage read as
+        reached while no certificate existed, so the customer was never
+        billed for it - and the hold that stops the next stage starting
+        before this one is paid had nothing to look at either.
+
+        _cycle_bill is what raises the certificate, and it is reached from
+        the write now, not only from the button.
+        """
+        # the schedule has to be built for the stages to reach the order
+        # lines, and milestones are written one per line that carries a
+        # stage. The tests above drive the task instead, which is the other
+        # way into the same reach.
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id, 'cycle_id': self.cycle.id,
+            'order_line': [Command.create({
+                'product_id': self.product.id,
+                'product_uom_qty': 1, 'price_unit': 120000.0})]})
+        order.action_build_payment_schedule()
+        order.invalidate_recordset()
+        self._accept(order)
+        order.action_confirm()
+
+        milestone = self.env['project.milestone'].search(
+            [('project_id', '=', order.project_id.id),
+             ('cycle_stage_id', '!=', False)], order='id', limit=1)
+        self.assertTrue(milestone, "the plan wrote a payment stage")
+        self.assertFalse(milestone.certificate_id)
+
+        milestone.write({'is_reached': True})     # the checkmark
+        self.assertTrue(milestone.is_reached)
+        self.assertTrue(milestone.certificate_id,
+                        "the click raised the certificate, as the button does")
+        self.assertEqual(milestone.certificate_id.state, 'draft',
+                         "and left it for the surveyor to measure")
+
     def test_certificates_are_cumulative_across_stages(self):
         order = self._order(price=120000.0)
         stages = self._tasks(order).filtered('is_payment_stage')

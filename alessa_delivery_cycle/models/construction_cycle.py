@@ -58,14 +58,51 @@ class ConstructionCycle(models.Model):
     def action_make_default(self):
         """Make this the default, and stand the previous one down."""
         self.ensure_one()
-        current = self._default_for_company(self.company_id)
-        if current and current != self:
-            current.is_default = False
-            # the exclusion constraint is checked immediately, so the one
-            # standing down has to reach the database before the new one
-            current.flush_recordset(['is_default'])
         self.is_default = True
         return True
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """A cycle created as the default stands the old one down too.
+
+        The write override alone left the commonest gesture of all still
+        broken - add a cycle, tick default, save - because that is a create,
+        and it reached the database with two defaults in flight.
+        """
+        for vals in vals_list:
+            if vals.get('is_default'):
+                company = self.env['res.company'].browse(
+                    vals.get('company_id')) or self.env.company
+                self._stand_down_default(company)
+        return super().create(vals_list)
+
+    def _stand_down_default(self, company):
+        """Clear the company's current default, if it is not this record."""
+        current = self._default_for_company(company)
+        if current and current not in self:
+            super(ConstructionCycle, current).write({'is_default': False})
+            # the exclusion constraint is checked immediately, so the one
+            # standing down must reach the database first
+            current.flush_recordset(['is_default'])
+
+    def write(self, vals):
+        """Ticking the toggle makes this the default, properly.
+
+        The form shows is_default as a boolean_toggle, and clicking it on a
+        second cycle used to reach the database with two defaults in flight.
+        Measured: ExclusionViolation, conflicting key value violates
+        exclusion constraint - a Postgres error in the user's face where the
+        answer was simply to stand the previous default down.
+
+        The standing-down lives here rather than in the button, so the
+        toggle, the button, an import and a server action all behave the
+        same. The constraint stays: it is what guarantees one default, and
+        it is now something no ordinary gesture can trip.
+        """
+        if vals.get('is_default'):
+            for cycle in self:
+                cycle._stand_down_default(cycle.company_id)
+        return super().write(vals)
 
     stage_ids = fields.One2many('construction.cycle.stage', 'cycle_id',
                                 string="Stages", copy=True)

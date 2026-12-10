@@ -38,13 +38,43 @@ class ProjectMilestone(models.Model):
 
     def action_cycle_reach(self):
         """Mark the stage reached, and bill what it pays for."""
+        self._cycle_reach()
+        return True
+
+    def _cycle_reach(self):
         for milestone in self:
             if milestone.is_reached:
                 continue
             milestone._cycle_check_hold()
-            milestone.is_reached = True
+            milestone.with_context(cycle_reaching=True).is_reached = True
             milestone._cycle_bill()
-        return True
+
+    def write(self, vals):
+        """Ticking the checkmark is reaching the stage, with everything that means.
+
+        Odoo's milestone list shows is_reached as a one-click checkmark, and
+        that click used to be the only path that skipped the rule. Measured
+        on the live database: writing is_reached on the stage "تسليم الهيكل
+        الخرساني" was accepted, no invoice was raised, and the hold that
+        stops the crew working ahead of the customer's money was never
+        consulted.
+
+        So the click and the button now run the same code. A professional
+        system does not keep its real path behind a button and leave the
+        obvious gesture doing something lesser.
+        """
+        if vals.get('is_reached') and not self.env.context.get('cycle_reaching'):
+            cycle = self.filtered(
+                lambda m: m.cycle_stage_id and not m.is_reached)
+            if cycle:
+                cycle._cycle_reach()
+                remainder = {k: v for k, v in vals.items() if k != 'is_reached'}
+                if remainder:
+                    super(ProjectMilestone, cycle).write(remainder)
+                plain = self - cycle
+                return super(ProjectMilestone, plain).write(vals) if plain \
+                    else True
+        return super().write(vals)
 
     def _cycle_check_hold(self):
         """An earlier stage that is billed and unpaid blocks this one.

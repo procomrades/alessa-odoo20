@@ -854,3 +854,99 @@ class TestDeliveryCycle(TransactionCase):
         order.order_line.product_uom_qty = 2.0
         self.assertNotEqual(order.amount_untaxed, 100.0,
                             "a line with no item reference is Odoo's to price")
+
+    # ------------------------------------------------------------------
+    # the obvious gesture does the real thing
+    # ------------------------------------------------------------------
+    def _paying_order(self, price=100000.0):
+        """An order whose payment schedule was built, so stages exist.
+
+        _order() confirms a flat order, and a flat order carries no stage on
+        any line - so the plan writes no milestones and there is nothing to
+        reach. action_build_payment_schedule is the step that divides the
+        price between the paying stages, and it is what a salesperson does
+        before sending the quotation.
+        """
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner.id, 'cycle_id': self.cycle.id,
+            'order_line': [Command.create({
+                'product_id': self.product.id,
+                'product_uom_qty': 1.0, 'price_unit': price})]})
+        order.action_build_payment_schedule()
+        order.invalidate_recordset()
+        self._accept(order)
+        order.action_confirm()
+        return order
+
+    def _milestones(self, order):
+        return self.env['project.milestone'].search(
+            [('project_id', '=', order.project_id.id),
+             ('cycle_stage_id', '!=', False)],
+            order='id')
+
+    def test_ticking_a_stage_reached_bills_it_like_the_button(self):
+        """Odoo's milestone list reaches a stage with one checkmark.
+
+        That click went straight to the field and skipped everything the
+        reach means. What the reach means here is the hold and the delivered
+        quantity; billing is the billing module's business, and _cycle_bill
+        does nothing in an invoice cycle on purpose - reaching the milestone
+        delivers the line, and the order becomes invoiceable in the ordinary
+        way. The certificate cycle's version of this is tested where that
+        override lives.
+        """
+        order = self._paying_order()
+        stages = self._milestones(order)
+        self.assertTrue(stages, "the plan wrote payment stages")
+        first = stages[0]
+        line = first.sale_line_id
+
+        first.write({'is_reached': True})      # the checkmark, not the button
+        self.assertTrue(first.is_reached)
+        if line:
+            self.assertTrue(line.qty_delivered,
+                            "reaching it delivered the line it is paid on")
+
+    def test_the_hold_applies_to_the_checkmark_too(self):
+        """Work does not run ahead of the money, whichever way it is marked.
+
+        The hold reads an earlier stage as unpaid when it is unbilled too,
+        which is the furthest ahead of the money work can be.
+        """
+        order = self._paying_order()
+        stages = self._milestones(order)
+        self.assertGreater(len(stages), 1, "at least two paying stages")
+        first, second = stages[0], stages[1]
+        first.action_cycle_reach()
+        self.assertTrue(first.is_reached)
+        self.assertFalse(first._cycle_is_paid(), "not settled by the customer")
+
+        with self.assertRaises(UserError):
+            second.write({'is_reached': True})
+        self.assertFalse(second.is_reached)
+        with self.assertRaises(UserError):
+            second.action_cycle_reach()
+
+    def test_a_plain_milestone_is_untouched_by_any_of_this(self):
+        order = self._paying_order()
+        plain = self.env['project.milestone'].create({
+            'name': 'Something of the project manager\'s own',
+            'project_id': order.project_id.id})
+        self.assertFalse(plain.cycle_stage_id)
+        plain.write({'is_reached': True})
+        self.assertTrue(plain.is_reached, "Odoo's own milestone still works")
+
+    def test_the_default_cycle_toggle_stands_the_old_one_down(self):
+        """It used to raise a Postgres exclusion violation at the user."""
+        first = self.env['construction.cycle'].create(
+            {'name': 'Default A', 'is_default': True})
+        second = self.env['construction.cycle'].create({'name': 'Default B'})
+        second.write({'is_default': True})       # the toggle on the form
+        second.flush_recordset()
+        first.invalidate_recordset()
+        self.assertTrue(second.is_default)
+        self.assertFalse(first.is_default, "the old default stood down")
+        self.assertEqual(
+            self.env['construction.cycle'].search_count(
+                [('is_default', '=', True),
+                 ('company_id', '=', second.company_id.id)]), 1)
