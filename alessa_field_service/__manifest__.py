@@ -32,7 +32,7 @@ aid, not GPS dispatching.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Services/Field Service',
-    'version': '20.0.1.1.3',
+    'version': '20.0.1.2.0',
     # sale_project owns project.task.sale_order_id; without it in depends
     # this module can load first and the field will not exist yet
     'depends': ['project', 'maintenance', 'sale_management',

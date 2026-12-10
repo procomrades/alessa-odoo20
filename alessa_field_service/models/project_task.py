@@ -2,6 +2,7 @@ import urllib.parse
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import formatLang
 
 FSM_STATES = [
     ('draft', "New"),
@@ -205,7 +206,51 @@ class ProjectTask(models.Model):
             task.write({'fsm_state': 'done',
                         'fsm_ended_on': task.fsm_ended_on or fields.Datetime.now()})
 
+    def _fsm_cancel_blockers(self):
+        """ما يرفض إلغاء الزيارة.
+
+        كان الإلغاء كتابةً بلا شرط، من أي حالة. والقياس على قاعدة بيانات
+        الألمنيوم: زيارة منتهية وموقَّعة، كُلفة موادها مُحمَّلة على المشروع
+        بـ 8.000، أُلغيت بنداء واحد. بقيت الكُلفة على المشروع، وبقي توقيع
+        العميل على زيارة يقول النظام إنها لم تحدث، ولم يُكتب شيء في
+        المحادثة.
+
+        الاستمارة كانت تخفي الزر على الزيارة المنتهية سلفاً، فالقاعدة كانت
+        على الشاشة وحدها - وكل ما ليس الشاشة يمرّ من فوقها: استيراد، أو
+        إجراء خادم، أو وحدة أخرى.
+        """
+        self.ensure_one()
+        if self.fsm_state != 'done':
+            return []
+        blockers = []
+        posted = self.fsm_material_ids.filtered('analytic_line_id')
+        if posted:
+            blockers.append(_(
+                "كُلفة %(count)s من بنود المواد مُحمَّلة على المشروع، "
+                "والإلغاء لا يرفعها: %(amount)s.",
+                count=len(posted),
+                amount=formatLang(
+                    self.env,
+                    -sum(posted.mapped('analytic_line_id.amount')),
+                    currency_obj=self.company_id.currency_id)))
+        if self.fsm_signature:
+            blockers.append(_(
+                "العميل وقّع على هذه الزيارة. التوقيع إثبات أنها حدثت."))
+        if not blockers:
+            blockers.append(_("الزيارة منتهية، والمنتهي لا يُلغى."))
+        return blockers
+
     def action_cancel(self):
+        for task in self:
+            blockers = task._fsm_cancel_blockers()
+            if blockers:
+                raise UserError(_(
+                    "%(task)s لا يمكن إلغاؤه:\n\n%(blockers)s",
+                    task=task.name,
+                    blockers="\n".join("• %s" % b for b in blockers)))
+            task.message_post(body=_(
+                "أُلغيت الزيارة وهي في حالة %(state)s.",
+                state=dict(FSM_STATES).get(task.fsm_state, task.fsm_state)))
         self.write({'fsm_state': 'cancel'})
 
     def action_sign(self):

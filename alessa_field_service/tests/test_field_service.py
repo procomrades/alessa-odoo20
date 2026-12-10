@@ -68,6 +68,55 @@ class TestFieldService(TransactionCase):
         task.write({'fsm_signature': SIGNATURE, 'fsm_signed_by': 'Customer rep'})
         task.action_sign()
 
+    def _walk_to_done(self, task, material=None):
+        task.action_schedule()
+        task.action_dispatch()
+        task.action_start()
+        if material is not None:
+            task.fsm_material_ids = [Command.create(material)]
+        self._answer_all(task)
+        self._sign(task)
+        task.action_complete()
+        return task
+
+    # ------------------------------------------------------------------
+    def test_a_completed_visit_is_not_cancelled(self):
+        """Measured on the aluminium database before this was fixed.
+
+        A completed, signed visit whose material cost was charged to the
+        project was cancelled by one call. The charge stayed on the
+        project, the customer's signature stayed on the visit, and nothing
+        was written to the chatter. The form already hid the button, so the
+        rule was on the screen and nowhere else - and everything that is
+        not the screen went through it.
+        """
+        task = self._walk_to_done(self._visit(), material={
+            'product_id': self.product.id, 'quantity': 2.0,
+            'unit_cost': 4.0})
+        posted = task.fsm_material_ids.filtered('analytic_line_id')
+        self.assertTrue(posted, "completion charged the project")
+        charged = sum(posted.mapped('analytic_line_id.amount'))
+
+        blockers = task._fsm_cancel_blockers()
+        self.assertTrue(blockers)
+        with self.assertRaises(UserError):
+            task.action_cancel()
+        self.assertEqual(task.fsm_state, 'done')
+        self.assertEqual(sum(posted.mapped('analytic_line_id.amount')),
+                         charged, "and the charge is untouched")
+
+    def test_a_visit_in_progress_is_cancelled_and_recorded(self):
+        task = self._visit()
+        task.action_schedule()
+        task.action_dispatch()
+        task.action_start()
+        self.assertFalse(task._fsm_cancel_blockers())
+        task.action_cancel()
+        self.assertEqual(task.fsm_state, 'cancel')
+        self.assertTrue(
+            any('أُلغيت' in (m.body or '') for m in task.message_ids),
+            "the cancellation is on the record")
+
     # ------------------------------------------------------------------
     def test_a_task_in_a_field_service_project_is_a_visit(self):
         task = self._visit()
