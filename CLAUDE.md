@@ -16,7 +16,7 @@ a decision, it is not assumed.
 | `alessa_*/` | 33 own modules. All code here is ours to change. |
 | `tk_construction_management/` | Vendor module (Techkhedut, OPL-1), gitignored. **Never edited.** |
 | `setup/` | Demo seeders (`setup/demo/`), the translation builder (`setup/i18n/`), `serve_demo.sh` |
-| `scripts/` | `run_tests.sh`, and `pre-commit` (symlink it into `.git/hooks/`) |
+| `scripts/` | `run_tests.sh`, `backup.sh`, the launchd plist, and `pre-commit` (symlink it into `.git/hooks/`) |
 | `docs/` | Design and runbook documents |
 
 `odoo/addons` (core) is **never edited**. Custom code only. Never run
@@ -94,16 +94,18 @@ a rule that has to be remembered gets forgotten.
 
 `alessa_contracting` carries 32 of the 33 (`alessa_field_service` is not
 installed there — run its tests against a sibling). `alessa_aluminium` and
-`alessa_kitchens` carry 25 each: the shared Kuwait, payroll, bonds and
-costing spine, plus `alessa_field_service`, which they have and contracting
-does not.
+`alessa_kitchens` carry 28 each: the shared Kuwait, payroll, bonds and
+costing spine, the universal site modules, plus `alessa_field_service`,
+which they have and contracting does not. That is why the siblings run
+**more** tests than contracting, not fewer.
 
-Deliberately **not** on the siblings: the three `construction_*` modules
-(they would pull in the vendor app, uninstalled there),
-`alessa_kw_villa_templates` (a contracting product),
-`alessa_owner_materials` (a main-contract arrangement),
-`alessa_site_petty_cash`, `alessa_work_inspection` and
-`alessa_drawing_cycle` (candidates, not yet decided).
+Deliberately **not** on the siblings, and why:
+
+| Absent | Because |
+|---|---|
+| `alessa_construction_menus`, `_desk`, `_bridge` | all three depend on `tk_construction_management`, which is uninstalled there; installing them pulls the whole vendor app in |
+| `alessa_kw_villa_templates` | villa quotation templates — a contracting product, not a fabrication one |
+| `alessa_owner_materials` | free-issued client material is a main-contract arrangement |
 
 ## Module naming and layering
 
@@ -275,8 +277,8 @@ it lists the sessions on the database, names any that are
 `idle in transaction`, and names the pid holding each of 8210–8212. It binds
 8299 rather than the conf's port, reads the test **count** as well as the
 exit code — a run that starts no tests exits zero — and defaults to the
-modules actually installed on that database. The full run is **602 tests on
-`alessa_contracting`**, 572 on each sibling.
+modules actually installed on that database. The full run is **602 on
+`alessa_contracting` and 613 on each sibling — 1,828 in all**.
 
 The long form, when you want one module and nothing cascading:
 
@@ -305,6 +307,59 @@ port from the conf rather than from an argument.
 tests against a sibling. Eight further modules are absent from both siblings
 (see the table above), so a module's tests may report `0 of 0 tests` on the
 wrong database: always read the test count, not just the exit code.
+
+## Backups, and the restore nobody does
+
+```
+scripts/backup.sh                       # all three, to ~/Backups/alessa
+DEST=/Volumes/Backups/alessa scripts/backup.sh
+```
+
+Daily at 02:15 through launchd — `scripts/com.alessa.backup.plist`, copied
+into `~/Library/LaunchAgents/`. launchd rather than cron because a laptop is
+asleep at 02:15 most nights and cron simply misses the run.
+
+Each run writes a **pair**: a `pg_dump -Fc` and a tar of that database's
+filestore. The pair is the backup. The signed contracts, tender documents,
+drawing revisions and every generated PDF are files on disk — the database
+holds only their checksums — so a dump restored without its filestore gives
+a system where every attachment is a broken link, and the restore looks
+like it worked.
+
+The filestore path is **asked of Odoo**, not guessed: `config['data_dir']`
+is `~/Library/Application Support/Odoo` on macOS and `~/.local/share/Odoo`
+on Linux. The first version of the script guessed the Linux path and
+reported "filestore absent" on every run while backing up the databases
+alone.
+
+Verified once, properly: a `alessa_kitchens` dump restored into a scratch
+database with `pg_restore` (0 errors), its filestore unpacked beside it, and
+all **264** attachment rows checked against the files on disk — none
+missing. The restore procedure and the two `UPDATE` statements that
+neutralise a restored copy's mail servers and crons are at the foot of
+`scripts/backup.sh`.
+
+## Running it for real
+
+`conf/odoo-alessa.conf` is the **development** conf: `workers = 0`, because
+`scripts/run_tests.sh` needs a single process and `setup/serve_demo.sh`
+runs three servers at once. Production tuning lives in
+`conf/odoo-alessa-prod.conf` — `workers = 6` for this machine's 12 cores
+and 18 GB (the usual `(cores * 2) + 1` is a CPU rule applied to a
+memory-bound process; 25 workers at 2 GB hard is 50 GB), `proxy_mode`,
+`list_db = False`, and `limit_time_cpu = 1800` so a 400-line BoQ
+certificate or the MoCI workbook is not killed mid-render.
+
+Both confs bind **127.0.0.1**. They bound `0.0.0.0`, which offered the
+database manager and the master-password prompt to anything that could
+route to this machine; loopback answers 200 and the LAN address is now
+refused. The master password in `odoo-alessa.conf` is a **pbkdf2-sha512
+hash**, not the password — Odoo verifies either with the same crypt
+context, so what you type is unchanged. `conf/` is outside the git
+repository and must stay that way.
+
+`conf/odoo.conf` (core addons, port 8200) still binds `0.0.0.0` with a
+plaintext master password. It is not this project's and was left alone.
 
 ## The pre-commit hook
 

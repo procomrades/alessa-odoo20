@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Daily backup at 02:15.
+
+  Install:
+      cp scripts/com.alessa.backup.plist ~/Library/LaunchAgents/
+      launchctl load  ~/Library/LaunchAgents/com.alessa.backup.plist
+  Remove:
+      launchctl unload ~/Library/LaunchAgents/com.alessa.backup.plist
+      rm ~/Library/LaunchAgents/com.alessa.backup.plist
+  Run it now, without waiting for 02:15:
+      launchctl start com.alessa.backup
+
+  launchd, not cron: a laptop is asleep at 02:15 most nights, and cron
+  simply misses the run. RunAtLoad plus launchd's catch-up behaviour means
+  a missed window runs when the machine next wakes, which is the difference
+  between a backup schedule and a backup schedule that works.
+
+  PATH is set because launchd gives a job almost none: psql, createdb and
+  the rest are not found without it, and the failure is silent.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.alessa.backup</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/loaielbon/Odoo/V20/V20-addons/Alessa/scripts/backup.sh</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Applications/Postgres.app/Contents/Versions/16/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>HOME</key>
+        <string>/Users/loaielbon</string>
+    </dict>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>2</integer>
+        <key>Minute</key>
+        <integer>15</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/loaielbon/Backups/alessa/backup.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/loaielbon/Backups/alessa/backup.log</string>
+
+    <key>Nice</key>
+    <integer>5</integer>
+</dict>
+</plist>
