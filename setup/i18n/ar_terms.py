@@ -528,6 +528,25 @@ MORE = {
     "Kuwait Payroll Officer": "مسؤول رواتب",
     "Kuwait Payroll Manager": "مدير رواتب",
     "Kuwait WPS / Bank Salary File": "ملف حماية الأجور / تحويل الرواتب",
+    "Alessa - Tender and Bid Management": "أليسا - إدارة المناقصات والعطاءات",
+    "Kuwait tenders, bid opening results and submission documents":
+        "مناقصات الكويت ومحاضر فتح المظاريف ومستندات التقديم",
+    "Alessa - Tender Bonds": "أليسا - الكفالات الابتدائية",
+    "The tender bond gates the submission and follows the award":
+        "الكفالة الابتدائية تحكم التقديم وتتبع الترسية",
+    "Construction Tender": "مناقصة إنشاءات",
+    "Tender Bid Opening Result": "نتيجة فتح مظروف",
+    "Tender Submission Document": "مستند تقديم مناقصة",
+    "Tenders": "المناقصات",
+    "Keep the Tender Register": "حفظ سجل المناقصات",
+    "Submit and Decide Tenders": "تقديم المناقصات والبتّ فيها",
+    "Records tenders, chases the submission\n                documents, and "
+    "writes down the bid opening.":
+        "يسجّل المناقصات، ويتابع مستندات التقديم، ويكتب محضر فتح المظاريف.",
+    "Submits the bid, and records the award or\n                the loss.":
+        "يقدّم العطاء، ويسجّل الترسية أو الخسارة.",
+    "Tenders: chase closing dates and bid validity":
+        "المناقصات: متابعة مواعيد الإغلاق وسريان العطاءات",
     "Alessa - Equipment Costing": "أليسا - تكاليف المعدات",
     "Fleet and hired plant, costed by the day against a cost node":
         "المعدات المملوكة والمستأجرة، محمَّلةً على عقدة التكلفة",

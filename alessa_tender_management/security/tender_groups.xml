@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="res_groups_privilege_tender" model="res.groups.privilege">
+            <field name="name">Tenders</field>
+            <field name="category_id" ref="base.module_category_services"/>
+        </record>
+        <!-- Keeping the register and deciding what goes in the envelope are
+             different jobs. A coordinator chases certificates and writes
+             down what was read out at the opening; the figure submitted is
+             signed for by somebody who can be held to it. -->
+        <record id="group_tender_coordinator" model="res.groups">
+            <field name="name">Keep the Tender Register</field>
+            <field name="sequence">10</field>
+            <field name="privilege_id" ref="res_groups_privilege_tender"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Records tenders, chases the submission
+                documents, and writes down the bid opening.</field>
+        </record>
+        <record id="group_tender_manager" model="res.groups">
+            <field name="name">Submit and Decide Tenders</field>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="res_groups_privilege_tender"/>
+            <field name="implied_ids" eval="[(4, ref('group_tender_coordinator')),
+                                            (4, ref('alessa_estimating.group_estimator'))]"/>
+            <field name="comment">Submits the bid, and records the award or
+                the loss.</field>
+        </record>
+    </data>
+</odoo>

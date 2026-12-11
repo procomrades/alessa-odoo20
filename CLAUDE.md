@@ -49,6 +49,18 @@ These are version facts, verified here, not style preferences:
 - **Views**: zero `attrs=`, zero `states=`, zero `<tree>`. Modifiers are plain
   Python expressions: `invisible="not can_choose"`, `readonly="certified_qty > 0"`.
   `attrs`/`states` are hard errors in v20.
+- **View inheritance may not use `string` as a selector.** `<xpath
+  expr="//group[@string='…']">` is refused at load with "View inheritance may
+  not use attribute 'string' as a selector". Put a `name=` on every group a
+  bridge module will reach into, and target that.
+- **A filter's domain may only name a searchable field.** A non-stored
+  compute with no `search=` fails view validation at install, so a filter on
+  one goes through the records behind it instead — `checklist_ids.is_ready`
+  rather than `documents_ready`.
+- **A non-stored compute must not share its method with stored ones.** Odoo
+  warns "inconsistent 'store' for computed fields, accessing X may recompute
+  and update Y", and it is right: reading the non-stored field rewrites the
+  stored ones. Split them into two methods.
 - **A `<group>` inside a `<search>` view takes neither `expand` nor
   `string`.** Both are RelaxNG errors in v20 — `Invalid attribute expand for
   element group` — and the module will not install. Write a bare `<group>`

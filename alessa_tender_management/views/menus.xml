@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Under Sales, beside التقدير and just before it: a tender precedes
+         an estimate, and this module does not depend on the contracting
+         module, so menu_contracting_root is not ours to hang off.
+         alessa_estimating made the same call for the same reason. -->
+    <menuitem id="menu_tender_root" name="المناقصات"
+              parent="sale.sale_menu_root" sequence="3"
+              groups="alessa_tender_management.group_tender_coordinator"/>
+    <menuitem id="menu_tenders" name="سجل المناقصات والعطاءات"
+              parent="menu_tender_root" action="tender_action" sequence="10"/>
+    <menuitem id="menu_tender_checklist" name="مستندات التقديم"
+              parent="menu_tender_root" action="tender_checklist_action"
+              sequence="20"/>
+</odoo>
