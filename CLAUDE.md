@@ -13,13 +13,97 @@ a decision, it is not assumed.
 
 | Path | What it is |
 |---|---|
-| `alessa_*/` | 25 own modules. All code here is ours to change. |
+| `alessa_*/` | 33 own modules. All code here is ours to change. |
 | `tk_construction_management/` | Vendor module (Techkhedut, OPL-1), gitignored. **Never edited.** |
 | `setup/` | Demo seeders (`setup/demo/`), the translation builder (`setup/i18n/`), `serve_demo.sh` |
+| `scripts/` | `run_tests.sh`, and `pre-commit` (symlink it into `.git/hooks/`) |
 | `docs/` | Design and runbook documents |
 
 `odoo/addons` (core) is **never edited**. Custom code only. Never run
 `odoo upgrade_code` unscoped on this tree — it rewrites core too.
+
+## The 33 modules, by layer
+
+Read downward: nothing on a line may depend on anything below it. A module
+whose name joins two others is the join and depends on both.
+
+**Foundation** — Kuwait, and the cost spine everything books against.
+
+| Module | What it carries |
+|---|---|
+| `alessa_kw_base` | 98-account KWD chart, `KUWAIT_BANKS`, report fixes |
+| `alessa_cost_hierarchy` | `construction.cost.node`, budgets and versions, `cost_node_id` on `account.analytic.line`, the `construction.cost.node.mixin` for document lines |
+| `alessa_delivery_cycle` | `construction.cycle` and its stages — the spine a job advances along |
+
+**Commercial** — what was sold, what is owed.
+
+| Module | What it carries |
+|---|---|
+| `alessa_tender_management` | tenders, bid opening ladder, submission checklist |
+| `alessa_estimating` | `construction.estimate`, drivers, items, nine cost elements |
+| `alessa_kw_villa_templates` | two villa quotation templates |
+| `alessa_contracting_billing` | `construction.contract`, BoQ, payment certificates, retention, advances, revenue recognition |
+| `alessa_subcontractor_ipc` | subcontracts, their BoQ and certificates, advances, retention |
+| `alessa_purchase_selection` | quotation comparison and the choice between them |
+
+**Site and cost** — what it actually took.
+
+| Module | What it carries |
+|---|---|
+| `alessa_labour_costing` | crew sheets → timesheets → cost node; site rate and trade |
+| `alessa_equipment_costing` | fleet register, daily plant sheets, owned vs hired actuals |
+| `alessa_material_requisition` | requisitions and their approval |
+| `alessa_owner_materials` | free-issued client material, off our books |
+| `alessa_site_petty_cash` | per-site custody: float, top-up, vouchers, settlement |
+| `alessa_overhead_allocation` | periodic overhead onto jobs |
+| `alessa_work_inspection` | inspection holding the quantity it covers |
+| `alessa_drawing_register` | drawings, revisions, transmittals, the consultant's answer |
+| `alessa_field_service` | site visits as FSM tasks |
+
+**Governance and money held**
+
+| Module | What it carries |
+|---|---|
+| `alessa_project_lifecycle` | variations, handover, snags, financial closure |
+| `alessa_project_bonds` | letters of guarantee, cash margins, CAR insurance |
+| `alessa_kw_payroll` | Labour Law 6/2010: indemnity, WPS files, Article 64 overtime |
+| `alessa_moci_audit_pack` | the ministry audit bundle |
+
+**Joins** — each knows two concerns and is named for the join. Three are
+`auto_install`: wherever both halves are present, the rule applies, because
+a rule that has to be remembered gets forgotten.
+
+| Module | Joins | Auto |
+|---|---|---|
+| `alessa_estimate_boq_link` | estimate → contract BoQ | |
+| `alessa_estimate_subcontract_link` | estimate → subcontract | |
+| `alessa_boq_cost_link` | BoQ → cost node | |
+| `alessa_delivery_cycle_billing` | cycle stage → certificate | |
+| `alessa_drawing_cycle` | released drawings gate a stage | |
+| `alessa_labour_overtime_link` | crew sheet overtime → Article 64 rates | ✓ |
+| `alessa_project_bonds_closure` | outstanding guarantee blocks closure | ✓ |
+| `alessa_tender_bonds_link` | tender bond gates submission, follows award | ✓ |
+
+**Presentation** — the vendor app's screens, governed. All three depend on
+`tk_construction_management`, so they install only where it does.
+
+`alessa_construction_menus`, `alessa_construction_desk`,
+`alessa_construction_bridge`
+
+### Which database has what
+
+`alessa_contracting` carries 32 of the 33 (`alessa_field_service` is not
+installed there — run its tests against a sibling). `alessa_aluminium` and
+`alessa_kitchens` carry 25 each: the shared Kuwait, payroll, bonds and
+costing spine, plus `alessa_field_service`, which they have and contracting
+does not.
+
+Deliberately **not** on the siblings: the three `construction_*` modules
+(they would pull in the vendor app, uninstalled there),
+`alessa_kw_villa_templates` (a contracting product),
+`alessa_owner_materials` (a main-contract arrangement),
+`alessa_site_petty_cash`, `alessa_work_inspection` and
+`alessa_drawing_cycle` (candidates, not yet decided).
 
 ## Module naming and layering
 
@@ -180,35 +264,62 @@ because the reader lacks access is worse than no guard.
 ## Running tests
 
 ```
+scripts/run_tests.sh                      # every installed alessa_* module
+scripts/run_tests.sh alessa_tender_management alessa_project_bonds
+STOP_SERVERS=1 scripts/run_tests.sh       # stop the demo servers first
+DB=alessa_aluminium scripts/run_tests.sh  # a sibling
+```
+
+It looks before it runs and refuses rather than failing eight minutes later:
+it lists the sessions on the database, names any that are
+`idle in transaction`, and names the pid holding each of 8210–8212. It binds
+8299 rather than the conf's port, reads the test **count** as well as the
+exit code — a run that starts no tests exits zero — and defaults to the
+modules actually installed on that database. The full run is **602 tests on
+`alessa_contracting`**, 572 on each sibling.
+
+The long form, when you want one module and nothing cascading:
+
+```
 cd /Users/loaielbon/Odoo/V20
 ./odoo-20-env/bin/python odoo/odoo-bin \
-    -c conf/odoo-alessa.conf \
-    -d alessa_contracting \
+    -c conf/odoo-alessa.conf -d alessa_contracting \
     -u <module>[,<module>...] \
-    --test-enable --stop-after-init --no-http \
+    --test-enable --stop-after-init --no-http --http-port=8299 \
     > /tmp/test.log 2>&1
-grep -E "odoo.tests.result|FAIL:|^ERROR: Test" /tmp/test.log | tail
+grep -E "odoo.tests.result|FAIL: |Error: odoo\.addons" /tmp/test.log | tail
 ```
 
-Only tests of the modules named with `-u` run. One module at a time while
-working; add the modules that touch the same records before committing.
+Do not grep the log for a bare `ERROR`: every test that asserts a constraint
+logs the `IntegrityError` on its way past, and that reads exactly like a
+failure.
 
-**Stop the demo servers first.** A running server holds locks on the
-database and the upgrade dies with `canceling statement due to lock timeout`.
-Check with:
-
-```
-psql -d postgres -c "select pid, state from pg_stat_activity
-                      where datname='alessa_contracting'"
-```
-
-A session `idle in transaction` is a crashed or hung Odoo; kill that process
-before retrying.
+**Stop the demo servers first.** A running server holds locks and the
+upgrade dies with `canceling statement due to lock timeout`. A session
+`idle in transaction` is a crashed or hung Odoo — often an earlier test run
+of your own — and it does the same thing; `run_tests.sh` names both. Kill by
+pid from `lsof`, not by command line: `pkill` misses a server that took its
+port from the conf rather than from an argument.
 
 `alessa_field_service` is **not installed** on `alessa_contracting` — run its
-tests against `alessa_aluminium`. Nine further modules are absent from both
-siblings, so a module's tests may report `0 of 0 tests` on the wrong database:
-always read the test count, not just the exit code.
+tests against a sibling. Eight further modules are absent from both siblings
+(see the table above), so a module's tests may report `0 of 0 tests` on the
+wrong database: always read the test count, not just the exit code.
+
+## The pre-commit hook
+
+```
+ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
+```
+
+A symlink, so the hook is the file under version control. It reads the
+**staged** content only and refuses a commit carrying `_sql_constraints`,
+`attrs=`, `states=`, `<tree`, an xpath selecting on `@string`, or a
+`<group expand=|string=>` inside a `<search>` — the six that either fail at
+install or, worse, are silently ignored. It warns, and does not refuse, when
+the Arabic coverage has slipped: untranslated strings are visible work, and
+the catalogues can only be rebuilt after re-exporting the `.pot` from a
+running database, which a hook cannot do. `git commit --no-verify` skips it.
 
 ## Arabic
 
@@ -234,7 +345,8 @@ export the template first:
     -c conf/odoo-alessa.conf -d alessa_contracting <module>
 ```
 
-Current coverage: 2,605 of 2,616 strings, all 25 modules.
+Current coverage: 3,653 of 3,666 strings across all 33 modules. The two
+remaining are deliberate: `New`, and the `KW...` IBAN placeholder hint.
 
 **No ruling-family names in demo data.** Al-Sabah is restricted; use
 given-name surnames.

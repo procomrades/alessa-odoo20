@@ -1,0 +1,146 @@
+#!/usr/bin/env bash
+#
+# Refuse a commit that carries a pattern Odoo 20 silently ignores or loudly
+# rejects, and warn when the Arabic has fallen behind.
+#
+# Install it:
+#
+#     ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
+#
+# A symlink rather than a copy, so the hook is the file under version
+# control and a change to it reaches everyone who installed it.
+#
+# Skip it once, deliberately:  git commit --no-verify
+#
+# Only staged, added-or-modified files are read, and only the staged
+# content - not the working tree. A commit is judged by what it contains.
+
+set -uo pipefail
+
+red()   { printf '\033[31m%s\033[0m\n' "$*"; }
+warn()  { printf '\033[33m%s\033[0m\n' "$*"; }
+green() { printf '\033[32m%s\033[0m\n' "$*"; }
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT" || exit 1
+
+staged=$(git diff --cached --name-only --diff-filter=AM)
+[ -z "$staged" ] && exit 0
+
+# The vendor module is gitignored and never edited, but guard anyway: its
+# code is not ours and these rules are about ours.
+ours=$(echo "$staged" | grep -v '^tk_construction_management/' || true)
+[ -z "$ours" ] && exit 0
+
+py=$(echo "$ours" | grep '\.py$' || true)
+xml=$(echo "$ours" | grep '\.xml$' || true)
+
+failed=0
+
+complain() {   # complain <<heading>> <<why>> <<hits>>
+    red "✗ $1"
+    echo "$2" | sed 's/^/    /'
+    echo "$3" | sed 's/^/    /'
+    echo
+    failed=1
+}
+
+# ── _sql_constraints: ignored, so the rule silently is not there ────────
+if [ -n "$py" ]; then
+    hits=$(git grep --cached -n '_sql_constraints' -- $py || true)
+    if [ -n "$hits" ]; then
+        complain "_sql_constraints" \
+"Odoo 20 ignores it: it logs a warning and the constraint is never created,
+so the rule you think you wrote is simply absent. Use
+    _name = models.Constraint(sql, message)
+as a class attribute." "$hits"
+    fi
+fi
+
+# ── attrs= / states= : hard errors in v20 views ─────────────────────────
+if [ -n "$xml" ]; then
+    hits=$(git grep --cached -nE '(^|[^a-z_])attrs[[:space:]]*=' -- $xml || true)
+    if [ -n "$hits" ]; then
+        complain "attrs=" \
+"A hard error in Odoo 20. Modifiers are plain Python expressions now:
+    invisible=\"not can_choose\"   readonly=\"certified_qty > 0\"" "$hits"
+    fi
+
+    hits=$(git grep --cached -nE '(^|[^a-z_])states[[:space:]]*=' -- $xml || true)
+    if [ -n "$hits" ]; then
+        complain "states=" \
+"A hard error in Odoo 20. Use invisible=\"state not in ('a', 'b')\"." "$hits"
+    fi
+
+    hits=$(git grep --cached -nE '<tree([[:space:]>/]|$)' -- $xml || true)
+    if [ -n "$hits" ]; then
+        complain "<tree>" \
+"Gone in Odoo 20 with no shim. The element is <list>." "$hits"
+    fi
+
+    # string= as an inheritance selector: refused at load, and the module
+    # will not install.
+    hits=$(git grep --cached -nE "xpath[^>]*expr=[\"'][^\"']*@string=" -- $xml || true)
+    if [ -n "$hits" ]; then
+        complain "xpath on @string" \
+"\"View inheritance may not use attribute 'string' as a selector\". Put a
+name= on the element and target that instead." "$hits"
+    fi
+
+    # A <group> inside a <search> takes neither; both are RelaxNG errors.
+    hits=$(git grep --cached -nE '<group[^>]+(expand|string)=' -- $xml || true)
+    if [ -n "$hits" ]; then
+        found=""
+        for file in $xml; do
+            if git show ":$file" 2>/dev/null \
+                | python3 -c "
+import re, sys
+text = sys.stdin.read()
+for block in re.findall(r'<search\b.*?</search>', text, re.S):
+    if re.search(r'<group[^>]+(expand|string)=', block):
+        sys.exit(1)
+sys.exit(0)" ; then
+                :
+            else
+                found="$found$file"$'\n'
+            fi
+        done
+        if [ -n "$found" ]; then
+            complain "<group expand=/string=> inside <search>" \
+"Both are RelaxNG errors in Odoo 20 and the module will not install. Write
+a bare <group> around the group_by filters." "$found"
+        fi
+    fi
+fi
+
+# ── the Arabic catalogues ───────────────────────────────────────────────
+# A warning, not a refusal. Untranslated strings are visible work left to
+# do, and the coverage line is the list of it; blocking a commit over one
+# new label would mean the builder stops to write Arabic mid-thought, and
+# the generated catalogues can only be rebuilt once the .pot is re-exported
+# from a running database - which a hook cannot do.
+if [ -n "$py" ] || [ -n "$xml" ]; then
+    if coverage=$(python3 setup/i18n/build_ar.py --missing 2>/dev/null \
+                    | tail -1); then
+        case "$coverage" in
+            *"still English"*)
+                missing=$(echo "$coverage" | sed -E 's/.* ([0-9]+) still English.*/\1/')
+                # Two are deliberate: "New" and the KW IBAN placeholder hint.
+                if [ "${missing:-0}" -gt 2 ]; then
+                    warn "⚠ Arabic: $coverage"
+                    warn "  Add terms to setup/i18n/ar_terms.py, then:"
+                    warn "    python3 setup/i18n/build_ar.py"
+                    warn "  (re-export the .pot first if you added strings)"
+                fi
+                ;;
+        esac
+    fi
+fi
+
+if [ "$failed" -ne 0 ]; then
+    red "Commit refused. Fix the above, or --no-verify if you mean it."
+    exit 1
+fi
+
+green "✓ pre-commit checks passed"
+exit 0
