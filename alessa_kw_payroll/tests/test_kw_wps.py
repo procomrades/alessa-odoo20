@@ -25,7 +25,7 @@ class TestKwWps(TransactionCase):
         cls.company.write({
             'kw_wps_employer_id': 'EMP-00917',
             'kw_wps_employer_bank_code': 'KFH',
-            'kw_wps_employer_account': 'KW81KFHO0000000000009170001',
+            'kw_wps_employer_account': 'KW91KFHO0000000000009170001000',
         })
         cls.structure = cls.env['hr.payroll.structure'].search([], limit=1)
         if not cls.structure:
@@ -43,7 +43,7 @@ class TestKwWps(TransactionCase):
         cls.one = employee('عبدالله كريم', '280010112345',
                            'KW81CBKU0000000000001234560101', 'KFH', 1200.500)
         cls.two = employee('نواف سالم', '291020198765',
-                           'KW02NBOK0000000000009876540202', 'NBK', 333.333)
+                           'KW41NBOK0000000000009876540202', 'NBK', 333.333)
         cls.no_iban = employee('بلا حساب', '277030155555', False, 'BOUBYAN',
                                450.0)
 

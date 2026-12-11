@@ -77,7 +77,7 @@ with Registry('alessa_contracting').cursor() as cr:
     env = Environment(cr, odoo.SUPERUSER_ID, {})
     env.company.write({'kw_wps_employer_id': 'EMP-00917',
                        'kw_wps_employer_bank_code': 'KFH',
-                       'kw_wps_employer_account': 'KW81KFHO0000000000009170001'})
+                       'kw_wps_employer_account': 'KW91KFHO0000000000009170001000'})
     run = env['hr.payslip.run'].create({'name': 'SPECIMEN'})
     rows = [
         {'code': 'EMP-0001', 'name': 'Abdullah Kareem',
@@ -87,7 +87,7 @@ with Registry('alessa_contracting').cursor() as cr:
          'deductions': '0.000', 'net': '1350.750', 'net_value': 1350.750},
         {'code': 'EMP-0002', 'name': 'Nawaf Salem',
          'civil_id': '291020198765', 'bank': 'NBK',
-         'iban': 'KW02NBOK0000000000009876540202',
+         'iban': 'KW41NBOK0000000000009876540202',
          'basic': '333.333', 'allowances': '0.000',
          'deductions': '10.125', 'net': '323.208', 'net_value': 323.208},
     ]

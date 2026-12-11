@@ -635,6 +635,16 @@ msgstr "الآيبان"
 #. module: alessa_kw_payroll
 #. odoo-python
 #: code:addons/alessa_kw_payroll/models/hr_employee.py:0
+msgid ""
+"الآيبان «%(value)s» رقم تحقّقه غير صحيح، فهو مكتوب خطأً: الخانتان بعد KW يجب أن تكونا %(expected)s لا %(given)s. راجع الرقم على خطاب البنك.\n"
+"(IBAN check digits failed ISO 7064 MOD-97: expected %(expected)s, got %(given)s.)"
+msgstr ""
+"الآيبان «%(value)s» رقم تحقّقه غير صحيح، فهو مكتوب خطأً: الخانتان بعد KW يجب أن تكونا %(expected)s لا %(given)s. راجع الرقم على خطاب البنك.\n"
+"(IBAN check digits failed ISO 7064 MOD-97: expected %(expected)s, got %(given)s.)"
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/models/hr_employee.py:0
 msgid "الآيبان «%(value)s» ليس على الصيغة الكويتية: ثلاثون خانة تبدأ بـKW، وهذا %(length)s خانة."
 msgstr "الآيبان «%(value)s» ليس على الصيغة الكويتية: ثلاثون خانة تبدأ بـKW، وهذا %(length)s خانة."
 

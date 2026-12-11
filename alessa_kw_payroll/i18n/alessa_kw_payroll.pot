@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261021\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 09:48+0000\n"
-"PO-Revision-Date: 2026-12-11 09:48+0000\n"
+"POT-Creation-Date: 2026-12-11 15:37+0000\n"
+"PO-Revision-Date: 2026-12-11 15:37+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -606,6 +606,14 @@ msgstr ""
 #. module: alessa_kw_payroll
 #: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__kw_iban
 msgid "الآيبان"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/models/hr_employee.py:0
+msgid ""
+"الآيبان «%(value)s» رقم تحقّقه غير صحيح، فهو مكتوب خطأً: الخانتان بعد KW يجب أن تكونا %(expected)s لا %(given)s. راجع الرقم على خطاب البنك.\n"
+"(IBAN check digits failed ISO 7064 MOD-97: expected %(expected)s, got %(given)s.)"
 msgstr ""
 
 #. module: alessa_kw_payroll
