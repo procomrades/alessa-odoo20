@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wps_export_view_form" model="ir.ui.view">
+        <field name="name">hr.kw.wps.export.form</field>
+        <field name="model">hr.kw.wps.export</field>
+        <field name="arch" type="xml">
+            <form string="ملف حماية الأجور">
+                <div class="alert alert-warning" role="status"
+                     invisible="not warning">
+                    <field name="warning" readonly="1" nolabel="1"/>
+                </div>
+                <group>
+                    <field name="payslip_run_id" readonly="1"/>
+                    <field name="bank_format"/>
+                    <field name="only_validated"/>
+                    <field name="line_count" readonly="1"/>
+                    <field name="total_net" readonly="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object"
+                            string="أنشئ الملف" class="btn-primary"/>
+                    <button string="إلغاء" class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- bound to the model rather than xpathed into its form: the pay-run
+         form in v20 is a js_class form with neither a header nor a sheet,
+         so there is nothing to insert a button into. As a binding it sits
+         in the record's Action menu and survives the form changing. -->
+    <record id="wps_export_action" model="ir.actions.act_window">
+        <field name="name">ملف حماية الأجور</field>
+        <field name="res_model">hr.kw.wps.export</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="hr_payroll.model_hr_payslip_run"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="context">{'default_payslip_run_id': active_id}</field>
+        <!-- group_ids, not groups_id: the rename is systematic in v20 -->
+        <field name="group_ids" eval="[(4, ref('group_kw_payroll_officer'))]"/>
+    </record>
+</odoo>

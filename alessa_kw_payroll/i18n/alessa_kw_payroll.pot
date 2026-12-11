@@ -1,0 +1,1522 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* alessa_kw_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 08:22+0000\n"
+"PO-Revision-Date: 2026-12-11 08:22+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: alessa_kw_payroll
+#: model:ir.module.module,description:base.module_alessa_kw_payroll
+msgid ""
+"\n"
+"Kuwait payroll, ported rather than rewritten\n"
+"============================================\n"
+"End-of-service indemnity, wage protection files and overtime rates for a\n"
+"Kuwaiti contractor, under Labour Law No. 6 of 2010.\n"
+"\n"
+"The gratuity engine is ported from the Pro Comrades HR Suite's\n"
+"pc_hr_end_service_benefits, which has been corrected twice in production\n"
+"for mistakes a fresh implementation makes on its first pass:\n"
+"\n"
+"* valuing the statutory 15 and 30 days at salary/26 inflates a monthly\n"
+"  gratuity by about 15%. The /26 divisor is Article 67's daily wage and\n"
+"  belongs to the leave cash-out, not to a monthly-paid gratuity.\n"
+"* an 18 on the second tier is the statutory cap in MONTHS, not a ceiling\n"
+"  on years of service. Read as years it stopped accrual at 18 years, so\n"
+"  the cap could never bind and anyone past about 20.5 years was short by\n"
+"  up to 2.5 months' wage.\n"
+"\n"
+"Both are carried over with the reasoning attached, which is the whole\n"
+"point of porting.\n"
+"\n"
+"What is deliberately NOT carried over: the source's per-employee «no end\n"
+"of service» exclusion, which belongs to another client's instruction and\n"
+"which the source itself flags as doubtful against Article 51.\n"
+"\n"
+"The wage protection file is new work. The source carried a universal bank\n"
+"CSV and the UAE SIF, both at two decimals - and the dinar is a thousand\n"
+"fils, so two decimals drop up to nine fils a head and the file stops\n"
+"footing to the payroll. Everything here is written at three, in the\n"
+"layouts KFH, NBK and Boubyan ask for.\n"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/wps_export.py:0
+msgid "%(count)s موظفاً بلا آيبان: %(names)s. البنك يرفض السطر بلا حساب."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/wps_export.py:0
+msgid "%(count)s موظفاً بلا بنك محدد: %(names)s."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/wps_export.py:0
+msgid "%(count)s موظفاً بلا رقم مدني: %(names)s."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid ""
+"%(name)s لا تُرحّل:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/models/kw_overtime.py:0
+msgid ""
+"%(name)s مسعَّر بمعامل %(rate)s، والقانون لا يقل عن %(floor)s لهذا النوع من "
+"الأيام."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "%(name)s مُرحّلة سلفاً بالقيد %(move)s."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/models/kw_overtime.py:0
+msgid ""
+"%(name)s مُسجَّل له %(hours)s ساعة إضافية في يوم واحد، والمادة 69 لا تجيز "
+"أكثر من %(max)s."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "%(name)s — المواد %(articles)s"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "%s لها قيد. التسوية المرحّلة لا تُعاد مسوّدة."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "%s ليست في حالة تُحسب."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "%s — مصروف"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "%s — من المخصص"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.indemnity_settlement_view_form
+msgid "<span class=\"o_stat_text\">قيد التسوية</span>"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type__active
+msgid "Active"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.module.module,shortdesc:base.module_alessa_kw_payroll
+msgid "Alessa - Kuwait Payroll (Indemnity, WPS, Overtime)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model,name:alessa_kw_payroll.model_res_company
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__company_id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__company_id
+msgid "Company"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model,name:alessa_kw_payroll.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__create_uid
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type__create_uid
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type_rule__create_uid
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__create_date
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type__create_date
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type_rule__create_date
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__currency_id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__display_name
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type__display_name
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type_rule__display_name
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__display_name
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_payslip_run__display_name
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_version__display_name
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_work_entry_type__display_name
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_company__display_name
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model,name:alessa_kw_payroll.model_hr_employee
+msgid "Employee"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model,name:alessa_kw_payroll.model_hr_version
+msgid "Employee Contract"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model,name:alessa_kw_payroll.model_construction_indemnity_settlement
+msgid "End of Service Settlement"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type__id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type_rule__id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_payslip_run__id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_version__id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_work_entry_type__id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_company__id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_construction_indemnity_settlement__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_construction_indemnity_settlement__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_construction_indemnity_settlement__message_has_error
+#: model:ir.model.fields,help:alessa_kw_payroll.field_construction_indemnity_settlement__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.hr_employee_view_form_kw
+msgid "KW..."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.module.module,summary:base.module_alessa_kw_payroll
+msgid ""
+"Kuwait Labour Law end-of-service, wage protection files and overtime rates"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model,name:alessa_kw_payroll.model_hr_kw_overtime_type_rule
+msgid "Kuwait Overtime Band"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model,name:alessa_kw_payroll.model_hr_kw_overtime_type
+msgid "Kuwait Overtime Type"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:res.groups.privilege,name:alessa_kw_payroll.res_groups_privilege_kw_payroll
+msgid "Kuwait Payroll"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:res.groups,name:alessa_kw_payroll.group_kw_payroll_manager
+msgid "Kuwait Payroll Manager"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:res.groups,name:alessa_kw_payroll.group_kw_payroll_officer
+msgid "Kuwait Payroll Officer"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model,name:alessa_kw_payroll.model_hr_kw_wps_export
+msgid "Kuwait WPS / Bank Salary File"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__write_uid
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type__write_uid
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type_rule__write_uid
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__write_date
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type__write_date
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type_rule__write_date
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_construction_indemnity_settlement__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__name
+msgid "Name"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:res.groups.privilege,placeholder:alessa_kw_payroll.res_groups_privilege_kw_payroll
+msgid "No"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_construction_indemnity_settlement__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_construction_indemnity_settlement__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model,name:alessa_kw_payroll.model_hr_payslip_run
+msgid "Pay Run"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:res.groups,comment:alessa_kw_payroll.group_kw_payroll_manager
+msgid ""
+"Posts the end-of-service entry, which is what\n"
+"                commits the company to the amount."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:res.groups,comment:alessa_kw_payroll.group_kw_payroll_officer
+msgid ""
+"Prepares a settlement and generates a wage\n"
+"                file. Does not post the settlement entry."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_construction_indemnity_settlement__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model,name:alessa_kw_payroll.model_hr_work_entry_type
+msgid "Time Type"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_construction_indemnity_settlement__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__kw_hour_wage
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_version__kw_hour_wage
+msgid "أجر الساعة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__kw_day_wage
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_version__kw_day_wage
+msgid "أجر اليوم"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_company__kw_ot_max_daily_hours
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_config_settings__kw_ot_max_daily_hours
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid "أقصى ساعات إضافية في اليوم"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.wps_export_view_form
+msgid "أنشئ الملف"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__unused_leave_days
+msgid "أيام الإجازة غير المستنفدة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_company__kw_working_days_per_month
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_config_settings__kw_working_days_per_month
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid "أيام العمل في الشهر"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__excluded_service_days
+msgid "أيام مستثناة من الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "أُلغيت التسوية."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/wps_export.py:0
+msgid ""
+"أُنشئ ملف الأجور %(file)s: %(count)s موظفاً، إجمالي %(total)s.%(warning)s"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__final_settlement
+msgid "إجمالي التسوية"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__total_net
+msgid "إجمالي الصافي"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.indemnity_settlement_view_form
+msgid "إرجاع إلى مسوّدة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.indemnity_settlement_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.wps_export_view_form
+msgid "إلغاء"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type_rule__to_days
+msgid "إلى"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__termination_reason__employer_for_cause
+msgid "إنهاء لسبب (مادة ٤١)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__termination_reason__employer_no_cause
+msgid "إنهاء من صاحب العمل بغير سبب"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.indemnity_settlement_view_form
+msgid "احسب"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid "استثناء الإجازة بلا أجر"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_company__kw_eos_exclude_unpaid_leave
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_config_settings__kw_eos_exclude_unpaid_leave
+msgid "استثناء الإجازة بلا أجر من مدة الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__termination_reason__resignation
+msgid "استقالة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__termination_reason__constructive_absence
+msgid "استقالة حكمية — الغياب"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__termination_reason__resignation_art48
+msgid "استقالة لإخلال صاحب العمل (مادة ٤٨)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__kw_iban
+msgid "الآيبان"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/models/hr_employee.py:0
+msgid ""
+"الآيبان «%(value)s» ليس على الصيغة الكويتية: ثلاثون خانة تبدأ بـKW، وهذا "
+"%(length)s خانة."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/models/hr_employee.py:0
+msgid "الآيبان «%s» يحتوي رموزاً غير مسموحة."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_construction_indemnity_settlement__last_full_salary
+msgid ""
+"الأجر الأساسي مع البدلات الثابتة (مادة ٥١). لا تدخل فيه العمولات المتغيرة "
+"ولا العمل الإضافي."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__last_full_salary
+msgid "الأجر الكامل الأخير"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__daily_wage
+msgid "الأجر اليومي (÷٢٦)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__entitled_days
+msgid "الأيام المستحقة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_work_entry_type__kw_suspends_accrual
+msgid ""
+"الإجازة بلا أجر لا تبني مدة خدمة مستمرة، فتُستثنى أيامها من حساب مكافأة "
+"نهاية الخدمة."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.indemnity_settlement_view_list
+msgid "الإجمالي"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type__name
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type_rule__name
+msgid "الاسم"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__kw_fixed_allowances
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_version__kw_fixed_allowances
+msgid "البدلات الثابتة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__kw_bank_code
+msgid "البنك"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_bank_code__abk
+msgid "البنك الأهلي الكويتي"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_bank_code__cbk
+msgid "البنك التجاري الكويتي"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_employee__kw_bank_code
+msgid "البنك الذي يُحوَّل إليه الراتب. ويحدّد صيغة ملف الأجور."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_company__kw_wps_employer_bank_code
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_config_settings__kw_wps_employer_bank_code
+msgid "البنك الذي يُحوّل منه الراتب، كما يطلبه ملف البنك."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/models/kw_overtime.py:0
+msgid "التاريخ عطلة رسمية، فالساعة تُسعَّر بمعامل %(rate)s."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid ""
+"التسوية صفر، فلا شيء يُرحّل. وهذا هو الجواب الصحيح لمن استقال قبل ثلاث سنوات"
+" (مادة ٥٣)."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__state
+msgid "الحالة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.indemnity_settlement_view_form
+msgid "الحساب"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__civil_id
+msgid "الرقم المدني"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/models/hr_employee.py:0
+msgid ""
+"الرقم المدني «%(value)s» ليس اثني عشر رقماً. الرقم المدني الكويتي اثنا عشر "
+"رقماً بلا فواصل."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_employee__civil_id
+msgid ""
+"الرقم المدني الكويتي، اثنا عشر رقماً. وهو ما تتعرّف به الجهات على الموظف، "
+"ويُكتب في ملف حماية الأجور."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.constraint,message:alessa_kw_payroll.constraint_hr_employee_civil_id_unique
+msgid "الرقم المدني مسجَّل على موظف آخر. الرقم المدني واحد لكل شخص."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__termination_reason__marriage
+msgid "الزواج (مادة ٥٢)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_construction_indemnity_settlement__version_id
+msgid ""
+"السجل الذي تُقرأ منه شروط الأجر. يُترك فارغاً فيُقرأ السجل الساري للموظف."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__cap_amount
+msgid "السقف القانوني"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type__rule_ids
+msgid "الشرائح"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/models/kw_overtime.py:0
+msgid "الشريحة %(name)s تبدأ من %(a)s وتنتهي عند %(b)s."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/models/kw_overtime.py:0
+msgid "الشريحتان %(a)s و%(b)s تتقاطعان، فالمعامل يتوقف على ترتيب القراءة."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_company__kw_indemnity_payable_account_id
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_config_settings__kw_indemnity_payable_account_id
+msgid "الطرف الدائن من التسوية: ما صار للموظف ولم يُدفع بعد."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__termination_reason__disability
+msgid "العجز الكلي (مادة ٥٢)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_kw_overtime_type__day_kind__public_holiday
+msgid "العطلات الرسمية والأعياد"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_employee__kw_contract_term
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_version__kw_contract_term
+msgid ""
+"العقد محدد المدة يستحق المكافأة كاملة عند انتهائه؛ وغير المحدد تُطبّق عليه "
+"شرائح الاستقالة في المادة ٥٣."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type_rule__type_id
+msgid "الفئة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid ""
+"القيد %s مُرحّل. اعكسه من المحاسبة أولاً، فالتسوية لا تُلغى من تحت قيدٍ "
+"قائم."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.kw_overtime_type_view_form
+msgid ""
+"المادة 64 من قانون العمل رقم 6 لسنة 2010 تحدّد الحد\n"
+"                        الأدنى لكل نوع يوم: 1.25 بعد ساعات العمل، و1.50 في\n"
+"                        يوم الراحة الأسبوعية، و2.00 في العطلة الرسمية. تُرفع\n"
+"                        هذه المعاملات ولا تُخفَّض."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid ""
+"المادة 69: ساعتان في اليوم. التجاوز يُنبَّه عليه ولا يُمنع، فالكشف يسجّل ما "
+"حدث فعلاً."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_company__kw_ot_max_daily_hours
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_config_settings__kw_ot_max_daily_hours
+msgid ""
+"المادة 69: لا يُشغَّل العامل أكثر من ساعتين إضافيتين في اليوم. تُترك على "
+"الحد القانوني، وتُجاوز بقرار موثَّق."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_employee__kw_residency_article
+msgid ""
+"المادة التي صدرت بها الإقامة. العمل في القطاع الخاص يكون على المادة ١٨."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_residency_article__18
+msgid "المادة ١٨ — القطاع الخاص"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_residency_article__20
+msgid "المادة ٢٠ — خدم المنازل"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_residency_article__22
+msgid "المادة ٢٢ — إقامة عائلية"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_company__kw_indemnity_provision_account_id
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_config_settings__kw_indemnity_provision_account_id
+msgid "المخصص المكوَّن سابقاً. التسوية تُقفله بما استُحق منه."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid ""
+"المخصص المكوَّن سابقاً. التسوية تُقفله بما استُحق منه، والزائد يُحمَّل "
+"مصروفاً."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid "المستحق للموظف"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type__rate
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type_rule__rate
+msgid "المعامل"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__only_validated
+msgid "المعتمدة والمدفوعة فقط"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_company__kw_working_days_per_month
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_config_settings__kw_working_days_per_month
+msgid ""
+"المقسوم الذي يُستخرج به أجر اليوم من الراتب الشهري. الأجر اليومي في المادة "
+"67 مبني على 26 يوماً."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid ""
+"المقسوم الذي يُستخرج به أجر اليوم وأجر الساعة من الراتب الشهري. الأجر اليومي"
+" في المادة 67 مبني على 26 يوماً."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.indemnity_settlement_view_list
+msgid "المكافأة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid ""
+"المكافأة تُبنى على مدة خدمة مستمرة، والفترة التي لم يعمل فيها الموظف ولم "
+"يُدفع له لا تبنيها."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__gratuity_uncapped
+msgid "المكافأة قبل السقف"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__gratuity_before_tier
+msgid "المكافأة قبل الشريحة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__applied_articles
+msgid "المواد المطبّقة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__employee_id
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.indemnity_settlement_view_form
+msgid "الموظف"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__termination_reason__death
+msgid "الوفاة (مادة ٥٢)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__termination_reason__childbirth
+msgid "الولادة (مادة ٥٢)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__kw_passport_expiry
+msgid "انتهاء جواز السفر"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__termination_reason__fixed_term_expiry
+msgid "انتهاء عقد محدد المدة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__unused_leave_cashout
+msgid "بدل الإجازة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_employee__kw_fixed_allowances
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_version__kw_fixed_allowances
+msgid ""
+"بدل السكن والانتقال وغيرها من البدلات الثابتة التي تدخل في «الأجر الكامل "
+"الأخير» (مادة ٥١). ولا تدخل العمولات المتغيرة ولا العمل الإضافي."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_kw_overtime_type__day_kind__regular
+msgid "بعد ساعات العمل الرسمية"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_bank_code__gulf
+msgid "بنك الخليج"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_bank_code__kib
+msgid "بنك الكويت الدولي"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_bank_code__nbk
+msgid "بنك الكويت الوطني"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_kw_wps_export__bank_format__nbk
+msgid "بنك الكويت الوطني (NBK)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_bank_code__burgan
+msgid "بنك برقان"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_bank_code__boubyan
+msgid "بنك بوبيان"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_kw_wps_export__bank_format__boubyan
+msgid "بنك بوبيان (Boubyan)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_bank_code__warba
+msgid "بنك وربة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid "بيانات صاحب العمل في ملف الأجور"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_bank_code__kfh
+msgid "بيت التمويل الكويتي"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_kw_wps_export__bank_format__kfh
+msgid "بيت التمويل الكويتي (KFH)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__hire_date
+msgid "تاريخ التعيين"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__termination_date
+msgid "تاريخ انتهاء الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/models/kw_gratuity.py:0
+msgid "تاريخ انتهاء الخدمة لا يكون قبل تاريخ التعيين."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_employee__kw_passport_expiry
+msgid "تاريخ انتهاء جواز السفر، لمتابعة التجديد قبل أن يمنع تجديد الإقامة."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__warning
+msgid "تحذير"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.indemnity_settlement_view_form
+msgid "ترحيل"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.actions.act_window,name:alessa_kw_payroll.indemnity_settlement_action
+#: model:ir.ui.menu,name:alessa_kw_payroll.menu_indemnity_settlement
+msgid "تسويات نهاية الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "تسوية نهاية الخدمة — %s"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_kw_wps_export__only_validated
+msgid "تُستثنى المسوّدات. ملف الأجور يُرسل عن رواتب أُقرّت."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_construction_indemnity_settlement__unused_leave_days
+msgid "تُصرف نقداً بالأجر اليومي (مادة ٧٣)."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_kw_overtime_type__rule_ids
+msgid ""
+"جدول شرائح للعمل المحسوب بالأيام: من كم يوماً إلى كم، وبأي معامل. يُترك "
+"فارغاً فيُستخدم المعامل أعلاه لكل يوم."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "جديد"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__kw_passport_expiring
+msgid "جواز قارب الانتهاء"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_company__kw_wps_employer_account
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_config_settings__kw_wps_employer_account
+msgid "حساب الشركة الذي تُخصم منه الرواتب."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_company__kw_indemnity_payable_account_id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_config_settings__kw_indemnity_payable_account_id
+msgid "حساب المستحق للموظف"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_company__kw_wps_employer_account
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_config_settings__kw_wps_employer_account
+msgid "حساب صاحب العمل"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_company__kw_indemnity_provision_account_id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_config_settings__kw_indemnity_provision_account_id
+msgid "حساب مخصص نهاية الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_company__kw_indemnity_expense_account_id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_config_settings__kw_indemnity_expense_account_id
+msgid "حساب مصروف نهاية الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__computed_on
+msgid "حُسبت في"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid ""
+"حُسبت: %(years).3f سنة خدمة، شريحة %(tier)s، الإجمالي %(total)s. المواد: "
+"%(articles)s."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__payslip_run_id
+msgid "دفعة الرواتب"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_employee__kw_iban
+msgid ""
+"رقم الحساب الدولي، ثلاثون خانة تبدأ بـKW. ملف الأجور يُرفض بأكمله لرقم واحد "
+"غير سليم."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_company__kw_wps_employer_id
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_config_settings__kw_wps_employer_id
+msgid ""
+"رقم المنشأة لدى الهيئة العامة للقوى العاملة، كما يُكتب في ملف حماية الأجور."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_company__kw_wps_employer_id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_config_settings__kw_wps_employer_id
+msgid "رقم صاحب العمل (حماية الأجور)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_company__kw_wps_employer_bank_code
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_config_settings__kw_wps_employer_bank_code
+msgid "رمز بنك صاحب العمل"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "رُحّلت بالقيد %s."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__termination_reason
+msgid "سبب انتهاء الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__version_id
+msgid "سجل الموظف"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__years_of_service
+msgid "سنوات الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.kw_overtime_type_view_form
+msgid "شرائح الأيام"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.indemnity_settlement_view_form
+msgid "شروط الاستحقاق"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__tier_percentage
+msgid "شريحة الاستحقاق"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__wage_type__monthly
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_version__kw_wage_type__monthly
+msgid "شهري"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__bank_format
+msgid "صيغة البنك"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__cap_applied
+msgid "طُبّق السقف"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_wps_export__line_count
+msgid "عدد الموظفين"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:hr.kw.overtime.type,name:alessa_kw_payroll.overtime_type_after_hours
+msgid "عمل إضافي بعد ساعات العمل الرسمية"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:hr.kw.overtime.type,name:alessa_kw_payroll.overtime_type_public_holiday
+msgid "عمل إضافي في العطلات الرسمية والأعياد"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:hr.kw.overtime.type,name:alessa_kw_payroll.overtime_type_rest_day
+msgid "عمل إضافي في يوم الراحة الأسبوعية"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:hr.kw.overtime.type,name:alessa_kw_payroll.overtime_type_piece
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_kw_overtime_type__day_kind__piece
+msgid "عمل بالمقطوعية"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__contract_term__indefinite
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_version__kw_contract_term__indefinite
+msgid "غير محدد المدة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.actions.act_window,name:alessa_kw_payroll.kw_overtime_type_action
+#: model:ir.ui.menu,name:alessa_kw_payroll.menu_kw_overtime_type
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.kw_overtime_type_view_list
+msgid "فئات العمل الإضافي"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.kw_overtime_type_view_form
+msgid "فئة عمل إضافي"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__move_id
+msgid "قيد التسوية"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_employee__kw_residency_article__kuwaiti
+msgid "كويتي"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/models/kw_gratuity.py:0
+msgid "لا تاريخ بداية عقد على %s، فلا تُحسب المكافأة."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "لا تاريخ تعيين على %s، فمدة الخدمة غير معروفة."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.actions.act_window,help:alessa_kw_payroll.kw_overtime_type_action
+msgid "لا توجد فئات عمل إضافي."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "لا حساب لتحميل ما يزيد على المخصص."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "لا حساب للمستحق للموظف."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid ""
+"لا حساب مخصص ولا حساب مصروف لنهاية الخدمة، فلا يُعرف الطرف المدين من القيد."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/wps_export.py:0
+msgid "لا رواتب في هذه الدفعة تُصدَّر. والمسوّدات مستثناة بالاختيار أعلاه."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/indemnity_settlement.py:0
+msgid "لا يومية لتسوية نهاية الخدمة على %s. تُضبط في إعدادات المحاسبة."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.constraint,message:alessa_kw_payroll.constraint_hr_kw_overtime_type_day_kind_unique
+msgid "لكل نوع يوم فئة واحدة. النوع مسجَّل مرتين."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.kw_overtime_type_view_form
+msgid ""
+"للعمل المحسوب بالأيام لا بالساعات: معامل\n"
+"                                مختلف لكل شريحة من عدد الأيام. تُترك فارغة\n"
+"                                فيُستخدم المعامل أعلاه."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_company__kw_indemnity_expense_account_id
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_config_settings__kw_indemnity_expense_account_id
+msgid "ما يزيد على المخصص يُحمَّل مصروفاً."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__post_blockers
+msgid "ما يمنع الترحيل"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__kw_residency_article
+msgid "مادة الإقامة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_employee__kw_wage_type
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_version__kw_wage_type
+msgid ""
+"مادة ٥١: يحدّد صيغة المكافأة (١٥/٣٠ يوماً للشهري، و١٠/١٥ لغيره) والسقف "
+"القانوني (١٨ شهراً مقابل ١٢)."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__contract_term__fixed_term
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_version__kw_contract_term__fixed_term
+msgid "محدد المدة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__state__computed
+msgid "محسوبة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid "مخصص نهاية الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__state__draft
+msgid "مسوّدة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid "مصروف نهاية الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_kw_overtime_type__rate
+msgid ""
+"معامل الأجر لساعة العمل الإضافي. لا يقل عن الحد الذي نصّ عليه القانون: 1.25 "
+"بعد الساعات، و1.50 ليوم الراحة، و2.00 للعطلة الرسمية."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__gratuity_final
+msgid "مكافأة نهاية الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_company__kw_eos_exclude_unpaid_leave
+#: model:ir.model.fields,help:alessa_kw_payroll.field_res_config_settings__kw_eos_exclude_unpaid_leave
+msgid ""
+"مكافأة نهاية الخدمة تُبنى على مدة خدمة مستمرة، والفترة التي لم يعمل فيها "
+"الموظف ولم يُدفع له لا تبنيها. يُترك مفعّلاً إلا إذا نصّت عقود الشركة على "
+"غير ذلك."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__state__cancel
+msgid "ملغاة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#. odoo-python
+#: code:addons/alessa_kw_payroll/wizards/wps_export.py:0
+#: model:ir.actions.act_window,name:alessa_kw_payroll.wps_export_action
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.wps_export_view_form
+msgid "ملف حماية الأجور"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_kw_wps_export__bank_format__generic
+msgid "ملف عام لأي بنك"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type_rule__from_days
+msgid "من"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__state__posted
+msgid "مُرحّلة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid "نهاية الخدمة وحماية الأجور (الكويت)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__wage_type
+msgid "نوع الأجر"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__kw_wage_type
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_version__kw_wage_type
+msgid "نوع الأجر (الكويت)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_construction_indemnity_settlement__contract_term
+msgid "نوع العقد"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_employee__kw_contract_term
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_version__kw_contract_term
+msgid "نوع العقد (الكويت)"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_kw_overtime_type__day_kind
+msgid "نوع اليوم"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_kw_overtime_type__day_kind
+msgid ""
+"نوع اليوم الذي تسري عليه هذه الفئة. يُكتشف من التاريخ، ويُسعَّر بالمعامل "
+"المسجّل هنا."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_hr_work_entry_type__kw_suspends_accrual
+msgid "يوقف احتساب مدة الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_kw_overtime_type__day_kind__rest_day
+msgid "يوم الراحة الأسبوعية"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__construction_indemnity_settlement__wage_type__daily
+#: model:ir.model.fields.selection,name:alessa_kw_payroll.selection__hr_version__kw_wage_type__daily
+msgid "يومي / أسبوعي / بالساعة / بالقطعة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model_terms:ir.ui.view,arch_db:alessa_kw_payroll.res_config_settings_kw_payroll
+msgid "يومية التسوية"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_company__kw_indemnity_journal_id
+#: model:ir.model.fields,field_description:alessa_kw_payroll.field_res_config_settings__kw_indemnity_journal_id
+msgid "يومية تسوية نهاية الخدمة"
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_employee__kw_hour_wage
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_version__kw_hour_wage
+msgid ""
+"يُستخرج من الراتب: الراتب ÷ أيام العمل في الشهر ÷ 8. يُكتب يدوياً فيُثبَّت، "
+"إلى أن يتغيّر الراتب."
+msgstr ""
+
+#. module: alessa_kw_payroll
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_employee__kw_day_wage
+#: model:ir.model.fields,help:alessa_kw_payroll.field_hr_version__kw_day_wage
+msgid "يُستخرج من الراتب: الراتب ÷ أيام العمل في الشهر."
+msgstr ""

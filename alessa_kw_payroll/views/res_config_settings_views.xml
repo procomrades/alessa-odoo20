@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Hung off the accounting settings, after the default accounts, the
+         way alessa_subcontractor_ipc does it. base_setup's own settings view
+         has no 'companies' block to target - it offers user_default_rights
+         and pwa_settings only - and it is itself an inherited view, so
+         inheriting it is the wrong hook. These are account settings anyway:
+         a settlement is posted, so the journal and the accounts belong
+         beside the other posting accounts. -->
+    <record id="res_config_settings_kw_payroll" model="ir.ui.view">
+        <field name="name">res.config.settings.kuwait.payroll</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='default_accounts']" position="after">
+                <block title="نهاية الخدمة وحماية الأجور (الكويت)"
+                       id="kw_payroll_accounts">
+                    <setting string="يومية التسوية">
+                        <field name="kw_indemnity_journal_id"/>
+                    </setting>
+                    <setting string="مخصص نهاية الخدمة"
+                             help="المخصص المكوَّن سابقاً. التسوية تُقفله بما استُحق منه، والزائد يُحمَّل مصروفاً.">
+                        <field name="kw_indemnity_provision_account_id"/>
+                    </setting>
+                    <setting string="مصروف نهاية الخدمة">
+                        <field name="kw_indemnity_expense_account_id"/>
+                    </setting>
+                    <setting string="المستحق للموظف">
+                        <field name="kw_indemnity_payable_account_id"/>
+                    </setting>
+                    <setting string="استثناء الإجازة بلا أجر"
+                             help="المكافأة تُبنى على مدة خدمة مستمرة، والفترة التي لم يعمل فيها الموظف ولم يُدفع له لا تبنيها.">
+                        <field name="kw_eos_exclude_unpaid_leave"/>
+                    </setting>
+                    <setting string="أيام العمل في الشهر"
+                             help="المقسوم الذي يُستخرج به أجر اليوم وأجر الساعة من الراتب الشهري. الأجر اليومي في المادة 67 مبني على 26 يوماً.">
+                        <field name="kw_working_days_per_month"/>
+                    </setting>
+                    <setting string="أقصى ساعات إضافية في اليوم"
+                             help="المادة 69: ساعتان في اليوم. التجاوز يُنبَّه عليه ولا يُمنع، فالكشف يسجّل ما حدث فعلاً.">
+                        <field name="kw_ot_max_daily_hours"/>
+                    </setting>
+                    <setting string="بيانات صاحب العمل في ملف الأجور">
+                        <field name="kw_wps_employer_id"/>
+                        <field name="kw_wps_employer_bank_code"/>
+                        <field name="kw_wps_employer_account"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

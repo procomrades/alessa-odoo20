@@ -81,6 +81,10 @@ def parse(path):
 
 # %s, %d, %(name)s - the Latin a placeholder's name must be written in
 PLACEHOLDER = re.compile(r'%(?:\([^)]*\))?[-#0-9. +]*[a-zA-Z]')
+# <span class="o_stat_text">...</span> - markup is not language either, and
+# a class name carries more Latin letters than a short Arabic label carries
+# Arabic ones
+MARKUP = re.compile(r'<[^>]+>')
 
 
 def is_arabic(text):
@@ -102,8 +106,10 @@ def is_arabic(text):
     %(estimate)s بمخصّص %(total)s." is Arabic throughout, yet its three
     placeholders carry 21 Latin letters against the sentence's 19 Arabic
     ones, so it was counted as English and sat in the untranslated list.
+    HTML tags are struck out for the same reason: an Arabic label inside a
+    <span class="o_stat_text"> is outvoted by its own class name.
     """
-    text = PLACEHOLDER.sub('', text)
+    text = MARKUP.sub('', PLACEHOLDER.sub('', text))
     arabic = sum('؀' <= ch <= 'ۿ' for ch in text)
     latin = sum(('a' <= ch <= 'z') or ('A' <= ch <= 'Z') for ch in text)
     return arabic > latin

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_form_kw" model="ir.ui.view">
+        <field name="name">hr.employee.form.kuwait</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='identification_id']" position="after">
+                <field name="civil_id" groups="hr.group_hr_user"/>
+                <field name="kw_residency_article" groups="hr.group_hr_user"/>
+                <field name="kw_passport_expiry" groups="hr.group_hr_user"/>
+                <field name="kw_bank_code" groups="hr.group_hr_user"/>
+                <field name="kw_iban" groups="hr.group_hr_user"
+                       placeholder="KW..."/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

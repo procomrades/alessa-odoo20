@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The three kinds of day of Article 64, each at its statutory rate,
+         plus piece work, which is a fixed amount for a task and no hour.
+         noupdate: a company that raises a rate above the minimum keeps it
+         through every upgrade. -->
+    <data noupdate="1">
+        <record id="overtime_type_after_hours" model="hr.kw.overtime.type">
+            <field name="name">عمل إضافي بعد ساعات العمل الرسمية</field>
+            <field name="sequence">10</field>
+            <field name="day_kind">regular</field>
+            <field name="rate">1.25</field>
+        </record>
+        <record id="overtime_type_rest_day" model="hr.kw.overtime.type">
+            <field name="name">عمل إضافي في يوم الراحة الأسبوعية</field>
+            <field name="sequence">20</field>
+            <field name="day_kind">rest_day</field>
+            <field name="rate">1.50</field>
+        </record>
+        <record id="overtime_type_public_holiday" model="hr.kw.overtime.type">
+            <field name="name">عمل إضافي في العطلات الرسمية والأعياد</field>
+            <field name="sequence">30</field>
+            <field name="day_kind">public_holiday</field>
+            <field name="rate">2.00</field>
+        </record>
+        <record id="overtime_type_piece" model="hr.kw.overtime.type">
+            <field name="name">عمل بالمقطوعية</field>
+            <field name="sequence">40</field>
+            <field name="day_kind">piece</field>
+            <field name="rate">1.00</field>
+        </record>
+    </data>
+</odoo>

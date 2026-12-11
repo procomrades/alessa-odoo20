@@ -515,6 +515,32 @@ TERMS = {
 MORE = {
     # the records and their models
     "Alessa - BoQ to Cost Node": "ربط جدول الكميات بعقد التكلفة",
+    "Alessa - Kuwait Payroll (Indemnity, WPS, Overtime)":
+        "رواتب الكويت (نهاية الخدمة وحماية الأجور والعمل الإضافي)",
+    "Kuwait Labour Law end-of-service, wage protection files and overtime "
+    "rates":
+        "نهاية الخدمة وملفات حماية الأجور وأسعار العمل الإضافي بقانون العمل "
+        "الكويتي",
+    "Kuwait Payroll": "رواتب الكويت",
+    "Employee Contract": "عقد الموظف",
+    "Pay Run": "دفعة رواتب",
+    "Time Type": "نوع الوقت",
+    "Kuwait Payroll Officer": "مسؤول رواتب",
+    "Kuwait Payroll Manager": "مدير رواتب",
+    "Kuwait WPS / Bank Salary File": "ملف حماية الأجور / تحويل الرواتب",
+    "Kuwait Overtime Type": "فئة عمل إضافي",
+    "Kuwait Overtime Band": "شريحة عمل إضافي",
+    "Alessa - Site Overtime at the Labour Law Rate":
+        "أليسا - العمل الإضافي بالموقع بسعر قانون العمل",
+    "Prices a crew sheet's overtime hours at Article 64's rates":
+        "يُسعِّر الساعات الإضافية في كشف العمالة بأسعار المادة 64",
+    "End of Service Settlement": "تسوية نهاية الخدمة",
+    "Prepares a settlement and generates a wage\n                file. Does "
+    "not post the settlement entry.":
+        "يُعدّ التسوية ويُنشئ ملف الأجور. ولا يُرحّل قيد التسوية.",
+    "Posts the end-of-service entry, which is what\n                commits "
+    "the company to the amount.":
+        "يُرحّل قيد نهاية الخدمة، وهو ما يُلزم الشركة بالمبلغ.",
     "Alessa - Site Labour Costing": "تكلفة عمالة الموقع",
     "Site hours reach the cost node they were worked on":
         "ساعات الموقع تصل إلى عقدة التكلفة التي عملت عليها",

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="indemnity_settlement_view_list" model="ir.ui.view">
+        <field name="name">construction.indemnity.settlement.list</field>
+        <field name="model">construction.indemnity.settlement</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="termination_date"/>
+                <field name="termination_reason"/>
+                <field name="years_of_service" digits="[10,2]"/>
+                <field name="tier_percentage" optional="show"/>
+                <field name="gratuity_final" sum="المكافأة"/>
+                <field name="unused_leave_cashout" optional="hide"/>
+                <field name="final_settlement" sum="الإجمالي"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'posted'"
+                       decoration-info="state == 'computed'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="indemnity_settlement_view_form" model="ir.ui.view">
+        <field name="name">construction.indemnity.settlement.form</field>
+        <field name="model">construction.indemnity.settlement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" type="object" string="احسب"
+                            class="btn-primary"
+                            invisible="state not in ('draft', 'computed')"/>
+                    <button name="action_post" type="object" string="ترحيل"
+                            class="btn-primary" invisible="state != 'computed'"
+                            groups="alessa_kw_payroll.group_kw_payroll_manager"/>
+                    <button name="action_cancel" type="object" string="إلغاء"
+                            invisible="state in ('cancel',)"/>
+                    <button name="action_draft" type="object"
+                            string="إرجاع إلى مسوّدة"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,computed,posted"/>
+                </header>
+                <div class="alert alert-warning" role="status"
+                     invisible="not post_blockers">
+                    <field name="post_blockers" readonly="1" nolabel="1"/>
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_move" type="object"
+                                class="oe_stat_button" icon="fa-book"
+                                invisible="not move_id">
+                            <span class="o_stat_text">قيد التسوية</span>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="الموظف">
+                            <field name="employee_id"
+                                   readonly="state != 'draft'"/>
+                            <field name="version_id"
+                                   readonly="state != 'draft'"/>
+                            <field name="hire_date"
+                                   readonly="state != 'draft'"/>
+                            <field name="termination_date"
+                                   readonly="state != 'draft'"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="شروط الاستحقاق">
+                            <field name="termination_reason"
+                                   readonly="state != 'draft'"/>
+                            <field name="wage_type"
+                                   readonly="state != 'draft'"/>
+                            <field name="contract_term"
+                                   readonly="state != 'draft'"/>
+                            <field name="last_full_salary"
+                                   readonly="state != 'draft'"/>
+                            <field name="unused_leave_days"
+                                   readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group string="الحساب" invisible="state == 'draft'">
+                        <group>
+                            <field name="years_of_service"/>
+                            <field name="excluded_service_days"/>
+                            <field name="entitled_days"/>
+                            <field name="daily_wage"/>
+                        </group>
+                        <group>
+                            <field name="gratuity_uncapped"/>
+                            <field name="cap_amount"/>
+                            <field name="cap_applied"/>
+                            <field name="gratuity_before_tier"/>
+                            <field name="tier_percentage"/>
+                        </group>
+                    </group>
+                    <group invisible="state == 'draft'">
+                        <group>
+                            <field name="gratuity_final"/>
+                            <field name="unused_leave_cashout"/>
+                            <field name="final_settlement"
+                                   class="oe_subtotal_footer_separator"/>
+                        </group>
+                        <group>
+                            <field name="applied_articles"/>
+                            <field name="computed_on"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="indemnity_settlement_action" model="ir.actions.act_window">
+        <field name="name">تسويات نهاية الخدمة</field>
+        <field name="res_model">construction.indemnity.settlement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

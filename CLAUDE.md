@@ -51,6 +51,16 @@ These are version facts, verified here, not style preferences:
   `attrs`/`states` are hard errors in v20.
 - `name_get` is gone (use `_compute_display_name`); `_check_recursion` is now
   `_has_cycle` with inverted meaning; `datas` → `raw`.
+- **The working timezone moved from the calendar to the resource.**
+  `resource.calendar.tz` no longer exists and reading it raises rather than
+  returning UTC, so code ported from an older version silently loses the
+  zone. It reaches an employee through `resource.mixin`, so `employee.tz`
+  is the field. A date read in the wrong zone lands on the wrong day, which
+  for overtime means the wrong Labour Law rate.
+- `resource.calendar.attendance` has no `name`, and `day_period` is a stored
+  compute — writing either raises `Invalid field`. `dayofweek` is still
+  writable. An employee's `resource_calendar_id` is **required**, so the
+  unconfigured case is not a missing calendar but one with no attendances.
 - A Selection field's `.selection` is a **tuple**, not a list; use
   `field.get_values(env)`.
 - `widget="percentage"` multiplies its value by 100 — do not use it on a field
