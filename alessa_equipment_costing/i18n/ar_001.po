@@ -1,0 +1,1136 @@
+# Arabic (ar_001) for alessa_equipment_costing.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_equipment_costing
+#: model:ir.module.module,description:base.module_alessa_equipment_costing
+msgid ""
+"\n"
+"The fourth line of the cost breakdown\n"
+"=====================================\n"
+"A cost node already reads material, labour and subcontract. Plant was\n"
+"inside none of them: an excavator on hire landed in the supplier's bill\n"
+"with no node on it, and an owned machine landed nowhere at all, so an\n"
+"earthworks zone that spent three weeks on a rented breaker reported the\n"
+"hire as general overhead and the company's own loader as free.\n"
+"\n"
+"So this is the register and the daily sheet. The register says what a\n"
+"machine is and what an hour or a day of it is charged at; the sheet says\n"
+"where it worked. Confirming writes the analytic lines, and the node's\n"
+"rollup picks them up without being told equipment exists - the same route\n"
+"the crew sheet takes.\n"
+"\n"
+"Three things that are easy to get wrong and are not:\n"
+"\n"
+"* An owned machine and a hired one are not priced the same way. An owned\n"
+"  one is charged out at an internal rate the company sets to recover its\n"
+"  own cost; a hired one is charged at the vendor's rate, which is a fact\n"
+"  about an invoice. One field for both would make a rate change on an\n"
+"  owned machine look like a renegotiated hire.\n"
+"* The analytic line carries no employee. The operator is recorded on the\n"
+"  deployment line, not on the analytic line, because a cost node reads\n"
+"  labour by whether an employee is on the line - and an operator written\n"
+"  there would make one hour of plant count as both labour and equipment,\n"
+"  so a node's breakdown would sum above its own total.\n"
+"* A machine billed by the day cannot be on two sheets for one day. Hours\n"
+"  split across zones; a day does not, and charging two days for one is\n"
+"  how plant cost quietly exceeds the hire invoice.\n"
+""
+msgstr ""
+"\n"
+"السطر الرابع من تفصيل التكلفة\n"
+"=============================\n"
+"عقدة التكلفة تقرأ المواد والعمالة والمقاولين. والمعدات لم تكن في أيٍّ\n"
+"منها: الحفار المستأجر يسقط في فاتورة المورّد بلا عقدة عليها، والمعدة\n"
+"المملوكة لا تسقط في شيء أصلاً، فتُظهر منطقةُ حفرٍ أمضت ثلاثة أسابيع على\n"
+"هدّار مستأجر الإيجارَ مصروفاً عاماً، وشيولَ الشركة مجاناً.\n"
+"\n"
+"فهذا السجل والكشف اليومي: السجل يقول ما هي المعدة وبكم تُحمَّل ساعتها\n"
+"أو يومها، والكشف يقول أين عملت. واعتماد الكشف يكتب السطور التحليلية،\n"
+"فتصل إلى العقدة بالطريق نفسه الذي يسلكه كشف العمالة، دون أن تُخبر\n"
+"العقدة بوجود معدات.\n"
+"\n"
+"وثلاثة أمور يسهل الخطأ فيها، ولم يُخطأ:\n"
+"\n"
+"* المملوكة والمستأجرة لا تُسعَّران بالطريقة نفسها. المملوكة تُحمَّل بسعر\n"
+"  داخلي تضعه الشركة لتغطية تكلفتها، والمستأجرة بسعر المورّد وهو حقيقة\n"
+"  عن فاتورة. وخانةٌ واحدة لهما تجعل تغيير سعر معدة مملوكة يبدو كإعادة\n"
+"  تفاوض على إيجار.\n"
+"* السطر التحليلي لا يحمل موظفاً. المشغّل يُسجَّل في سطر الكشف لا في\n"
+"  السطر التحليلي، لأن العقدة تقرأ عمالتها بوجود موظف على السطر، ولو\n"
+"  كُتب المشغّل هناك لحُسبت ساعة المعدة عمالةً ومعداتٍ معاً، فزاد تفصيل\n"
+"  العقدة على إجماليها.\n"
+"* المعدة المحسوبة باليوم لا تكون في كشفين عن يوم واحد. الساعات تُجزَّأ\n"
+"  بين الأجزاء، واليوم لا يُجزَّأ، وتسجيله مرتين يجعل تكلفة المعدات\n"
+"  تتجاوز فاتورة الإيجار بلا أن يبدو في أي كشف خطأ.\n"
+""
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "%(amount)s منها إيجار خارجي، يُطابَق بفواتير المورّدين."
+msgstr "%(amount)s منها إيجار خارجي، يُطابَق بفواتير المورّدين."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "%(count)s من المعدات بلا سعر: %(names)s. تشغيلها سيُحمَّل بصفر، فيظهر الجزء أرخص مما هو."
+msgstr "%(count)s من المعدات بلا سعر: %(names)s. تشغيلها سيُحمَّل بصفر، فيظهر الجزء أرخص مما هو."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "%(count)s من المعدات بلا كمية تشغيل: %(names)s."
+msgstr "%(count)s من المعدات بلا كمية تشغيل: %(names)s."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "%(count)s من المعدات مسجَّلة في الصيانة أو خارج الخدمة: %(names)s. إن كانت عملت فعلاً فصحّح حالتها في السجل أولاً."
+msgstr "%(count)s من المعدات مسجَّلة في الصيانة أو خارج الخدمة: %(names)s. إن كانت عملت فعلاً فصحّح حالتها في السجل أولاً."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "%(count)s من سطور الكشف مرتبطة بقيود محاسبية، فلا يرفعها الإلغاء."
+msgstr "%(count)s من سطور الكشف مرتبطة بقيود محاسبية، فلا يرفعها الإلغاء."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "%(name)s - %(qty)s %(unit)s"
+msgstr "%(name)s - %(qty)s %(unit)s"
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "%(name)s كتب %(count)s سطراً تحليلياً. ألغِ الكشف - فيرفعها - ثم انسخه إن احتجت تصحيحه."
+msgstr "%(name)s كتب %(count)s سطراً تحليلياً. ألغِ الكشف - فيرفعها - ثم انسخه إن احتجت تصحيحه."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid ""
+"%(name)s لا يُعتمد:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يُعتمد:\n"
+"\n"
+"%(blockers)s"
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "%(name)s محسوبة باليوم، ومُسجَّلة في %(date)s على %(sheets)s. اليوم لا يُجزَّأ، فتسجيله مرتين يُحمّل العمل يومين عن يوم."
+msgstr "%(name)s محسوبة باليوم، ومُسجَّلة في %(date)s على %(sheets)s. اليوم لا يُجزَّأ، فتسجيله مرتين يُحمّل العمل يومين عن يوم."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "%(name)s مُسجَّل لها %(hours)s ساعة في يوم واحد."
+msgstr "%(name)s مُسجَّل لها %(hours)s ساعة في يوم واحد."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "%(node)s عقدة تكلفة تابعة لـ%(owner)s، والكشف على %(project)s."
+msgstr "%(node)s عقدة تكلفة تابعة لـ%(owner)s، والكشف على %(project)s."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment.py:0
+msgid "%s لا يكون سالباً."
+msgstr "%s لا يكون سالباً."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "%s ليس مسوّدة."
+msgstr "%s ليس مسوّدة."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment.py:0
+msgid "%s مستأجرة ولا مورّد لها. فاتورة الإيجار تأتي من أحد، ولا تُطابَق بغير اسمه."
+msgstr "%s مستأجرة ولا مورّد لها. فاتورة الإيجار تأتي من أحد، ولا تُطابَق بغير اسمه."
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_form
+msgid "<span class=\"o_stat_text\">سطر تحليلي</span>"
+msgstr "<span class=\"o_stat_text\">سطر تحليلي</span>"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__message_needaction
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: alessa_equipment_costing
+#: model:ir.module.module,shortdesc:base.module_alessa_equipment_costing
+msgid "Alessa - Equipment Costing"
+msgstr "أليسا - تكاليف المعدات"
+
+#. module: alessa_equipment_costing
+#: model:ir.model,name:alessa_equipment_costing.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "سطر تحليلي"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__message_attachment_count
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: alessa_equipment_costing
+#: model:ir.model,name:alessa_equipment_costing.model_construction_equipment
+msgid "Construction Equipment"
+msgstr "معدات الإنشاء"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__create_uid
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__create_uid
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__create_date
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__create_date
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__currency_id
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__currency_id
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model,name:alessa_equipment_costing.model_construction_equipment_log_line
+msgid "Daily Equipment Deployment Line"
+msgstr "سطر كشف تشغيل المعدات"
+
+#. module: alessa_equipment_costing
+#: model:ir.model,name:alessa_equipment_costing.model_construction_equipment_log
+msgid "Daily Equipment Deployment Sheet"
+msgstr "كشف تشغيل المعدات اليومي"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_cost_node__display_name
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__display_name
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__display_name
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_form
+msgid "EXC-02"
+msgstr "EXC-02"
+
+#. module: alessa_equipment_costing
+#: model:ir.module.module,summary:base.module_alessa_equipment_costing
+msgid "Fleet and hired plant, costed by the day against a cost node"
+msgstr "المعدات المملوكة والمستأجرة، محمَّلةً على عقدة التكلفة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__message_follower_ids
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__message_partner_ids
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__has_message
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_cost_node__id
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__id
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__id
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__message_needaction
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__message_has_error
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__message_has_sms_error
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log__message_has_error
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__message_is_follower
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: alessa_equipment_costing
+#: model:res.groups,comment:alessa_equipment_costing.group_equipment_manager
+msgid ""
+"Keeps the register and its rates, and\n"
+"                confirms or cancels a sheet - which is what puts plant cost\n"
+"                on the job and takes it off again."
+msgstr "يحفظ السجل وأسعاره، ويعتمد الكشف أو يلغيه، وهو ما يُحمّل تكلفة المعدات على العمل ويرفعها عنه."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__write_uid
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__write_uid
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__write_date
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__write_date
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: alessa_equipment_costing
+#: model:res.groups,name:alessa_equipment_costing.group_equipment_manager
+msgid "Manage Equipment and Rates"
+msgstr "إدارة المعدات وأسعارها"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__message_has_error
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__message_ids
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط التالي"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: alessa_equipment_costing
+#: model:res.groups.privilege,placeholder:alessa_equipment_costing.res_groups_privilege_equipment
+msgid "No"
+msgstr "لا"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__message_needaction_counter
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__message_has_error_counter
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__message_needaction_counter
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__message_has_error_counter
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: alessa_equipment_costing
+#: model:ir.model,name:alessa_equipment_costing.model_construction_cost_node
+msgid "Project Cost Node"
+msgstr "عقدة تكلفة المشروع"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__rating_ids
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: alessa_equipment_costing
+#: model:res.groups,name:alessa_equipment_costing.group_equipment_operator
+msgid "Record Equipment Deployment"
+msgstr "تسجيل تشغيل المعدات"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__message_has_sms_error
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: alessa_equipment_costing
+#: model:res.groups.privilege,name:alessa_equipment_costing.res_groups_privilege_equipment
+msgid "Site Equipment"
+msgstr "معدات الموقع"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مضى\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي المسجّل."
+
+#. module: alessa_equipment_costing
+#: model:res.groups,comment:alessa_equipment_costing.group_equipment_operator
+msgid ""
+"Writes the daily deployment sheet. Records\n"
+"                what worked where; does not set what it costs."
+msgstr "يكتب كشف التشغيل اليومي: ما عمل وأين. ولا يضع سعره."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "id"
+msgstr "id"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__billing_basis
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__billing_basis
+msgid "أساس الحساب"
+msgstr "أساس الحساب"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_cost_node__actual_equipment_days
+msgid "أيام المعدات"
+msgstr "أيام المعدات"
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "أُلغي الكشف وأُزيلت تكلفته."
+msgstr "أُلغي الكشف وأُزيلت تكلفته."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__total_days
+msgid "إجمالي الأيام"
+msgstr "إجمالي الأيام"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__total_cost
+msgid "إجمالي التكلفة"
+msgstr "إجمالي التكلفة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__total_hours
+msgid "إجمالي الساعات"
+msgstr "إجمالي الساعات"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_form
+msgid "إعادة إلى مسوّدة"
+msgstr "إعادة إلى مسوّدة"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_form
+msgid "إلغاء"
+msgstr "إلغاء"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__ownership__rented
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_search
+msgid "إيجار خارجي"
+msgstr "إيجار خارجي"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_form
+msgid "اسم المعدة"
+msgstr "اسم المعدة"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_form
+msgid "اعتماد"
+msgstr "اعتماد"
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "اعتُمد: %(count)s معدة، %(cost)s، منها %(rented)s إيجاراً."
+msgstr "اعتُمد: %(count)s معدة، %(cost)s، منها %(rented)s إيجاراً."
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_list
+msgid "الأيام"
+msgstr "الأيام"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_list
+msgid "الإيجار"
+msgstr "الإيجار"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__name
+msgid "الاسم"
+msgstr "الاسم"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__date
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__date
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_search
+msgid "التاريخ"
+msgstr "التاريخ"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__total_cost
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_list
+msgid "التكلفة"
+msgstr "التكلفة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log__cost_node_id
+msgid "الجزء الذي عملت عليه المعدات في هذا اليوم. يُطبّق على كل سطور الكشف، ويجوز لسطر أن يخالفه."
+msgstr "الجزء الذي عملت عليه المعدات في هذا اليوم. يُطبّق على كل سطور الكشف، ويجوز لسطر أن يخالفه."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__state
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__state
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__state
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_search
+msgid "الحالة"
+msgstr "الحالة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__name
+msgid "الرقم"
+msgstr "الرقم"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__code
+msgid "الرمز"
+msgstr "الرمز"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_list
+msgid "الساعات"
+msgstr "الساعات"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__analytic_line_id
+msgid "السطر التحليلي"
+msgstr "السطر التحليلي"
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__analytic_line_ids
+msgid "السطور التحليلية"
+msgstr "السطور التحليلية"
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment.py:0
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__internal_rate
+msgid "السعر الداخلي"
+msgstr "السعر الداخلي"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__rate_applied
+msgid "السعر المطبّق"
+msgstr "السعر المطبّق"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__company_id
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__company_id
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__company_id
+msgid "الشركة"
+msgstr "الشركة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__log_id
+msgid "الكشف"
+msgstr "الكشف"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_account_analytic_line__equipment_log_id
+msgid "الكشف اليومي الذي كتب هذا السطر. السطر المكتوب بكشف يُرفع بإلغائه، فلا تبقى تكلفة على العمل بعد إلغاء كشفها."
+msgstr "الكشف اليومي الذي كتب هذا السطر. السطر المكتوب بكشف يُرفع بإلغائه، فلا تبقى تكلفة على العمل بعد إلغاء كشفها."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__quantity_used
+msgid "الكمية"
+msgstr "الكمية"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__project_id
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_search
+msgid "المشروع"
+msgstr "المشروع"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__operator_id
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__operator_id
+msgid "المشغّل"
+msgstr "المشغّل"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__operator_id
+msgid "المشغّل المعتاد، للمعرفة لا للتكلفة: ساعاته تُحمَّل من كشف العمالة، وسعر المعدة يُفترض أنه يشمل مشغّلها."
+msgstr "المشغّل المعتاد، للمعرفة لا للتكلفة: ساعاته تُحمَّل من كشف العمالة، وسعر المعدة يُفترض أنه يشمل مشغّلها."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__line_ids
+#: model:ir.ui.menu,name:alessa_equipment_costing.menu_equipment_root
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_search
+msgid "المعدات"
+msgstr "المعدات"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_account_analytic_line__equipment_id
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__equipment_id
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_form
+msgid "المعدة"
+msgstr "المعدة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_account_analytic_line__equipment_id
+msgid "المعدة التي صُرفت عليها هذه التكلفة. تُقرأ منها تكلفة المعدة على عقدة التكلفة."
+msgstr "المعدة التي صُرفت عليها هذه التكلفة. تُقرأ منها تكلفة المعدة على عقدة التكلفة."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.constraint,message:alessa_equipment_costing.constraint_construction_equipment_log_line_unique_equipment_per_log
+msgid "المعدة مُسجَّلة مرتين في الكشف نفسه."
+msgstr "المعدة مُسجَّلة مرتين في الكشف نفسه."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__ownership
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__ownership
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_search
+msgid "الملكية"
+msgstr "الملكية"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_form
+msgid "الملكية والسعر"
+msgstr "الملكية والسعر"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__ownership
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log_line__ownership
+msgid "المملوكة تُحمَّل بسعر داخلي تضعه الشركة لتغطية تكلفتها، والمستأجرة بسعر المورّد. وهما رقمان مختلفان لأسباب مختلفة."
+msgstr "المملوكة تُحمَّل بسعر داخلي تضعه الشركة لتغطية تكلفتها، والمستأجرة بسعر المورّد. وهما رقمان مختلفان لأسباب مختلفة."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__supplier_id
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__supplier_id
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_search
+msgid "المورّد"
+msgstr "المورّد"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__category
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_search
+msgid "النوع"
+msgstr "النوع"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__billing_basis__hourly
+msgid "بالساعة"
+msgstr "بالساعة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__billing_basis
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log_line__billing_basis
+msgid "بالساعة أو باليوم. وهو ما تعنيه الكمية في كشف التشغيل."
+msgstr "بالساعة أو باليوم. وهو ما تعنيه الكمية في كشف التشغيل."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__billing_basis__daily
+msgid "باليوم"
+msgstr "باليوم"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_search
+msgid "بلا سعر"
+msgstr "بلا سعر"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__rented_cost
+msgid "تكلفة المستأجرة"
+msgstr "تكلفة المستأجرة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__owned_cost
+msgid "تكلفة المملوكة"
+msgstr "تكلفة المملوكة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log_line__cost_node_id
+msgid "تُترك فارغة فتتبع عقدة الكشف. وتُملأ حين تنتقل المعدة إلى جزء آخر في اليوم نفسه."
+msgstr "تُترك فارغة فتتبع عقدة الكشف. وتُملأ حين تنتقل المعدة إلى جزء آخر في اليوم نفسه."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "جديد"
+msgstr "جديد"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__state
+msgid "حالة المعدة في السجل. تُحرّك باليد: الكشف يُكتب عن يوم مضى، فلو حرّكها لأصبحت الحالة صورةً عن آخر كشف اعتُمد لا عن الواقع."
+msgstr "حالة المعدة في السجل. تُحرّك باليد: الكشف يُكتب عن يوم مضى، فلو حرّكها لأصبحت الحالة صورةً عن آخر كشف اعتُمد لا عن الواقع."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__category__excavator
+msgid "حفار"
+msgstr "حفار"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__state__retired
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_form
+msgid "خارج الخدمة"
+msgstr "خارج الخدمة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__category__mixer
+msgid "خلاطة"
+msgstr "خلاطة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__category__crane
+msgid "رافعة"
+msgstr "رافعة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__plate_or_serial
+msgid "رقم اللوحة أو الهيكل"
+msgstr "رقم اللوحة أو الهيكل"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__plate_or_serial
+msgid "رقم اللوحة للمركبات والمعدات المرخّصة، ورقم الهيكل لما لا يُرخَّص. هو ما يُطابَق به على فاتورة الإيجار."
+msgstr "رقم اللوحة للمركبات والمعدات المرخّصة، ورقم الهيكل لما لا يُرخَّص. هو ما يُطابَق به على فاتورة الإيجار."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.constraint,message:alessa_equipment_costing.constraint_construction_equipment_code_unique
+msgid "رمز المعدة مُسجَّل مرتين في الشركة نفسها."
+msgstr "رمز المعدة مُسجَّل مرتين في الشركة نفسها."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__code
+msgid "رمز قصير يُنادى به في الموقع، مثل EXC-02. وهو ما يُكتب في كشف التشغيل، فلا يتكرّر."
+msgstr "رمز قصير يُنادى به في الموقع، مثل EXC-02. وهو ما يُكتب في كشف التشغيل، فلا يتكرّر."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log_line__quantity_used
+msgid "ساعات أو أيام، بحسب أساس حساب المعدة."
+msgstr "ساعات أو أيام، بحسب أساس حساب المعدة."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_cost_node__actual_equipment_hours
+msgid "ساعات المعدات"
+msgstr "ساعات المعدات"
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "ساعة"
+msgstr "ساعة"
+
+#. module: alessa_equipment_costing
+#: model:ir.actions.act_window,name:alessa_equipment_costing.equipment_action
+#: model:ir.ui.menu,name:alessa_equipment_costing.menu_equipment_register
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_list
+msgid "سجل المعدات والآليات"
+msgstr "سجل المعدات والآليات"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.actions.act_window,help:alessa_equipment_costing.equipment_action
+msgid ""
+"سجّل كل معدة مرة واحدة بسعرها، ثم اكتب كشف التشغيل اليومي:\n"
+"                فتُحمَّل تكلفتها على الجزء الذي عملت عليه، لا على المشروع\n"
+"                عموماً."
+msgstr ""
+"سجّل كل معدة مرة واحدة بسعرها، ثم اكتب كشف التشغيل اليومي:\n"
+"                فتُحمَّل تكلفتها على الجزء الذي عملت عليه، لا على المشروع\n"
+"                عموماً."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_account_analytic_line__equipment_log_line_id
+msgid "سطر الكشف"
+msgstr "سطر الكشف"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_account_analytic_line__equipment_log_line_id
+msgid "سطر الكشف الذي كتب هذه التكلفة. الكشف يقرأ تكلفته من هنا بعد الاعتماد، فلا يحمل رقماً ثانياً يحتاج تجميداً."
+msgstr "سطر الكشف الذي كتب هذه التكلفة. الكشف يقرأ تكلفته من هنا بعد الاعتماد، فلا يحمل رقماً ثانياً يحتاج تجميداً."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__log_line_ids
+msgid "سطور التشغيل"
+msgstr "سطور التشغيل"
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment.py:0
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__rental_rate
+msgid "سعر الإيجار"
+msgstr "سعر الإيجار"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__rental_rate
+msgid "سعر الوحدة في عقد الإيجار. حقيقةٌ عن الاتفاق، لا تقدير."
+msgstr "سعر الوحدة في عقد الإيجار. حقيقةٌ عن الاتفاق، لا تقدير."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__category__scaffolding
+msgid "سقالات"
+msgstr "سقالات"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__category__loader
+msgid "شيول"
+msgstr "شيول"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_form
+msgid "صيانة"
+msgstr "صيانة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__analytic_line_count
+msgid "عدد السطور التحليلية"
+msgstr "عدد السطور التحليلية"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__machine_count
+msgid "عدد المعدات"
+msgstr "عدد المعدات"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__cost_node_id
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__cost_node_id
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_search
+msgid "عقدة التكلفة"
+msgstr "عقدة التكلفة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_cost_node__actual_equipment
+msgid "فعلي المعدات"
+msgstr "فعلي المعدات"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_cost_node__rented_equipment_cost
+msgid "فعلي المعدات المستأجرة"
+msgstr "فعلي المعدات المستأجرة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_cost_node__owned_equipment_cost
+msgid "فعلي المعدات المملوكة"
+msgstr "فعلي المعدات المملوكة"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_search
+msgid "في الخدمة"
+msgstr "في الخدمة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__state__maintenance
+msgid "في الصيانة"
+msgstr "في الصيانة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__state__deployed
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_form
+msgid "في الموقع"
+msgstr "في الموقع"
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "كشف التشغيل يُكتب عن يوم مضى أو عن اليوم، لا عن %(date)s."
+msgstr "كشف التشغيل يُكتب عن يوم مضى أو عن اليوم، لا عن %(date)s."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_account_analytic_line__equipment_log_id
+msgid "كشف المعدات"
+msgstr "كشف المعدات"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_form
+msgid "كشف تشغيل المعدات"
+msgstr "كشف تشغيل المعدات"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.actions.act_window,help:alessa_equipment_costing.equipment_log_action
+msgid ""
+"كشف واحد لكل يوم ولكل جزء من المشروع. اعتماده يكتب السطور\n"
+"                التحليلية، فتظهر تكلفة المعدات على العقدة بجوار المواد\n"
+"                والعمالة والمقاولين."
+msgstr ""
+"كشف واحد لكل يوم ولكل جزء من المشروع. اعتماده يكتب السطور\n"
+"                التحليلية، فتظهر تكلفة المعدات على العقدة بجوار المواد\n"
+"                والعمالة والمقاولين."
+
+#. module: alessa_equipment_costing
+#: model:ir.ui.menu,name:alessa_equipment_costing.menu_equipment_logs
+msgid "كشوف التشغيل اليومية"
+msgstr "كشوف التشغيل اليومية"
+
+#. module: alessa_equipment_costing
+#: model:ir.actions.act_window,name:alessa_equipment_costing.equipment_log_action
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_list
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_search
+msgid "كشوف تشغيل المعدات"
+msgstr "كشوف تشغيل المعدات"
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "كمية التشغيل لا تكون سالبة."
+msgstr "كمية التشغيل لا تكون سالبة."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "لا عقدة تكلفة، لا في الكشف ولا في كل سطوره. التكلفة ستُحمَّل على المشروع دون أن يُعرف على أي جزء منه."
+msgstr "لا عقدة تكلفة، لا في الكشف ولا في كل سطوره. التكلفة ستُحمَّل على المشروع دون أن يُعرف على أي جزء منه."
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.actions.act_window,help:alessa_equipment_costing.equipment_log_action
+msgid "لا كشوف تشغيل."
+msgstr "لا كشوف تشغيل."
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "لا معدات في الكشف."
+msgstr "لا معدات في الكشف."
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.actions.act_window,help:alessa_equipment_costing.equipment_action
+msgid "لا معدات مسجَّلة."
+msgstr "لا معدات مسجَّلة."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__internal_rate
+msgid "ما تُحمَّل به الوحدة من هذه المعدة المملوكة على المشروع. يُوضع لتغطية الإهلاك والوقود والصيانة والمشغّل."
+msgstr "ما تُحمَّل به الوحدة من هذه المعدة المملوكة على المشروع. يُوضع لتغطية الإهلاك والوقود والصيانة والمشغّل."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_cost_node__actual_equipment
+msgid "ما صُرف على هذه العقدة من تشغيل المعدات، من نفس السطور التحليلية التي يقرأها الفعلي الكلي."
+msgstr "ما صُرف على هذه العقدة من تشغيل المعدات، من نفس السطور التحليلية التي يقرأها الفعلي الكلي."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log__confirm_blockers
+msgid "ما يرفضه الاعتماد، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+msgstr "ما يرفضه الاعتماد، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__confirm_blockers
+msgid "ما يمنع الاعتماد"
+msgstr "ما يمنع الاعتماد"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_cost_node__rented_equipment_cost
+msgid "ما يُطابَق بفواتير المورّدين. وهو الرقم الذي يُقارن بها، لا الإجمالي."
+msgstr "ما يُطابَق بفواتير المورّدين. وهو الرقم الذي يُقارن بها، لا الإجمالي."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment__supplier_id
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log_line__supplier_id
+msgid "مالك المعدة المستأجرة. وهو من تُطابَق فاتورته بما حُمّل على المشاريع."
+msgstr "مالك المعدة المستأجرة. وهو من تُطابَق فاتورته بما حُمّل على المشاريع."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__state__available
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_form
+msgid "متاحة"
+msgstr "متاحة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_cost_node__actual_equipment_hours
+msgid "مجموع ساعات المعدات المحسوبة بالساعة. المحسوبة باليوم لا تُجمع معها، فالساعة واليوم وحدتان لا تُضافان."
+msgstr "مجموع ساعات المعدات المحسوبة بالساعة. المحسوبة باليوم لا تُجمع معها، فالساعة واليوم وحدتان لا تُضافان."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__category__vehicle
+msgid "مركبة نقل"
+msgstr "مركبة نقل"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment_log__state__draft
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_search
+msgid "مسوّدة"
+msgstr "مسوّدة"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_form
+msgid "معدة"
+msgstr "معدة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment__note
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log__note
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_form
+msgid "ملاحظات"
+msgstr "ملاحظات"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_equipment_log_line__notes
+msgid "ملاحظة"
+msgstr "ملاحظة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment_log__state__cancel
+msgid "ملغى"
+msgstr "ملغى"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__ownership__owned
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_view_search
+msgid "ملك الشركة"
+msgstr "ملك الشركة"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,help:alessa_equipment_costing.field_construction_equipment_log_line__operator_id
+msgid "من شغّلها في هذا اليوم. للمعرفة لا للتكلفة: ساعاته تُحمَّل من كشف العمالة، ولو حُمّلت من هنا لحُسبت مرتين."
+msgstr "من شغّلها في هذا اليوم. للمعرفة لا للتكلفة: ساعاته تُحمَّل من كشف العمالة، ولو حُمّلت من هنا لحُسبت مرتين."
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment__category__generator
+msgid "مولد"
+msgstr "مولد"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields.selection,name:alessa_equipment_costing.selection__construction_equipment_log__state__confirmed
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_search
+msgid "مُعتمد"
+msgstr "مُعتمد"
+
+#. module: alessa_equipment_costing
+#: model:ir.model.fields,field_description:alessa_equipment_costing.field_construction_cost_node__equipment_percent
+msgid "نسبة المعدات من الفعلي %"
+msgstr "نسبة المعدات من الفعلي %"
+
+#. module: alessa_equipment_costing
+#: model_terms:ir.ui.view,arch_db:alessa_equipment_costing.equipment_log_view_search
+msgid "هذا الشهر"
+msgstr "هذا الشهر"
+
+#. module: alessa_equipment_costing
+#. odoo-python
+#: code:addons/alessa_equipment_costing/models/equipment_log.py:0
+msgid "يوم"
+msgstr "يوم"
+

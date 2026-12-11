@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Targets actual_own, not actual_labour: alessa_labour_costing may or
+         may not be installed, and anchoring on its field would make this
+         module depend on it through the view. -->
+    <record id="cost_node_view_form_equipment" model="ir.ui.view">
+        <field name="name">construction.cost.node.form.equipment</field>
+        <field name="model">construction.cost.node</field>
+        <field name="inherit_id" ref="alessa_cost_hierarchy.cost_node_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='actual_own']" position="after">
+                <field name="actual_equipment"/>
+                <field name="owned_equipment_cost"/>
+                <field name="rented_equipment_cost"/>
+                <field name="actual_equipment_hours"/>
+                <field name="actual_equipment_days"/>
+                <field name="equipment_percent" widget="float"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

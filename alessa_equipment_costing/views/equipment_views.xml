@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equipment_view_list" model="ir.ui.view">
+        <field name="name">construction.equipment.list</field>
+        <field name="model">construction.equipment</field>
+        <field name="arch" type="xml">
+            <list string="سجل المعدات والآليات">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="ownership"/>
+                <field name="supplier_id" optional="show"/>
+                <field name="plate_or_serial" optional="hide"/>
+                <field name="billing_basis"/>
+                <field name="internal_rate"
+                       column_invisible="context.get('hide_rates')"/>
+                <field name="rental_rate"
+                       column_invisible="context.get('hide_rates')"/>
+                <field name="operator_id" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'available'"
+                       decoration-info="state == 'deployed'"
+                       decoration-warning="state == 'maintenance'"
+                       decoration-danger="state == 'retired'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipment_view_form" model="ir.ui.view">
+        <field name="name">construction.equipment.form</field>
+        <field name="model">construction.equipment</field>
+        <field name="arch" type="xml">
+            <form string="معدة">
+                <header>
+                    <button name="action_set_available" type="object"
+                            string="متاحة" invisible="state == 'available'"
+                            groups="alessa_equipment_costing.group_equipment_manager"/>
+                    <button name="action_set_deployed" type="object"
+                            string="في الموقع" invisible="state == 'deployed'"
+                            groups="alessa_equipment_costing.group_equipment_manager"/>
+                    <button name="action_set_maintenance" type="object"
+                            string="صيانة" invisible="state == 'maintenance'"
+                            groups="alessa_equipment_costing.group_equipment_manager"/>
+                    <button name="action_retire" type="object"
+                            string="خارج الخدمة" invisible="state == 'retired'"
+                            groups="alessa_equipment_costing.group_equipment_manager"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="available,deployed,maintenance"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="code"/>
+                        <h1><field name="code" placeholder="EXC-02"/></h1>
+                        <h2><field name="name" placeholder="اسم المعدة"/></h2>
+                    </div>
+                    <group>
+                        <group string="المعدة">
+                            <field name="category"/>
+                            <field name="plate_or_serial"/>
+                            <field name="operator_id"/>
+                            <field name="company_id"
+                                   groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="الملكية والسعر">
+                            <field name="ownership"/>
+                            <field name="supplier_id"
+                                   required="ownership == 'rented'"
+                                   invisible="ownership != 'rented'"/>
+                            <field name="billing_basis"/>
+                            <!-- Only one of the two applies, and showing
+                                 both invites filling both: a rate that is
+                                 not the one in force is a figure somebody
+                                 will later quote. -->
+                            <field name="internal_rate"
+                                   invisible="ownership != 'owned'"/>
+                            <field name="rental_rate"
+                                   invisible="ownership != 'rented'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="equipment_view_search" model="ir.ui.view">
+        <field name="name">construction.equipment.search</field>
+        <field name="model">construction.equipment</field>
+        <field name="arch" type="xml">
+            <search string="المعدات">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="plate_or_serial"/>
+                <field name="supplier_id"/>
+                <filter name="owned" string="ملك الشركة"
+                        domain="[('ownership', '=', 'owned')]"/>
+                <filter name="rented" string="إيجار خارجي"
+                        domain="[('ownership', '=', 'rented')]"/>
+                <separator/>
+                <filter name="in_service" string="في الخدمة"
+                        domain="[('state', 'in', ('available', 'deployed'))]"/>
+                <filter name="unpriced" string="بلا سعر"
+                        domain="['|',
+                                 '&amp;', ('ownership', '=', 'owned'),
+                                          ('internal_rate', '=', 0),
+                                 '&amp;', ('ownership', '=', 'rented'),
+                                          ('rental_rate', '=', 0)]"/>
+                <group>
+                    <filter name="group_category" string="النوع"
+                            context="{'group_by': 'category'}"/>
+                    <filter name="group_ownership" string="الملكية"
+                            context="{'group_by': 'ownership'}"/>
+                    <filter name="group_supplier" string="المورّد"
+                            context="{'group_by': 'supplier_id'}"/>
+                    <filter name="group_state" string="الحالة"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="equipment_action" model="ir.actions.act_window">
+        <field name="name">سجل المعدات والآليات</field>
+        <field name="res_model">construction.equipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiley_face">
+                لا معدات مسجَّلة.
+            </p>
+            <p>
+                سجّل كل معدة مرة واحدة بسعرها، ثم اكتب كشف التشغيل اليومي:
+                فتُحمَّل تكلفتها على الجزء الذي عملت عليه، لا على المشروع
+                عموماً.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+acc_equipment_read,Equipment register read,construction.equipment,base.group_user,r,
+acc_equipment_manager,Equipment register manage,construction.equipment,alessa_equipment_costing.group_equipment_manager,crud,
+acc_equipment_log_read,Equipment sheet read,construction.equipment.log,base.group_user,r,
+acc_equipment_log_operator,Equipment sheet record,construction.equipment.log,alessa_equipment_costing.group_equipment_operator,cru,
+acc_equipment_log_manager,Equipment sheet manage,construction.equipment.log,alessa_equipment_costing.group_equipment_manager,crud,
+acc_equipment_log_line_read,Equipment sheet line read,construction.equipment.log.line,base.group_user,r,
+acc_equipment_log_line_operator,Equipment sheet line record,construction.equipment.log.line,alessa_equipment_costing.group_equipment_operator,crud,
+acc_equipment_log_line_manager,Equipment sheet line manage,construction.equipment.log.line,alessa_equipment_costing.group_equipment_manager,crud,
+access_company_construction_equipment,عزل الشركات: Construction Equipment,construction.equipment,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_equipment_log,عزل الشركات: Daily Equipment Deployment Sheet,construction.equipment.log,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_equipment_log_line,عزل الشركات: Daily Equipment Deployment Line,construction.equipment.log.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

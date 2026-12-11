@@ -528,6 +528,26 @@ MORE = {
     "Kuwait Payroll Officer": "مسؤول رواتب",
     "Kuwait Payroll Manager": "مدير رواتب",
     "Kuwait WPS / Bank Salary File": "ملف حماية الأجور / تحويل الرواتب",
+    "Alessa - Equipment Costing": "أليسا - تكاليف المعدات",
+    "Fleet and hired plant, costed by the day against a cost node":
+        "المعدات المملوكة والمستأجرة، محمَّلةً على عقدة التكلفة",
+    "Construction Equipment": "معدات الإنشاء",
+    "Daily Equipment Deployment Sheet": "كشف تشغيل المعدات اليومي",
+    "Daily Equipment Deployment Line": "سطر كشف تشغيل المعدات",
+    "Site Equipment": "معدات الموقع",
+    "Record Equipment Deployment": "تسجيل تشغيل المعدات",
+    "Manage Equipment and Rates": "إدارة المعدات وأسعارها",
+    "Writes the daily deployment sheet. Records\n                what worked "
+    "where; does not set what it costs.":
+        "يكتب كشف التشغيل اليومي: ما عمل وأين. ولا يضع سعره.",
+    "Keeps the register and its rates, and\n                confirms or "
+    "cancels a sheet - which is what puts plant cost\n                on the "
+    "job and takes it off again.":
+        "يحفظ السجل وأسعاره، ويعتمد الكشف أو يلغيه، وهو ما يُحمّل تكلفة "
+        "المعدات على العمل ويرفعها عنه.",
+    # A plant code, the same in every language; listed so the coverage line
+    # counts it as settled rather than as work left undone.
+    "EXC-02": "EXC-02",
     "Alessa - Bank Guarantees, Bonds and Project Insurance":
         "أليسا - خطابات الضمان والكفالات وتأمين المشاريع",
     "Letters of guarantee, cash margins and CAR policies on a Kuwaiti "

@@ -77,6 +77,21 @@ These are version facts, verified here, not style preferences:
   in `post_init_hook` plus a `migrations/<version>/post-*.py`.
 - Tests run as superuser, so a gate guarded by `if self.env.su: return` is
   skipped unless the test uses `with_user()`.
+- **Never set `project_id` on an `account.analytic.line` that is not a
+  timesheet.** `hr_timesheet` treats any analytic line carrying a project as
+  a timesheet and its `create` refuses one without an employee — "Timesheets
+  must be created with an active employee". Carry the project analytically
+  instead: write its own analytic account into its plan's column, beside the
+  node's in the Buildings column, which is what the project's cost reports
+  read anyway. `account.analytic.line._node_column()` gives the Buildings
+  column; a plan's own is `account.plan_id.root_id._column_name()`. Never
+  write one plan's account over another's column.
+- **Never set `employee_id` on an equipment analytic line.** The cost node
+  reads its labour actual by whether an employee is on the line, so an
+  operator written there makes one hour of plant count as labour *and* as
+  equipment and the node's breakdown sums above its own total. The operator
+  belongs on the deployment line, where he is information rather than cost;
+  his hours are charged by the crew sheet.
 - **A stored compute must assign every record it is given.** A method that
   `continue`s past a record — the obvious way to freeze a figure — leaves the
   field unassigned, and Odoo writes `0.0`. It looks right until something

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_equipment_root" name="المعدات"
+              parent="alessa_cost_hierarchy.menu_cost_hierarchy_root"
+              sequence="40"
+              groups="alessa_equipment_costing.group_equipment_operator"/>
+    <menuitem id="menu_equipment_logs" name="كشوف التشغيل اليومية"
+              parent="menu_equipment_root" action="equipment_log_action"
+              sequence="10"/>
+    <menuitem id="menu_equipment_register" name="سجل المعدات والآليات"
+              parent="menu_equipment_root" action="equipment_action"
+              sequence="20"/>
+</odoo>
