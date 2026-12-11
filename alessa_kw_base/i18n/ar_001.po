@@ -52,11 +52,13 @@ msgstr "قالب دليل الحسابات"
 
 #. module: alessa_kw_base
 #: model:ir.model.fields,field_description:alessa_kw_base.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:alessa_kw_base.field_ir_actions_report__display_name
 msgid "Display Name"
 msgstr "الاسم المعروض"
 
 #. module: alessa_kw_base
 #: model:ir.model.fields,field_description:alessa_kw_base.field_account_chart_template__id
+#: model:ir.model.fields,field_description:alessa_kw_base.field_ir_actions_report__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -69,4 +71,9 @@ msgstr "الكويت - دليل حسابات المقاولات"
 #: model:ir.module.module,summary:base.module_alessa_kw_base
 msgid "Kuwaiti contracting chart of accounts (KWD) for Alessa group demos"
 msgstr "دليل حسابات المقاولات الكويتية (د.ك) لعروض مجموعة العيسي"
+
+#. module: alessa_kw_base
+#: model:ir.model,name:alessa_kw_base.model_ir_actions_report
+msgid "Report Action"
+msgstr "إجراء طباعة"
 

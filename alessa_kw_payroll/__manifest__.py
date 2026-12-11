@@ -36,7 +36,7 @@ layouts KFH, NBK and Boubyan ask for.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Human Resources/Payroll',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.1.1',
     'depends': ['hr_payroll', 'hr_payroll_account', 'hr_holidays',
                 'hr_work_entry', 'alessa_kw_base'],
     'data': [

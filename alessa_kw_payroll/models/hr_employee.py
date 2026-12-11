@@ -1,19 +1,12 @@
 from odoo import _, api, fields, models
+from odoo.addons.alessa_kw_base.models.kw_banks import KUWAIT_BANKS
 from odoo.exceptions import ValidationError
 
-# The banks a Kuwaiti payroll actually transfers through. The code is what
-# a WPS file carries, so it is the key rather than the display name.
-KW_BANKS = [
-    ('KFH', "بيت التمويل الكويتي"),
-    ('NBK', "بنك الكويت الوطني"),
-    ('BOUBYAN', "بنك بوبيان"),
-    ('CBK', "البنك التجاري الكويتي"),
-    ('GULF', "بنك الخليج"),
-    ('ABK', "البنك الأهلي الكويتي"),
-    ('BURGAN', "بنك برقان"),
-    ('WARBA', "بنك وربة"),
-    ('KIB', "بنك الكويت الدولي"),
-]
+# The code is what a WPS file carries, so it is the key rather than the
+# display name. The list lives in alessa_kw_base because the bonds
+# register needs the same banks for the one that issued a guarantee, and
+# two lists of them would drift.
+KW_BANKS = KUWAIT_BANKS
 
 # Residency article under the Kuwaiti residence law. Article 18 is private
 # sector, which is what a contractor employs on; 20 is domestic and 22 is
