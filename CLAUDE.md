@@ -13,7 +13,7 @@ a decision, it is not assumed.
 
 | Path | What it is |
 |---|---|
-| `alessa_*/` | 33 own modules. All code here is ours to change. |
+| `alessa_*/` | 34 own modules. All code here is ours to change. |
 | `tk_construction_management/` | Vendor module (Techkhedut, OPL-1), gitignored. **Never edited.** |
 | `setup/` | Demo seeders (`setup/demo/`), the translation builder (`setup/i18n/`), `serve_demo.sh` |
 | `scripts/` | `run_tests.sh`, `backup.sh`, the launchd plist, and `pre-commit` (symlink it into `.git/hooks/`) |
@@ -22,7 +22,7 @@ a decision, it is not assumed.
 `odoo/addons` (core) is **never edited**. Custom code only. Never run
 `odoo upgrade_code` unscoped on this tree — it rewrites core too.
 
-## The 33 modules, by layer
+## The 34 modules, by layer
 
 Read downward: nothing on a line may depend on anything below it. A module
 whose name joins two others is the join and depends on both.
@@ -32,7 +32,7 @@ whose name joins two others is the join and depends on both.
 | Module | What it carries |
 |---|---|
 | `alessa_kw_base` | 98-account KWD chart, `KUWAIT_BANKS`, report fixes |
-| `alessa_cost_hierarchy` | `construction.cost.node`, budgets and versions, `cost_node_id` on `account.analytic.line`, the `construction.cost.node.mixin` for document lines |
+| `alessa_cost_hierarchy` | `construction.cost.node`, budgets and versions, `cost_node_id` on `account.analytic.line`, the `construction.cost.node.mixin` for document lines, and `_cost_element()` — the one classification the whole breakdown reads |
 | `alessa_delivery_cycle` | `construction.cycle` and its stages — the spine a job advances along |
 
 **Commercial** — what was sold, what is owed.
@@ -83,6 +83,7 @@ a rule that has to be remembered gets forgotten.
 | `alessa_labour_overtime_link` | crew sheet overtime → Article 64 rates | ✓ |
 | `alessa_project_bonds_closure` | outstanding guarantee blocks closure | ✓ |
 | `alessa_tender_bonds_link` | tender bond gates submission, follows award | ✓ |
+| `alessa_kw_cost_elements` | the Kuwaiti chart's nine direct-cost accounts → cost elements | ✓ |
 
 **Presentation** — the vendor app's screens, governed. All three depend on
 `tk_construction_management`, so they install only where it does.
@@ -92,9 +93,9 @@ a rule that has to be remembered gets forgotten.
 
 ### Which database has what
 
-`alessa_contracting` carries 32 of the 33 (`alessa_field_service` is not
+`alessa_contracting` carries 33 of the 34 (`alessa_field_service` is not
 installed there — run its tests against a sibling). `alessa_aluminium` and
-`alessa_kitchens` carry 28 each: the shared Kuwait, payroll, bonds and
+`alessa_kitchens` carry 29 each: the shared Kuwait, payroll, bonds and
 costing spine, the universal site modules, plus `alessa_field_service`,
 which they have and contracting does not. That is why the siblings run
 **more** tests than contracting, not fewer.
@@ -277,8 +278,8 @@ it lists the sessions on the database, names any that are
 `idle in transaction`, and names the pid holding each of 8210–8212. It binds
 8299 rather than the conf's port, reads the test **count** as well as the
 exit code — a run that starts no tests exits zero — and defaults to the
-modules actually installed on that database. The full run is **602 on
-`alessa_contracting` and 613 on each sibling — 1,828 in all**.
+modules actually installed on that database. The full run is **644 on
+`alessa_contracting` and 655 on each sibling — 1,954 in all**.
 
 The long form, when you want one module and nothing cascading:
 
@@ -400,7 +401,7 @@ export the template first:
     -c conf/odoo-alessa.conf -d alessa_contracting <module>
 ```
 
-Current coverage: 3,653 of 3,666 strings across all 33 modules. The two
+Current coverage: 3,686 of 3,699 strings across all 34 modules. The two
 remaining are deliberate: `New`, and the `KW...` IBAN placeholder hint.
 
 **No ruling-family names in demo data.** Al-Sabah is restricted; use
