@@ -44,6 +44,12 @@
                      invisible="not confirm_blockers">
                     <field name="confirm_blockers" readonly="1" nolabel="1"/>
                 </div>
+                <!-- what the overtime on this sheet is priced at, said while
+                     the day is still being entered -->
+                <div class="alert alert-info" role="status"
+                     invisible="not overtime_notes">
+                    <field name="overtime_notes" readonly="1" nolabel="1"/>
+                </div>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_timesheets" type="object"
@@ -68,6 +74,7 @@
                         <group>
                             <field name="crew_count"/>
                             <field name="total_hours"/>
+                            <field name="total_overtime_hours"/>
                             <field name="total_cost"/>
                         </group>
                     </group>

@@ -466,6 +466,11 @@ msgid "إجمالي الساعات"
 msgstr "إجمالي الساعات"
 
 #. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__total_overtime_hours
+msgid "إجمالي الساعات الإضافية"
+msgstr "إجمالي الساعات الإضافية"
+
+#. module: alessa_labour_costing
 #: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_form
 msgid "إرجاع إلى مسوّدة"
 msgstr "إرجاع إلى مسوّدة"
@@ -536,6 +541,11 @@ msgstr "الساعات في سعر ساعة العامل بالموقع. وهي 
 #: code:addons/alessa_labour_costing/models/daily_labour.py:0
 msgid "الساعات لا تكون سالبة."
 msgstr "الساعات لا تكون سالبة."
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_account_analytic_line__is_site_overtime
+msgid "السطر مكتوب من خانة الساعات الإضافية في الكشف. العمل الإضافي يُسعَّر بمعامل، وهذا ما يميّز سطره عن سطر الدوام العادي."
+msgstr "السطر مكتوب من خانة الساعات الإضافية في الكشف. العمل الإضافي يُسعَّر بمعامل، وهذا ما يميّز سطره عن سطر الدوام العادي."
 
 #. module: alessa_labour_costing
 #: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_form
@@ -625,6 +635,7 @@ msgid "حدّاد مسلّح"
 msgstr "حدّاد مسلّح"
 
 #. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_account_analytic_line__is_site_overtime
 #: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__overtime_hours
 msgid "ساعات إضافية"
 msgstr "ساعات إضافية"
@@ -749,6 +760,11 @@ msgid "ما يمنع الاعتماد"
 msgstr "ما يمنع الاعتماد"
 
 #. module: alessa_labour_costing
+#: model:ir.model.fields,help:alessa_labour_costing.field_construction_daily_labour__overtime_notes
+msgid "ما يُقال عن الساعات الإضافية في هذا الكشف: نوع اليوم، والمعامل الذي تُسعَّر به، وما تجاوز الحد القانوني."
+msgstr "ما يُقال عن الساعات الإضافية في هذا الكشف: نوع اليوم، والمعامل الذي تُسعَّر به، وما تجاوز الحد القانوني."
+
+#. module: alessa_labour_costing
 #: model:ir.model.fields.selection,name:alessa_labour_costing.selection__hr_employee__site_trade__foreman
 msgid "مراقب"
 msgstr "مراقب"
@@ -768,6 +784,11 @@ msgstr "مسوّدة"
 #: model_terms:ir.ui.view,arch_db:alessa_labour_costing.daily_labour_view_form
 msgid "ملاحظات"
 msgstr "ملاحظات"
+
+#. module: alessa_labour_costing
+#: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__overtime_notes
+msgid "ملاحظات العمل الإضافي"
+msgstr "ملاحظات العمل الإضافي"
 
 #. module: alessa_labour_costing
 #: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__note

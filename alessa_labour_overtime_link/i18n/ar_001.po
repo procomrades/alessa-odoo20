@@ -1,0 +1,107 @@
+# Arabic (ar_001) for alessa_labour_overtime_link.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_labour_overtime_link
+#: model:ir.module.module,description:base.module_alessa_labour_overtime_link
+msgid ""
+"\n"
+"The hour the site pays more for\n"
+"===============================\n"
+"The daily crew sheet records overtime hours in a column of their own,\n"
+"which is right - a site pays them differently and reads them separately.\n"
+"It then costed them at the plain hourly rate, which is not: every rest\n"
+"day and every Eid on every job was undercosted by a quarter to a half.\n"
+"\n"
+"This is the join. alessa_labour_costing knows that a crew sheet has\n"
+"overtime hours and publishes `_overtime_multiplier()`. alessa_kw_payroll\n"
+"knows that Article 64 of Law No. 6 of 2010 pays 1.25 after the official\n"
+"hours, 1.50 on the weekly rest day and 2.00 on a public holiday, and that\n"
+"which of the three applies is a fact about the employee's own calendar.\n"
+"Neither module needs to learn the other's concern, so the rule lives here.\n"
+"\n"
+"Two things follow from pricing the hour through Odoo's own timesheet\n"
+"costing rather than beside it: the premium reaches the cost node, the\n"
+"project and every report built on them without any of them being told\n"
+"about overtime, and the figure on the sheet after confirmation is read\n"
+"back off the timesheets rather than computed a second time.\n"
+""
+msgstr ""
+"\n"
+"الساعة التي يدفع الموقع فيها أكثر\n"
+"=================================\n"
+"كشف العمالة اليومي يسجّل الساعات الإضافية في خانة خاصة بها، وهذا صحيح:\n"
+"الموقع يدفعها بسعر آخر ويقرأها منفصلة. ثم كان يُسعّرها بسعر الساعة\n"
+"العادي، وهذا غير صحيح: كل يوم راحة وكل عيد على كل مشروع كان محمَّلاً\n"
+"بأقل من حقّه بالربع إلى النصف.\n"
+"\n"
+"وهذه هي حلقة الوصل. وحدة تكاليف العمالة تعرف أن الكشف فيه ساعات إضافية\n"
+"وتنشر `_overtime_multiplier()`. ووحدة رواتب الكويت تعرف أن المادة 64 من\n"
+"القانون رقم ٦ لسنة ٢٠١٠ تدفع ١٫٢٥ بعد ساعات العمل، و١٫٥٠ في يوم الراحة\n"
+"الأسبوعية، و٢٫٠٠ في العطلة الرسمية، وأن تحديد أيّها ينطبق حقيقةٌ في\n"
+"تقويم الموظف نفسه. ولا تحتاج إحداهما أن تتعلّم شأن الأخرى، فالقاعدة\n"
+"تسكن هنا.\n"
+"\n"
+"ويتبع تسعير الساعة من داخل آلة الجدول الزمني في أودو، لا بجوارها،\n"
+"أمران: المعامل يصل إلى عقدة التكلفة والمشروع وكل تقرير مبني عليهما بلا\n"
+"أن يُخبر أيٌّ منها بوجود عمل إضافي، والرقم على الكشف بعد الاعتماد يُقرأ\n"
+"من الجدول الزمني لا يُحسب مرة ثانية.\n"
+""
+
+#. module: alessa_labour_overtime_link
+#. odoo-python
+#: code:addons/alessa_labour_overtime_link/models/daily_labour.py:0
+msgid "%(count)s من الطقم سُجّلت لهم %(hours)s ساعة إضافية، و%(date)s عندهم %(kind)s، فتُسعَّر بمعامل %(rate)s."
+msgstr "%(count)s من الطقم سُجّلت لهم %(hours)s ساعة إضافية، و%(date)s عندهم %(kind)s، فتُسعَّر بمعامل %(rate)s."
+
+#. module: alessa_labour_overtime_link
+#: model:ir.module.module,shortdesc:base.module_alessa_labour_overtime_link
+msgid "Alessa - Site Overtime at the Labour Law Rate"
+msgstr "أليسا - العمل الإضافي بالموقع بسعر قانون العمل"
+
+#. module: alessa_labour_overtime_link
+#: model:ir.model,name:alessa_labour_overtime_link.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "سطر تحليلي"
+
+#. module: alessa_labour_overtime_link
+#: model:ir.model,name:alessa_labour_overtime_link.model_construction_daily_labour_line
+msgid "Daily Site Labour Line"
+msgstr "سطر كشف عمالة الموقع"
+
+#. module: alessa_labour_overtime_link
+#: model:ir.model,name:alessa_labour_overtime_link.model_construction_daily_labour
+msgid "Daily Site Labour Sheet"
+msgstr "كشف عمالة الموقع اليومي"
+
+#. module: alessa_labour_overtime_link
+#: model:ir.model.fields,field_description:alessa_labour_overtime_link.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:alessa_labour_overtime_link.field_construction_daily_labour__display_name
+#: model:ir.model.fields,field_description:alessa_labour_overtime_link.field_construction_daily_labour_line__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_labour_overtime_link
+#: model:ir.model.fields,field_description:alessa_labour_overtime_link.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:alessa_labour_overtime_link.field_construction_daily_labour__id
+#: model:ir.model.fields,field_description:alessa_labour_overtime_link.field_construction_daily_labour_line__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_labour_overtime_link
+#: model:ir.module.module,summary:base.module_alessa_labour_overtime_link
+msgid "Prices a crew sheet's overtime hours at Article 64's rates"
+msgstr "يُسعِّر الساعات الإضافية في كشف العمالة بأسعار المادة 64"
+

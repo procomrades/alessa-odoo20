@@ -145,8 +145,19 @@ class TestLabourCosting(TransactionCase):
                          "the site pays overtime differently and reads it apart")
         self.assertAlmostEqual(sum(sheet.timesheet_ids.mapped('unit_amount')),
                                10.0, 2)
+        # The premium is not this module's claim: the multiplier is a hook
+        # that returns one here and Article 64's rate once
+        # alessa_labour_overtime_link is installed. Asserting the plain
+        # 10 x 1.375 would make this test fail the moment the hook is
+        # filled, which is the wrong thing to notice - what this module
+        # promises is that the overtime hours are a line of their own and
+        # that all ten hours reach the node.
+        premium = sheet.line_ids._overtime_multiplier()
         self.node.invalidate_recordset()
-        self.assertAlmostEqual(self.node.actual_labour, 10.0 * 1.375, 3)
+        # rounded per line, the way the ledger stores them
+        self.assertAlmostEqual(
+            self.node.actual_labour,
+            round(8.0 * 1.375, 3) + round(2.0 * 1.375 * premium, 3), 3)
 
     def test_three_decimals_survive_a_crew_of_fourteen(self):
         """Rounding each line, not the total, is where fils go missing."""

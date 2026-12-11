@@ -41,9 +41,26 @@ class AccountAnalyticLine(models.Model):
         index='btree_not_null', ondelete='cascade', copy=False,
         help="سطر الكشف الذي كتب هذه الساعات. الكشف يقرأ تكلفته من هنا بعد "
              "الاعتماد، فلا يحمل رقماً ثانياً يحتاج تجميداً.")
+    is_site_overtime = fields.Boolean(
+        string="ساعات إضافية", readonly=True, copy=False,
+        help="السطر مكتوب من خانة الساعات الإضافية في الكشف. العمل الإضافي "
+             "يُسعَّر بمعامل، وهذا ما يميّز سطره عن سطر الدوام العادي.")
+
+    def _overtime_multiplier(self):
+        """What an overtime hour on this line is priced at. One, here.
+
+        A hook, and deliberately not a rate: this module knows that a crew
+        sheet records overtime hours, and it does not know Kuwaiti labour
+        law. Article 64's three rates are read by alessa_labour_overtime_link,
+        which depends on the module that does know them. Leaving the
+        default at one keeps this module's costing unchanged when that one
+        is not installed, rather than guessing a multiplier.
+        """
+        self.ensure_one()
+        return 1.0
 
     @api.depends('unit_amount', 'employee_id.site_hourly_rate',
-                 'employee_id.hourly_cost')
+                 'employee_id.hourly_cost', 'is_site_overtime')
     def _compute_labour_cost_kwd(self):
         """What these hours cost, positive, for reading.
 
@@ -57,6 +74,8 @@ class AccountAnalyticLine(models.Model):
                 line.labour_cost_kwd = 0.0
                 continue
             rate = line.employee_id._site_rate()
+            if line.is_site_overtime:
+                rate *= line._overtime_multiplier()
             line.labour_cost_kwd = line.unit_amount * rate
 
     def _hourly_cost(self):
@@ -72,8 +91,12 @@ class AccountAnalyticLine(models.Model):
         """
         self.ensure_one()
         if self.employee_id.sudo().site_hourly_rate:
-            return self.employee_id.sudo().site_hourly_rate
-        return super()._hourly_cost()
+            rate = self.employee_id.sudo().site_hourly_rate
+        else:
+            rate = super()._hourly_cost()
+        if self.is_site_overtime:
+            rate *= self._overtime_multiplier()
+        return rate
 
     # ------------------------------------------------------------------
     # carrying the node into the column the rollup reads

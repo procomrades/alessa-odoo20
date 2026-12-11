@@ -59,6 +59,12 @@ class ConstructionDailyLabour(models.Model):
     crew_count = fields.Integer(compute='_compute_totals', string="عدد العمالة")
     total_hours = fields.Float(compute='_compute_totals', string="إجمالي الساعات",
                                digits='Product Unit')
+    # Shown beside the ordinary hours rather than added to them: the total
+    # cost carries the overtime premium, so a total of hours that quietly
+    # leaves the overtime hours out implies a rate nobody is paid.
+    total_overtime_hours = fields.Float(
+        compute='_compute_totals', string="إجمالي الساعات الإضافية",
+        digits='Product Unit')
     total_cost = fields.Monetary(compute='_compute_totals',
                                  string="إجمالي التكلفة")
     timesheet_count = fields.Integer(compute='_compute_totals')
@@ -70,14 +76,44 @@ class ConstructionDailyLabour(models.Model):
     confirm_blockers = fields.Html(
         compute='_compute_confirm_blockers', string="ما يمنع الاعتماد",
         help="ما يرفضه الاعتماد، مقروءاً من المصدر نفسه الذي يرفع منه الرفض.")
+    overtime_notes = fields.Html(
+        compute='_compute_overtime_notes', string="ملاحظات العمل الإضافي",
+        help="ما يُقال عن الساعات الإضافية في هذا الكشف: نوع اليوم، "
+             "والمعامل الذي تُسعَّر به، وما تجاوز الحد القانوني.")
 
-    @api.depends('line_ids.hours', 'line_ids.cost', 'timesheet_ids')
+    @api.depends('line_ids.hours', 'line_ids.overtime_hours',
+                 'line_ids.cost', 'timesheet_ids')
     def _compute_totals(self):
         for sheet in self:
             sheet.crew_count = len(sheet.line_ids)
             sheet.total_hours = sum(sheet.line_ids.mapped('hours'))
+            sheet.total_overtime_hours = sum(
+                sheet.line_ids.mapped('overtime_hours'))
             sheet.total_cost = sum(sheet.line_ids.mapped('cost'))
             sheet.timesheet_count = len(sheet.timesheet_ids)
+
+    @api.depends('date', 'line_ids.employee_id', 'line_ids.overtime_hours')
+    def _compute_overtime_notes(self):
+        """Said before the sheet is confirmed, not after it is costed.
+
+        Not a blocker: overtime above the ceiling happens on real sites,
+        and a sheet that refuses to record what the gate log shows produces
+        a payroll that disagrees with the gate log. It is said out loud.
+        """
+        for sheet in self:
+            said = sheet._overtime_notes()
+            sheet.overtime_notes = (
+                "<ul>%s</ul>" % "".join("<li>%s</li>" % note for note in said)
+                if said else False)
+
+    def _overtime_notes(self):
+        """Hook: what there is to say about this sheet's overtime.
+
+        Nothing here. alessa_labour_overtime_link, which knows Article 64's
+        rates and Article 69's ceiling, fills it.
+        """
+        self.ensure_one()
+        return []
 
     @api.depends('state', 'line_ids.hours', 'line_ids.employee_id',
                  'task_id', 'project_id')
@@ -259,8 +295,15 @@ class ConstructionDailyLabourLine(models.Model):
             else:
                 rate = line.employee_id._site_rate() if line.employee_id else 0.0
                 line.rate = rate
+                # The overtime hour costs more than the ordinary one. Adding
+                # the two sets of hours together and pricing them at one rate
+                # - which is what this did - undercosts every rest day and
+                # every Eid on the job. The multiplier is a hook: one here,
+                # the Labour Law's 1.25 / 1.50 / 2.00 when
+                # alessa_labour_overtime_link is installed.
                 line.cost = float_round(
-                    (line.hours + line.overtime_hours) * rate,
+                    line.hours * rate
+                    + line.overtime_hours * rate * line._overtime_multiplier(),
                     precision_rounding=rounding)
 
     @api.constrains('hours', 'overtime_hours')
@@ -275,6 +318,15 @@ class ConstructionDailyLabourLine(models.Model):
                 raise ValidationError(_(
                     "%(name)s مُسجَّل له %(hours)s ساعة في يوم واحد.",
                     name=line.employee_id.display_name, hours=worked))
+
+    def _overtime_multiplier(self):
+        """What an overtime hour on this line is priced at. One, here.
+
+        See the same hook on account.analytic.line: the rate belongs to the
+        module that knows the law, not to the one that records the hours.
+        """
+        self.ensure_one()
+        return 1.0
 
     def _node_for_line(self):
         self.ensure_one()
@@ -310,5 +362,6 @@ class ConstructionDailyLabourLine(models.Model):
                 values.append(dict(
                     common,
                     name=_("%s - ساعات إضافية", line.note or sheet.name),
-                    unit_amount=line.overtime_hours))
+                    unit_amount=line.overtime_hours,
+                    is_site_overtime=True))
         return AL.create(values) if values else AL
