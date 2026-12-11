@@ -18,6 +18,8 @@ question.
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
+from .cost_element import UNCLASSIFIED
+
 
 class AccountAnalyticLine(models.Model):
     _inherit = 'account.analytic.line'
@@ -27,6 +29,30 @@ class AccountAnalyticLine(models.Model):
         index='btree_not_null',
         help="الجزء من المشروع الذي صُرف عليه هذا السطر: مبنى، أو محور، "
              "أو دور، أو قسم.")
+
+    def _cost_element(self, by_account=None):
+        """Which of the nine elements this line's cost belongs in. Exactly one.
+
+        One return value per line, so the node's buckets are disjoint by
+        construction rather than by three domains somebody has to keep from
+        overlapping. That is the whole design: a line counted twice and a
+        line counted nowhere are both invisible in a total, and the only
+        defence is that the classification cannot do either.
+
+        The exact markers come first and are contributed by the module that
+        owns them — alessa_labour_costing knows a timesheet, and
+        alessa_equipment_costing knows a plant sheet — because a timesheet
+        carries no general account and could not be classified by one. What
+        is left is journal-sourced, and its account says what it is.
+
+        `by_account` is the mapping, passed in when a caller is classifying
+        many lines so the configuration is read once rather than per line.
+        """
+        self.ensure_one()
+        if by_account is None:
+            by_account = self.env['construction.cost.element']._element_by_account(
+                self.company_id or self.env.company)
+        return by_account.get(self.general_account_id.id, UNCLASSIFIED)
 
     @api.model
     def _node_column(self):

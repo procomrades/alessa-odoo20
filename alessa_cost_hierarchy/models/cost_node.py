@@ -105,6 +105,65 @@ class ConstructionCostNode(models.Model):
                 lambda l: l.version_id == effective)
         return self.budget_line_ids.filtered(lambda l: not l.version_id)
 
+    actual_material = fields.Monetary(
+        compute='_compute_element_figures', string="فعلي المواد",
+        help="ما صُرف على هذه العقدة من مواد، من نفس السطور التحليلية التي "
+             "يقرأها الفعلي الكلي.")
+    actual_subcontract = fields.Monetary(
+        compute='_compute_element_figures', string="فعلي مقاولي الباطن")
+    actual_other = fields.Monetary(
+        compute='_compute_element_figures', string="فعلي غير مصنَّف",
+        help="ما وصل إلى العقدة بحساب غير مربوط بعنصر تكلفة. يُعرض ولا "
+             "يُسقَط: تفصيلٌ لا تُجمع أجزاؤه إلى إجماليه لا يُصدَّق، "
+             "والصحيح أن تُظهر غير المصنَّف لا أن تخفيه.")
+
+    def _actuals_by_element(self):
+        """{element: amount spent} for this node, every line counted once.
+
+        The one place the division is made. Each of the module-specific
+        figures - material and subcontract here, labour in
+        alessa_labour_costing, equipment in alessa_equipment_costing - reads
+        its own key out of this, so they cannot disagree with each other or
+        add up to more than the total they sit beside.
+
+        Read with sudo for the same reason actual_own is: what a building
+        cost is a fact about the company.
+        """
+        self.ensure_one()
+        if not self.analytic_account_id:
+            return {}
+        company = self.company_id or self.env.company
+        AL = self.env['account.analytic.line'].sudo()
+        by_account = self.env['construction.cost.element']._element_by_account(
+            company)
+        lines = AL.search([
+            (AL._node_column(), '=', self.analytic_account_id.id),
+        ])
+        totals = {}
+        for line in lines:
+            # costs are negative on an analytic line; a node reports what it
+            # consumed, so income on the node is not netted off its cost
+            if line.amount >= 0:
+                continue
+            element = line._cost_element(by_account=by_account)
+            totals[element] = totals.get(element, 0.0) - line.amount
+        return totals
+
+    @api.depends('analytic_account_id', 'actual_own')
+    def _compute_element_figures(self):
+        for node in self:
+            totals = node._actuals_by_element()
+            node.actual_material = totals.get('material', 0.0)
+            node.actual_subcontract = totals.get('subcontract', 0.0)
+            # Everything the nine do not name, including the elements that
+            # have no field of their own yet - tools, consumables, services,
+            # general, indirect. Named "unclassified" on the screen because
+            # that is what a reader needs to know about it.
+            named = ('material', 'subcontract', 'labour', 'equipment')
+            node.actual_other = sum(
+                amount for element, amount in totals.items()
+                if element not in named)
+
     @api.depends('budget_line_ids.amount', 'budget_line_ids.version_id.state', 'analytic_account_id',
                  'child_ids.budget_total', 'child_ids.actual_total')
     def _compute_figures(self):

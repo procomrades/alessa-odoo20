@@ -547,6 +547,13 @@ MORE = {
         "يقدّم العطاء، ويسجّل الترسية أو الخسارة.",
     "Tenders: chase closing dates and bid validity":
         "المناقصات: متابعة مواعيد الإغلاق وسريان العطاءات",
+    "Alessa - Kuwait Chart Cost Elements":
+        "أليسا - عناصر التكلفة في الدليل الكويتي",
+    "Maps the Kuwaiti chart's nine direct-cost accounts to the cost "
+    "elements a node reports":
+        "يربط حسابات التكلفة المباشرة التسعة في الدليل الكويتي بعناصر "
+        "التكلفة التي تُقرأ على عقدة التكلفة",
+    "Cost Element Account": "حساب عنصر تكلفة",
     "Alessa - Equipment Costing": "أليسا - تكاليف المعدات",
     "Fleet and hired plant, costed by the day against a cost node":
         "المعدات المملوكة والمستأجرة، محمَّلةً على عقدة التكلفة",

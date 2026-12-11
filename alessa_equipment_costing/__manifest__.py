@@ -35,7 +35,7 @@ Three things that are easy to get wrong and are not:
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Services/Project',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'depends': ['alessa_cost_hierarchy', 'hr'],
     'data': [
         'security/equipment_groups.xml',

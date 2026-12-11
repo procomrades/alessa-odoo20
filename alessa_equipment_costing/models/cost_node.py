@@ -40,8 +40,14 @@ class ConstructionCostNode(models.Model):
 
     @api.depends('analytic_account_id', 'actual_own')
     def _compute_equipment_figures(self):
+        """Read out of the node's single classification, not re-derived.
+
+        See the same method in alessa_labour_costing: one classification,
+        every figure reading its own key, so the parts of the breakdown
+        cannot add up to more than the total beside them.
+        """
         AL = self.env['account.analytic.line'].sudo()
-        column = self.env['account.analytic.line']._node_column()
+        column = AL._node_column()
         for node in self:
             node.actual_equipment = 0.0
             node.actual_equipment_hours = 0.0
@@ -51,16 +57,21 @@ class ConstructionCostNode(models.Model):
             node.rented_equipment_cost = 0.0
             if not node.analytic_account_id:
                 continue
+            node.actual_equipment = node._actuals_by_element().get(
+                'equipment', 0.0)
+
+            # Owned against hired, and the hours and days, come off the
+            # plant lines themselves: the element total says how much, and
+            # these say what of. The hired figure is the one a supplier's
+            # invoice is checked against.
             lines = AL.search([
                 (column, '=', node.analytic_account_id.id),
                 ('equipment_log_line_id', '!=', False),
             ])
 
             def spent(records):
-                # costs are negative on an analytic line, like actual_own
                 return -sum(a for a in records.mapped('amount') if a < 0)
 
-            node.actual_equipment = spent(lines)
             node.owned_equipment_cost = spent(lines.filtered(
                 lambda l: l.equipment_id.ownership == 'owned'))
             node.rented_equipment_cost = spent(lines.filtered(

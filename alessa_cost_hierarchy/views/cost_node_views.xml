@@ -55,6 +55,9 @@
                         <group string="Budget vs Actual">
                             <field name="budget_own"/>
                             <field name="actual_own"/>
+                            <field name="actual_material"/>
+                            <field name="actual_subcontract"/>
+                            <field name="actual_other"/>
                             <field name="budget_total"/>
                             <field name="actual_total"/>
                             <field name="variance"/>

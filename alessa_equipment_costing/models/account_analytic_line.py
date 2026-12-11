@@ -28,3 +28,15 @@ class AccountAnalyticLine(models.Model):
         index='btree_not_null', ondelete='restrict', copy=False,
         help="المعدة التي صُرفت عليها هذه التكلفة. تُقرأ منها تكلفة المعدة "
              "على عقدة التكلفة.")
+
+    def _cost_element(self, by_account=None):
+        """A plant deployment line is equipment.
+
+        Taken before the account mapping for the same reason a timesheet
+        is: the line is written by the sheet and carries no general
+        account, so an account-based classification would lose it.
+        """
+        self.ensure_one()
+        if self.equipment_log_line_id:
+            return 'equipment'
+        return super()._cost_element(by_account=by_account)

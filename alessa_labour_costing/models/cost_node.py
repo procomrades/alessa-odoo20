@@ -28,20 +28,29 @@ class ConstructionCostNode(models.Model):
 
     @api.depends('analytic_account_id', 'actual_own')
     def _compute_labour_figures(self):
+        """Read out of the node's single classification, not re-derived.
+
+        This used to search the node's lines again for an employee_id. It
+        gave the same answer, and it was a second place the division was
+        made - so when equipment arrived there were two domains that had to
+        be kept from overlapping, and nothing checked that they did. Now
+        _actuals_by_element() classifies each line once and every figure
+        reads its own key, so the parts cannot exceed the whole.
+        """
         AL = self.env['account.analytic.line'].sudo()
-        column = self._analytic_column()
+        column = AL._node_column()
         for node in self:
             node.actual_labour = 0.0
             node.actual_labour_hours = 0.0
             node.labour_percent = 0.0
             if not node.analytic_account_id:
                 continue
-            lines = AL.search([
+            node.actual_labour = node._actuals_by_element().get('labour', 0.0)
+            # Hours are not money and are not in the element totals: they
+            # are counted off the timesheets themselves.
+            node.actual_labour_hours = sum(AL.search([
                 (column, '=', node.analytic_account_id.id),
                 ('employee_id', '!=', False),
-            ])
-            # costs are negative on an analytic line, like actual_own
-            node.actual_labour = -sum(a for a in lines.mapped('amount') if a < 0)
-            node.actual_labour_hours = sum(lines.mapped('unit_amount'))
+            ]).mapped('unit_amount'))
             if node.actual_own:
                 node.labour_percent = node.actual_labour / node.actual_own * 100.0

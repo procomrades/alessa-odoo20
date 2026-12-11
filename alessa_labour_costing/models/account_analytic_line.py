@@ -41,6 +41,20 @@ class AccountAnalyticLine(models.Model):
         help="السطر مكتوب من خانة الساعات الإضافية في الكشف. العمل الإضافي "
              "يُسعَّر بمعامل، وهذا ما يميّز سطره عن سطر الدوام العادي.")
 
+    def _cost_element(self, by_account=None):
+        """A timesheet is labour, whatever account it carries.
+
+        Contributed here because this is the module that knows what a
+        timesheet is, and taken before the account mapping because a
+        timesheet usually carries no general account at all - classified by
+        one it would fall into "unclassified" and the node would report
+        labour it had spent as a cost it could not name.
+        """
+        self.ensure_one()
+        if self.employee_id:
+            return 'labour'
+        return super()._cost_element(by_account=by_account)
+
     def _overtime_multiplier(self):
         """What an overtime hour on this line is priced at. One, here.
 

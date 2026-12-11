@@ -54,6 +54,12 @@ msgstr ""
 
 #. module: alessa_cost_hierarchy
 #. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/cost_element.py:0
+msgid "%(account)s لا يتبع %(company)s."
+msgstr "%(account)s لا يتبع %(company)s."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
 #: code:addons/alessa_cost_hierarchy/models/cost_node.py:0
 msgid "%(child)s belongs to %(a)s but its parent belongs to %(b)s. A hierarchy cannot span projects."
 msgstr "%(child)s يتبع %(a)s وأصله يتبع %(b)s. التسلسل لا يمتد بين مشروعين."
@@ -414,6 +420,11 @@ msgid "Cost Account"
 msgstr "حساب التكلفة"
 
 #. module: alessa_cost_hierarchy
+#: model:ir.model,name:alessa_cost_hierarchy.model_construction_cost_element
+msgid "Cost Element Account"
+msgstr "حساب عنصر تكلفة"
+
+#. module: alessa_cost_hierarchy
 #: model:ir.actions.act_window,name:alessa_cost_hierarchy.cost_node_action
 #: model:ir.ui.menu,name:alessa_cost_hierarchy.menu_cost_hierarchy_root
 #: model:res.groups.privilege,name:alessa_cost_hierarchy.res_groups_privilege_cost_hierarchy
@@ -464,6 +475,7 @@ msgstr "تُنشأ تلقائياً في خطة المباني والمحاور.
 
 #. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__create_uid
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_element__create_uid
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__create_uid
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__create_uid
 msgid "Created by"
@@ -471,6 +483,7 @@ msgstr "أنشأها"
 
 #. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__create_date
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_element__create_date
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__create_date
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__create_date
 msgid "Created on"
@@ -493,6 +506,7 @@ msgstr "التاريخ"
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_analytic_line__display_name
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__display_name
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_element__display_name
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__display_name
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__display_name
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_mixin__display_name
@@ -546,6 +560,7 @@ msgstr "يحتوي رسائل"
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_analytic_line__id
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_move_line__id
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__id
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_element__id
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__id
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__id
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_mixin__id
@@ -589,6 +604,7 @@ msgstr "بند قيد"
 
 #. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__write_uid
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_element__write_uid
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__write_uid
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__write_uid
 msgid "Last Updated by"
@@ -596,6 +612,7 @@ msgstr "آخر تحديث بواسطة"
 
 #. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__write_date
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_element__write_date
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__write_date
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node_budget__write_date
 msgid "Last Updated on"
@@ -910,12 +927,140 @@ msgid "were"
 msgstr "كانت"
 
 #. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_element__element__tools
+msgid "أدوات"
+msgstr "أدوات"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.actions.act_window,help:alessa_cost_hierarchy.cost_element_action
+msgid ""
+"اربط كل عنصر من عناصر التكلفة التسعة بحسابه، فتُقرأ تكاليف\n"
+"                عقدة التكلفة مفصَّلةً بالعناصر نفسها التي سُعِّر بها التقدير.\n"
+"                وما يصل بحساب غير مربوط يُعرض تحت «غير مصنَّف» لا يُسقَط."
+msgstr ""
+"اربط كل عنصر من عناصر التكلفة التسعة بحسابه، فتُقرأ تكاليف\n"
+"                عقدة التكلفة مفصَّلةً بالعناصر نفسها التي سُعِّر بها التقدير.\n"
+"                وما يصل بحساب غير مربوط يُعرض تحت «غير مصنَّف» لا يُسقَط."
+
+#. module: alessa_cost_hierarchy
 #: model:ir.model.fields,help:alessa_cost_hierarchy.field_account_analytic_line__cost_node_id
 msgid "الجزء من المشروع الذي صُرف عليه هذا السطر: مبنى، أو محور، أو دور، أو قسم."
 msgstr "الجزء من المشروع الذي صُرف عليه هذا السطر: مبنى، أو محور، أو دور، أو قسم."
 
 #. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_element__account_id
+msgid "الحساب"
+msgstr "الحساب"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_element__account_id
+msgid "الحساب الذي تُحمَّل عليه تكاليف هذا العنصر. ما يُرحَّل إليه يُقرأ على عقدة التكلفة تحت هذا العنصر."
+msgstr "الحساب الذي تُحمَّل عليه تكاليف هذا العنصر. ما يُرحَّل إليه يُقرأ على عقدة التكلفة تحت هذا العنصر."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.constraint,message:alessa_cost_hierarchy.constraint_construction_cost_element_account_once_per_company
+msgid "الحساب مربوط بعنصرين. والحساب الواحد يتبع عنصراً واحداً، وإلا حُسبت تكلفته مرتين."
+msgstr "الحساب مربوط بعنصرين. والحساب الواحد يتبع عنصراً واحداً، وإلا حُسبت تكلفته مرتين."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_element__company_id
+msgid "الشركة"
+msgstr "الشركة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_element__element__indirect
+msgid "تكلفة غير مباشرة"
+msgstr "تكلفة غير مباشرة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.actions.act_window,name:alessa_cost_hierarchy.cost_element_action
+#: model:ir.ui.menu,name:alessa_cost_hierarchy.menu_cost_elements
+#: model_terms:ir.ui.view,arch_db:alessa_cost_hierarchy.cost_element_view_list
+msgid "حسابات عناصر التكلفة"
+msgstr "حسابات عناصر التكلفة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_element__element__services
+msgid "خدمات"
+msgstr "خدمات"
+
+#. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_analytic_line__cost_node_id
 msgid "عقدة التكلفة"
 msgstr "عقدة التكلفة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_element__element__labour
+msgid "عمالة"
+msgstr "عمالة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_element__element
+msgid "عنصر التكلفة"
+msgstr "عنصر التكلفة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.constraint,message:alessa_cost_hierarchy.constraint_construction_cost_element_element_once_per_company
+msgid "عنصر التكلفة مُسجَّل مرتين في الشركة نفسها."
+msgstr "عنصر التكلفة مُسجَّل مرتين في الشركة نفسها."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__actual_material
+msgid "فعلي المواد"
+msgstr "فعلي المواد"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__actual_other
+msgid "فعلي غير مصنَّف"
+msgstr "فعلي غير مصنَّف"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__actual_subcontract
+msgid "فعلي مقاولي الباطن"
+msgstr "فعلي مقاولي الباطن"
+
+#. module: alessa_cost_hierarchy
+#: model_terms:ir.actions.act_window,help:alessa_cost_hierarchy.cost_element_action
+msgid "لا عناصر مربوطة بحسابات."
+msgstr "لا عناصر مربوطة بحسابات."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node__actual_material
+msgid "ما صُرف على هذه العقدة من مواد، من نفس السطور التحليلية التي يقرأها الفعلي الكلي."
+msgstr "ما صُرف على هذه العقدة من مواد، من نفس السطور التحليلية التي يقرأها الفعلي الكلي."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_construction_cost_node__actual_other
+msgid "ما وصل إلى العقدة بحساب غير مربوط بعنصر تكلفة. يُعرض ولا يُسقَط: تفصيلٌ لا تُجمع أجزاؤه إلى إجماليه لا يُصدَّق، والصحيح أن تُظهر غير المصنَّف لا أن تخفيه."
+msgstr "ما وصل إلى العقدة بحساب غير مربوط بعنصر تكلفة. يُعرض ولا يُسقَط: تفصيلٌ لا تُجمع أجزاؤه إلى إجماليه لا يُصدَّق، والصحيح أن تُظهر غير المصنَّف لا أن تخفيه."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_element__element__consumables
+msgid "مستهلكات"
+msgstr "مستهلكات"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_element__element__general
+msgid "مصاريف عمومية"
+msgstr "مصاريف عمومية"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_element__element__equipment
+msgid "معدات"
+msgstr "معدات"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_element__element__subcontract
+msgid "مقاولات من الباطن"
+msgstr "مقاولات من الباطن"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_element__note
+msgid "ملاحظة"
+msgstr "ملاحظة"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields.selection,name:alessa_cost_hierarchy.selection__construction_cost_element__element__material
+msgid "مواد"
+msgstr "مواد"
 

@@ -10,3 +10,6 @@ access_company_construction_budget_version,عزل الشركات: Project Budget
 access_company_construction_cost_node,عزل الشركات: Project Cost Node,construction.cost.node,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_company_construction_cost_node_budget,عزل الشركات: Cost Node Budget Line,construction.cost.node.budget,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_company_construction_cost_node_report,عزل الشركات: Cost Node Actuals,construction.cost.node.report,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+acc_cost_element_read,Cost element mapping read,construction.cost.element,alessa_cost_hierarchy.group_cost_node_user,r,
+acc_cost_element_mgr,Cost element mapping manage,construction.cost.element,alessa_cost_hierarchy.group_cost_node_manager,crud,
+access_company_construction_cost_element,عزل الشركات: Cost Element Account,construction.cost.element,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

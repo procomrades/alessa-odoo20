@@ -32,7 +32,7 @@ materials rather than inside one undivided total.
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Services/Project',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.3.0',
     'depends': ['hr_timesheet', 'alessa_cost_hierarchy'],
     'data': [
         'security/labour_groups.xml',
