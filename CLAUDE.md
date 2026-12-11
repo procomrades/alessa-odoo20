@@ -49,6 +49,10 @@ These are version facts, verified here, not style preferences:
 - **Views**: zero `attrs=`, zero `states=`, zero `<tree>`. Modifiers are plain
   Python expressions: `invisible="not can_choose"`, `readonly="certified_qty > 0"`.
   `attrs`/`states` are hard errors in v20.
+- **A `<group>` inside a `<search>` view takes neither `expand` nor
+  `string`.** Both are RelaxNG errors in v20 — `Invalid attribute expand for
+  element group` — and the module will not install. Write a bare `<group>`
+  around the `group_by` filters, as core does.
 - `name_get` is gone (use `_compute_display_name`); `_check_recursion` is now
   `_has_cycle` with inverted meaning; `datas` → `raw`.
 - **The working timezone moved from the calendar to the resource.**

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="res_groups_privilege_bonds" model="res.groups.privilege">
+            <field name="name">Bank Guarantees and Insurance</field>
+            <field name="category_id" ref="base.module_category_accounting"/>
+        </record>
+        <!-- Recording a guarantee and releasing one are different rights.
+             A release returns a cash margin to the company's liquidity and
+             ends an obligation to a bank; whoever files the letter does not
+             decide that. -->
+        <record id="group_bonds_user" model="res.groups">
+            <field name="name">Record Guarantees and Policies</field>
+            <field name="sequence">10</field>
+            <field name="privilege_id" ref="res_groups_privilege_bonds"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Files the letter and the policy, and keeps
+                the dates current.</field>
+        </record>
+        <record id="group_bonds_finance" model="res.groups">
+            <field name="name">Release and Liquidate Guarantees</field>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="res_groups_privilege_bonds"/>
+            <field name="implied_ids" eval="[(4, ref('group_bonds_user'))]"/>
+            <field name="comment">Puts a guarantee into force, releases it
+                and records a liquidation.</field>
+        </record>
+    </data>
+</odoo>

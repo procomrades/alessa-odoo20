@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The project form has a button box of its own, so the project does
+         get a stat button: it is where a project manager looks, and the
+         cash margin blocked against his job is a figure he should not have
+         to go to accounting for. -->
+    <record id="project_view_form_bonds" model="ir.ui.view">
+        <field name="name">project.project.form.bonds</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_guarantees" type="object"
+                        class="oe_stat_button" icon="fa-university"
+                        invisible="not guarantee_count"
+                        groups="alessa_project_bonds.group_bonds_user">
+                    <div class="o_stat_info">
+                        <field name="total_cash_margin" widget="monetary"
+                               class="o_stat_value"/>
+                        <span class="o_stat_text">هامش نقدي محجوز</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

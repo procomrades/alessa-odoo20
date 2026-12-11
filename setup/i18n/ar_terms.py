@@ -528,6 +528,32 @@ MORE = {
     "Kuwait Payroll Officer": "مسؤول رواتب",
     "Kuwait Payroll Manager": "مدير رواتب",
     "Kuwait WPS / Bank Salary File": "ملف حماية الأجور / تحويل الرواتب",
+    "Alessa - Bank Guarantees, Bonds and Project Insurance":
+        "أليسا - خطابات الضمان والكفالات وتأمين المشاريع",
+    "Letters of guarantee, cash margins and CAR policies on a Kuwaiti "
+    "construction contract":
+        "خطابات الضمان والهوامش النقدية ووثائق التأمين الشامل للمقاولين على "
+        "عقد مقاولات كويتي",
+    "Alessa - Guarantees Block Project Closure":
+        "أليسا - الكفالات تمنع إقفال المشروع",
+    "A project's books do not close over a bank guarantee still in force":
+        "دفاتر المشروع لا تُقفل على كفالة بنكية ما زالت سارية",
+    "Bank Guarantee / Letter of Guarantee": "كفالة بنكية / خطاب ضمان",
+    "Project Insurance Policy": "وثيقة تأمين مشروع",
+    "Bank Guarantees and Insurance": "الكفالات البنكية والتأمين",
+    "Record Guarantees and Policies": "تسجيل الكفالات والوثائق",
+    "Release and Liquidate Guarantees": "الإفراج عن الكفالات ومصادرتها",
+    "Files the letter and the policy, and keeps\n                the dates "
+    "current.":
+        "يحفظ خطاب الضمان ووثيقة التأمين ويُحدّث تواريخهما.",
+    "Puts a guarantee into force, releases it\n                and records a "
+    "liquidation.":
+        "يُقرّ سريان الكفالة ويُفرج عنها ويسجّل مصادرتها.",
+    "Bonds: expire and chase bank guarantees":
+        "الكفالات: إقفال المنتهية ومتابعة المقاربة",
+    "Bonds: expire and chase insurance policies":
+        "التأمين: إقفال المنتهية ومتابعة المقاربة",
+    "Report Action": "إجراء طباعة",
     "Kuwait Overtime Type": "فئة عمل إضافي",
     "Kuwait Overtime Band": "شريحة عمل إضافي",
     "Alessa - Site Overtime at the Labour Law Rate":

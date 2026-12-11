@@ -112,6 +112,10 @@ def is_arabic(text):
     text = MARKUP.sub('', PLACEHOLDER.sub('', text))
     arabic = sum('؀' <= ch <= 'ۿ' for ch in text)
     latin = sum(('a' <= ch <= 'z') or ('A' <= ch <= 'Z') for ch in text)
+    if not arabic and not latin:
+        # Nothing but placeholders and punctuation: "%(name)s:\n\n%(blockers)s"
+        # is the same string in every language, so it is not work left undone.
+        return True
     return arabic > latin
 
 

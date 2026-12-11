@@ -1,0 +1,1261 @@
+# Arabic (ar_001) for alessa_project_bonds.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: alessa_project_bonds
+#: model:ir.module.module,description:base.module_alessa_project_bonds
+msgid ""
+"\n"
+"What the bank is holding, and until when\n"
+"========================================\n"
+"A Kuwaiti contractor cannot tender without a letter of guarantee, cannot\n"
+"be paid an advance without one, and cannot get his retention released\n"
+"while one is still outstanding. Each of them is money the bank has either\n"
+"blocked as a cash margin or committed on his behalf, and the expiry date\n"
+"on each of them is a date that costs money if it is missed twice over: let\n"
+"it lapse and the employer calls the contract, renew it unasked and the\n"
+"bank charges another quarter's commission on a bond nobody needed.\n"
+"\n"
+"So this is a register with two jobs. It says what is outstanding - by\n"
+"contract, by project and by bank - and it says what is about to expire,\n"
+"early enough to decide. Nothing here replaces the paper: the letter from\n"
+"the bank is the instrument, and these are the facts off it.\n"
+"\n"
+"Two deliberate shapes:\n"
+"\n"
+"* The amount is the fact and the percentage is a reading of it. A bond is\n"
+"  issued for a figure and the letter says that figure; the share of the\n"
+"  contract value it represents is computed, so it cannot disagree with the\n"
+"  amount, and a 5% bond keyed as 50% is visible at a glance.\n"
+"* The expiry everything reads is the effective one - the extension where\n"
+"  there is one, the original date otherwise. An extension that lived only\n"
+"  in a state would let the date and the state disagree, and the date is\n"
+"  what the bank goes by.\n"
+""
+msgstr ""
+"\n"
+"ما يحتجزه البنك، وإلى متى\n"
+"=========================\n"
+"المقاول الكويتي لا يدخل مناقصة بلا خطاب ضمان، ولا يُصرف له مقدَّم بلا\n"
+"خطاب، ولا يُفرَج عن محجوز ضمانه وخطابٌ منه ما زال سارياً. وكل خطاب منها\n"
+"مالٌ حجزه البنك هامشاً نقدياً أو التزم به عن المقاول، وتاريخ انتهائه\n"
+"تاريخ يُكلِّف من وجهين: إن انقضى طالب صاحب العمل بالعقد، وإن جُدّد بلا\n"
+"حاجة استوفى البنك عمولة ربع سنة أخرى عن كفالة لم تُطلب.\n"
+"\n"
+"فهذا سجل بوظيفتين: يقول ما هو قائم — بالعقد وبالمشروع وبالبنك — ويقول\n"
+"ما يقارب الانتهاء في وقت يسمح بالقرار. ولا شيء هنا يُغني عن الورق:\n"
+"خطاب البنك هو السند، وهذه وقائع منقولة عنه.\n"
+"\n"
+"وشكلان مقصودان:\n"
+"\n"
+"* المبلغ هو الحقيقة والنسبة قراءةٌ له. الكفالة تصدر برقم، والخطاب يكتب\n"
+"  ذلك الرقم؛ أما نسبتها من قيمة العقد فمحسوبة، فلا تخالف المبلغ، وكفالة\n"
+"  ٥٪ مُدخَلة ٥٠٪ تُقرأ من النظرة الأولى.\n"
+"* الانتهاء الذي يقرأه الجميع هو الفعلي: التمديد إن وُجد، وتاريخ الخطاب\n"
+"  وإلا. ولو كان التمديد حالةً فقط لاختلف التاريخ عن الحالة، والبنك\n"
+"  يعمل بالتاريخ.\n"
+""
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "%(amount)s محجوزة نقداً في %(bank)s مقابل هذه الكفالة."
+msgstr "%(amount)s محجوزة نقداً في %(bank)s مقابل هذه الكفالة."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/construction_contract.py:0
+msgid "%(count)s كفالة صادرة انتهت ولم تُقفل بإفراج ولا مصادرة: %(names)s"
+msgstr "%(count)s كفالة صادرة انتهت ولم تُقفل بإفراج ولا مصادرة: %(names)s"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/construction_contract.py:0
+msgid "%(count)s كفالة صادرة ما زالت سارية بقيمة %(amount)s، ولم يُفرَج عنها: %(names)s"
+msgstr "%(count)s كفالة صادرة ما زالت سارية بقيمة %(amount)s، ولم يُفرَج عنها: %(names)s"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "%(name)s بقيمة %(amount)s من %(bank)s على %(contract)s تنتهي في %(date)s. التمديد يحتاج إشعار البنك قبل %(days)s يوماً، والإفراج يحتاج موافقة المستفيد."
+msgstr "%(name)s بقيمة %(amount)s من %(bank)s على %(contract)s تنتهي في %(date)s. التمديد يحتاج إشعار البنك قبل %(days)s يوماً، والإفراج يحتاج موافقة المستفيد."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/project_insurance.py:0
+msgid "%(name)s من %(insurer)s على %(contract)s تنتهي في %(date)s. يوم واحد بلا تغطية هو يوم عمل لا يُعتمد."
+msgstr "%(name)s من %(insurer)s على %(contract)s تنتهي في %(date)s. يوم واحد بلا تغطية هو يوم عمل لا يُعتمد."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "%(name)s مُمدَّدة إلى %(new)s، وهو قبل انتهائها الأصلي %(old)s. التمديد يُطيل المدة لا يُقصّرها."
+msgstr "%(name)s مُمدَّدة إلى %(new)s، وهو قبل انتهائها الأصلي %(old)s. التمديد يُطيل المدة لا يُقصّرها."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "%(name)s هامشها النقدي %(margin)s وقيمتها %(amount)s. البنك يحجز حتى قيمة الكفالة لا أكثر."
+msgstr "%(name)s هامشها النقدي %(margin)s وقيمتها %(amount)s. البنك يحجز حتى قيمة الكفالة لا أكثر."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+#: code:addons/alessa_project_bonds/models/project_insurance.py:0
+msgid ""
+"%(name)s:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s:\n"
+"\n"
+"%(blockers)s"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "%s أُقفلت، ولا تُعاد مسوّدة. سجّل كفالة جديدة."
+msgstr "%s أُقفلت، ولا تُعاد مسوّدة. سجّل كفالة جديدة."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/project_insurance.py:0
+msgid "%s تنتهي تغطيتها قبل أن تبدأ."
+msgstr "%s تنتهي تغطيتها قبل أن تبدأ."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "%s تنتهي قبل أن تصدر."
+msgstr "%s تنتهي قبل أن تصدر."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "%s لا تكون سالبة."
+msgstr "%s لا تكون سالبة."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "%s لا تُمدَّد في حالتها الحالية."
+msgstr "%s لا تُمدَّد في حالتها الحالية."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/project_insurance.py:0
+msgid "%s لا يكون سالباً."
+msgstr "%s لا يكون سالباً."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "<p>أُفرِج عن الكفالة. %(margin)s من الهامش النقدي تعود إلى السيولة.</p>"
+msgstr "<p>أُفرِج عن الكفالة. %(margin)s من الهامش النقدي تعود إلى السيولة.</p>"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "<p>الكفالة سارية: %(amount)s من %(bank)s حتى %(date)s.</p>"
+msgstr "<p>الكفالة سارية: %(amount)s من %(bank)s حتى %(date)s.</p>"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/project_insurance.py:0
+msgid "<p>الوثيقة سارية: %(amount)s من %(insurer)s حتى %(date)s.</p>"
+msgstr "<p>الوثيقة سارية: %(amount)s من %(insurer)s حتى %(date)s.</p>"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/project_insurance.py:0
+msgid "<p>انتهت التغطية في %(date)s دون تجديد.</p>"
+msgstr "<p>انتهت التغطية في %(date)s دون تجديد.</p>"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "<p>انتهت الكفالة في %(date)s دون تمديد ولا إفراج.</p>"
+msgstr "<p>انتهت الكفالة في %(date)s دون تمديد ولا إفراج.</p>"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "<p>صُودرت الكفالة بقيمة %(amount)s: %(reason)s</p>"
+msgstr "<p>صُودرت الكفالة بقيمة %(amount)s: %(reason)s</p>"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "<p>مُدِّدت الكفالة إلى %(date)s.</p>"
+msgstr "<p>مُدِّدت الكفالة إلى %(date)s.</p>"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.project_view_form_bonds
+msgid "<span class=\"o_stat_text\">هامش نقدي محجوز</span>"
+msgstr "<span class=\"o_stat_text\">هامش نقدي محجوز</span>"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__message_needaction
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__activity_ids
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__activity_exception_decoration
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__activity_plans_ids
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__activity_state
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__activity_type_icon
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: alessa_project_bonds
+#: model:ir.module.module,shortdesc:base.module_alessa_project_bonds
+msgid "Alessa - Bank Guarantees, Bonds and Project Insurance"
+msgstr "أليسا - خطابات الضمان والكفالات وتأمين المشاريع"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__message_attachment_count
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: alessa_project_bonds
+#: model:ir.model,name:alessa_project_bonds.model_construction_bank_guarantee
+msgid "Bank Guarantee / Letter of Guarantee"
+msgstr "كفالة بنكية / خطاب ضمان"
+
+#. module: alessa_project_bonds
+#: model:res.groups.privilege,name:alessa_project_bonds.res_groups_privilege_bonds
+msgid "Bank Guarantees and Insurance"
+msgstr "الكفالات البنكية والتأمين"
+
+#. module: alessa_project_bonds
+#: model:ir.actions.server,name:alessa_project_bonds.cron_guarantee_expiry_ir_actions_server
+msgid "Bonds: expire and chase bank guarantees"
+msgstr "الكفالات: إقفال المنتهية ومتابعة المقاربة"
+
+#. module: alessa_project_bonds
+#: model:ir.actions.server,name:alessa_project_bonds.cron_insurance_expiry_ir_actions_server
+msgid "Bonds: expire and chase insurance policies"
+msgstr "التأمين: إقفال المنتهية ومتابعة المقاربة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__company_id
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: alessa_project_bonds
+#: model:ir.model,name:alessa_project_bonds.model_construction_contract
+msgid "Construction Contract"
+msgstr "عقد مقاولة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__create_uid
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__create_date
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__currency_id
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__display_name
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_contract__display_name
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__display_name
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_project_project__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: alessa_project_bonds
+#: model:res.groups,comment:alessa_project_bonds.group_bonds_user
+msgid ""
+"Files the letter and the policy, and keeps\n"
+"                the dates current."
+msgstr "يحفظ خطاب الضمان ووثيقة التأمين ويُحدّث تواريخهما."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__message_follower_ids
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__message_partner_ids
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__has_message
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__id
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_contract__id
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__id
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_project_project__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__activity_exception_icon
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__activity_exception_icon
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_project_insurance__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__message_needaction
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_project_insurance__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__message_has_error
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__message_has_sms_error
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_project_insurance__message_has_error
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_project_insurance__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__message_is_follower
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__write_uid
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__write_date
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: alessa_project_bonds
+#: model:ir.module.module,summary:base.module_alessa_project_bonds
+msgid "Letters of guarantee, cash margins and CAR policies on a Kuwaiti construction contract"
+msgstr "خطابات الضمان والهوامش النقدية ووثائق التأمين الشامل للمقاولين على عقد مقاولات كويتي"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__activity_type_icon
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_project_insurance__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__message_has_error
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__message_ids
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__my_activity_date_deadline
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__activity_calendar_event_id
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__activity_date_deadline
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط التالي"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__activity_summary
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__activity_type_id
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: alessa_project_bonds
+#: model:res.groups.privilege,placeholder:alessa_project_bonds.res_groups_privilege_bonds
+msgid "No"
+msgstr "لا"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__message_needaction_counter
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__message_has_error_counter
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__message_needaction_counter
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_project_insurance__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__message_has_error_counter
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_project_insurance__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: alessa_project_bonds
+#: model:ir.model,name:alessa_project_bonds.model_project_project
+msgid "Project"
+msgstr "المشروع"
+
+#. module: alessa_project_bonds
+#: model:ir.model,name:alessa_project_bonds.model_construction_project_insurance
+msgid "Project Insurance Policy"
+msgstr "وثيقة تأمين مشروع"
+
+#. module: alessa_project_bonds
+#: model:res.groups,comment:alessa_project_bonds.group_bonds_finance
+msgid ""
+"Puts a guarantee into force, releases it\n"
+"                and records a liquidation."
+msgstr "يُقرّ سريان الكفالة ويُفرج عنها ويسجّل مصادرتها."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__rating_ids
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: alessa_project_bonds
+#: model:res.groups,name:alessa_project_bonds.group_bonds_user
+msgid "Record Guarantees and Policies"
+msgstr "تسجيل الكفالات والوثائق"
+
+#. module: alessa_project_bonds
+#: model:res.groups,name:alessa_project_bonds.group_bonds_finance
+msgid "Release and Liquidate Guarantees"
+msgstr "الإفراج عن الكفالات ومصادرتها"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__activity_user_id
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__message_has_sms_error
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__activity_state
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_project_insurance__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مضى\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__activity_exception_decoration
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_project_insurance__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي المسجّل."
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_form
+msgid "أخرى"
+msgstr "أخرى"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_project_insurance__policy_type__workmen
+msgid "إصابات عمل"
+msgstr "إصابات عمل"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.project_insurance_view_form
+msgid "إعادة إلى مسوّدة"
+msgstr "إعادة إلى مسوّدة"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_form
+msgid "إفراج"
+msgstr "إفراج"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_form
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.project_insurance_view_form
+msgid "إقرار السريان"
+msgstr "إقرار السريان"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "إقرار كفالة سارية يحتاج صلاحية الإفراج والمصادرة."
+msgstr "إقرار كفالة سارية يحتاج صلاحية الإفراج والمصادرة."
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.contract_view_form_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.project_insurance_view_list
+msgid "الأقساط"
+msgstr "الأقساط"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__days_to_expiry
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__days_to_expiry
+msgid "الأيام المتبقية"
+msgstr "الأيام المتبقية"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "الإفراج عن كفالة يحتاج صلاحية الإفراج والمصادرة: هو إنهاء التزام تجاه البنك وإعادة هامش نقدي إلى السيولة."
+msgstr "الإفراج عن كفالة يحتاج صلاحية الإفراج والمصادرة: هو إنهاء التزام تجاه البنك وإعادة هامش نقدي إلى السيولة."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__direction
+msgid "الاتجاه"
+msgstr "الاتجاه"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__expiry_effective
+msgid "الانتهاء الفعلي"
+msgstr "الانتهاء الفعلي"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_search
+msgid "البنك"
+msgstr "البنك"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__issuing_bank__abk
+msgid "البنك الأهلي الكويتي"
+msgstr "البنك الأهلي الكويتي"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__issuing_bank__cbk
+msgid "البنك التجاري الكويتي"
+msgstr "البنك التجاري الكويتي"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__issuing_bank
+msgid "البنك المُصدِر"
+msgstr "البنك المُصدِر"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_contract__insurance_ids
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_project_project__insurance_ids
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.contract_view_form_bonds
+msgid "التأمين"
+msgstr "التأمين"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__extended_until
+msgid "التاريخ الذي مُدّدت إليه الكفالة. يُترك فارغاً إن لم تُمدَّد."
+msgstr "التاريخ الذي مُدّدت إليه الكفالة. يُترك فارغاً إن لم تُمدَّد."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__expiry_date
+msgid "التاريخ المكتوب في الخطاب الأصلي."
+msgstr "التاريخ المكتوب في الخطاب الأصلي."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__expiry_effective
+msgid "التمديد إن وُجد، وإلا تاريخ الخطاب. وهذا هو التاريخ الذي يقرأه الجميع، فلا يختلف التاريخ عن الحالة."
+msgstr "التمديد إن وُجد، وإلا تاريخ الخطاب. وهذا هو التاريخ الذي يقرأه الجميع، فلا يختلف التاريخ عن الحالة."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "التمديد يحتاج تاريخاً. اكتب «مُمدَّدة إلى» أولاً."
+msgstr "التمديد يحتاج تاريخاً. اكتب «مُمدَّدة إلى» أولاً."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__state
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__state
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_search
+msgid "الحالة"
+msgstr "الحالة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_project_insurance__insured_amount
+msgid "الحد الأقصى الذي تغطيه الوثيقة."
+msgstr "الحد الأقصى الذي تغطيه الوثيقة."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__direction
+msgid "الصادرة منّا التزام على الشركة، والواردة إلينا ضمان لها. لا تُجمعان ولا تُقاصّان."
+msgstr "الصادرة منّا التزام على الشركة، والواردة إلينا ضمان لها. لا تُجمعان ولا تُقاصّان."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__contract_id
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__contract_id
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_search
+msgid "العقد"
+msgstr "العقد"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__contract_id
+msgid "العقد الذي صدرت الكفالة من أجله."
+msgstr "العقد الذي صدرت الكفالة من أجله."
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_list
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.contract_view_form_bonds
+msgid "القيمة"
+msgstr "القيمة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_contract__guarantee_ids
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_project_project__guarantee_ids
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.contract_view_form_bonds
+msgid "الكفالات"
+msgstr "الكفالات"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_contract__total_issued_lg
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_project_project__total_issued_lg
+msgid "الكفالات الصادرة السارية"
+msgstr "الكفالات الصادرة السارية"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_contract__total_received_lg
+msgid "الكفالات الواردة السارية"
+msgstr "الكفالات الواردة السارية"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.contract_view_form_bonds
+msgid "الكفالات والتأمين"
+msgstr "الكفالات والتأمين"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_form
+msgid "الكفالة"
+msgstr "الكفالة"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "الكفالة %s، والإفراج لا يُكرَّر."
+msgstr "الكفالة %s، والإفراج لا يُكرَّر."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "الكفالة بلا تاريخ انتهاء."
+msgstr "الكفالة بلا تاريخ انتهاء."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "الكفالة بلا قيمة."
+msgstr "الكفالة بلا قيمة."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "الكفالة لا تُصادَر في حالتها الحالية."
+msgstr "الكفالة لا تُصادَر في حالتها الحالية."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "الكفالة لم تُسجَّل سارية بعد."
+msgstr "الكفالة لم تُسجَّل سارية بعد."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "الكفالة ليست مسوّدة."
+msgstr "الكفالة ليست مسوّدة."
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_form
+msgid "المبالغ"
+msgstr "المبالغ"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.project_insurance_view_form
+msgid "المبالغ والمدة"
+msgstr "المبالغ والمدة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__cash_margin_amount
+msgid "المبلغ المحجوز في البنك مقابل الكفالة. نقد لا يُتصرَّف فيه حتى تُفرَج الكفالة، وهو ما يُنقص السيولة فعلاً."
+msgstr "المبلغ المحجوز في البنك مقابل الكفالة. نقد لا يُتصرَّف فيه حتى تُفرَج الكفالة، وهو ما يُنقص السيولة فعلاً."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__amount
+msgid "المبلغ المكتوب في خطاب الضمان. هو الحقيقة، والنسبة تُقرأ منه."
+msgstr "المبلغ المكتوب في خطاب الضمان. هو الحقيقة، والنسبة تُقرأ منه."
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_form
+msgid "المدة"
+msgstr "المدة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__partner_id
+msgid "المستفيد"
+msgstr "المستفيد"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__project_id
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__project_id
+msgid "المشروع"
+msgstr "المشروع"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__percentage
+msgid "النسبة من العقد %"
+msgstr "النسبة من العقد %"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_contract__total_cash_margin
+msgid "النقد المحجوز في البنوك مقابل الكفالات الصادرة السارية. هذا ما ينقص السيولة فعلاً، لا قيمة الكفالة."
+msgstr "النقد المحجوز في البنوك مقابل الكفالات الصادرة السارية. هذا ما ينقص السيولة فعلاً، لا قيمة الكفالة."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__cash_margin_amount
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_list
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.contract_view_form_bonds
+msgid "الهامش النقدي"
+msgstr "الهامش النقدي"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_contract__total_cash_margin
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_project_project__total_cash_margin
+msgid "الهامش النقدي المحجوز"
+msgstr "الهامش النقدي المحجوز"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.project_insurance_view_form
+msgid "الوثيقة"
+msgstr "الوثيقة"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/project_insurance.py:0
+msgid "الوثيقة بلا مبلغ تأمين."
+msgstr "الوثيقة بلا مبلغ تأمين."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/project_insurance.py:0
+msgid "الوثيقة ليست مسوّدة."
+msgstr "الوثيقة ليست مسوّدة."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__start_date
+msgid "بداية التغطية"
+msgstr "بداية التغطية"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__issuing_bank__gulf
+msgid "بنك الخليج"
+msgstr "بنك الخليج"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__issuing_bank__kib
+msgid "بنك الكويت الدولي"
+msgstr "بنك الكويت الدولي"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__issuing_bank__nbk
+msgid "بنك الكويت الوطني"
+msgstr "بنك الكويت الوطني"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__issuing_bank__burgan
+msgid "بنك برقان"
+msgstr "بنك برقان"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__issuing_bank__boubyan
+msgid "بنك بوبيان"
+msgstr "بنك بوبيان"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__issuing_bank__warba
+msgid "بنك وربة"
+msgstr "بنك وربة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__issuing_bank__kfh
+msgid "بيت التمويل الكويتي"
+msgstr "بيت التمويل الكويتي"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/construction_contract.py:0
+msgid "تأمين %s"
+msgstr "تأمين %s"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_project_insurance__policy_type__car
+msgid "تأمين شامل للمقاولين"
+msgstr "تأمين شامل للمقاولين"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_project_insurance__policy_type__equipment
+msgid "تأمين معدات"
+msgstr "تأمين معدات"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__issue_date
+msgid "تاريخ الإصدار"
+msgstr "تاريخ الإصدار"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__release_date
+msgid "تاريخ الإفراج"
+msgstr "تاريخ الإفراج"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__expiry_date
+msgid "تاريخ الانتهاء"
+msgstr "تاريخ الانتهاء"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_form
+msgid "تسجيل مصادرة"
+msgstr "تسجيل مصادرة"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "تسجيل مصادرة كفالة يحتاج صلاحية الإفراج والمصادرة."
+msgstr "تسجيل مصادرة كفالة يحتاج صلاحية الإفراج والمصادرة."
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_form
+msgid "تمديد"
+msgstr "تمديد"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "تنتهي الكفالة بعد %(days)s يوماً، في %(date)s."
+msgstr "تنتهي الكفالة بعد %(days)s يوماً، في %(date)s."
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_search
+msgid "تنتهي خلال ٣٠ يوماً"
+msgstr "تنتهي خلال ٣٠ يوماً"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.actions.act_window,help:alessa_project_bonds.bank_guarantee_action
+msgid ""
+"خطاب الضمان التزام على الشركة وهامش نقدي محجوز في البنك.\n"
+"                سجّله هنا بتاريخ انتهائه، فيُنبّه النظام قبل الانتهاء بثلاثين\n"
+"                يوماً."
+msgstr ""
+"خطاب الضمان التزام على الشركة وهامش نقدي محجوز في البنك.\n"
+"                سجّله هنا بتاريخ انتهائه، فيُنبّه النظام قبل الانتهاء بثلاثين\n"
+"                يوماً."
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_form
+msgid "خطاب ضمان"
+msgstr "خطاب ضمان"
+
+#. module: alessa_project_bonds
+#: model:ir.actions.act_window,name:alessa_project_bonds.bank_guarantee_action
+#: model:ir.ui.menu,name:alessa_project_bonds.menu_bank_guarantees
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_list
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_search
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.contract_view_form_bonds
+msgid "خطابات الضمان"
+msgstr "خطابات الضمان"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__name
+msgid "رقم الكفالة"
+msgstr "رقم الكفالة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.constraint,message:alessa_project_bonds.constraint_construction_bank_guarantee_name_unique_per_bank
+msgid "رقم الكفالة مُسجَّل مرتين لنفس البنك."
+msgstr "رقم الكفالة مُسجَّل مرتين لنفس البنك."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__name
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.project_insurance_view_form
+msgid "رقم الوثيقة"
+msgstr "رقم الوثيقة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.constraint,message:alessa_project_bonds.constraint_construction_project_insurance_policy_unique
+msgid "رقم الوثيقة مُسجَّل مرتين لنفس الشركة."
+msgstr "رقم الوثيقة مُسجَّل مرتين لنفس الشركة."
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_form
+msgid "رقم خطاب الضمان"
+msgstr "رقم خطاب الضمان"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__name
+msgid "رقم خطاب الضمان كما أصدره البنك. وهو المرجع الذي يُراجَع به البنك، فلا يُخترع."
+msgstr "رقم خطاب الضمان كما أصدره البنك. وهو المرجع الذي يُراجَع به البنك، فلا يُخترع."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_project_insurance__name
+msgid "رقم وثيقة التأمين كما أصدرتها الشركة."
+msgstr "رقم وثيقة التأمين كما أصدرتها الشركة."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__state__active
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_project_insurance__state__active
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_search
+msgid "سارية"
+msgstr "سارية"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__liquidation_reason
+msgid "سبب المصادرة"
+msgstr "سبب المصادرة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__insurer_name
+msgid "شركة التأمين"
+msgstr "شركة التأمين"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.actions.act_window,help:alessa_project_bonds.project_insurance_action
+msgid ""
+"صاحب العمل لا يعتمد شهادة دفع عن شهر لم تغطّه الوثيقة، فيوم\n"
+"                واحد بلا تغطية هو يوم عمل لا يُدفع."
+msgstr ""
+"صاحب العمل لا يعتمد شهادة دفع عن شهر لم تغطّه الوثيقة، فيوم\n"
+"                واحد بلا تغطية هو يوم عمل لا يُدفع."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__direction__issued
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_search
+msgid "صادرة منّا"
+msgstr "صادرة منّا"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_contract__guarantee_count
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_project_project__guarantee_count
+msgid "عدد الكفالات"
+msgstr "عدد الكفالات"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_contract__insurance_count
+msgid "عدد وثائق التأمين"
+msgstr "عدد وثائق التأمين"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__commission_amount
+msgid "عمولة البنك"
+msgstr "عمولة البنك"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/project_insurance.py:0
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__premium_amount
+msgid "قسط التأمين"
+msgstr "قسط التأمين"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__amount
+msgid "قيمة الكفالة"
+msgstr "قيمة الكفالة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__percentage
+msgid "قيمة الكفالة من قيمة العقد. محسوبة لا مكتوبة، فلا تخالف المبلغ: كفالة ٥٪ مُدخلة ٥٠٪ تُقرأ من النظرة الأولى."
+msgstr "قيمة الكفالة من قيمة العقد. محسوبة لا مكتوبة، فلا تخالف المبلغ: كفالة ٥٪ مُدخلة ٥٠٪ تُقرأ من النظرة الأولى."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_contract__total_issued_lg
+msgid "قيمة ما أصدرناه من كفالات وما زال سارياً على هذا العقد. التزام على الشركة."
+msgstr "قيمة ما أصدرناه من كفالات وما زال سارياً على هذا العقد. التزام على الشركة."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/construction_contract.py:0
+#: code:addons/alessa_project_bonds/models/project_project.py:0
+msgid "كفالات %s"
+msgstr "كفالات %s"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_contract__expiring_guarantee_count
+msgid "كفالات تقارب الانتهاء"
+msgstr "كفالات تقارب الانتهاء"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__guarantee_type__tender
+msgid "كفالة ابتدائية"
+msgstr "كفالة ابتدائية"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "كفالة بنكية قاربت الانتهاء"
+msgstr "كفالة بنكية قاربت الانتهاء"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__guarantee_type__performance
+msgid "كفالة حسن تنفيذ"
+msgstr "كفالة حسن تنفيذ"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__guarantee_type__advance
+msgid "كفالة دفعة مقدمة"
+msgstr "كفالة دفعة مقدمة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__guarantee_type__retention
+msgid "كفالة محجوز ضمان"
+msgstr "كفالة محجوز ضمان"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.actions.act_window,help:alessa_project_bonds.bank_guarantee_action
+msgid "لا كفالات مسجَّلة."
+msgstr "لا كفالات مسجَّلة."
+
+#. module: alessa_project_bonds
+#: model_terms:ir.actions.act_window,help:alessa_project_bonds.project_insurance_action
+msgid "لا وثائق تأمين مسجَّلة."
+msgstr "لا وثائق تأمين مسجَّلة."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+#: code:addons/alessa_project_bonds/models/project_insurance.py:0
+msgid "لا يمكن البحث بهذه الطريقة في الأيام المتبقية."
+msgstr "لا يمكن البحث بهذه الطريقة في الأيام المتبقية."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__commission_amount
+msgid "ما استوفاه البنك عن إصدار الكفالة أو تمديدها. مصروف، لا يُسترد بالإفراج."
+msgstr "ما استوفاه البنك عن إصدار الكفالة أو تمديدها. مصروف، لا يُسترد بالإفراج."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_project_insurance__premium_amount
+msgid "ما دُفع للشركة عن المدة. مصروف على المشروع."
+msgstr "ما دُفع للشركة عن المدة. مصروف على المشروع."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_contract__total_received_lg
+msgid "ما نحمله من كفالات المقاولين الفرعيين. ضمان للشركة، لا يُقاصّ بالصادر."
+msgstr "ما نحمله من كفالات المقاولين الفرعيين. ضمان للشركة، لا يُقاصّ بالصادر."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__release_blockers
+msgid "ما يرفضه الإفراج، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+msgstr "ما يرفضه الإفراج، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__release_blockers
+msgid "ما يمنع الإفراج"
+msgstr "ما يمنع الإفراج"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/project_insurance.py:0
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__insured_amount
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.contract_view_form_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.project_insurance_view_list
+msgid "مبلغ التأمين"
+msgstr "مبلغ التأمين"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_project_insurance__policy_type__third_party
+msgid "مسؤولية مدنية تجاه الغير"
+msgstr "مسؤولية مدنية تجاه الغير"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__state__draft
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_project_insurance__state__draft
+msgid "مسوّدة"
+msgstr "مسوّدة"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "مصادرة كفالة تُكتب بسببها."
+msgstr "مصادرة كفالة تُكتب بسببها."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "مضى على انتهاء الكفالة %(days)s يوماً ولم تُقفل."
+msgstr "مضى على انتهاء الكفالة %(days)s يوماً ولم تُقفل."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__note
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__note
+msgid "ملاحظات"
+msgstr "ملاحظات"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__days_to_expiry
+msgid "من اليوم إلى الانتهاء الفعلي. سالبة إن مضى."
+msgstr "من اليوم إلى الانتهاء الفعلي. سالبة إن مضى."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__partner_id
+msgid "من صدرت الكفالة لصالحه: صاحب العمل أو المقاول الرئيسي في الكفالة الصادرة، والمقاول الفرعي في الواردة."
+msgstr "من صدرت الكفالة لصالحه: صاحب العمل أو المقاول الرئيسي في الكفالة الصادرة، والمقاول الفرعي في الواردة."
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__state__expired
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_project_insurance__state__expired
+msgid "منتهية"
+msgstr "منتهية"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_search
+msgid "منتهية ولم تُقفل"
+msgstr "منتهية ولم تُقفل"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__state__liquidated
+msgid "مُصادَرة"
+msgstr "مُصادَرة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__state__released
+msgid "مُفرَج عنها"
+msgstr "مُفرَج عنها"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__state__extended
+msgid "مُمدَّدة"
+msgstr "مُمدَّدة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__extended_until
+msgid "مُمدَّدة إلى"
+msgstr "مُمدَّدة إلى"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__expiry_date
+msgid "نهاية التغطية"
+msgstr "نهاية التغطية"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__policy_type
+msgid "نوع التأمين"
+msgstr "نوع التأمين"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__guarantee_type
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_search
+msgid "نوع الكفالة"
+msgstr "نوع الكفالة"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields.selection,name:alessa_project_bonds.selection__construction_bank_guarantee__direction__received
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_search
+msgid "واردة إلينا"
+msgstr "واردة إلينا"
+
+#. module: alessa_project_bonds
+#: model:ir.actions.act_window,name:alessa_project_bonds.project_insurance_action
+#: model:ir.ui.menu,name:alessa_project_bonds.menu_project_insurance
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.contract_view_form_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.project_insurance_view_list
+msgid "وثائق التأمين"
+msgstr "وثائق التأمين"
+
+#. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_contract__active_insurance_count
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_project_project__active_insurance_count
+msgid "وثائق التأمين السارية"
+msgstr "وثائق التأمين السارية"
+
+#. module: alessa_project_bonds
+#: model_terms:ir.ui.view,arch_db:alessa_project_bonds.project_insurance_view_form
+msgid "وثيقة تأمين"
+msgstr "وثيقة تأمين"
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/project_insurance.py:0
+msgid "وثيقة تأمين قاربت الانتهاء"
+msgstr "وثيقة تأمين قاربت الانتهاء"
+
