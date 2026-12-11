@@ -115,12 +115,6 @@ msgstr "%(name)s مُسجَّل له %(hours)s ساعة في يوم واحد."
 
 #. module: alessa_labour_costing
 #. odoo-python
-#: code:addons/alessa_labour_costing/models/account_analytic_line.py:0
-msgid "%(node)s عقدة تكلفة تابعة لـ%(owner)s، والسطر على %(project)s. العقدة تتبع مشروعاً واحداً."
-msgstr "%(node)s عقدة تكلفة تابعة لـ%(owner)s، والسطر على %(project)s. العقدة تتبع مشروعاً واحداً."
-
-#. module: alessa_labour_costing
-#. odoo-python
 #: code:addons/alessa_labour_costing/models/daily_labour.py:0
 msgid "%s - ساعات إضافية"
 msgstr "%s - ساعات إضافية"
@@ -509,11 +503,6 @@ msgid "الجزء الذي عملت عليه هذه العمالة اليوم. �
 msgstr "الجزء الذي عملت عليه هذه العمالة اليوم. يُطبّق على كل سطور الكشف، ويجوز لسطر أن يخالفه."
 
 #. module: alessa_labour_costing
-#: model:ir.model.fields,help:alessa_labour_costing.field_account_analytic_line__cost_node_id
-msgid "الجزء من المشروع الذي صُرفت عليه هذه الساعات: مبنى، أو محور، أو دور، أو قسم."
-msgstr "الجزء من المشروع الذي صُرفت عليه هذه الساعات: مبنى، أو محور، أو دور، أو قسم."
-
-#. module: alessa_labour_costing
 #: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__state
 #: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__state
 msgid "الحالة"
@@ -695,7 +684,6 @@ msgid "عدد العمالة"
 msgstr "عدد العمالة"
 
 #. module: alessa_labour_costing
-#: model:ir.model.fields,field_description:alessa_labour_costing.field_account_analytic_line__cost_node_id
 #: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__cost_node_id
 #: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__cost_node_id
 msgid "عقدة التكلفة"

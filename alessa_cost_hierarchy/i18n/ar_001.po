@@ -84,6 +84,12 @@ msgstr "%(names)s معتمدة بالفعل. الميزانية المتفق ع�
 
 #. module: alessa_cost_hierarchy
 #. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/account_analytic_line.py:0
+msgid "%(node)s عقدة تكلفة تابعة لـ%(owner)s، والسطر على %(project)s. العقدة تتبع مشروعاً واحداً."
+msgstr "%(node)s عقدة تكلفة تابعة لـ%(owner)s، والسطر على %(project)s. العقدة تتبع مشروعاً واحداً."
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
 #: code:addons/alessa_cost_hierarchy/models/cost_node.py:0
 msgid "%s already carries cost and cannot be deleted. Archive it instead."
 msgstr "%s يحمل تكلفة بالفعل ولا يمكن حذفه. أرشفه بدلاً من ذلك."
@@ -215,6 +221,11 @@ msgstr "إجمالي القيمة"
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__analytic_account_id
 msgid "Analytic Account"
 msgstr "الحساب التحليلي"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model,name:alessa_cost_hierarchy.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "سطر تحليلي"
 
 #. module: alessa_cost_hierarchy
 #: model:ir.model.fields,help:alessa_cost_hierarchy.field_purchase_order__cost_node_id
@@ -479,6 +490,7 @@ msgid "Date"
 msgstr "التاريخ"
 
 #. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_analytic_line__display_name
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__display_name
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__display_name
@@ -531,6 +543,7 @@ msgid "Has Message"
 msgstr "يحتوي رسائل"
 
 #. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_analytic_line__id
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_move_line__id
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__id
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__id
@@ -895,4 +908,14 @@ msgstr "كان"
 #: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
 msgid "were"
 msgstr "كانت"
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_account_analytic_line__cost_node_id
+msgid "الجزء من المشروع الذي صُرف عليه هذا السطر: مبنى، أو محور، أو دور، أو قسم."
+msgstr "الجزء من المشروع الذي صُرف عليه هذا السطر: مبنى، أو محور، أو دور، أو قسم."
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_analytic_line__cost_node_id
+msgid "عقدة التكلفة"
+msgstr "عقدة التكلفة"
 

@@ -1,28 +1,23 @@
-from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo import api, fields, models
 
 
 class AccountAnalyticLine(models.Model):
-    """A timesheet line that says which part of the building it was worked on.
+    """What a timesheet line adds once it carries a cost node.
 
     The node's actual cost already reads every analytic line whose Buildings
     and Zones column points at its account - that is how a purchase line and
     a journal line reach it. A timesheet IS an analytic line, so nothing new
     is needed to make labour roll up: the line only has to carry the node in
-    that column.
+    that column, and `cost_node_id` with the machinery that writes it into
+    the column now lives in alessa_cost_hierarchy, where every costing
+    module can reach it rather than only this one.
 
-    Which column it is depends on the order the plans were created, so it is
-    asked for rather than written down. It is x_plan4_id on this company's
-    contracting database and there is no reason for it to be x_plan4_id on
-    the next one.
+    What is here is what is about labour: the rate an hour is valued at, the
+    trade it is booked under, the sheet that wrote it, and whether the hour
+    was overtime.
     """
     _inherit = 'account.analytic.line'
 
-    cost_node_id = fields.Many2one(
-        'construction.cost.node', string="عقدة التكلفة",
-        index='btree_not_null',
-        help="الجزء من المشروع الذي صُرفت عليه هذه الساعات: مبنى، أو محور، "
-             "أو دور، أو قسم.")
     labour_cost_kwd = fields.Monetary(
         string="تكلفة العمالة", compute='_compute_labour_cost_kwd',
         currency_field='currency_id',
@@ -97,54 +92,3 @@ class AccountAnalyticLine(models.Model):
         if self.is_site_overtime:
             rate *= self._overtime_multiplier()
         return rate
-
-    # ------------------------------------------------------------------
-    # carrying the node into the column the rollup reads
-    # ------------------------------------------------------------------
-    @api.model
-    def _labour_node_column(self):
-        return self.env['construction.cost.node']._analytic_column()
-
-    def _apply_cost_node_column(self):
-        column = self._labour_node_column()
-        for line in self:
-            if not line.cost_node_id:
-                continue
-            account = line.cost_node_id.analytic_account_id
-            if account and line[column] != account:
-                super(AccountAnalyticLine, line).write({column: account.id})
-
-    @api.onchange('cost_node_id')
-    def _onchange_cost_node_id(self):
-        self._apply_cost_node_column()
-
-    @api.onchange('project_id')
-    def _onchange_project_clears_node(self):
-        """A node belongs to one project, so moving the line clears it."""
-        for line in self:
-            if line.cost_node_id.project_id != line.project_id:
-                line.cost_node_id = False
-
-    @api.constrains('cost_node_id', 'project_id')
-    def _check_node_belongs_to_the_project(self):
-        for line in self:
-            node = line.cost_node_id
-            if node and line.project_id and node.project_id != line.project_id:
-                raise ValidationError(_(
-                    "%(node)s عقدة تكلفة تابعة لـ%(owner)s، والسطر على "
-                    "%(project)s. العقدة تتبع مشروعاً واحداً.",
-                    node=node.display_name,
-                    owner=node.project_id.display_name,
-                    project=line.project_id.display_name))
-
-    @api.model_create_multi
-    def create(self, vals_list):
-        lines = super().create(vals_list)
-        lines.filtered('cost_node_id')._apply_cost_node_column()
-        return lines
-
-    def write(self, vals):
-        result = super().write(vals)
-        if 'cost_node_id' in vals or 'unit_amount' in vals:
-            self.filtered('cost_node_id')._apply_cost_node_column()
-        return result

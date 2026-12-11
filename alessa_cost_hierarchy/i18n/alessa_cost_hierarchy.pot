@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261021\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 16:04+0000\n"
-"PO-Revision-Date: 2026-12-08 16:04+0000\n"
+"POT-Creation-Date: 2026-12-11 10:05+0000\n"
+"PO-Revision-Date: 2026-12-11 10:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -78,6 +78,14 @@ msgstr ""
 msgid ""
 "%(names)s %(verb)s already approved. A budget that was agreed is not edited:"
 " approve a new version instead."
+msgstr ""
+
+#. module: alessa_cost_hierarchy
+#. odoo-python
+#: code:addons/alessa_cost_hierarchy/models/account_analytic_line.py:0
+msgid ""
+"%(node)s عقدة تكلفة تابعة لـ%(owner)s، والسطر على %(project)s. العقدة تتبع "
+"مشروعاً واحداً."
 msgstr ""
 
 #. module: alessa_cost_hierarchy
@@ -221,6 +229,11 @@ msgstr ""
 #. module: alessa_cost_hierarchy
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__analytic_account_id
 msgid "Analytic Account"
+msgstr ""
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model,name:alessa_cost_hierarchy.model_account_analytic_line
+msgid "Analytic Line"
 msgstr ""
 
 #. module: alessa_cost_hierarchy
@@ -487,6 +500,7 @@ msgid "Date"
 msgstr ""
 
 #. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_analytic_line__display_name
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__display_name
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__display_name
@@ -539,6 +553,7 @@ msgid "Has Message"
 msgstr ""
 
 #. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_analytic_line__id
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_move_line__id
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_budget_version__id
 #: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_construction_cost_node__id
@@ -918,4 +933,15 @@ msgstr ""
 #. odoo-python
 #: code:addons/alessa_cost_hierarchy/models/budget_version.py:0
 msgid "were"
+msgstr ""
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,help:alessa_cost_hierarchy.field_account_analytic_line__cost_node_id
+msgid ""
+"الجزء من المشروع الذي صُرف عليه هذا السطر: مبنى، أو محور، أو دور، أو قسم."
+msgstr ""
+
+#. module: alessa_cost_hierarchy
+#: model:ir.model.fields,field_description:alessa_cost_hierarchy.field_account_analytic_line__cost_node_id
+msgid "عقدة التكلفة"
 msgstr ""

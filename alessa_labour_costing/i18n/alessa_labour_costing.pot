@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261021\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 08:22+0000\n"
-"PO-Revision-Date: 2026-12-11 08:22+0000\n"
+"POT-Creation-Date: 2026-12-11 10:05+0000\n"
+"PO-Revision-Date: 2026-12-11 10:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -90,14 +90,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/alessa_labour_costing/models/daily_labour.py:0
 msgid "%(name)s مُسجَّل له %(hours)s ساعة في يوم واحد."
-msgstr ""
-
-#. module: alessa_labour_costing
-#. odoo-python
-#: code:addons/alessa_labour_costing/models/account_analytic_line.py:0
-msgid ""
-"%(node)s عقدة تكلفة تابعة لـ%(owner)s، والسطر على %(project)s. العقدة تتبع "
-"مشروعاً واحداً."
 msgstr ""
 
 #. module: alessa_labour_costing
@@ -488,12 +480,6 @@ msgid ""
 msgstr ""
 
 #. module: alessa_labour_costing
-#: model:ir.model.fields,help:alessa_labour_costing.field_account_analytic_line__cost_node_id
-msgid ""
-"الجزء من المشروع الذي صُرفت عليه هذه الساعات: مبنى، أو محور، أو دور، أو قسم."
-msgstr ""
-
-#. module: alessa_labour_costing
 #: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__state
 #: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__state
 msgid "الحالة"
@@ -689,7 +675,6 @@ msgid "عدد العمالة"
 msgstr ""
 
 #. module: alessa_labour_costing
-#: model:ir.model.fields,field_description:alessa_labour_costing.field_account_analytic_line__cost_node_id
 #: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour__cost_node_id
 #: model:ir.model.fields,field_description:alessa_labour_costing.field_construction_daily_labour_line__cost_node_id
 msgid "عقدة التكلفة"
