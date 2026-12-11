@@ -94,6 +94,12 @@ msgstr "%(name)s بقيمة %(amount)s من %(bank)s على %(contract)s تنت�
 
 #. module: alessa_project_bonds
 #. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "%(name)s مسجَّلة على %(bond)s و%(contract)s تابع لـ%(owner)s."
+msgstr "%(name)s مسجَّلة على %(bond)s و%(contract)s تابع لـ%(owner)s."
+
+#. module: alessa_project_bonds
+#. odoo-python
 #: code:addons/alessa_project_bonds/models/project_insurance.py:0
 msgid "%(name)s من %(insurer)s على %(contract)s تنتهي في %(date)s. يوم واحد بلا تغطية هو يوم عمل لا يُعتمد."
 msgstr "%(name)s من %(insurer)s على %(contract)s تنتهي في %(date)s. يوم واحد بلا تغطية هو يوم عمل لا يُعتمد."
@@ -274,7 +280,6 @@ msgid "Bonds: expire and chase insurance policies"
 msgstr "التأمين: إقفال المنتهية ومتابعة المقاربة"
 
 #. module: alessa_project_bonds
-#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__company_id
 #: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__company_id
 msgid "Company"
 msgstr "الشركة"
@@ -656,6 +661,11 @@ msgid "الحد الأقصى الذي تغطيه الوثيقة."
 msgstr "الحد الأقصى الذي تغطيه الوثيقة."
 
 #. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__company_id
+msgid "الشركة"
+msgstr "الشركة"
+
+#. module: alessa_project_bonds
 #: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__direction
 msgid "الصادرة منّا التزام على الشركة، والواردة إلينا ضمان لها. لا تُجمعان ولا تُقاصّان."
 msgstr "الصادرة منّا التزام على الشركة، والواردة إلينا ضمان لها. لا تُجمعان ولا تُقاصّان."
@@ -669,8 +679,8 @@ msgstr "العقد"
 
 #. module: alessa_project_bonds
 #: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__contract_id
-msgid "العقد الذي صدرت الكفالة من أجله."
-msgstr "العقد الذي صدرت الكفالة من أجله."
+msgid "العقد الذي صدرت الكفالة من أجله. يُترك فارغاً للكفالة الابتدائية، فهي تصدر قبل أن يوجد عقد."
+msgstr "العقد الذي صدرت الكفالة من أجله. يُترك فارغاً للكفالة الابتدائية، فهي تصدر قبل أن يوجد عقد."
 
 #. module: alessa_project_bonds
 #: model_terms:ir.ui.view,arch_db:alessa_project_bonds.bank_guarantee_view_list
@@ -723,6 +733,12 @@ msgstr "الكفالة بلا تاريخ انتهاء."
 #: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
 msgid "الكفالة بلا قيمة."
 msgstr "الكفالة بلا قيمة."
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "الكفالة لا تتبع شيئاً: لا عقداً ولا مناقصة. والكفالة تصدر من أجل شيء، وما لا يتبع شيئاً لا يُطالَب به أحد."
+msgstr "الكفالة لا تتبع شيئاً: لا عقداً ولا مناقصة. والكفالة تصدر من أجل شيء، وما لا يتبع شيئاً لا يُطالَب به أحد."
 
 #. module: alessa_project_bonds
 #. odoo-python

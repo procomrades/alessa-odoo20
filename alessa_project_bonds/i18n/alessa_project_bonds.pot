@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261021\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 09:49+0000\n"
-"PO-Revision-Date: 2026-12-11 09:49+0000\n"
+"POT-Creation-Date: 2026-12-11 10:28+0000\n"
+"PO-Revision-Date: 2026-12-11 10:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -73,6 +73,12 @@ msgid ""
 "%(name)s بقيمة %(amount)s من %(bank)s على %(contract)s تنتهي في %(date)s. "
 "التمديد يحتاج إشعار البنك قبل %(days)s يوماً، والإفراج يحتاج موافقة "
 "المستفيد."
+msgstr ""
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid "%(name)s مسجَّلة على %(bond)s و%(contract)s تابع لـ%(owner)s."
 msgstr ""
 
 #. module: alessa_project_bonds
@@ -261,7 +267,6 @@ msgid "Bonds: expire and chase insurance policies"
 msgstr ""
 
 #. module: alessa_project_bonds
-#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__company_id
 #: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_project_insurance__company_id
 msgid "Company"
 msgstr ""
@@ -651,6 +656,11 @@ msgid "الحد الأقصى الذي تغطيه الوثيقة."
 msgstr ""
 
 #. module: alessa_project_bonds
+#: model:ir.model.fields,field_description:alessa_project_bonds.field_construction_bank_guarantee__company_id
+msgid "الشركة"
+msgstr ""
+
+#. module: alessa_project_bonds
 #: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__direction
 msgid ""
 "الصادرة منّا التزام على الشركة، والواردة إلينا ضمان لها. لا تُجمعان ولا "
@@ -666,7 +676,9 @@ msgstr ""
 
 #. module: alessa_project_bonds
 #: model:ir.model.fields,help:alessa_project_bonds.field_construction_bank_guarantee__contract_id
-msgid "العقد الذي صدرت الكفالة من أجله."
+msgid ""
+"العقد الذي صدرت الكفالة من أجله. يُترك فارغاً للكفالة الابتدائية، فهي تصدر "
+"قبل أن يوجد عقد."
 msgstr ""
 
 #. module: alessa_project_bonds
@@ -719,6 +731,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
 msgid "الكفالة بلا قيمة."
+msgstr ""
+
+#. module: alessa_project_bonds
+#. odoo-python
+#: code:addons/alessa_project_bonds/models/bank_guarantee.py:0
+msgid ""
+"الكفالة لا تتبع شيئاً: لا عقداً ولا مناقصة. والكفالة تصدر من أجل شيء، وما لا"
+" يتبع شيئاً لا يُطالَب به أحد."
 msgstr ""
 
 #. module: alessa_project_bonds

@@ -50,13 +50,25 @@ class ConstructionBankGuarantee(models.Model):
         default=lambda s: _("New"),
         help="رقم خطاب الضمان كما أصدره البنك. وهو المرجع الذي يُراجَع به "
              "البنك، فلا يُخترع.")
+    # Not required. A tender bond - كفالة ابتدائية - is issued before any
+    # contract exists; that is the whole point of one. So what a guarantee
+    # belongs to is asked through _guarantee_owners(), which a module that
+    # knows about another kind of owner extends, and the constraint below
+    # refuses one that belongs to nothing at all.
     contract_id = fields.Many2one(
-        'construction.contract', string="العقد", required=True, index=True,
+        'construction.contract', string="العقد", index='btree_not_null',
         ondelete='restrict', tracking=True,
-        help="العقد الذي صدرت الكفالة من أجله.")
+        help="العقد الذي صدرت الكفالة من أجله. يُترك فارغاً للكفالة "
+             "الابتدائية، فهي تصدر قبل أن يوجد عقد.")
     project_id = fields.Many2one(related='contract_id.project_id', store=True,
                                  string="المشروع", index=True)
-    company_id = fields.Many2one(related='contract_id.company_id', store=True)
+    # Its own field rather than the contract's: a guarantee with no contract
+    # still belongs to a company, and reading the company off a contract that
+    # is not there leaves it without one - no currency, and outside the
+    # company rule, which is how a record becomes visible to everybody.
+    company_id = fields.Many2one(
+        'res.company', required=True, string="الشركة",
+        default=lambda s: s.env.company)
     currency_id = fields.Many2one(related='company_id.currency_id')
     partner_id = fields.Many2one(
         'res.partner', string="المستفيد", required=True, tracking=True,
@@ -201,6 +213,42 @@ class ConstructionBankGuarantee(models.Model):
                     name=bond.name, margin=bond._money(bond.cash_margin_amount),
                     amount=bond._money(bond.amount)))
 
+    def _guarantee_owners(self):
+        """What this guarantee was issued for. A hook, extended per owner.
+
+        A performance bond belongs to a contract and a tender bond belongs
+        to a tender, and this module knows only the first - a tender is not
+        its concern and it does not depend on the module that holds one. So
+        the question is asked rather than answered here, and the constraint
+        below only insists that the answer is not empty.
+
+        Returns a LIST of recordsets, not one recordset. Odoo refuses to
+        union records of different models - "inconsistent models in" - so a
+        hook that let each module add its own kind of owner cannot return a
+        single recordset for them to merge into.
+        """
+        self.ensure_one()
+        return [self.contract_id]
+
+    def _owner_label(self):
+        """What to call the thing it was issued for, on a screen or a note."""
+        self.ensure_one()
+        names = [name for owners in self._guarantee_owners()
+                 for name in owners.mapped('display_name')]
+        return "، ".join(names) if names else _("—")
+
+    @api.constrains('contract_id', 'company_id')
+    def _check_company_matches_the_contract(self):
+        for bond in self:
+            contract = bond.contract_id
+            if contract and contract.company_id != bond.company_id:
+                raise ValidationError(_(
+                    "%(name)s مسجَّلة على %(bond)s و%(contract)s تابع "
+                    "لـ%(owner)s.",
+                    name=bond.name, bond=bond.company_id.display_name,
+                    contract=contract.display_name,
+                    owner=contract.company_id.display_name))
+
     @api.constrains('issue_date', 'expiry_date', 'extended_until')
     def _check_dates_run_forward(self):
         for bond in self:
@@ -272,6 +320,16 @@ class ConstructionBankGuarantee(models.Model):
             blockers.append(_("الكفالة بلا قيمة."))
         if not self.expiry_date:
             blockers.append(_("الكفالة بلا تاريخ انتهاء."))
+        # Checked here rather than as a create constraint, because the
+        # sequence is real: the bank issues the letter, somebody files it,
+        # and only then is it attached to the tender or the contract it was
+        # taken out for. A draft that belongs to nothing yet is an ordinary
+        # step; one put into force that belongs to nothing is a commitment
+        # to a bank that no job will ever be charged for.
+        if not any(self._guarantee_owners()):
+            blockers.append(_(
+                "الكفالة لا تتبع شيئاً: لا عقداً ولا مناقصة. والكفالة "
+                "تصدر من أجل شيء، وما لا يتبع شيئاً لا يُطالَب به أحد."))
         return blockers
 
     def _liquidate_blockers(self):
@@ -441,7 +499,7 @@ class ConstructionBankGuarantee(models.Model):
                    name=self.name, amount=self._money(self.amount),
                    bank=dict(KUWAIT_BANKS).get(self.issuing_bank,
                                                self.issuing_bank),
-                   contract=self.contract_id.display_name,
+                   contract=self._owner_label(),
                    date=self.expiry_effective, days=WARNING_DAYS),
             user_id=self._responsible_uid(),
         )

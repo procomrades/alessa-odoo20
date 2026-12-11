@@ -63,6 +63,8 @@
                         <group string="الكفالة">
                             <field name="contract_id"
                                    readonly="state != 'draft'"/>
+                            <!-- empty on a tender bond, which is issued
+                                 before any contract exists -->
                             <field name="project_id"/>
                             <field name="guarantee_type"
                                    readonly="state != 'draft'"/>
@@ -70,7 +72,7 @@
                                    readonly="state != 'draft'"/>
                             <field name="partner_id"/>
                             <field name="issuing_bank"/>
-                            <field name="company_id" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
                             <field name="currency_id" invisible="1"/>
                         </group>
                         <group string="المبالغ">
