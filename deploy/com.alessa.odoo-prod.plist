@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Production Odoo under launchd. NOT LOADED.
+
+  Deliberately not installed: loading this starts a production process, and
+  nothing here should start until the Nginx certificate is in place and UAT
+  has signed off. Left in deploy/ as a template.
+
+  Install, when that day comes:
+      cp deploy/com.alessa.odoo-prod.plist ~/Library/LaunchAgents/
+      launchctl load ~/Library/LaunchAgents/com.alessa.odoo-prod.plist
+  Stop and remove:
+      launchctl unload ~/Library/LaunchAgents/com.alessa.odoo-prod.plist
+      rm ~/Library/LaunchAgents/com.alessa.odoo-prod.plist
+  Watch it come up:
+      tail -f /Users/loaielbon/Odoo/V20/conf/logs/odoo-prod-launchd.log
+
+  It runs scripts/serve_prod.sh, which refuses to start if the demo servers
+  are up, if the conf is the development one, if production is already
+  running, or if a crashed Odoo is holding the database. Those refusals are
+  the point of pointing launchd at the script rather than at odoo-bin: a
+  KeepAlive job that starts regardless would restart into the same broken
+  state every ten seconds for as long as nobody is looking.
+
+  The script ends in `exec`, so the process launchd supervises IS Odoo. A
+  wrapper that forked would leave KeepAlive restarting a script that had
+  already exited while Odoo was dead.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.alessa.odoo-prod</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/loaielbon/Odoo/V20/V20-addons/Alessa/scripts/serve_prod.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/loaielbon/Odoo/V20</string>
+
+    <!-- launchd gives a job almost no PATH. psql and lsof are both used by
+         the pre-flight checks, and without this they are not found and the
+         checks pass by accident. -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Applications/Postgres.app/Contents/Versions/16/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin</string>
+        <key>HOME</key>
+        <string>/Users/loaielbon</string>
+        <key>LC_ALL</key>
+        <string>en_US.UTF-8</string>
+        <key>LANG</key>
+        <string>en_US.UTF-8</string>
+    </dict>
+
+    <!-- Restart if it dies, but not if it dies instantly and repeatedly:
+         SuccessfulExit false means a clean exit is left alone, so
+         `launchctl unload` actually stops it. ThrottleInterval keeps a
+         refusing pre-flight check from becoming a loop that fills the disk
+         with its own log. -->
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <!-- Not at load and not at boot. Production starts when somebody
+         decides it should, and `launchctl start com.alessa.odoo-prod` is
+         that decision. Set RunAtLoad true once the service is meant to
+         survive a reboot on its own. -->
+    <key>RunAtLoad</key>
+    <false/>
+
+    <!-- Odoo writes its own application log to the path in
+         conf/odoo-alessa-prod.conf (logfile, with logrotate = True). This
+         pair catches what never reaches that log: the pre-flight refusals,
+         a Python traceback before logging is configured, and whatever
+         launchd itself has to say. -->
+    <key>StandardOutPath</key>
+    <string>/Users/loaielbon/Odoo/V20/conf/logs/odoo-prod-launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/loaielbon/Odoo/V20/conf/logs/odoo-prod-launchd.log</string>
+
+    <!-- Six workers plus the bus, each with file descriptors for its
+         database connections and open attachments. The default 256 is not
+         enough and the failure is an obscure "too many open files" under
+         load rather than at start. -->
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>8192</integer>
+    </dict>
+
+    <key>ProcessType</key>
+    <string>Interactive</string>
+</dict>
+</plist>
