@@ -447,5 +447,49 @@ containing a real newline is printed escaped by `--missing`, so keying a
 term off that output gives a literal backslash-n that never matches.
 
 
+### The two things the catalogues cannot reach
+
+`setup/i18n/build_ar.py` covers our 34 modules. Two layers sit outside it,
+and both are written onto the **records** rather than shipped in a module,
+because a translation for somebody else's records is not ours to package:
+
+```
+odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_core_menus.py
+odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_vendor_module.py
+```
+
+- **Core Odoo menus** whose own `ar_001` lacks the label. Re-run after
+  installing an app: `pc_kw_payroll` brought in 17 English `hr_payroll` and
+  `hr_holidays` menus that way.
+- **`tk_construction_management`**, which ships no Arabic at all — 1,652
+  labels and selection values. Re-run after a vendor upgrade: an upgrade
+  reloads the module's own data and takes these values with it.
+
+Both prefer Odoo's own `ar_001` and then `ar_terms.py` over anything they
+carry themselves, so a term reads the same word everywhere it appears.
+
+**Measure Arabic by script, not by field presence.** Ours are named in
+Arabic in source, so `en_US` holds Arabic and `ar_001` is legitimately
+null; counting nulls reported 76 English menus and blamed 15 on us when
+none were. The question is whether the *displayed* text contains Latin
+letters:
+
+```sql
+select count(*) from ir_ui_menu
+ where coalesce(name->>'ar_001', name->>'en_US') ~ '[A-Za-z]';
+```
+
+Seven menus stay Latin for good: `عملاء OAuth`, `جلسات RTC`, `خوادم ICE`,
+`GIF المفضلة`, `قائمة مبيعات EC`, `الوكيل المدرك للهوية (IAP)`, `الفاعلية
+الشاملة للمُعدات (OEE)`. An Arabic sentence keeping an English acronym is
+how an acronym is written.
+
+**Scope a vendor translation by field ownership, never by model.** The
+vendor inherits `res.users`, `hr.employee`, `project.project` and
+`res.config.settings`, so scoping by model drags in every field any other
+module put there — 400-odd IANA timezone names among them, and translating
+`Africa/Abidjan` would break timezone selection. `ir_model_data` says which
+module owns a field.
+
 **No ruling-family names in demo data.** Al-Sabah is restricted; use
 given-name surnames.
