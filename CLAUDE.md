@@ -461,9 +461,26 @@ odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_vendor_module.py
 - **Core Odoo menus** whose own `ar_001` lacks the label. Re-run after
   installing an app: `pc_kw_payroll` brought in 17 English `hr_payroll` and
   `hr_holidays` menus that way.
-- **`tk_construction_management`**, which ships no Arabic at all — 1,652
-  labels and selection values. Re-run after a vendor upgrade: an upgrade
-  reloads the module's own data and takes these values with it.
+- **`tk_construction_management`**, which ships no Arabic at all. Two
+  passes, because the module has two kinds of string:
+
+  ```
+  odoo shell ... < setup/i18n/translate_vendor_module.py   # records
+  python3 setup/i18n/vendor_code_ar.py                     # the .po on disk
+  ```
+
+  The first writes **2,140** field labels, selection values, view terms,
+  action titles and model descriptions onto the records. The second
+  generates the module's `i18n/ar_001.po` — the only way to reach Python
+  `_()` and the OWL dashboard, which Odoo reads **from disk**, not from
+  the database. Re-run both after a vendor upgrade: it reloads the
+  module's data and replaces its directory.
+
+  **A code catalogue needs its marker comment.** `CodeTranslations`
+  filters on `odoo-python` / `odoo-javascript` appearing in an entry's
+  comments, so a hand-written `.po` carrying only `#. module:` is found,
+  parsed, and silently yields nothing. `vendor_code_ar.py` builds every
+  entry from the module's own `.pot` so the markers carry through.
 
 Both prefer Odoo's own `ar_001` and then `ar_terms.py` over anything they
 carry themselves, so a term reads the same word everywhere it appears.
