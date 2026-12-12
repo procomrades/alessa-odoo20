@@ -110,9 +110,30 @@ Deliberately **not** on the siblings, and why:
 
 ## Module naming and layering
 
-One concern per module, named `alessa_<concern>`. A module that joins two
-others is named for the join and depends on both: `alessa_estimate_boq_link`,
-`alessa_boq_cost_link`, `alessa_drawing_cycle`.
+**No client name anywhere but the database name.** This suite is a product
+to be sold to the next contractor, not a one-off. The client's name belongs
+in `alessa_contracting`, `alessa_aluminium` and `alessa_kitchens` — the
+three databases — and nowhere else: not in module directories, XML ids,
+model or field names, groups, menus or display strings. A module named for
+the customer cannot be installed for a second customer without a rename
+that touches every XML id pointing at it and the installed state of every
+database holding it.
+
+The models already obey this. Every one is `construction.*` or `hr.kw.*`,
+and no field carries the name — a country is a market and is fine and
+useful (`hr.kw.wps.export`, the Kuwaiti chart); a customer is not.
+
+**The 34 module directories do not yet obey it.** They carry the `alessa_`
+prefix, written in before the build and followed throughout. Renaming them
+is a migration, not a find-and-replace — `ir_module_module.name`,
+`ir_model_data.module` and field module ownership all have to move in each
+of the three databases — and it is outstanding work, not settled practice.
+Until it is done, **do not add a new module under the old prefix**: name it
+for its concern.
+
+One concern per module, named `<domain>_<concern>`. A module that joins two
+others is named for the join and depends on both — `estimate_boq_link`,
+`boq_cost_link`, `drawing_cycle`, currently carrying the prefix.
 
 Keep the dependency direction honest. A module must not learn about a concern
 that lives above it: `alessa_drawing_register` knows a revision and the
