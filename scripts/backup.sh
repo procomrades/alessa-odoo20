@@ -11,7 +11,7 @@
 #
 #   scripts/backup.sh                     # all three
 #   scripts/backup.sh alessa_contracting  # one
-#   DEST=/Volumes/Backups/alessa scripts/backup.sh
+#   DEST=/Volumes/Backups/odoo-kw scripts/backup.sh
 #   KEEP=30 scripts/backup.sh
 #
 # Custom format (-Fc), not plain SQL: it restores with pg_restore, it is
@@ -38,12 +38,12 @@ import sys, warnings
 warnings.filterwarnings('ignore')
 sys.path.insert(0, '$ROOT/odoo')
 from odoo.tools import config
-config.parse_config(['-c', '$ROOT/conf/odoo-alessa.conf'])
+config.parse_config(['-c', '$ROOT/conf/odoo-dev.conf'])
 print(config['data_dir'] + '/filestore')" 2>/dev/null | tail -1
     )"
 fi
 [ -n "$FILESTORE" ] || FILESTORE="$HOME/Library/Application Support/Odoo/filestore"
-DEST="${DEST:-$HOME/Backups/alessa}"
+DEST="${DEST:-$HOME/Backups/odoo-kw}"
 KEEP="${KEEP:-14}"
 STAMP="$(date +%Y%m%d-%H%M)"
 DATABASES=("$@")
@@ -127,8 +127,8 @@ green "backed up ${#DATABASES[@]} database(s), keeping $KEEP of each"
 #
 #   createdb -T template0 alessa_contracting_restored
 #   pg_restore -d alessa_contracting_restored --no-owner \
-#       ~/Backups/alessa/alessa_contracting-YYYYMMDD-HHMM.dump
-#   tar -xzf ~/Backups/alessa/alessa_contracting-YYYYMMDD-HHMM-filestore.tar.gz \
+#       ~/Backups/odoo-kw/alessa_contracting-YYYYMMDD-HHMM.dump
+#   tar -xzf ~/Backups/odoo-kw/alessa_contracting-YYYYMMDD-HHMM-filestore.tar.gz \
 #       -C ~/.local/share/Odoo/filestore
 #   mv ~/.local/share/Odoo/filestore/alessa_contracting \
 #      ~/.local/share/Odoo/filestore/alessa_contracting_restored

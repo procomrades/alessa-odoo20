@@ -68,11 +68,11 @@ warnings.filterwarnings('ignore')
 sys.path.insert(0, 'odoo')
 import odoo
 from odoo.tools import config
-config.parse_config(['-c', 'conf/odoo-alessa.conf'])
+config.parse_config(['-c', 'conf/odoo-dev.conf'])
 from odoo.api import Environment
 from odoo.modules.registry import Registry
 
-out = pathlib.Path('V20-addons/Alessa/docs/wps-specimens')
+out = pathlib.Path('V20-addons/pc-construction/docs/wps-specimens')
 with Registry('alessa_contracting').cursor() as cr:
     env = Environment(cr, odoo.SUPERUSER_ID, {})
     env.company.write({'kw_wps_employer_id': 'EMP-00917',

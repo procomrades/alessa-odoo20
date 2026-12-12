@@ -21,7 +21,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"   # /Users/.../V20
 PYTHON="$ROOT/odoo-20-env/bin/python"
 ODOO_BIN="$ROOT/odoo/odoo-bin"
-CONF="${CONF:-$ROOT/conf/odoo-alessa-prod.conf}"
+CONF="${CONF:-$ROOT/conf/odoo-prod.conf}"
 DEV_PORTS=(8210 8211 8212)
 CHECK_ONLY=0
 [ "${1:-}" = "--check" ] && CHECK_ONLY=1
@@ -77,7 +77,7 @@ case "$(setting admin_passwd)" in
     '')         refuse "$CONF has no admin_passwd." ;;
     COPY_THE_HASH*)
         refuse "$CONF still has the placeholder master password. Copy the
-         pbkdf2 hash out of conf/odoo-alessa.conf - it is the same
+         pbkdf2 hash out of conf/odoo-dev.conf - it is the same
          credential, hashed." ;;
     *)          refuse "$CONF holds its master password in clear. Hash it:
          the same crypt context Odoo verifies with is in
@@ -148,7 +148,7 @@ fi
 # right thing at 2am. But it is said, because the alternative is finding
 # out next week that production has been running something nobody tested.
 if command -v git >/dev/null 2>&1; then
-    cd "$ROOT/V20-addons/Alessa" 2>/dev/null && {
+    cd "$ROOT/V20-addons/pc-construction" 2>/dev/null && {
         dirty=$(git status --porcelain 2>/dev/null | wc -l | tr -d ' ')
         head=$(git rev-parse --short HEAD 2>/dev/null)
         tag=$(git describe --tags --exact-match HEAD 2>/dev/null \

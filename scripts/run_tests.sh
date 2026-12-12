@@ -11,7 +11,7 @@
 # what it found, and refuses rather than failing eight minutes later with a
 # message that does not say why.
 #
-#   scripts/run_tests.sh                  # every installed alessa_* module
+#   scripts/run_tests.sh                  # every installed pc_* module
 #   scripts/run_tests.sh pc_construction_tender pc_construction_bonds
 #   STOP_SERVERS=1 scripts/run_tests.sh   # stop the demo servers first
 #   DB=alessa_aluminium scripts/run_tests.sh
@@ -21,17 +21,17 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"   # /Users/.../V20
-ADDONS="$ROOT/V20-addons/Alessa"
+ADDONS="$ROOT/V20-addons/pc-construction"
 PYTHON="$ROOT/odoo-20-env/bin/python"
 ODOO_BIN="$ROOT/odoo/odoo-bin"
-CONF="$ROOT/conf/odoo-alessa.conf"
+CONF="$ROOT/conf/odoo-dev.conf"
 DB="${DB:-alessa_contracting}"
 PORTS=(8210 8211 8212)
 # Not the conf's port: --no-http still binds the gevent/http thread on some
 # runs, and binding a port a demo server holds kills the run before a single
 # test executes.
 TEST_PORT="${TEST_PORT:-8299}"
-LOG="${LOG:-/tmp/alessa-tests.log}"
+LOG="${LOG:-/tmp/odoo-tests.log}"
 STOP_SERVERS="${STOP_SERVERS:-0}"
 
 red()  { printf '\033[31m%s\033[0m\n' "$*"; }
@@ -126,7 +126,7 @@ else
 fi
 
 if [ -z "${MODULES:-}" ]; then
-    red "no alessa_* modules installed on $DB"
+    red "no pc_* modules installed on $DB"
     exit 2
 fi
 count=$(echo "$MODULES" | tr ',' '\n' | grep -c .)

@@ -109,7 +109,7 @@ place the client belongs.
 ### 0. Before anything
 
 ```
-cd /Users/loaielbon/Odoo/V20/V20-addons/Alessa
+cd /Users/loaielbon/Odoo/V20/V20-addons/pc-construction
 git status --porcelain          # must be empty
 scripts/backup.sh               # a fresh pair per database, ~65 minutes
 ```
@@ -186,7 +186,7 @@ a week.
 ### 4. The registry comes back up
 
 ```
-./odoo-20-env/bin/python odoo/odoo-bin -c conf/odoo-alessa.conf \
+./odoo-20-env/bin/python odoo/odoo-bin -c conf/odoo-dev.conf \
     -d alessa_contracting -u all --stop-after-init --no-http --http-port=8299
 ```
 
@@ -208,7 +208,7 @@ SELECT name, state FROM ir_module_module
 ### 5. Arabic
 
 ```
-./odoo-20-env/bin/python odoo/odoo-bin i18n export -c conf/odoo-alessa.conf \
+./odoo-20-env/bin/python odoo/odoo-bin i18n export -c conf/odoo-dev.conf \
     -d alessa_contracting <every renamed module>
 python3 setup/i18n/build_ar.py
 python3 setup/i18n/build_ar.py --missing      # expect the usual 2
@@ -234,7 +234,7 @@ count for exactly this.
   module under the old prefix"; it is no longer the old prefix), coverage.
 - `docs/uat-sign-off.md` — module names in the section headers.
 - `docs/rename-plan.md` — this file, marked done with the date.
-- `deploy/README.md`, `deploy/nginx-alessa.conf` — check for module names.
+- `deploy/README.md`, `deploy/nginx-odoo.conf` — check for module names.
 - `setup/serve_demo.sh`, `scripts/*.sh` — the `alessa_*` glob in
   `run_tests.sh` and `backup.sh` becomes `pc_*`. **`run_tests.sh` silently
   tests nothing if this is missed**, and prints PASSED for 0 modules — the

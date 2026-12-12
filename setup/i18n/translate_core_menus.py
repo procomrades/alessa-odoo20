@@ -101,7 +101,7 @@ def run(env):
         # a name written in a data file lands on the English value, and a
         # record that already carried an Arabic value keeps it, so the
         # old English text can go on showing to an Arabic reader.
-        if data.module.startswith('alessa'):
+        if data.module.startswith('pc_'):
             skipped += 1
             continue
         english = menu.with_context(lang='en_US').name

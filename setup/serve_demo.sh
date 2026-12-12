@@ -5,15 +5,15 @@
 #   setup/serve_demo.sh stop     stop them and leave the ports free
 #
 # It stops by port rather than by matching a command line. A server started
-# from a different directory reads as `-m odoo -c ../conf/odoo-alessa.conf`
-# instead of `odoo/odoo-bin -c conf/odoo-alessa.conf`, so a pattern kill
+# from a different directory reads as `-m odoo -c ../conf/odoo-dev.conf`
+# instead of `odoo/odoo-bin -c conf/odoo-dev.conf`, so a pattern kill
 # misses it, the port stays held, the replacement dies unable to bind - and
 # the port answers 200 the whole time, from the old code. An afternoon was
 # spent believing restarts that never happened. Whatever holds the port is
 # what has to go, whatever it calls itself.
 #
 # This replaced setup/start_servers.sh, which did the same job and which I
-# did not notice before writing this: it killed by `pkill -f odoo-alessa.conf`,
+# did not notice before writing this: it killed by `pkill -f odoo-dev.conf`,
 # the pattern that misses a server started from another directory, and it
 # trusted the HTTP 200 it read. Its one better idea, --db-filter, is kept.
 #
@@ -22,7 +22,7 @@
 # back.
 
 ROOT=/Users/loaielbon/Odoo/V20
-CONF=$ROOT/conf/odoo-alessa.conf
+CONF=$ROOT/conf/odoo-dev.conf
 PY=$ROOT/odoo-20-env/bin/python3
 LOGS=$ROOT/conf/logs
 

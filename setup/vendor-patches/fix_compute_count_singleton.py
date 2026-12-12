@@ -8,7 +8,7 @@ from pathlib import Path
 
 BUGGY = """            job_order_ids = self.env['job.order'].search(
                 [('project_id', '=', self.id)]).mapped('id')"""
-FIXED = """            # LOCAL PATCH (Alessa): self.id inside "for rec in self" raises
+FIXED = """            # LOCAL PATCH (pc): self.id inside "for rec in self" raises
             # "Expected singleton" the moment two sub projects are read
             # together, so any list carrying these counts failed to render.
             # It was also wrong before it crashed: with one record it read

@@ -9,11 +9,11 @@
   has signed off. Left in deploy/ as a template.
 
   Install, when that day comes:
-      cp deploy/com.alessa.odoo-prod.plist ~/Library/LaunchAgents/
-      launchctl load ~/Library/LaunchAgents/com.alessa.odoo-prod.plist
+      cp deploy/com.procomrades.odoo-prod.plist ~/Library/LaunchAgents/
+      launchctl load ~/Library/LaunchAgents/com.procomrades.odoo-prod.plist
   Stop and remove:
-      launchctl unload ~/Library/LaunchAgents/com.alessa.odoo-prod.plist
-      rm ~/Library/LaunchAgents/com.alessa.odoo-prod.plist
+      launchctl unload ~/Library/LaunchAgents/com.procomrades.odoo-prod.plist
+      rm ~/Library/LaunchAgents/com.procomrades.odoo-prod.plist
   Watch it come up:
       tail -f /Users/loaielbon/Odoo/V20/conf/logs/odoo-prod-launchd.log
 
@@ -31,12 +31,12 @@
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>com.alessa.odoo-prod</string>
+    <string>com.procomrades.odoo-prod</string>
 
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>/Users/loaielbon/Odoo/V20/V20-addons/Alessa/scripts/serve_prod.sh</string>
+        <string>/Users/loaielbon/Odoo/V20/V20-addons/pc-construction/scripts/serve_prod.sh</string>
     </array>
 
     <key>WorkingDirectory</key>
@@ -71,14 +71,14 @@
     <integer>30</integer>
 
     <!-- Not at load and not at boot. Production starts when somebody
-         decides it should, and `launchctl start com.alessa.odoo-prod` is
+         decides it should, and `launchctl start com.procomrades.odoo-prod` is
          that decision. Set RunAtLoad true once the service is meant to
          survive a reboot on its own. -->
     <key>RunAtLoad</key>
     <false/>
 
     <!-- Odoo writes its own application log to the path in
-         conf/odoo-alessa-prod.conf (logfile, with logrotate = True). This
+         conf/odoo-prod.conf (logfile, with logrotate = True). This
          pair catches what never reaches that log: the pre-flight refusals,
          a Python traceback before logging is configured, and whatever
          launchd itself has to say. -->

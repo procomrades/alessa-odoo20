@@ -1,6 +1,6 @@
 """Wire journals to the documented Kuwaiti contracting accounts.
 
-Run with:  python3 -m odoo shell -c conf/odoo-alessa.conf -d <db> < 01_journals.py
+Run with:  python3 -m odoo shell -c conf/odoo-dev.conf -d <db> < 01_journals.py
 Idempotent: safe to re-run.
 """
 

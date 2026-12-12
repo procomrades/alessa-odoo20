@@ -1,6 +1,6 @@
-# Alessa — Kuwaiti contracting on Odoo 20 Enterprise
+# Pro Comrades Construction — Kuwaiti contracting on Odoo 20 Enterprise
 
-A contracting ERP for a Kuwaiti group of three companies: contracting
+A contracting ERP for Kuwait. The current deployment is a group of three companies: contracting
 (`alessa_contracting`), aluminium (`alessa_aluminium`) and kitchens
 (`alessa_kitchens`). Odoo **20.0+e**, Python 3.12, PostgreSQL 16.
 
@@ -13,7 +13,7 @@ a decision, it is not assumed.
 
 | Path | What it is |
 |---|---|
-| `alessa_*/` | 34 own modules. All code here is ours to change. |
+| `pc_*/` | 34 own modules. All code here is ours to change. |
 | `tk_construction_management/` | Vendor module (Techkhedut, OPL-1), gitignored. **Never edited.** |
 | `setup/` | Demo seeders (`setup/demo/`), the translation builder (`setup/i18n/`), `serve_demo.sh` |
 | `scripts/` | `run_tests.sh`, `backup.sh`, the launchd plist, and `pre-commit` (symlink it into `.git/hooks/`) |
@@ -308,7 +308,7 @@ The long form, when you want one module and nothing cascading:
 ```
 cd /Users/loaielbon/Odoo/V20
 ./odoo-20-env/bin/python odoo/odoo-bin \
-    -c conf/odoo-alessa.conf -d alessa_contracting \
+    -c conf/odoo-dev.conf -d alessa_contracting \
     -u <module>[,<module>...] \
     --test-enable --stop-after-init --no-http --http-port=8299 \
     > /tmp/test.log 2>&1
@@ -334,11 +334,11 @@ wrong database: always read the test count, not just the exit code.
 ## Backups, and the restore nobody does
 
 ```
-scripts/backup.sh                       # all three, to ~/Backups/alessa
-DEST=/Volumes/Backups/alessa scripts/backup.sh
+scripts/backup.sh                       # all three, to ~/Backups/odoo-kw
+DEST=/Volumes/Backups/odoo-kw scripts/backup.sh
 ```
 
-Daily at 02:15 through launchd — `scripts/com.alessa.backup.plist`, copied
+Daily at 02:15 through launchd — `scripts/com.procomrades.odoo-backup.plist`, copied
 into `~/Library/LaunchAgents/`. launchd rather than cron because a laptop is
 asleep at 02:15 most nights and cron simply misses the run.
 
@@ -364,10 +364,10 @@ neutralise a restored copy's mail servers and crons are at the foot of
 
 ## Running it for real
 
-`conf/odoo-alessa.conf` is the **development** conf: `workers = 0`, because
+`conf/odoo-dev.conf` is the **development** conf: `workers = 0`, because
 `scripts/run_tests.sh` needs a single process and `setup/serve_demo.sh`
 runs three servers at once. Production tuning lives in
-`conf/odoo-alessa-prod.conf` — `workers = 6` for this machine's 12 cores
+`conf/odoo-prod.conf` — `workers = 6` for this machine's 12 cores
 and 18 GB (the usual `(cores * 2) + 1` is a CPU rule applied to a
 memory-bound process; 25 workers at 2 GB hard is 50 GB), `proxy_mode`,
 `list_db = False`, and `limit_time_cpu = 1800` so a 400-line BoQ
@@ -376,7 +376,7 @@ certificate or the MoCI workbook is not killed mid-render.
 Both confs bind **127.0.0.1**. They bound `0.0.0.0`, which offered the
 database manager and the master-password prompt to anything that could
 route to this machine; loopback answers 200 and the LAN address is now
-refused. The master password in `odoo-alessa.conf` is a **pbkdf2-sha512
+refused. The master password in `odoo-dev.conf` is a **pbkdf2-sha512
 hash**, not the password — Odoo verifies either with the same crypt
 context, so what you type is unchanged. `conf/` is outside the git
 repository and must stay that way.
@@ -420,7 +420,7 @@ export the template first:
 
 ```
 ./odoo-20-env/bin/python odoo/odoo-bin i18n export \
-    -c conf/odoo-alessa.conf -d alessa_contracting <module>
+    -c conf/odoo-dev.conf -d alessa_contracting <module>
 ```
 
 Current coverage: 3,776 of 3,791 strings across all 34 modules.
@@ -446,10 +446,6 @@ coverage line then reports on a snapshot rather than on the code. A msgid
 containing a real newline is printed escaped by `--missing`, so keying a
 term off that output gives a literal backslash-n that never matches.
 
-The lesson is in the method, not the strings: **export every module's
-`.pot` together, not the one you just touched.** A per-module export leaves
-every other template frozen at whatever date it was last written, and the
-coverage line then reports on a snapshot rather than on the code.
 
 **No ruling-family names in demo data.** Al-Sabah is restricted; use
 given-name surnames.
