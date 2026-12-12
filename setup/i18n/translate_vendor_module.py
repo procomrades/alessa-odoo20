@@ -543,8 +543,8 @@ def run(env):
             unknown[english] = unknown.get(english, 0) + 1
             unknown_count += 1
             continue
-        Fields.with_context(lang='ar_001').browse(
-            record.id).field_description = arabic
+        Fields.browse(record.id).update_field_translations(
+            'field_description', {'ar_001': arabic})
         done += 1
 
     Selection = env['ir.model.fields.selection'].sudo()
@@ -561,7 +561,8 @@ def run(env):
             unknown[english] = unknown.get(english, 0) + 1
             unknown_count += 1
             continue
-        Selection.with_context(lang='ar_001').browse(option.id).name = arabic
+        Selection.browse(option.id).update_field_translations(
+            'name', {'ar_001': arabic})
         done += 1
 
     # ── views, action titles, model descriptions ────────────────────────
@@ -580,27 +581,33 @@ def run(env):
         english = view.with_context(lang='en_US').arch_db
         if not english:
             continue
-        hits = []
+        pairs = {}
 
-        def translate(term, _hits=hits):
+        def collect(term, _pairs=pairs):
             # Markup fragments and sentences split across tags are left
-            # alone: translating half a sentence gives Arabic in English
-            # word order, and rewriting a fragment that carries its own
-            # markup risks the view itself.
+            # alone on purpose: translating half a sentence gives Arabic in
+            # English word order, and rewriting a fragment that carries its
+            # own markup risks the view itself.
             if '<' in term or '\n' in term or len(term) > 45:
                 return term
             arabic = lookup(term, harvested)
             if arabic:
-                _hits.append(1)
-                return arabic
-            if has_latin(term):
+                _pairs[term] = arabic
+            elif has_latin(term):
                 unknown[term] = unknown.get(term, 0) + 1
             return term
 
-        new_arch = xml_translate(translate, english)
-        if hits:
-            view.with_context(lang='ar_001').arch_db = new_arch
-            view_terms += len(hits)
+        xml_translate(collect, english)
+        if pairs:
+            # update_field_translations, NOT `with_context(lang=...).arch_db = x`.
+            # Assigning the field in a language context rewrote the en_US
+            # source as well - the English arch of every vendor view was
+            # replaced by Arabic, so an English user saw Arabic and the
+            # module's own source of truth in the database was wrong. This
+            # API takes {lang: {source_term: translation}} and touches only
+            # the translation.
+            view.update_field_translations('arch_db', {'ar_001': pairs})
+            view_terms += len(pairs)
     done += view_terms
 
     for model_name in ('ir.actions.act_window', 'ir.model',
@@ -618,7 +625,7 @@ def run(env):
                 unknown[english] = unknown.get(english, 0) + 1
                 unknown_count += 1
                 continue
-            record.with_context(lang='ar_001').name = arabic
+            record.update_field_translations('name', {'ar_001': arabic})
             done += 1
 
     env.cr.commit()
