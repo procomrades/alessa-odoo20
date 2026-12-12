@@ -2879,3 +2879,95 @@ ESTIMATING = {
 }
 
 TERMS.update(ESTIMATING)
+
+# The refusal and chatter messages the full .pot re-export
+# surfaced on 2026-12-12. They were written in English source
+# and their modules' templates were stale, so the sentences the
+# blocker pattern exists to put in front of a person were being
+# read in English on an ar_001 system.
+BLOCKER_MESSAGES = {
+    "%(amount)s of retention is still held and not released.":
+        "لم يُفرَج بعد عن %(amount)s من محجوز الضمان.",
+    "%(amount)s of retention is still held by the customer.":
+        "ما زال العميل محتجزاً %(amount)s من محجوز الضمان.",
+    "%(amount)s of the advance is still unrecovered.":
+        "ما زال %(amount)s من الدفعة المقدمة غير مُسترد.",
+    "%(count)s certificate(s) are still awaiting approval: %(names)s. Post or cancel them first - closing would leave a measure waiting for an approval nobody is looking for.":
+        "%(count)s شهادة ما زالت تنتظر الاعتماد: %(names)s. رحّلها أو ألغِها أولاً — الإقفال يترك مقايسة تنتظر اعتماداً لا أحد ينظر إليه.",
+    "%(count)s certificate(s) are still in the approval chain: %(names)s. Post or cancel them first - closing would leave a measure waiting for an approval nobody is looking for.":
+        "%(count)s شهادة ما زالت في مسار الاعتماد: %(names)s. رحّلها أو ألغِها أولاً — الإقفال يترك مقايسة تنتظر اعتماداً لا أحد ينظر إليه.",
+    "%(count)s certificate(s) have been certified against this bill of quantities (%(names)s). Draft would make its quantities and rates editable again, behind money already paid.":
+        "%(count)s شهادة شُهد بها على جدول الكميات هذا (%(names)s). إعادته مسوّدة تجعل كمياته وأسعاره قابلة للتعديل، وخلفها مالٌ دُفع.",
+    "%(count)s certificate(s) have been certified to the customer (%(names)s), and invoiced. Draft would make the schedule of values editable again, behind money already billed.":
+        "%(count)s شهادة شُهد بها للعميل (%(names)s) وفُوترت. إعادته مسوّدة تجعل جدول القيم قابلاً للتعديل، وخلفه مالٌ فُوتر.",
+    "%(count)s revision(s) on this note have been answered by %(partner)s: %(names)s. The answer is the proof they were issued, so the note cannot be withdrawn.":
+        "%(count)s مراجعة في هذا الخطاب أجاب عنها %(partner)s: %(names)s. والإجابة هي الدليل على أنها صدرت، فلا يُسحب الخطاب.",
+    "%(count)s revision(s) remain submitted: %(names)s.":
+        "%(count)s مراجعة ما زالت مُقدَّمة: %(names)s.",
+    "%(count)s task(s) in %(stage)s have already been closed on the strength of this approval: %(names)s. Reopening it would say that finished work was never released to be built. Raise the next revision instead.":
+        "%(count)s مهمة في %(stage)s أُقفلت بناءً على هذا الإقرار: %(names)s. وإعادة فتحه تقول إن عملاً مُنجزاً لم يُفرَج عنه للتنفيذ. أصدر المراجعة التالية بدلاً من ذلك.",
+    "%(item)s: the contract quantity cannot be cut to %(qty)s when %(certified)s has already been certified to the customer. Raise a variation instead.":
+        "%(item)s: لا تُخفَّض كمية العقد إلى %(qty)s وقد شُهد للعميل بـ%(certified)s. أصدر أمر تغيير بدلاً من ذلك.",
+    "%(item)s: the contract quantity cannot be cut to %(qty)s when %(certified)s has already been certified. Raise a variation instead.":
+        "%(item)s: لا تُخفَّض كمية العقد إلى %(qty)s وقد شُهد بـ%(certified)s. أصدر أمر تغيير بدلاً من ذلك.",
+    "%(item)s: the rate cannot be changed once %(certified)s has been certified against it. Raise a variation, which keeps what was already paid at the rate it was paid at.":
+        "%(item)s: لا يُغيَّر السعر بعد أن شُهد بـ%(certified)s عليه. أصدر أمر تغيير، فهو يُبقي ما دُفع على السعر الذي دُفع به.",
+    "%(item)s: the rate cannot be changed once %(certified)s has been certified to the customer. Raise a variation, which keeps what was billed at the rate it was billed at.":
+        "%(item)s: لا يُغيَّر السعر بعد أن شُهد للعميل بـ%(certified)s. أصدر أمر تغيير، فهو يُبقي ما فُوتر على السعر الذي فُوتر به.",
+    "%(name)s cannot be closed yet:\n\n%(blockers)s":
+        "%(name)s لا يُقفل بعد:\n\n%(blockers)s",
+    "%(name)s cannot be withdrawn:\n\n%(blockers)s":
+        "%(name)s لا يُسحب:\n\n%(blockers)s",
+    "%(name)s cannot go back to draft:\n\n%(blockers)s":
+        "%(name)s لا يعود مسوّدة:\n\n%(blockers)s",
+    "%(name)s is fully approved. Withdrawing approvals that have already been given needs the procurement approval right.":
+        "%(name)s مُعتمد بالكامل. وسحب اعتمادات أُعطيت يحتاج صلاحية اعتماد المشتريات.",
+    "%(name)s is on %(orders)s. A request that has been ordered is not sent back to draft: cancel the order first, or raise a new request.":
+        "%(name)s على %(orders)s. والطلب الذي صدر به أمر شراء لا يُعاد مسوّدة: ألغِ الأمر أولاً، أو أصدر طلباً جديداً.",
+    "%(name)s is posted: %(move)s carries the allocated cost in the ledger. Cancel the run, which reverses the entry first - a draft run with a posted entry behind it can be allocated again and charge every project twice.":
+        "%(name)s مُرحَّل: %(move)s يحمل التكلفة الموزَّعة في الدفاتر. ألغِ الدفعة — فالإلغاء يعكس القيد أولاً — لأن دفعة مسوّدة خلفها قيد مُرحَّل تُوزَّع مرة أخرى فتُحمّل كل مشروع مرتين.",
+    "<p>Closed with money still open:</p><ul>%s</ul>":
+        "<p>أُقفل ومالٌ ما زال مفتوحاً:</p><ul>%s</ul>",
+    "Bill of quantities locked": "جدول الكميات مُقفل",
+    "Cancelled from %(state)s. %(count)s revision(s) remain submitted and are not withdrawn by this: %(names)s.":
+        "أُلغي من %(state)s. و%(count)s مراجعة ما زالت مُقدَّمة ولا يسحبها هذا: %(names)s.",
+    "Cancelled from %s.": "أُلغي من %s.",
+    "Certificates certified": "شهادات مشهود بها",
+    "Certificates in approval": "شهادات تحت الاعتماد",
+    "Certificates in flight": "شهادات جارية",
+    "Closing is refused:": "الإقفال مرفوض:",
+    "Closing would leave this behind:": "الإقفال يترك خلفه:",
+    "Money has been certified against this bill of quantities, so its quantities and rates are no longer the company's to edit.":
+        "شُهد بمال على جدول الكميات هذا، فلم تبقَ كمياته وأسعاره ملكاً للشركة لتعديلها.",
+    "Reopened from %(state)s. The answer recorded on %(date)s is cleared.":
+        "أُعيد فتحه من %(state)s. والإجابة المسجَّلة في %(date)s أُلغيت.",
+    "Reopening is refused:": "إعادة الفتح مرفوضة:",
+    "Returned to draft from %(state)s. The bill of quantities is editable again.":
+        "أُعيد مسوّدة من %(state)s. وجدول الكميات قابل للتعديل من جديد.",
+    "Returned to draft from %(state)s. The schedule of values is editable again.":
+        "أُعيد مسوّدة من %(state)s. وجدول القيم قابل للتعديل من جديد.",
+    "Returned to draft from %s.": "أُعيد مسوّدة من %s.",
+    "Returned to draft.": "أُعيد مسوّدة.",
+    "Returned to draft. The review by %s is cleared and must be given again.":
+        "أُعيد مسوّدة. ومراجعة %s أُلغيت ويجب أن تُعطى من جديد.",
+    "Sent back to draft by %(user)s.": "أعاده %(user)s مسوّدة.",
+    "Sent back to draft by %(user)s. Approvals cleared: %(stamps)s. They must be given again.":
+        "أعاده %(user)s مسوّدة. والاعتمادات المُلغاة: %(stamps)s. يجب أن تُعطى من جديد.",
+    "The acknowledgement by %(who)s on %(when)s is cleared: a draft note has not been received.":
+        "إقرار الاستلام من %(who)s في %(when)s أُلغي: الخطاب المسوّدة لم يُستلم.",
+    "What cancelling or redrafting this note will refuse, read from the same helper the refusal raises from.":
+        "ما يرفضه إلغاء هذا الخطاب أو إعادته مسوّدة، مقروءاً من المصدر نفسه الذي يرفع منه الرفض.",
+    "What closing or re-opening this subcontract will refuse, and what it would leave behind.":
+        "ما يرفضه إقفال هذا العقد من الباطن أو إعادة فتحه، وما يتركه خلفه.",
+    "What closing or reopening this contract will refuse, and what it would leave behind.":
+        "ما يرفضه إقفال هذا العقد أو إعادة فتحه، وما يتركه خلفه.",
+    "What reopening this revision will refuse, read from the same helper the refusal raises from.":
+        "ما ترفضه إعادة فتح هذه المراجعة، مقروءاً من المصدر نفسه الذي يرفع منه الرفض.",
+    "engineer": "مهندس",
+    "no date": "بلا تاريخ",
+    "procurement": "مشتريات",
+    "project manager": "مدير مشروع",
+    "the recipient": "المستلم",
+}
+
+TERMS.update(BLOCKER_MESSAGES)

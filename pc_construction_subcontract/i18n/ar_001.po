@@ -61,9 +61,45 @@ msgstr "%(amount)s من الدفعة المقدمة مُسترد على شهاد
 
 #. module: pc_construction_subcontract
 #. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "%(amount)s of retention is still held and not released."
+msgstr "لم يُفرَج بعد عن %(amount)s من محجوز الضمان."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "%(amount)s of the advance is still unrecovered."
+msgstr "ما زال %(amount)s من الدفعة المقدمة غير مُسترد."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "%(count)s certificate(s) are still in the approval chain: %(names)s. Post or cancel them first - closing would leave a measure waiting for an approval nobody is looking for."
+msgstr "%(count)s شهادة ما زالت في مسار الاعتماد: %(names)s. رحّلها أو ألغِها أولاً — الإقفال يترك مقايسة تنتظر اعتماداً لا أحد ينظر إليه."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "%(count)s certificate(s) have been certified against this bill of quantities (%(names)s). Draft would make its quantities and rates editable again, behind money already paid."
+msgstr "%(count)s شهادة شُهد بها على جدول الكميات هذا (%(names)s). إعادته مسوّدة تجعل كمياته وأسعاره قابلة للتعديل، وخلفها مالٌ دُفع."
+
+#. module: pc_construction_subcontract
+#. odoo-python
 #: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
 msgid "%(item)s: measured %(qty)s against a contract quantity of %(max)s. Raise a variation before over-certifying."
 msgstr "%(item)s: المقيس %(qty)s مقابل كمية تعاقدية %(max)s. ارفع أمر تغيير قبل الشهادة بالزيادة."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "%(item)s: the contract quantity cannot be cut to %(qty)s when %(certified)s has already been certified. Raise a variation instead."
+msgstr "%(item)s: لا تُخفَّض كمية العقد إلى %(qty)s وقد شُهد بـ%(certified)s. أصدر أمر تغيير بدلاً من ذلك."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "%(item)s: the rate cannot be changed once %(certified)s has been certified against it. Raise a variation, which keeps what was already paid at the rate it was paid at."
+msgstr "%(item)s: لا يُغيَّر السعر بعد أن شُهد بـ%(certified)s عليه. أصدر أمر تغيير، فهو يُبقي ما دُفع على السعر الذي دُفع به."
 
 #. module: pc_construction_subcontract
 #. odoo-python
@@ -115,6 +151,30 @@ msgstr "%(name)s - أعمال مشهودة"
 
 #. module: pc_construction_subcontract
 #. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid ""
+"%(name)s cannot be closed yet:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يُقفل بعد:\n"
+"\n"
+"%(blockers)s"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid ""
+"%(name)s cannot go back to draft:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يعود مسوّدة:\n"
+"\n"
+"%(blockers)s"
+
+#. module: pc_construction_subcontract
+#. odoo-python
 #: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
 msgid "%(name)s is not awaiting %(stage)s approval."
 msgstr "%(name)s لا ينتظر اعتماد %(stage)s."
@@ -153,6 +213,12 @@ msgstr "%s بلا جدول كميات، فلا يمكن الشهادة بشيء 
 #: model:ir.actions.report,print_report_name:pc_construction_subcontract.action_report_subcontract_certificate
 msgid "'Certificate - %s' % object.name"
 msgstr "'شهادة - %s' % object.name"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "<p>Closed with money still open:</p><ul>%s</ul>"
+msgstr "<p>أُقفل ومالٌ ما زال مفتوحاً:</p><ul>%s</ul>"
 
 #. module: pc_construction_subcontract
 #: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
@@ -410,6 +476,11 @@ msgid "Bill of quantities item reference."
 msgstr "مرجع بند جدول الكميات."
 
 #. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__boq_locked
+msgid "Bill of quantities locked"
+msgstr "جدول الكميات مُقفل"
+
+#. module: pc_construction_subcontract
 #: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__boq_line_id
 msgid "BoQ Item"
 msgstr "بند جدول الكميات"
@@ -446,6 +517,16 @@ msgid "Certificates"
 msgstr "الشهادات"
 
 #. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__certified_count
+msgid "Certificates certified"
+msgstr "شهادات مشهود بها"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__in_flight_count
+msgid "Certificates in flight"
+msgstr "شهادات جارية"
+
+#. module: pc_construction_subcontract
 #: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_certificate__state__posted
 #: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
 msgid "Certified"
@@ -480,6 +561,18 @@ msgstr "إغلاق"
 #: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract__state__closed
 msgid "Closed"
 msgstr "مغلق"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "Closing is refused:"
+msgstr "الإقفال مرفوض:"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "Closing would leave this behind:"
+msgstr "الإقفال يترك خلفه:"
 
 #. module: pc_construction_subcontract
 #: model:ir.model,name:pc_construction_subcontract.model_res_company
@@ -849,6 +942,11 @@ msgid "Messages"
 msgstr "الرسائل"
 
 #. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__boq_locked
+msgid "Money has been certified against this bill of quantities, so its quantities and rates are no longer the company's to edit."
+msgstr "شُهد بمال على جدول الكميات هذا، فلم تبقَ كمياته وأسعاره ملكاً للشركة لتعديلها."
+
+#. module: pc_construction_subcontract
 #: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__move_id
 #: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__move_id
 msgid "Move"
@@ -1152,6 +1250,12 @@ msgid "Remaining Qty"
 msgstr "الكمية المتبقية"
 
 #. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "Reopening is refused:"
+msgstr "إعادة الفتح مرفوضة:"
+
+#. module: pc_construction_subcontract
 #: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
 msgid "Reset to Draft"
 msgstr "إرجاع إلى مسوّدة"
@@ -1228,6 +1332,12 @@ msgstr "فك الاحتباس"
 #: model:ir.model.fields,help:pc_construction_subcontract.field_res_config_settings__subcontract_retention_account_id
 msgid "Retention withheld from subcontractors. A liability: it is still owed to them."
 msgstr "محتبس محتجز من مقاولي الباطن. التزام: ما زال مستحقاً لهم."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "Returned to draft from %(state)s. The bill of quantities is editable again."
+msgstr "أُعيد مسوّدة من %(state)s. وجدول الكميات قابل للتعديل من جديد."
 
 #. module: pc_construction_subcontract
 #: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__message_has_sms_error
@@ -1446,6 +1556,11 @@ msgstr "التقييم"
 #: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__move_id
 msgid "Vendor Bill"
 msgstr "فاتورة مورّد"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__close_blockers
+msgid "What closing or re-opening this subcontract will refuse, and what it would leave behind."
+msgstr "ما يرفضه إقفال هذا العقد من الباطن أو إعادة فتحه، وما يتركه خلفه."
 
 #. module: pc_construction_subcontract
 #: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__title

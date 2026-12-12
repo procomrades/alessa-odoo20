@@ -61,6 +61,42 @@ msgstr "%(code)s كان مستحقاً في %(due)s ولم يُرفع (متأخ�
 
 #. module: pc_construction_drawings
 #. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "%(count)s revision(s) on this note have been answered by %(partner)s: %(names)s. The answer is the proof they were issued, so the note cannot be withdrawn."
+msgstr "%(count)s مراجعة في هذا الخطاب أجاب عنها %(partner)s: %(names)s. والإجابة هي الدليل على أنها صدرت، فلا يُسحب الخطاب."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "%(count)s revision(s) remain submitted: %(names)s."
+msgstr "%(count)s مراجعة ما زالت مُقدَّمة: %(names)s."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid ""
+"%(name)s cannot be withdrawn:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يُسحب:\n"
+"\n"
+"%(blockers)s"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+msgid ""
+"%(name)s cannot go back to draft:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يعود مسوّدة:\n"
+"\n"
+"%(blockers)s"
+
+#. module: pc_construction_drawings
+#. odoo-python
 #: code:addons/pc_construction_drawings/models/drawing_revision.py:0
 msgid "%(rev)s came back on %(back)s, before it was submitted on %(sent)s."
 msgstr "%(rev)s عاد في %(back)s، قبل إرساله في %(sent)s."
@@ -282,6 +318,18 @@ msgstr "إلغاء"
 #: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_transmittal__state__cancel
 msgid "Cancelled"
 msgstr "ملغاة"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "Cancelled from %(state)s. %(count)s revision(s) remain submitted and are not withdrawn by this: %(names)s."
+msgstr "أُلغي من %(state)s. و%(count)s مراجعة ما زالت مُقدَّمة ولا يسحبها هذا: %(names)s."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "Cancelled from %s."
+msgstr "أُلغي من %s."
 
 #. module: pc_construction_drawings
 #. odoo-python
@@ -957,6 +1005,12 @@ msgid "Rejected"
 msgstr "مرفوض"
 
 #. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+msgid "Reopened from %(state)s. The answer recorded on %(date)s is cleared."
+msgstr "أُعيد فتحه من %(state)s. والإجابة المسجَّلة في %(date)s أُلغيت."
+
+#. module: pc_construction_drawings
 #: model:ir.ui.menu,name:pc_construction_drawings.menu_drawing_reporting
 msgid "Reporting"
 msgstr "التقارير"
@@ -980,6 +1034,12 @@ msgstr "المستخدم المسؤول"
 #: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__returned_date
 msgid "Returned"
 msgstr "مُرجع"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "Returned to draft from %s."
+msgstr "أُعيد مسوّدة من %s."
 
 #. module: pc_construction_drawings
 #. odoo-python
@@ -1206,6 +1266,12 @@ msgid "That revision already exists for this drawing."
 msgstr "هذا الإصدار موجود لهذا المخطط."
 
 #. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "The acknowledgement by %(who)s on %(when)s is cleared: a draft note has not been received."
+msgstr "إقرار الاستلام من %(who)s في %(when)s أُلغي: الخطاب المسوّدة لم يُستلم."
+
+#. module: pc_construction_drawings
 #: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__partner_id
 msgid "The consultant or client receiving the drawings."
 msgstr "الاستشاري أو العميل المستلم للمخططات."
@@ -1271,6 +1337,11 @@ msgid "Unsupported search on Submission Overdue."
 msgstr "بحث غير مدعوم على تأخر الإرسال."
 
 #. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__withdraw_blockers
+msgid "What cancelling or redrafting this note will refuse, read from the same helper the refusal raises from."
+msgstr "ما يرفضه إلغاء هذا الخطاب أو إعادته مسوّدة، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+
+#. module: pc_construction_drawings
 #: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
 msgid "What changed"
 msgstr "ما تغيّر"
@@ -1279,6 +1350,11 @@ msgstr "ما تغيّر"
 #: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__description
 msgid "What changed in this revision."
 msgstr "ما تغيّر في هذا الإصدار."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__reset_blockers
+msgid "What reopening this revision will refuse, read from the same helper the refusal raises from."
+msgstr "ما ترفضه إعادة فتح هذه المراجعة، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
 
 #. module: pc_construction_drawings
 #: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing__planned_submission_date
@@ -1295,4 +1371,17 @@ msgstr "نعم"
 #: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_form
 msgid "e.g. ARC-101"
 msgstr "مثل ARC-101"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "no date"
+msgstr "بلا تاريخ"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "the recipient"
+msgstr "المستلم"
 

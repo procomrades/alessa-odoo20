@@ -60,6 +60,12 @@ msgstr "%(name)s - توزيع مصاريف من %(start)s إلى %(end)s"
 #. module: pc_construction_overhead
 #. odoo-python
 #: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "%(name)s is posted: %(move)s carries the allocated cost in the ledger. Cancel the run, which reverses the entry first - a draft run with a posted entry behind it can be allocated again and charge every project twice."
+msgstr "%(name)s مُرحَّل: %(move)s يحمل التكلفة الموزَّعة في الدفاتر. ألغِ الدفعة — فالإلغاء يعكس القيد أولاً — لأن دفعة مسوّدة خلفها قيد مُرحَّل تُوزَّع مرة أخرى فتُحمّل كل مشروع مرتين."
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
 msgid "%(pool)s to %(project)s"
 msgstr "%(pool)s إلى %(project)s"
 
@@ -665,6 +671,18 @@ msgstr "إرجاع إلى مسوّدة"
 #: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__activity_user_id
 msgid "Responsible User"
 msgstr "المستخدم المسؤول"
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "Returned to draft."
+msgstr "أُعيد مسوّدة."
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "Returned to draft. The review by %s is cleared and must be given again."
+msgstr "أُعيد مسوّدة. ومراجعة %s أُلغيت ويجب أن تُعطى من جديد."
 
 #. module: pc_construction_overhead
 #: model_terms:ir.ui.view,arch_db:pc_construction_overhead.allocation_view_form

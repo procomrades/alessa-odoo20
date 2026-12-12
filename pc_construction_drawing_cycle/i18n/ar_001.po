@@ -51,6 +51,12 @@ msgstr ""
 #. module: pc_construction_drawing_cycle
 #. odoo-python
 #: code:addons/pc_construction_drawing_cycle/models/drawing_cycle.py:0
+msgid "%(count)s task(s) in %(stage)s have already been closed on the strength of this approval: %(names)s. Reopening it would say that finished work was never released to be built. Raise the next revision instead."
+msgstr "%(count)s مهمة في %(stage)s أُقفلت بناءً على هذا الإقرار: %(names)s. وإعادة فتحه تقول إن عملاً مُنجزاً لم يُفرَج عنه للتنفيذ. أصدر المراجعة التالية بدلاً من ذلك."
+
+#. module: pc_construction_drawing_cycle
+#. odoo-python
+#: code:addons/pc_construction_drawing_cycle/models/drawing_cycle.py:0
 msgid ""
 "%(task)s is in %(stage)s, and %(count)s drawing(s) for that stage are not approved yet:\n"
 "\n"

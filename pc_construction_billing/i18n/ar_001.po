@@ -68,6 +68,30 @@ msgstr ""
 
 #. module: pc_construction_billing
 #. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "%(amount)s of retention is still held by the customer."
+msgstr "ما زال العميل محتجزاً %(amount)s من محجوز الضمان."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "%(amount)s of the advance is still unrecovered."
+msgstr "ما زال %(amount)s من الدفعة المقدمة غير مُسترد."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "%(count)s certificate(s) are still awaiting approval: %(names)s. Post or cancel them first - closing would leave a measure waiting for an approval nobody is looking for."
+msgstr "%(count)s شهادة ما زالت تنتظر الاعتماد: %(names)s. رحّلها أو ألغِها أولاً — الإقفال يترك مقايسة تنتظر اعتماداً لا أحد ينظر إليه."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "%(count)s certificate(s) have been certified to the customer (%(names)s), and invoiced. Draft would make the schedule of values editable again, behind money already billed."
+msgstr "%(count)s شهادة شُهد بها للعميل (%(names)s) وفُوترت. إعادته مسوّدة تجعل جدول القيم قابلاً للتعديل، وخلفه مالٌ فُوتر."
+
+#. module: pc_construction_billing
+#. odoo-python
 #: code:addons/pc_construction_billing/models/construction_certificate_line.py:0
 msgid "%(item)s: %(qty)s is less than the %(prev)s already certified. An ordinary certificate cannot go backwards: raise a correction certificate, which credits the difference and leaves the posted one untouched."
 msgstr "%(item)s: %(qty)s أقل من %(prev)s المشهود سابقاً. الشهادة العادية لا ترجع للخلف: ارفع شهادة تصحيح، تُقيّد الفرق دائناً وتترك المرحّلة كما هي."
@@ -77,6 +101,18 @@ msgstr "%(item)s: %(qty)s أقل من %(prev)s المشهود سابقاً. ال
 #: code:addons/pc_construction_billing/models/construction_certificate_line.py:0
 msgid "%(item)s: measured %(qty)s against a contract quantity of %(contract)s. Raise a variation rather than certifying beyond the contract."
 msgstr "%(item)s: المقيس %(qty)s مقابل كمية تعاقدية %(contract)s. ارفع أمر تغيير بدل الشهادة بما يتجاوز العقد."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract_boq.py:0
+msgid "%(item)s: the contract quantity cannot be cut to %(qty)s when %(certified)s has already been certified to the customer. Raise a variation instead."
+msgstr "%(item)s: لا تُخفَّض كمية العقد إلى %(qty)s وقد شُهد للعميل بـ%(certified)s. أصدر أمر تغيير بدلاً من ذلك."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract_boq.py:0
+msgid "%(item)s: the rate cannot be changed once %(certified)s has been certified to the customer. Raise a variation, which keeps what was billed at the rate it was billed at."
+msgstr "%(item)s: لا يُغيَّر السعر بعد أن شُهد للعميل بـ%(certified)s. أصدر أمر تغيير، فهو يُبقي ما فُوتر على السعر الذي فُوتر به."
 
 #. module: pc_construction_billing
 #. odoo-python
@@ -113,6 +149,30 @@ msgstr "%(name)s - إيراد عند إنجاز %(pct).2f%%"
 #: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
 msgid "%(name)s cannot be cancelled: %(later)s %(verb)s posted after it and %(pronoun)s measure includes it. Cancel %(those)s first, or raise a correction certificate instead."
 msgstr "%(name)s لا يمكن إلغاؤها: %(later)s رُحّلت بعدها وقياسها يشملها. ألغِ %(those)s أولاً، أو ارفع شهادة تصحيح بدلاً من ذلك."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid ""
+"%(name)s cannot be closed yet:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يُقفل بعد:\n"
+"\n"
+"%(blockers)s"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid ""
+"%(name)s cannot go back to draft:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يعود مسوّدة:\n"
+"\n"
+"%(blockers)s"
 
 #. module: pc_construction_billing
 #. odoo-python
@@ -173,6 +233,12 @@ msgstr ""
 ".\n"
 "                            <span>المحتبس محتجز على العقد ويُفك\n"
 "                                  عند انتهاء فترة الضمان.</span>"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "<p>Closed with money still open:</p><ul>%s</ul>"
+msgstr "<p>أُقفل ومالٌ ما زال مفتوحاً:</p><ul>%s</ul>"
 
 #. module: pc_construction_billing
 #: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
@@ -495,6 +561,16 @@ msgid "Certificate number"
 msgstr "رقم الشهادة"
 
 #. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__certified_count
+msgid "Certificates certified"
+msgstr "شهادات مشهود بها"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__in_flight_count
+msgid "Certificates in approval"
+msgstr "شهادات تحت الاعتماد"
+
+#. module: pc_construction_billing
 #: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
 msgid "Certified"
 msgstr "مشهود"
@@ -529,6 +605,18 @@ msgstr "إغلاق"
 #: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_contract__state__closed
 msgid "Closed"
 msgstr "مغلق"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "Closing is refused:"
+msgstr "الإقفال مرفوض:"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "Closing would leave this behind:"
+msgstr "الإقفال يترك خلفه:"
 
 #. module: pc_construction_billing
 #: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
@@ -1345,6 +1433,12 @@ msgid "Remaining Amount"
 msgstr "القيمة المتبقية"
 
 #. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "Reopening is refused:"
+msgstr "إعادة الفتح مرفوضة:"
+
+#. module: pc_construction_billing
 #: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
 msgid "Reset to Draft"
 msgstr "إرجاع إلى مسوّدة"
@@ -1414,6 +1508,12 @@ msgstr "المحتبس المفكوك"
 #: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
 msgid "Retention Releases"
 msgstr "فك الاحتباس"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "Returned to draft from %(state)s. The schedule of values is editable again."
+msgstr "أُعيد مسوّدة من %(state)s. وجدول القيم قابل للتعديل من جديد."
 
 #. module: pc_construction_billing
 #: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
@@ -1623,6 +1723,11 @@ msgstr "يُستخدم عندما تكون طريقة الإنجاز بالمر�
 #: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
 msgid "Valuation"
 msgstr "التقييم"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__close_blockers
+msgid "What closing or reopening this contract will refuse, and what it would leave behind."
+msgstr "ما يرفضه إقفال هذا العقد أو إعادة فتحه، وما يتركه خلفه."
 
 #. module: pc_construction_billing
 #. odoo-python

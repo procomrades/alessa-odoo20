@@ -76,8 +76,20 @@ msgstr "%(name)s على أمر شراء مؤكد بالفعل (%(orders)s). أل
 #. module: pc_construction_requisition
 #. odoo-python
 #: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "%(name)s is fully approved. Withdrawing approvals that have already been given needs the procurement approval right."
+msgstr "%(name)s مُعتمد بالكامل. وسحب اعتمادات أُعطيت يحتاج صلاحية اعتماد المشتريات."
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
 msgid "%(name)s is not waiting for %(stage)s approval."
 msgstr "%(name)s لا ينتظر اعتماد %(stage)s."
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "%(name)s is on %(orders)s. A request that has been ordered is not sent back to draft: cancel the order first, or raise a new request."
+msgstr "%(name)s على %(orders)s. والطلب الذي صدر به أمر شراء لا يُعاد مسوّدة: ألغِ الأمر أولاً، أو أصدر طلباً جديداً."
 
 #. module: pc_construction_requisition
 #. odoo-python
@@ -838,6 +850,18 @@ msgid "Second approval level."
 msgstr "ثاني مستوى اعتماد."
 
 #. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "Sent back to draft by %(user)s."
+msgstr "أعاده %(user)s مسوّدة."
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "Sent back to draft by %(user)s. Approvals cleared: %(stamps)s. They must be given again."
+msgstr "أعاده %(user)s مسوّدة. والاعتمادات المُلغاة: %(stamps)s. يجب أن تُعطى من جديد."
+
+#. module: pc_construction_requisition
 #: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__site_name
 msgid "Site / Area"
 msgstr "الموقع / المنطقة"
@@ -965,6 +989,24 @@ msgstr "مثل بلوك B، الدور الثالث"
 #: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
 msgid "e.g. Blockwork"
 msgstr "مثل أعمال البلوك"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "engineer"
+msgstr "مهندس"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "procurement"
+msgstr "مشتريات"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "project manager"
+msgstr "مدير مشروع"
 
 #. module: pc_construction_requisition
 #: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form

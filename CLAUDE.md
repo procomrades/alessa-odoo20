@@ -423,16 +423,28 @@ export the template first:
     -c conf/odoo-alessa.conf -d alessa_contracting <module>
 ```
 
-Current coverage: 3,718 of 3,791 strings across all 34 modules.
+Current coverage: 3,776 of 3,791 strings across all 34 modules.
 
 The denominator grew when the rename re-exported every `.pot` at once: the
 old templates were stale, module by module, and the fresh export surfaced
-**51 English source strings that had never been exported at all** - almost
+**49 English source strings that had never been exported at all** — almost
 all of them the `_close_blockers` / `_withdraw_blockers` / `_reset_blockers`
 refusal messages. Those are the sentences the whole blocker pattern exists
-to put in front of a person, and on an `ar_001` system they were being read
-in English. Translated; two remain and are deliberate: `New`, and the
-`KW...` IBAN placeholder hint.
+to put in front of a person before they press, and on an `ar_001` system
+they were being read in English. All 49 translated.
+
+Four remain, all deliberate: `New` and the `KW...` IBAN placeholder hint,
+plus `manager_uid` and `procurement_uid` — export artifacts, where Odoo's
+Python scanner picks up a tuple key sitting beside a `_()` call. No code
+path shows either to anyone, so translating them would be writing Arabic
+nobody reads.
+
+The lesson is in the method, not the strings: **export every module's
+`.pot` together, not just the one you touched.** A per-module export leaves
+every other template frozen at whatever date it was last written, and the
+coverage line then reports on a snapshot rather than on the code. A msgid
+containing a real newline is printed escaped by `--missing`, so keying a
+term off that output gives a literal backslash-n that never matches.
 
 The lesson is in the method, not the strings: **export every module's
 `.pot` together, not the one you just touched.** A per-module export leaves
