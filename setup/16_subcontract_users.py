@@ -16,18 +16,18 @@ PASSWORD = 'demo1234'
 
 ROLES = [
     ('engineer', 'خالد منصور', 'Site Engineer',
-     'alessa_subcontractor_ipc.group_subcontract_user',
+     'pc_construction_subcontract.group_subcontract_user',
      # a site engineer works the delivery cycle's tasks, so he needs
      # Project user; it does not let him mark a payment stage reached
      ['project.group_project_user']),
     ('surveyor', 'حصة فيصل', 'Quantity Surveyor',
-     'alessa_subcontractor_ipc.group_subcontract_qs', []),
+     'pc_construction_subcontract.group_subcontract_qs', []),
     ('pm', 'عبدالله ناصر', 'Project Manager',
-     'alessa_subcontractor_ipc.group_subcontract_pm', []),
+     'pc_construction_subcontract.group_subcontract_pm', []),
     # finance also needs billing access, to open the vendor bill the
     # certificate posts from the smart button on its form
     ('finance', 'نورة كريم', 'Finance',
-     'alessa_subcontractor_ipc.group_subcontract_finance',
+     'pc_construction_subcontract.group_subcontract_finance',
      ['account.group_account_invoice']),
 ]
 
@@ -66,9 +66,9 @@ print("-" * 88)
 print(f"created: {len(created)}   updated: {len(updated)}   password: {PASSWORD}")
 
 # a user who holds two levels would defeat the control the demo is meant to show
-LEVELS = ['alessa_subcontractor_ipc.group_subcontract_qs',
-          'alessa_subcontractor_ipc.group_subcontract_pm',
-          'alessa_subcontractor_ipc.group_subcontract_finance']
+LEVELS = ['pc_construction_subcontract.group_subcontract_qs',
+          'pc_construction_subcontract.group_subcontract_pm',
+          'pc_construction_subcontract.group_subcontract_finance']
 level_ids = [env.ref(x).id for x in LEVELS]
 for login, *_ in [(r[0],) for r in ROLES]:
     user = U.search([('login', '=', login)], limit=1)

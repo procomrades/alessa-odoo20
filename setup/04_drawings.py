@@ -36,7 +36,7 @@ for code, title, disc, dtype, offset in SHEETS:
         continue
     D.create({
         'code': code, 'name': title, 'project_id': project.id,
-        'discipline_id': ref(f'alessa_drawing_register.{disc}').id,
+        'discipline_id': ref(f'pc_construction_drawings.{disc}').id,
         'drawing_type': dtype,
         'planned_submission_date': today + timedelta(days=offset),
     })

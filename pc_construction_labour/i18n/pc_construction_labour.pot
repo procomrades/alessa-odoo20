@@ -1,0 +1,801 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pc_construction_labour
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 09:12+0000\n"
+"PO-Revision-Date: 2026-12-12 09:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pc_construction_labour
+#: model:ir.module.module,description:base.module_pc_construction_labour
+msgid ""
+"\n"
+"Labour, on the node it was spent on\n"
+"===================================\n"
+"A contracting job's cost is materials, subcontractors and labour. Two of\n"
+"those already reach the cost hierarchy: a purchase line and a journal line\n"
+"both carry a cost node, and the node's actual cost reads every analytic line\n"
+"on its account. Labour did not arrive at all. Hours were recorded against\n"
+"the project, which is one axis, and the question the site asks - what did\n"
+"the north elevation's steel fixing cost - had no answer.\n"
+"\n"
+"What this adds is deliberately small, because the machinery already exists:\n"
+"\n"
+"* the **site rate** on the employee, and his **trade**, so a day's hours can\n"
+"  be priced the way the site prices them rather than at a head-office\n"
+"  average;\n"
+"* the **cost node** on the timesheet line, written into the Buildings and\n"
+"  Zones column that the node's own rollup already reads;\n"
+"* a **daily crew sheet** - كشف عمالة الموقع اليومي - so a timekeeper enters\n"
+"  one crew, one node, one day in one screen instead of a timesheet at a\n"
+"  time.\n"
+"\n"
+"It introduces no second way of carrying cost. Odoo values a timesheet as\n"
+"`-unit_amount * _hourly_cost()`, and `_hourly_cost()` is overridden to read\n"
+"the site rate; everything downstream - the analytic line, the node's actual,\n"
+"the project's cost - is Odoo's own and unchanged. The node needed no new\n"
+"rollup. What it gained is a labour figure of its own, so labour reads beside\n"
+"materials rather than inside one undivided total.\n"
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid "%(count)s من العمالة بلا ساعات: %(names)s."
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid ""
+"%(count)s من العمالة بلا سعر ساعة، لا بالموقع ولا في الموارد البشرية: "
+"%(names)s. ساعاتهم ستُحمَّل بصفر."
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid ""
+"%(count)s من سطور الجدول الزمني مُصدّقة، فلا يرفعها الإلغاء. ارفع التصديق "
+"عنها أولاً."
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid ""
+"%(name)s كتب %(count)s من سطور الجدول الزمني. ألغِ الكشف - فيرفعها - ثم "
+"انسخه إن احتجت تصحيحه."
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid ""
+"%(name)s لا يُعتمد:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid "%(name)s مُسجَّل له %(hours)s ساعة في يوم واحد."
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid "%s - ساعات إضافية"
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid "%s ليس مسوّدة."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model,name:pc_construction_labour.model_account_analytic_line
+msgid "Analytic Line"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__company_id
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:res.groups,comment:pc_construction_labour.group_labour_manager
+msgid ""
+"Confirms and cancels a crew sheet, which is\n"
+"                what puts labour cost on the job and takes it off again."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.module.module,shortdesc:base.module_pc_construction_labour
+msgid "Construction - Site Labour Costing"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__create_uid
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__create_date
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__currency_id
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model,name:pc_construction_labour.model_construction_daily_labour_line
+msgid "Daily Site Labour Line"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model,name:pc_construction_labour.model_construction_daily_labour
+msgid "Daily Site Labour Sheet"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_cost_node__display_name
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__display_name
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_labour.field_hr_employee__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model,name:pc_construction_labour.model_hr_employee
+msgid "Employee"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_cost_node__id
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__id
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__id
+#: model:ir.model.fields,field_description:pc_construction_labour.field_hr_employee__id
+msgid "ID"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__message_has_error
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__write_uid
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__write_date
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:res.groups,name:pc_construction_labour.group_labour_manager
+msgid "Manage Site Labour"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__name
+msgid "Name"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:res.groups.privilege,placeholder:pc_construction_labour.res_groups_privilege_site_labour
+msgid "No"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model,name:pc_construction_labour.model_construction_cost_node
+msgid "Project Cost Node"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:res.groups,name:pc_construction_labour.group_labour_timekeeper
+msgid "Record Site Labour"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__sheet_id
+msgid "Sheet"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:res.groups.privilege,name:pc_construction_labour.res_groups_privilege_site_labour
+msgid "Site Labour"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.module.module,summary:base.module_pc_construction_labour
+msgid "Site hours reach the cost node they were worked on"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__timesheet_count
+msgid "Timesheet Count"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:res.groups,comment:pc_construction_labour.group_labour_timekeeper
+msgid ""
+"Writes the daily crew sheet. Records hours;\n"
+"                does not set what an hour costs."
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid "id"
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid "أُلغي الكشف وأُزيلت ساعاته."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__total_cost
+msgid "إجمالي التكلفة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__total_hours
+msgid "إجمالي الساعات"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__total_overtime_hours
+msgid "إجمالي الساعات الإضافية"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model_terms:ir.ui.view,arch_db:pc_construction_labour.daily_labour_view_form
+msgid "إرجاع إلى مسوّدة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model_terms:ir.ui.view,arch_db:pc_construction_labour.daily_labour_view_form
+msgid "إلغاء"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model_terms:ir.ui.view,arch_db:pc_construction_labour.daily_labour_view_form
+msgid "اعتماد"
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid "اعتُمد: %(count)s عاملاً، %(hours)s ساعة، %(cost)s."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__date
+msgid "التاريخ"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__cost
+#: model_terms:ir.ui.view,arch_db:pc_construction_labour.daily_labour_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_labour.daily_labour_view_list
+msgid "التكلفة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__cost_node_id
+msgid ""
+"الجزء الذي عملت عليه هذه العمالة اليوم. يُطبّق على كل سطور الكشف، ويجوز لسطر"
+" أن يخالفه."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__state
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__state
+msgid "الحالة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__hours
+#: model_terms:ir.ui.view,arch_db:pc_construction_labour.daily_labour_view_list
+msgid "الساعات"
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid "الساعات الإضافية لا تكون سالبة."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_account_analytic_line__labour_cost_kwd
+msgid ""
+"الساعات في سعر ساعة العامل بالموقع. وهي نفس المبلغ المحمّل على الحساب "
+"التحليلي، موجَبةً للقراءة."
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid "الساعات لا تكون سالبة."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_account_analytic_line__is_site_overtime
+msgid ""
+"السطر مكتوب من خانة الساعات الإضافية في الكشف. العمل الإضافي يُسعَّر بمعامل،"
+" وهذا ما يميّز سطره عن سطر الدوام العادي."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model_terms:ir.ui.view,arch_db:pc_construction_labour.daily_labour_view_form
+msgid "الطقم، الموقع، الطقس"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__employee_id
+msgid "العامل"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.constraint,message:pc_construction_labour.constraint_construction_daily_labour_line_unique_employee_per_sheet
+msgid "العامل مُسجَّل مرتين في الكشف نفسه."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__line_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_labour.daily_labour_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_labour.daily_labour_view_list
+msgid "العمالة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_account_analytic_line__daily_labour_id
+msgid ""
+"الكشف اليومي الذي كتب هذا السطر. السطر المكتوب بكشف يُرفع بإلغائه، فلا تبقى "
+"ساعات على العمل بعد إلغاء كشفها."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__project_id
+msgid "المشروع"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__task_id
+msgid "المهمة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__task_id
+msgid ""
+"المهمة التي تُحمَّل عليها الساعات. تُشترط لأن الجدول الزمني في أودو يُسجّل "
+"على مهمة."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_account_analytic_line__site_trade
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__site_trade
+#: model:ir.model.fields,field_description:pc_construction_labour.field_hr_employee__site_trade
+msgid "المهنة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_account_analytic_line__site_trade
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour_line__site_trade
+#: model:ir.model.fields,help:pc_construction_labour.field_hr_employee__site_trade
+msgid "المهنة التي تُحمَّل بها ساعاته على العمل."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields.selection,name:pc_construction_labour.selection__hr_employee__site_trade__mason
+msgid "بنّاء"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_account_analytic_line__labour_cost_kwd
+msgid "تكلفة العمالة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_hr_employee__site_hourly_rate
+msgid ""
+"تكلفة ساعة العمل على المشروع. إن تُرك صفراً استُخدمت تكلفة الساعة المسجّلة "
+"في الموارد البشرية."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour_line__cost_node_id
+msgid ""
+"تُترك فارغة فتتبع عقدة الكشف. وتُملأ حين يعمل رجل من الطقم على جزء آخر في "
+"اليوم نفسه."
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid "جديد"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields.selection,name:pc_construction_labour.selection__hr_employee__site_trade__steel_fixer
+msgid "حدّاد مسلّح"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_account_analytic_line__is_site_overtime
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__overtime_hours
+msgid "ساعات إضافية"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_cost_node__actual_labour_hours
+msgid "ساعات العمل"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_account_analytic_line__daily_labour_line_id
+msgid "سطر الكشف"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_account_analytic_line__daily_labour_line_id
+msgid ""
+"سطر الكشف الذي كتب هذه الساعات. الكشف يقرأ تكلفته من هنا بعد الاعتماد، فلا "
+"يحمل رقماً ثانياً يحتاج تجميداً."
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__timesheet_ids
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__timesheet_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_labour.daily_labour_view_form
+msgid "سطور الجدول الزمني"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__rate
+msgid "سعر الساعة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_hr_employee__site_hourly_rate
+msgid "سعر الساعة بالموقع"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_hr_employee__site_daily_rate
+msgid "سعر الساعة مضروباً في ساعات يوم العمل، للقراءة فقط."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_hr_employee__site_daily_rate
+msgid "سعر اليوم بالموقع"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields.selection,name:pc_construction_labour.selection__hr_employee__site_trade__plumber
+msgid "صحّي"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__crew_count
+msgid "عدد العمالة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__cost_node_id
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__cost_node_id
+msgid "عقدة التكلفة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_cost_node__actual_labour
+msgid "فعلي العمالة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_account_analytic_line__daily_labour_id
+msgid "كشف العمالة"
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid "كشف العمالة يُكتب عن يوم مضى أو عن اليوم، لا عن %(date)s."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.ui.menu,name:pc_construction_labour.menu_daily_labour
+msgid "كشف عمالة الموقع"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.actions.act_window,name:pc_construction_labour.daily_labour_action
+msgid "كشف عمالة الموقع اليومي"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields.selection,name:pc_construction_labour.selection__hr_employee__site_trade__electrician
+msgid "كهربائي"
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid "لا عمالة في الكشف."
+msgstr ""
+
+#. module: pc_construction_labour
+#. odoo-python
+#: code:addons/pc_construction_labour/models/daily_labour.py:0
+msgid ""
+"لا مهمة. الجدول الزمني في أودو يُسجّل على مهمة، فبغيرها لا تُحمَّل الساعات "
+"على شيء."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_cost_node__actual_labour
+msgid ""
+"ما صُرف على هذه العقدة من ساعات عمل، من نفس السطور التحليلية التي يقرأها "
+"الفعلي الكلي."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__confirm_blockers
+msgid "ما يرفضه الاعتماد، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__confirm_blockers
+msgid "ما يمنع الاعتماد"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,help:pc_construction_labour.field_construction_daily_labour__overtime_notes
+msgid ""
+"ما يُقال عن الساعات الإضافية في هذا الكشف: نوع اليوم، والمعامل الذي تُسعَّر "
+"به، وما تجاوز الحد القانوني."
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields.selection,name:pc_construction_labour.selection__hr_employee__site_trade__foreman
+msgid "مراقب"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields.selection,name:pc_construction_labour.selection__hr_employee__site_trade__helper
+msgid "مساعد"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields.selection,name:pc_construction_labour.selection__construction_daily_labour__state__draft
+msgid "مسوّدة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__note
+#: model_terms:ir.ui.view,arch_db:pc_construction_labour.daily_labour_view_form
+msgid "ملاحظات"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour__overtime_notes
+msgid "ملاحظات العمل الإضافي"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_daily_labour_line__note
+msgid "ملاحظة"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields.selection,name:pc_construction_labour.selection__construction_daily_labour__state__cancel
+msgid "ملغى"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields.selection,name:pc_construction_labour.selection__construction_daily_labour__state__confirmed
+msgid "مُعتمد"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields.selection,name:pc_construction_labour.selection__hr_employee__site_trade__carpenter
+msgid "نجّار مسلّح"
+msgstr ""
+
+#. module: pc_construction_labour
+#: model:ir.model.fields,field_description:pc_construction_labour.field_construction_cost_node__labour_percent
+msgid "نسبة العمالة من الفعلي %"
+msgstr ""

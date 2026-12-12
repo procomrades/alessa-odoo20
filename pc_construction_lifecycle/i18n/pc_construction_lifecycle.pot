@@ -1,0 +1,1567 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pc_construction_lifecycle
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 09:12+0000\n"
+"PO-Revision-Date: 2026-12-12 09:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pc_construction_lifecycle
+#: model:ir.module.module,description:base.module_pc_construction_lifecycle
+msgid ""
+"\n"
+"From variation to closed books\n"
+"==============================\n"
+"\n"
+"The governing rule: technical completion, handover and financial closure\n"
+"are three separate states and none is derived from another.\n"
+"\n"
+"* **Variations** move the contract value and the item ceilings together,\n"
+"  and stamp the original agreed value once so a final account has something\n"
+"  to be compared against. An omission cannot remove work already certified.\n"
+"* **Handover** happens twice - provisionally, which starts the defects\n"
+"  liability period, and finally, which ends it. Neither is accepted over an\n"
+"  open snag.\n"
+"* **Retention** is released when the defects period has elapsed and the\n"
+"  snags are settled, not when somebody needs the cash.\n"
+"* **Closure** refuses to close over anything still open: retention held, a\n"
+"  certificate unposted, a purchase order with goods to come, a variation\n"
+"  awaiting a decision. Reopening is allowed, with a reason, on the record.\n"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+msgid "%(contract)s is %(state)s, so it cannot take a variation."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/construction_contract.py:0
+msgid ""
+"%(contract)s was never taken over, so the defects period has not started and"
+" the retention is not due. Raise the provisional handover first."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "%(count)s change order(s) await a decision"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "%(count)s payment certificate(s) are not posted"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "%(count)s snag(s) are still open"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/construction_contract.py:0
+msgid "%(count)s snag(s) are still open on %(handover)s."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "%(count)s subcontractor certificate(s) are not posted"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+msgid ""
+"%(item)s has %(certified)s certified, so the contract cannot be cut to "
+"%(remaining)s. Work that was measured and paid for is not omitted: a "
+"correction certificate reduces a measure."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid ""
+"%(name)s cannot be closed:\n"
+"\n"
+"%(blockers)s\n"
+"\n"
+"A closed project that still owes or is owed money is a report that lies."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/handover.py:0
+msgid ""
+"%(name)s has %(count)s open snag(s). Close them, or waive them with a "
+"reason, before the works are taken over."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "%(names)s still has goods or bills to come"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/handover.py:0
+msgid ""
+"%(other)s already took the works over provisionally. The second handover is "
+"the final one."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+msgid ""
+"%(user)s submitted this variation and cannot also approve it. Approval comes"
+" from somebody else."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+msgid "%s changes nothing. A variation says which items move and by how much."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/handover.py:0
+msgid "%s has to be inspected before it is accepted."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "%s is already closed."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/handover.py:0
+msgid "%s is already settled."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+msgid ""
+"%s is approved and part of the contract. Raise another variation to undo it:"
+" the history stays."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+msgid ""
+"%s is approved. A variation that was agreed is not edited: raise another "
+"one."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+msgid "%s is not awaiting a decision."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "%s is not closed."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/handover.py:0
+msgid ""
+"%s was accepted by the client. It is a certificate that was issued, not a "
+"draft."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/handover.py:0
+msgid "<p>%(type)s accepted on %(date)s: %(name)s.</p>"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid ""
+"<p>Project closed by %(user)s.</p><p>Original %(orig)s + variations %(var)s "
+"= %(final)s. Certified %(cert)s, cost %(cost)s, margin %(margin)s "
+"(%(pct).1f%%).</p>"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "<p>Project reopened by %(user)s: %(reason)s</p>"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+msgid ""
+"<p>Variation %(name)s approved: %(amount)s.</p><p>Contract value %(before)s "
+"&rarr; %(after)s. Original agreed value %(orig)s is "
+"unchanged.</p><p>%(reason)s</p>"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.contract_view_form_lifecycle
+msgid "<span class=\"o_stat_text\">Built on site</span>"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.contract_view_form_lifecycle
+msgid ""
+"<span class=\"o_stat_text\">Closure</span>\n"
+"                        <span class=\"o_stat_text\">File</span>"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.contract_view_form_lifecycle
+msgid "<span class=\"o_stat_text\">Open Snags</span>"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.contract_view_form_lifecycle
+msgid "<span class=\"o_stat_text\">Variations</span>"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+msgid "A rejected variation says why."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/handover.py:0
+msgid "A snag let through says why: %s has no reason."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.handover_view_form
+msgid "Accept"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_handover__state__accepted
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.handover_view_form
+msgid "Accepted"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__accepted_on
+msgid "Accepted On"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__accepted_uid
+msgid "Accepted by"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__message_needaction
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__message_needaction
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__message_needaction
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__activity_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__activity_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__activity_exception_decoration
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__activity_exception_decoration
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__activity_plans_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__activity_plans_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__activity_state
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__activity_state
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__activity_type_icon
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__activity_type_icon
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__actual_cost
+msgid "Actual Cost"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__amount
+msgid "Amount"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.change_order_view_form
+msgid "Approve"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:res.groups,name:pc_construction_lifecycle.group_change_order_approver
+msgid "Approve Variations"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_change_order__state__approved
+msgid "Approved"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__approved_on
+msgid "Approved On"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__approved_uid
+msgid "Approved by"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__variations_value
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__variations_value
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.report_payment_certificate_variations
+msgid "Approved variations"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+msgid ""
+"Approving a variation changes the contract value, so it needs the variation "
+"approver right."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__message_attachment_count
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__message_attachment_count
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__message_attachment_count
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__board_progress
+msgid "Built by value %"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.change_order_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.handover_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_change_order__state__cancel
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_handover__state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.handover_view_form
+msgid "Certificate number"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__reference
+msgid "Certificate reference"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__certified_to_date
+msgid "Certified To Date"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model,name:pc_construction_lifecycle.model_construction_change_order
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__change_order_id
+msgid "Change Order"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model,name:pc_construction_lifecycle.model_construction_change_order_line
+msgid "Change Order Line"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__open_check_count
+msgid "Checks not ticked"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_snag__raised_by__client
+msgid "Client"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_change_order__origin__client
+msgid "Client instruction"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.handover_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.snag_view_form
+msgid "Close"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:res.groups,name:pc_construction_lifecycle.group_project_closer
+msgid "Close and Reopen Projects"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.closure_view_form
+msgid "Close the Project"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_project_closure__state__closed
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_snag__state__closed
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.closure_view_form
+msgid "Closed"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__closed_on
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__closed_on
+msgid "Closed On"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__closed_uid
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__closed_uid
+msgid "Closed by"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "Closing a project's books needs the project closure right."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__closure_ids
+msgid "Closure"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.closure_view_form
+msgid "Closure reference"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__company_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__company_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__company_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__company_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__company_id
+msgid "Company"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.module.module,shortdesc:base.module_pc_construction_lifecycle
+msgid "Construction - Project Lifecycle"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model,name:pc_construction_lifecycle.model_construction_contract
+msgid "Construction Contract"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__consultant_id
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_snag__raised_by__consultant
+msgid "Consultant"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_change_order__origin__consultant
+msgid "Consultant instruction"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__contract_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__contract_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__contract_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_project_project__contract_id
+msgid "Contract"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__contract_value_after
+msgid "Contract Value After"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__contract_value_before
+msgid "Contract Value Before"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.project_view_form_control
+msgid "Cost"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.project_view_form_commitment
+msgid "Cost Control"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.project_view_form_commitment
+msgid "Cost and contract"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__create_uid
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__create_uid
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__create_uid
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__create_uid
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__create_date
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__create_date
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__create_date
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__create_date
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__currency_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__currency_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__currency_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__partner_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__partner_id
+msgid "Customer"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__date
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__date
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__date
+msgid "Date"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order__time_extension_days
+msgid ""
+"Days added to the contract period. A variation that adds work without adding"
+" time is a decision somebody should make knowingly."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__deadline
+msgid "Deadline"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__name
+msgid "Defect"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__warranty_months
+msgid "Defects liability (months)"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__warranty_end
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__warranty_end
+msgid "Defects liability until"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__name
+msgid "Description"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_change_order__origin__design
+msgid "Design development"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__display_name
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__display_name
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__display_name
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__display_name
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_retention_release__display_name
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__display_name
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_project_project__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_change_order__state__draft
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_handover__state__draft
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_project_closure__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__boq_line_id
+msgid "Existing Item"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.closure_view_form
+msgid "Final account"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__final_value
+msgid "Final contract value"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_handover__handover_type__final
+msgid "Final handover"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/construction_contract.py:0
+msgid "Finally handed over, books open"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/construction_contract.py:0
+msgid "Financially closed"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__task_done
+msgid "Finished"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__message_follower_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__message_follower_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__message_follower_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__message_partner_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__message_partner_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__message_partner_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model,name:pc_construction_lifecycle.model_construction_handover
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__handover_id
+msgid "Handover"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__handover_type
+msgid "Handover Type"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/construction_contract.py:0
+#: model:ir.actions.act_window,name:pc_construction_lifecycle.handover_action
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__handover_ids
+#: model:ir.ui.menu,name:pc_construction_lifecycle.menu_handovers
+msgid "Handovers"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__has_message
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__has_message
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__has_message
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_handover__warranty_months
+msgid ""
+"How long the company carries the defects after handover. A demo default: the"
+" real period comes from each contract."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_retention_release__id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_project_project__id
+msgid "ID"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__activity_exception_icon
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__activity_exception_icon
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order__activity_exception_icon
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_handover__activity_exception_icon
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_project_closure__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order__message_needaction
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_handover__message_needaction
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_project_closure__message_needaction
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_snag__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order__message_has_error
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order__message_has_sms_error
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_handover__message_has_error
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_handover__message_has_sms_error
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_project_closure__message_has_error
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_project_closure__message_has_sms_error
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_snag__message_has_error
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_snag__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/construction_contract.py:0
+msgid "In defects liability until %s"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/construction_contract.py:0
+msgid "In execution"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_snag__state__in_progress
+msgid "In progress"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_handover__state__inspected
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.handover_view_form
+msgid "Inspected"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__reference
+msgid "Instruction reference"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_snag__raised_by__internal
+msgid "Internal"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_project_project__purchase_invoiced
+msgid "Invoiced by vendors"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__message_is_follower
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__message_is_follower
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__message_is_follower
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__is_warranty_elapsed
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__is_warranty_elapsed
+msgid "Is Warranty Elapsed"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__code
+msgid "Item"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__write_uid
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__write_uid
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__write_uid
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__write_uid
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__write_date
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__write_date
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__write_date
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__write_date
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order_line__boq_line_id
+msgid "Leave empty for work the contract does not carry yet."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.project_view_form_control
+msgid "Lifecycle"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__location
+msgid "Location"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__margin
+msgid "Margin"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__margin_percent
+msgid "Margin %"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order__activity_type_icon
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_handover__activity_type_icon
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_project_closure__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__message_has_error
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__message_has_error
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__message_has_error
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__message_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__message_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__message_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__my_activity_date_deadline
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__my_activity_date_deadline
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__name
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__name
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__name
+msgid "Name"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+#: code:addons/pc_construction_lifecycle/models/handover.py:0
+msgid "New"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__activity_calendar_event_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__activity_calendar_event_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__activity_date_deadline
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__activity_date_deadline
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__activity_summary
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__activity_summary
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__activity_type_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__activity_type_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:res.groups.privilege,placeholder:pc_construction_lifecycle.res_groups_privilege_lifecycle
+msgid "No"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/construction_contract.py:0
+msgid "Not started"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "Nothing outstanding."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__message_needaction_counter
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__message_needaction_counter
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__message_needaction_counter
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__message_has_error_counter
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__message_has_error_counter
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__message_has_error_counter
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order__message_needaction_counter
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_handover__message_needaction_counter
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_project_closure__message_needaction_counter
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_snag__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order__message_has_error_counter
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_handover__message_has_error_counter
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_project_closure__message_has_error_counter
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_snag__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+msgid "Only a draft change order can be submitted."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/handover.py:0
+msgid "Only a draft handover can be inspected."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/change_order.py:0
+msgid "Only a submitted change order can be approved."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_snag__state__open
+msgid "Open"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__open_snag_count
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__open_snag_count
+msgid "Open Snag Count"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_project_project__commitment_remaining
+msgid "Ordered less received. What the vendors still owe us."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_project_project__commitment_remaining
+msgid "Ordered, not received"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__original_value
+msgid "Original contract"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__original_value
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.report_payment_certificate_variations
+msgid "Original contract value"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model,name:pc_construction_lifecycle.model_project_project
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__project_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__project_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__project_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__project_id
+msgid "Project"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.actions.act_window,name:pc_construction_lifecycle.closure_action
+#: model:ir.model,name:pc_construction_lifecycle.model_construction_project_closure
+#: model:ir.ui.menu,name:pc_construction_lifecycle.menu_closure
+msgid "Project Closure"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.project_view_form_control
+msgid "Project Control"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/project_project.py:0
+msgid "Project Control - %s"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:res.groups.privilege,name:pc_construction_lifecycle.res_groups_privilege_lifecycle
+msgid "Project Lifecycle"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_handover__handover_type__provisional
+msgid "Provisional handover"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.project_view_form_commitment
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.project_view_form_control
+msgid "Purchase commitment"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__raised_by
+msgid "Raised By"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__origin
+msgid "Raised by"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__rate
+msgid "Rate"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__rating_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__rating_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__rating_ids
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__reason
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.change_order_view_form
+msgid "Reason"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_project_project__received_not_invoiced
+msgid "Received, not invoiced"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_project_project__recognised_cost
+msgid "Recognised cost"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_project_project__recognised_revenue
+msgid "Recognised revenue"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.change_order_view_form
+msgid "Reject"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_change_order__state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.change_order_view_form
+msgid "Rejection"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__rejection_reason
+msgid "Rejection Reason"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.closure_view_form
+msgid "Reopen"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__reopen_reason
+msgid "Reopen Reason"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_project_closure__state__reopened
+msgid "Reopened"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__reopened_uid
+msgid "Reopened by"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.closure_view_form
+msgid "Reopening"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "Reopening a closed project needs the project closure right."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "Reopening a closed project says why, on the record."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__responsible_uid
+msgid "Responsible"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__activity_user_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__activity_user_id
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__retention_outstanding
+msgid "Retention Outstanding"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model,name:pc_construction_lifecycle.model_construction_retention_release
+msgid "Retention Release"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__message_has_sms_error
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__message_has_sms_error
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__message_has_sms_error
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__sequence
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_snag__subcontract_id
+msgid ""
+"Set when the defect belongs to a subcontractor's work, so the cost of "
+"putting it right is theirs to carry."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_project_project__received_not_invoiced
+msgid ""
+"Signed, as Odoo accrues it: positive is goods awaiting a bill, negative is "
+"billed ahead of receipt - an adjustment owed, not a zero."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_change_order__origin__site
+msgid "Site condition"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.change_order_view_form
+msgid "Site instruction or letter number"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model,name:pc_construction_lifecycle.model_construction_snag
+msgid "Snag"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__snag_count
+msgid "Snag Count"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__snag_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.handover_view_form
+msgid "Snag List"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.actions.act_window,name:pc_construction_lifecycle.snag_action
+#: model:ir.ui.menu,name:pc_construction_lifecycle.menu_snags
+msgid "Snags"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.snag_view_form
+msgid "Start"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__state
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__state
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__state
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__state
+msgid "State"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order__activity_state
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_handover__activity_state
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_project_closure__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__subcontract_id
+msgid "Subcontractor"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.change_order_view_form
+msgid "Submit"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_change_order__state__submitted
+msgid "Submitted"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__submitted_uid
+msgid "Submitted by"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__provisional_handover_id
+msgid "Taken over on"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order_line__quantity
+msgid ""
+"The change in quantity. Negative removes work from the contract, which is an"
+" omission and just as much a variation."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/handover.py:0
+msgid ""
+"The defects liability period on %(name)s runs until %(until)s. A final "
+"handover before it ends releases the company from defects it still carries."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/construction_contract.py:0
+msgid ""
+"The defects liability period runs until %(until)s. Releasing the retention "
+"before then gives up the only security the company holds over the defects."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order__reference
+msgid ""
+"The letter, site instruction or variation order number this change came on."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_project_project__recognised_revenue
+msgid ""
+"The positive side of the same analytic account. Kept separate because a "
+"project's cost and its revenue both live there."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.closure_view_form
+msgid "The project"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_contract__original_value
+msgid ""
+"The value agreed before any variation. Stamped the first time a variation is"
+" approved, and never overwritten after: the only figure worth comparing a "
+"final account against."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/handover.py:0
+msgid ""
+"The works were never taken over provisionally, so there is no defects period"
+" to end. Raise the provisional handover first."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.project_view_form_control
+msgid ""
+"These three are deliberately separate. Adding the\n"
+"                        remaining commitment to the goods received and not\n"
+"                        invoiced would count the same money twice: ordered\n"
+"                        less <b>received</b> is the commitment, and what has\n"
+"                        been received but not billed stands on its own. A\n"
+"                        negative figure means billed ahead of receipt - an\n"
+"                        adjustment owed, shown rather than hidden."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__time_extension_days
+msgid "Time extension (days)"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.change_order_view_form
+msgid "Total"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order__activity_exception_decoration
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_handover__activity_exception_decoration
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_project_closure__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order_line__uom_id
+msgid "Unit"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__line_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.change_order_view_form
+msgid "Variation Items"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.change_order_view_form
+msgid "Variation number"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_change_order__amount
+msgid "Variation value"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/construction_contract.py:0
+#: model:ir.actions.act_window,name:pc_construction_lifecycle.change_order_action
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__change_order_ids
+#: model:ir.ui.menu,name:pc_construction_lifecycle.menu_change_orders
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.change_order_view_list
+msgid "Variations"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__variations_pending
+msgid "Variations awaiting decision"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.module.module,summary:base.module_pc_construction_lifecycle
+msgid "Variations, handover, defects liability and financial closure"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.snag_view_form
+msgid "Waive"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields.selection,name:pc_construction_lifecycle.selection__construction_snag__state__waived
+msgid "Waived"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.snag_view_form
+msgid "Waiver"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_snag__waiver_reason
+msgid "Waiver Reason"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_change_order__reason
+msgid "What changed and why the contract has to move."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.change_order_view_form
+msgid "What changed, and why the contract has to move"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_project_closure__blocker_summary
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.closure_view_form
+msgid "What is still open"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_project_project__recognised_cost
+msgid ""
+"What the books carry as this project's cost, from its analytic lines. Not "
+"the same as what has been invoiced."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.project_view_form_control
+msgid "Where it stands"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_snag__location
+msgid "Where on site the defect is."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__lifecycle_stage
+msgid "Where the project stands"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,help:pc_construction_lifecycle.field_construction_handover__consultant_id
+msgid "Who inspected the works and signed the certificate."
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.closure_view_form
+msgid "Why a closed project is being reopened"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_contract__task_total
+msgid "Work items"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/construction_contract.py:0
+msgid "Work on %s"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_lifecycle.handover_view_form
+msgid "Works Handed Over"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#: model:ir.model.fields,field_description:pc_construction_lifecycle.field_construction_handover__scope
+msgid "Works handed over"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/construction_contract.py:0
+msgid "contract_id"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "retention of %(amount)s is still held"
+msgstr ""
+
+#. module: pc_construction_lifecycle
+#. odoo-python
+#: code:addons/pc_construction_lifecycle/models/closure.py:0
+msgid "the works were never finally handed over"
+msgstr ""

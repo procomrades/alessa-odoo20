@@ -1,7 +1,7 @@
 # WPS file specimens — what to check with the bank before the first live run
 
 Four specimen files, produced by the real builders in
-`alessa_kw_payroll/wizards/wps_export.py` with two invented employees. The
+`pc_kw_payroll/wizards/wps_export.py` with two invented employees. The
 code path is the one a live run takes; only the data is made up. Take these
 to the bank's corporate desk and ask them to confirm each line below against
 their own template, because a Kuwaiti bank refuses a salary file **whole**

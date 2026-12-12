@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+acc_guarantee_user,Guarantee record,construction.bank.guarantee,pc_construction_bonds.group_bonds_user,cru,
+acc_guarantee_finance,Guarantee manage,construction.bank.guarantee,pc_construction_bonds.group_bonds_finance,crud,
+acc_insurance_user,Insurance record,construction.project.insurance,pc_construction_bonds.group_bonds_user,cru,
+acc_insurance_finance,Insurance manage,construction.project.insurance,pc_construction_bonds.group_bonds_finance,crud,
+access_company_construction_bank_guarantee,عزل الشركات: Bank Guarantee,construction.bank.guarantee,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_project_insurance,عزل الشركات: Project Insurance,construction.project.insurance,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

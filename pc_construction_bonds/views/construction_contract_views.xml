@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="contract_view_form_bonds" model="ir.ui.view">
+        <field name="name">construction.contract.form.bonds</field>
+        <field name="model">construction.contract</field>
+        <field name="inherit_id"
+                ref="pc_construction_billing.construction_contract_view_form"/>
+        <field name="arch" type="xml">
+            <!-- A page rather than stat buttons on purpose. The contract
+                 form carries no button box of its own, and
+                 pc_construction_lifecycle adds one before the title; this
+                 module does not depend on that one, so adding a second box
+                 would put two side by side wherever both are installed.
+                 The register reads better as a tab anyway: the figures are
+                 only meaningful beside the letters they come from. -->
+            <notebook position="inside">
+                <page string="الكفالات والتأمين" name="bonds">
+                    <group>
+                        <group string="الكفالات">
+                            <field name="total_issued_lg"/>
+                            <field name="total_received_lg"/>
+                            <field name="total_cash_margin"/>
+                            <field name="expiring_guarantee_count"/>
+                        </group>
+                        <group string="التأمين">
+                            <field name="active_insurance_count"/>
+                            <field name="insurance_count"/>
+                        </group>
+                    </group>
+                    <separator string="خطابات الضمان"/>
+                    <field name="guarantee_ids" limit="200" nolabel="1"
+                           context="{'default_partner_id': partner_id}">
+                        <list>
+                            <field name="name"/>
+                            <field name="guarantee_type"/>
+                            <field name="direction"/>
+                            <field name="issuing_bank"/>
+                            <field name="amount" sum="القيمة"/>
+                            <field name="cash_margin_amount"
+                                   sum="الهامش النقدي"/>
+                            <field name="expiry_effective"/>
+                            <field name="days_to_expiry"/>
+                            <field name="state" widget="badge"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <separator string="وثائق التأمين"/>
+                    <field name="insurance_ids" limit="200" nolabel="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="policy_type"/>
+                            <field name="insurer_name"/>
+                            <field name="insured_amount" sum="مبلغ التأمين"/>
+                            <field name="premium_amount" sum="الأقساط"/>
+                            <field name="expiry_date"/>
+                            <field name="days_to_expiry"/>
+                            <field name="state" widget="badge"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

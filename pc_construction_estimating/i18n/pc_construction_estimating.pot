@@ -1,0 +1,1192 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pc_construction_estimating
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 09:12+0000\n"
+"PO-Revision-Date: 2026-12-12 09:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pc_construction_estimating
+#: model:ir.module.module,description:base.module_pc_construction_estimating
+msgid ""
+"\n"
+"التقدير: السعر يُبنى من التكلفة\n"
+"===============================\n"
+"المقاول الكويتي يبني سعره من تحت: لكل بند سطور تكلفة بعناصرها التسعة،\n"
+"ومورّد ونسبة هدر لكل سطر، ونسبة ربح للبند، وكميات تُشتق من مسطح البناء\n"
+"لا تُكتب يدوياً.\n"
+"\n"
+"وهذه الوحدة تحفظ ذلك البناء، فيُعرف بعد سنة لماذا سُعّر الطابوق بـ٢٢\n"
+"ديناراً وكم كان هامش البند يوم وُقّع العقد. ومنها يخرج عرض السعر،\n"
+"فيكون السعر نتيجةً للتكلفة لا رقماً بجانبها.\n"
+"\n"
+"والقالب هو الربح: الفيلا الثانية تُسعَّر بإدخال مسطح البناء وحده.\n"
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid ""
+"%(name)s أخرج عرض السعر %(order)s بالفعل. عرض ثانٍ من تقدير واحد يفاوض "
+"العميل على سعرين."
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid ""
+"%(name)s لا يُسجَّل خاسراً:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "%(user)s أعدّ %(name)s فلا يعتمده. الاعتماد يأتي من شخص آخر."
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "%s بلا بنود."
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "%s بلا عميل."
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid ""
+"%s صار عرض سعر %s. التقدير الذي خرج منه عرض لا يُعاد إلى مسوّدة: انسخه وقدّر"
+" من جديد."
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "%s غير معتمد."
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid ""
+"%s لا يبيع بشيء. سعّر بنداً واحداً على الأقل، أو أشّر البنود كبنود تُسعَّر "
+"لاحقاً إن كان هذا هو المقصود."
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "%s ليس مسوّدة."
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/template.py:0
+msgid ""
+"%s يحمل بنوداً بالفعل. القالب يُحمّل على تقدير فارغ، وإلا اختلط بندان بالاسم"
+" نفسه ولم يُعرف أيهما سُعّر."
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "%s يقسم على صفر. المقسوم يكون واحداً حين لا يُقسم شيء."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "<span class=\"o_stat_text\">عرض السعر</span>"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__active
+msgid "Active"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.module.module,summary:base.module_pc_construction_estimating
+msgid "Build the price from the cost, before the contract exists"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__company_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__company_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__company_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__company_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__company_id
+msgid "Company"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.module.module,shortdesc:base.module_pc_construction_estimating
+msgid "Construction - Estimating"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__create_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__create_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_driver__create_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__create_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__create_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__create_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_driver__create_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__create_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__create_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_driver__create_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__create_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__create_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__create_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_driver__create_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__currency_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__currency_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__currency_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__date
+msgid "Date"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__display_description
+msgid "Display Description"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__display_name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__display_name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_driver__display_name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__display_name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__display_name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__display_name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_driver__display_name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__display_name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__estimate_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_driver__estimate_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__estimate_id
+msgid "Estimate"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_driver__id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_driver__id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_sale_order_line__id
+msgid "ID"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate__message_has_error
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__item_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__item_id
+msgid "Item"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__item_count
+msgid "Item Count"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__write_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__write_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_driver__write_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__write_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__write_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__write_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_driver__write_uid
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__write_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__write_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_driver__write_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__write_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__write_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__write_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_driver__write_date
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__line_count
+msgid "Line Count"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__name
+msgid "Name"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:res.groups.privilege,placeholder:pc_construction_estimating.res_groups_privilege_estimating
+msgid "No"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model,name:pc_construction_estimating.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__sequence
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_driver__sequence
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__sequence
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__sequence
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_driver__sequence
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__state
+msgid "State"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_driver__template_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__template_id
+msgid "Template"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__cost_tools
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__element_tools
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_cost__element__tools
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_template_cost__element__tools
+msgid "أدوات"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__prepared_uid
+msgid "أعدّه"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__cost_total
+msgid "إجمالي التكلفة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__markup_total
+msgid "إجمالي الربح"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "إخراج عرض السعر"
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid ""
+"إخراج عرض سعر من التقدير عرضٌ على العميل، فيحتاج صلاحية مندوب المبيعات. "
+"اعتماد التقدير شيء، وتقديمه للعميل شيء آخر."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "إرجاع إلى مسوّدة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "اختر قالباً أولاً."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.actions.act_window,help:pc_construction_estimating.template_action
+msgid "اصنع قالباً"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "اعتماد"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__approved_uid
+msgid "اعتمده"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "افتراضي التقدير"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid ""
+"الأرقام التي يُبنى عليها التقدير كله. غيّر\n"
+"                                مسطح البناء هنا، فتتغيّر كل كمية مشتقّة منه:\n"
+"                                الحديد والخرسانة والطابوق والأصباغ."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.template_view_form
+msgid ""
+"الأسئلة التي يُسألها المقدِّر عند بدء تقدير\n"
+"                                جديد. تُنشأ على التقدير بقيمتها الافتراضية،\n"
+"                                فيصحّحها لمشروعه."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__amount
+msgid "الإجمالي"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__sell_total
+msgid "الإجمالي للعميل"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate__markup_percent
+msgid ""
+"الافتراضي لبنود هذا التقدير. وهي علاوة على التكلفة، لا هامش من البيع: ٢٥٪ "
+"على تكلفة ١٠٠ تبيع بـ١٢٥، والربح منها ٢٠٪ من قيمة البيع."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__name
+msgid "البند"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_sale_order_line__estimate_item_id
+msgid "البند الذي بُني منه سعر هذا السطر في مرحلة التقدير."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__item_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.template_view_form
+msgid "البنود"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.ui.menu,name:pc_construction_estimating.menu_estimating_root
+#: model:res.groups.privilege,name:pc_construction_estimating.res_groups_privilege_estimating
+msgid "التقدير"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.actions.act_window,help:pc_construction_estimating.estimate_action
+msgid ""
+"التقدير يبني السعر من التكلفة: سطور بعناصرها، وكميات\n"
+"               تُشتق من مسطح البناء، ونسبة ربح لكل بند. ومنه يخرج عرض\n"
+"               السعر."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.actions.act_window,name:pc_construction_estimating.estimate_action
+#: model:ir.ui.menu,name:pc_construction_estimating.menu_estimates
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_list
+msgid "التقديرات"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__cost_subtotal
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_list
+msgid "التكلفة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "التكلفة المباشرة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "التكلفة بعناصرها"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_search
+msgid "الحالة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_driver__code
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_driver__code
+msgid "الرمز"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "السطور التي تُكوِّنها"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__sell_subtotal
+msgid "السعر للعميل"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__partner_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_search
+msgid "العميل"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__opportunity_id
+msgid "الفرصة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__template_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__name
+msgid "القالب"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.actions.act_window,help:pc_construction_estimating.template_action
+msgid ""
+"القالب يحمل البنود وسطورها ومعاملات كمياتها بلا أرقام\n"
+"               مشروع. والتقدير التالي يُنشأ منه بإدخال مسطح البناء وحده."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_driver__value
+msgid "القيمة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__quantity
+msgid "الكمية"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__quantity
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__quantity
+msgid "الكمية المباعة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "الكمية المباعة لا تكون سالبة."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__driver_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_driver__name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_driver__name
+msgid "المحرّك"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.template_view_form
+msgid "المحرّكات"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__driver_ids
+msgid "المحرّكات المطلوبة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__coefficient
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__coefficient
+msgid "المعامل"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:res.groups,name:pc_construction_estimating.group_estimator
+msgid "المقدِّر"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__divisor
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__divisor
+msgid "المقسوم"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__product_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__product_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__product_id
+msgid "المنتج"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__partner_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__partner_id
+msgid "المورّد"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__margin_percent
+msgid "الهامش من قيمة البيع %"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__uom_name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_driver__uom_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__uom_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__uom_name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_driver__uom_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__uom_id
+msgid "الوحدة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__description
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__description
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__description
+msgid "الوصف"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "بند"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_sale_order_line__estimate_item_id
+msgid "بند التقدير"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.template_view_form
+msgid "بند القالب"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model,name:pc_construction_estimating.model_construction_estimate_item
+msgid "بند تقدير"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model,name:pc_construction_estimating.model_construction_estimate_template_item
+msgid "بند في قالب التقدير"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate_item__is_provisional
+msgid ""
+"بند متفق على نطاقه ولم يُسعَّر بعد. لا يدخل في الإجمالي، ويظهر في عرض السعر "
+"كبند يُسعَّر عند اعتماد نطاقه."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid ""
+"بند متفق على نطاقه ولم يُسعَّر. لا يدخل\n"
+"                                        في الإجمالي، ويظهر للعميل كبند يُسعَّر\n"
+"                                        عند اعتماد نطاقه."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__provisional_count
+msgid "بنود تُسعَّر لاحقاً"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__item_ids
+msgid "بنود جدول الكميات"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__approved_on
+msgid "تاريخ الاعتماد"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "تحميل القالب"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate__cycle_id
+msgid "ترتيب أقسام عرض السعر يتبع مراحل هذه الدورة."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "تقدير"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model,name:pc_construction_estimating.model_construction_estimate
+msgid "تقدير تكلفة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "تكلفة البند بعناصرها"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__unit_cost
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__unit_cost
+msgid "تكلفة الوحدة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__cost_per_unit
+msgid "تكلفة الوحدة المباعة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate_item__cost_per_unit
+msgid ""
+"تكلفة الوحدة الواحدة من البند المباع - لا تكلفة وحدة مادة داخله. هي ما "
+"يُحمَل إلى العقد، لا الإجمالي: الكمية تتغيّر في التفاوض، وتكلفة الوحدة لا "
+"تتغيّر."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__cost_indirect
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__element_indirect
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_cost__element__indirect
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_template_cost__element__indirect
+msgid "تكلفة غير مباشرة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate_template_cost__quantity
+msgid "تُستخدم حين لا يحمل السطر محرّكاً."
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "جديد"
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/template.py:0
+msgid "حُمّل القالب %(template)s: %(items)s بنداً."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__cost_services
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__element_services
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_cost__element__services
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_template_cost__element__services
+msgid "خدمات"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "خدمات وغير مباشر"
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "خرج عرض السعر %(order)s من هذا التقدير: %(total)s."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate__state__lost
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "خسر"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__cycle_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__cycle_id
+msgid "دورة التنفيذ"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__code
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__code
+msgid "رمز البند"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__driver_code
+msgid "رمز المحرّك"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.constraint,message:pc_construction_estimating.constraint_construction_estimate_driver_code_per_estimate
+msgid "رمز المحرّك مستخدم مرتين في التقدير نفسه."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model,name:pc_construction_estimating.model_construction_estimate_cost
+msgid "سطر تكلفة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model,name:pc_construction_estimating.model_construction_estimate_template_cost
+msgid "سطر تكلفة في قالب التقدير"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__cost_line_ids
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__cost_ids
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__cost_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.template_view_form
+msgid "سطور التكلفة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__unit_rate
+msgid "سعر الوحدة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "سُجّل خاسراً وهو في حالة %(state)s."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__order_id
+msgid "عرض السعر"
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "عرضه %(order)s مؤكَّد بيعاً: العمل رُبح لا خُسر."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__cost_labour
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__element_labour
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_cost__element__labour
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_template_cost__element__labour
+msgid "عمالة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__element
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__element
+msgid "عنصر التكلفة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.template_view_form
+msgid "فيلا سكنية مفتاح كامل"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "فيلا سكنية — ٩٦٠ م²"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_search
+msgid "فيه بنود تُسعَّر لاحقاً"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model,name:pc_construction_estimating.model_construction_estimate_template
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.template_view_form
+msgid "قالب تقدير"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.actions.act_window,help:pc_construction_estimating.estimate_action
+msgid "قدّر أول مشروع"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.actions.act_window,name:pc_construction_estimating.template_action
+#: model:ir.ui.menu,name:pc_construction_estimating.menu_estimate_templates
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.template_view_list
+msgid "قوالب التقدير"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_driver__default_value
+msgid "قيمة افتراضية"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__quantity
+msgid "كمية ثابتة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__is_manual_qty
+msgid "كمية مُدخلة يدوياً"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_list
+msgid "للعميل"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate__lost_blockers
+msgid "ما يرفضه زر «خسر»، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.template_view_form
+msgid "ما يصلح له هذا القالب"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__lost_blockers
+msgid "ما يمنع تسجيله خاسراً"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model,name:pc_construction_estimating.model_construction_estimate_template_driver
+msgid "محرّك في قالب التقدير"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model,name:pc_construction_estimating.model_construction_estimate_driver
+msgid "محرّك كميات التقدير"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__driver_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "محرّكات الكميات"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate__state__quoted
+msgid "محوّل إلى عرض"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__cycle_stage_id
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__cycle_stage_id
+msgid "مرحلة التنفيذ"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__cost_consumables
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__element_consumables
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_cost__element__consumables
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_template_cost__element__consumables
+msgid "مستهلكات"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate__state__draft
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_search
+msgid "مسوّدة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__cost_general
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__element_general
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_cost__element__general
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_template_cost__element__general
+msgid "مصاريف عمومية"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate__state__approved
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_search
+msgid "معتمد"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:res.groups,name:pc_construction_estimating.group_estimate_approver
+msgid "معتمد التقديرات"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__cost_equipment
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__element_equipment
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_cost__element__equipment
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_template_cost__element__equipment
+msgid "معدات"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__cost_subcontract
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__element_subcontract
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_cost__element__subcontract
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_template_cost__element__subcontract
+msgid "مقاولات من الباطن"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__cost_material
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__element_material
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_cost__element__material
+#: model:ir.model.fields.selection,name:pc_construction_estimating.selection__construction_estimate_template_cost__element__material
+msgid "مواد"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__markup_percent
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__markup_percent
+msgid "نسبة الربح %"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid ""
+"نسبة الربح علاوة على التكلفة؛ والهامش هو ما\n"
+"                                تبقى من قيمة البيع. ٢٥٪ على التكلفة تساوي\n"
+"                                ٢٠٪ من البيع، وخلطهما هو ما يجعل مقاولاً\n"
+"                                يظن أنه ربح أكثر مما ربح."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__markup_percent
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template__markup_percent
+msgid "نسبة الربح على التكلفة"
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "نسبة الربح لا تكون سالبة."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__waste_percent
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__waste_percent
+msgid "نسبة الهدر %"
+msgstr ""
+
+#. module: pc_construction_estimating
+#. odoo-python
+#: code:addons/pc_construction_estimating/models/estimate.py:0
+msgid "نسبة الهدر تكون بين صفر ومئة (الوارد %s)."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model_terms:ir.ui.view,arch_db:pc_construction_estimating.estimate_view_form
+msgid "وصف البند"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_cost__name
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_cost__name
+msgid "وصف السطر"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate__title
+msgid "وصف المشروع"
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,help:pc_construction_estimating.field_construction_estimate_driver__code
+msgid "يُستخدم في سطور التكلفة وفي القوالب."
+msgstr ""
+
+#. module: pc_construction_estimating
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_item__is_provisional
+#: model:ir.model.fields,field_description:pc_construction_estimating.field_construction_estimate_template_item__is_provisional
+msgid "يُسعَّر لاحقاً"
+msgstr ""

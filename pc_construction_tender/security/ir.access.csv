@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+acc_tender_coordinator,Tender record,construction.tender,pc_construction_tender.group_tender_coordinator,cru,
+acc_tender_manager,Tender manage,construction.tender,pc_construction_tender.group_tender_manager,crud,
+acc_tender_competitor_coordinator,Bid opening record,construction.tender.competitor,pc_construction_tender.group_tender_coordinator,crud,
+acc_tender_competitor_manager,Bid opening manage,construction.tender.competitor,pc_construction_tender.group_tender_manager,crud,
+acc_tender_checklist_coordinator,Tender documents record,construction.tender.checklist,pc_construction_tender.group_tender_coordinator,crud,
+acc_tender_checklist_manager,Tender documents manage,construction.tender.checklist,pc_construction_tender.group_tender_manager,crud,
+access_company_construction_tender,عزل الشركات: Construction Tender,construction.tender,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_tender_competitor,عزل الشركات: Tender Bid Opening Result,construction.tender.competitor,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_construction_tender_checklist,عزل الشركات: Tender Submission Document,construction.tender.checklist,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

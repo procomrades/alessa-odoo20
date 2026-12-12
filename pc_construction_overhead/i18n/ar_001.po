@@ -1,0 +1,769 @@
+# Arabic (ar_001) for pc_construction_overhead.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_overhead
+#: model:ir.module.module,description:base.module_pc_construction_overhead
+msgid ""
+"\n"
+"Overhead allocation\n"
+"===================\n"
+"\n"
+"Head-office costs that no single project pays for directly - administration,\n"
+"general and administrative, premises, plant - sit in **cost pools**. At the end\n"
+"of a period an allocation run spreads each pool across the projects that were\n"
+"live, using a driver you choose:\n"
+"\n"
+"* **share of direct cost** - the projects that consumed the most bear the most;\n"
+"* **share of revenue**;\n"
+"* **equal split** across live projects;\n"
+"* **headcount**, taken from the people who booked time to each project;\n"
+"* **manual weights**, when the split is a management judgement.\n"
+"\n"
+"The entry moves the cost rather than inventing it: each project is debited to\n"
+"*project indirect costs*, and the pool's own expense accounts are credited in\n"
+"proportion to what each contributed. No new accounts, and the profit and loss\n"
+"is unchanged in total.\n"
+"\n"
+"A run must be reviewed by someone other than whoever prepared it, and a period\n"
+"cannot be allocated twice for the same pool.\n"
+""
+msgstr ""
+"\n"
+"توزيع المصاريف غير المباشرة\n"
+"===========================\n"
+"توزيع مجمعات مصاريف المركز الرئيسي على المشاريع في نهاية الفترة، بخطوة\n"
+"مراجعة وتجميع للتكلفة المباشرة وغير المباشرة.\n"
+"\n"
+"والمجمع لا يُوزّع مرتين لفترة متقاطعة، ومن أعدّ الدورة لا يراجعها: التوزيع\n"
+"ينقل تكلفة بين مشاريع، فيحتاج عيناً ثانية.\n"
+""
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "%(name)s - overhead allocation %(start)s to %(end)s"
+msgstr "%(name)s - توزيع مصاريف من %(start)s إلى %(end)s"
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "%(pool)s to %(project)s"
+msgstr "%(pool)s إلى %(project)s"
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "%(pools)s was already allocated for an overlapping period by %(run)s (%(start)s to %(end)s). Allocating again would double the charge to the projects."
+msgstr "%(pools)s وُزّع لفترة متقاطعة بالدورة %(run)s (من %(start)s إلى %(end)s). والتوزيع ثانيةً يضاعف التحميل على المشاريع."
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "%(user)s prepared this run and cannot also review it. Allocation moves cost between projects, so it needs a second pair of eyes."
+msgstr "%(user)s أعدّ هذه الدورة فلا يمكن أن يراجعها أيضاً. التوزيع ينقل التكلفة بين المشاريع، فيحتاج عيناً ثانية."
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "%s allocated to projects"
+msgstr "%s موزّعة على المشاريع"
+
+#. module: pc_construction_overhead
+#: model:ir.model.constraint,message:pc_construction_overhead.constraint_construction_overhead_pool_unique_code
+msgid "A pool code must be unique per company."
+msgstr "رمز المجمع يجب أن يكون فريداً في الشركة."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_project_cost_rollup__general_account_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.rollup_view_search
+msgid "Account"
+msgstr "الحساب"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__allocation_percent
+msgid "Allocate %"
+msgstr "نسبة التوزيع"
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_pool.py:0
+msgid "Allocate %% must be above 0 and at most 100 (got %s)."
+msgstr "نسبة التوزيع يجب أن تكون أكبر من ٠ وحتى ١٠٠ (الوارد %s)."
+
+#. module: pc_construction_overhead
+#: model:ir.module.module,summary:base.module_pc_construction_overhead
+msgid "Allocate head-office cost pools onto projects at period end, with a review step and a direct/indirect cost roll-up"
+msgstr "توزيع مجمعات مصاريف المركز الرئيسي على المشاريع في نهاية الفترة، بخطوة مراجعة وتجميع للتكلفة المباشرة وغير المباشرة"
+
+#. module: pc_construction_overhead
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.allocation_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.allocation_view_list
+msgid "Allocated"
+msgstr "موزّع"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields.selection,name:pc_construction_overhead.selection__construction_project_cost_rollup__cost_type__indirect
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.rollup_view_search
+msgid "Allocated Overhead"
+msgstr "المصاريف الموزّعة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__allocation_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.allocation_view_form
+msgid "Allocation"
+msgstr "التوزيع"
+
+#. module: pc_construction_overhead
+#: model:ir.ui.menu,name:pc_construction_overhead.menu_overhead_allocations
+msgid "Allocations"
+msgstr "التوزيعات"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__amount
+msgid "Amount"
+msgstr "القيمة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__amount_total
+msgid "Amount Total"
+msgstr "إجمالي القيمة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_project_cost_rollup__analytic_account_id
+msgid "Analytic Account"
+msgstr "الحساب التحليلي"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields.selection,name:pc_construction_overhead.selection__construction_overhead_allocation__state__approved
+msgid "Approved"
+msgstr "معتمدة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: pc_construction_overhead
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.allocation_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields.selection,name:pc_construction_overhead.selection__construction_overhead_allocation__state__cancel
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__debit_account_id
+msgid "Charge Projects To"
+msgstr "تحميل المشاريع على"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__code
+msgid "Code"
+msgstr "الرمز"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__company_id
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__company_id
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__company_id
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_project_cost_rollup__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: pc_construction_overhead
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.allocation_view_form
+msgid "Compute"
+msgstr "احسب"
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "Compute the run before reviewing it."
+msgstr "احسب الدورة قبل مراجعتها."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields.selection,name:pc_construction_overhead.selection__construction_overhead_allocation__state__computed
+msgid "Computed"
+msgstr "محسوب"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_project_cost_rollup__amount
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: pc_construction_overhead
+#: model:ir.actions.act_window,name:pc_construction_overhead.pool_action
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__pool_ids
+#: model:ir.ui.menu,name:pc_construction_overhead.menu_overhead_pools
+msgid "Cost Pools"
+msgstr "مجمعات التكلفة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_project_cost_rollup__cost_type
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.rollup_view_search
+msgid "Cost Type"
+msgstr "نوع التكلفة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__create_uid
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__create_uid
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__create_date
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__create_date
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__currency_id
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__currency_id
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__currency_id
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_project_cost_rollup__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_project_cost_rollup__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__date_from
+msgid "Date From"
+msgstr "من تاريخ"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__date_to
+msgid "Date To"
+msgstr "إلى تاريخ"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields.selection,name:pc_construction_overhead.selection__construction_project_cost_rollup__cost_type__direct
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.rollup_view_search
+msgid "Direct"
+msgstr "مباشر"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__display_name
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__display_name
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_project_cost_rollup__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields.selection,name:pc_construction_overhead.selection__construction_overhead_allocation__state__draft
+msgid "Draft"
+msgstr "مسوّدة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__driver
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__driver
+msgid "Driver"
+msgstr "محرّك التوزيع"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__base_value
+msgid "Driver Base"
+msgstr "أساس المحرّك"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_pool__debit_account_id
+msgid "Each project's share is debited here, carrying the project's analytic account."
+msgstr "نصيب كل مشروع يُقيّد هنا مديناً، حاملاً الحساب التحليلي للمشروع."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields.selection,name:pc_construction_overhead.selection__construction_overhead_pool__driver__equal
+msgid "Equal split"
+msgstr "تقسيم متساوٍ"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields.selection,name:pc_construction_overhead.selection__construction_overhead_pool__driver__headcount
+msgid "Headcount (from timesheets)"
+msgstr "عدد العاملين (من الجداول الزمنية)"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_allocation_line__driver
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_pool__driver
+msgid "How the pool is spread across projects."
+msgstr "كيف يُوزّع المجمع على المشاريع."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__id
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__id
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__id
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_project_cost_rollup__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_allocation__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_allocation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_allocation__message_has_error
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_allocation__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__move_id
+msgid "Journal Entry"
+msgstr "قيد يومية"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__write_uid
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__write_uid
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__write_date
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__write_date
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: pc_construction_overhead
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.allocation_view_form
+msgid "Leave empty for every project"
+msgstr "اتركه فارغاً ليشمل كل المشاريع"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_allocation__project_ids
+msgid "Leave empty to use every project with an analytic account."
+msgstr "اتركه فارغاً ليشمل كل مشروع له حساب تحليلي."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__line_ids
+msgid "Line"
+msgstr "السطر"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__manual_weight
+msgid "Manual Weight"
+msgstr "وزن يدوي"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields.selection,name:pc_construction_overhead.selection__construction_overhead_pool__driver__manual
+msgid "Manual weights"
+msgstr "أوزان يدوية"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_allocation__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__name
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط التالي"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: pc_construction_overhead
+#: model:res.groups.privilege,placeholder:pc_construction_overhead.res_groups_privilege_overhead
+msgid "No"
+msgstr "لا"
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "No miscellaneous journal found for %s."
+msgstr "لا يومية متنوعة لـ%s."
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "No project has an analytic account to carry a share."
+msgstr "لا مشروع له حساب تحليلي يحمل نصيباً."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: pc_construction_overhead
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.pool_view_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "Nothing to allocate: the selected pools hold no cost between %(start)s and %(end)s."
+msgstr "لا شيء للتوزيع: المجمعات المختارة لا تحمل تكلفة بين %(start)s و%(end)s."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_allocation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_allocation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "Only a draft run can be recomputed."
+msgstr "الدورة المسوّدة فقط يمكن إعادة حسابها."
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "Only an approved run can be posted."
+msgstr "الدورة المعتمدة فقط يمكن ترحيلها."
+
+#. module: pc_construction_overhead
+#: model:ir.ui.menu,name:pc_construction_overhead.menu_overhead_root
+msgid "Overhead"
+msgstr "المصاريف غير المباشرة"
+
+#. module: pc_construction_overhead
+#: model:res.groups.privilege,name:pc_construction_overhead.res_groups_privilege_overhead
+msgid "Overhead Allocation"
+msgstr "توزيع المصاريف غير المباشرة"
+
+#. module: pc_construction_overhead
+#: model:ir.module.module,shortdesc:base.module_pc_construction_overhead
+msgid "Overhead Allocation (توزيع المصاريف غير المباشرة على المشاريع)"
+msgstr "توزيع المصاريف غير المباشرة على المشاريع"
+
+#. module: pc_construction_overhead
+#: model:ir.model,name:pc_construction_overhead.model_construction_overhead_allocation_line
+msgid "Overhead Allocation Line"
+msgstr "سطر توزيع المصاريف"
+
+#. module: pc_construction_overhead
+#: model:ir.model,name:pc_construction_overhead.model_construction_overhead_allocation
+msgid "Overhead Allocation Run"
+msgstr "دورة توزيع المصاريف"
+
+#. module: pc_construction_overhead
+#: model:ir.actions.act_window,name:pc_construction_overhead.allocation_action
+msgid "Overhead Allocations"
+msgstr "توزيعات المصاريف"
+
+#. module: pc_construction_overhead
+#: model:ir.model,name:pc_construction_overhead.model_construction_overhead_pool
+msgid "Overhead Cost Pool"
+msgstr "مجمع مصاريف غير مباشرة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__pool_id
+msgid "Pool"
+msgstr "المجمع"
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "Pool %(pool)s uses %(driver)s, but every project measures zero on it in this period, so there is no defensible way to split %(amount)s."
+msgstr "المجمع %(pool)s يستخدم %(driver)s، وكل المشاريع تقيس صفراً عليه في هذه الفترة، فلا طريقة يمكن الدفاع عنها لتقسيم %(amount)s."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__account_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.pool_view_form
+msgid "Pool Accounts"
+msgstr "حسابات المجمع"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_project_cost_rollup__amount
+msgid "Positive figures are costs borne by the project."
+msgstr "الأرقام الموجبة تكاليف يحملها المشروع."
+
+#. module: pc_construction_overhead
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.allocation_view_form
+msgid "Post"
+msgstr "ترحيل"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields.selection,name:pc_construction_overhead.selection__construction_overhead_allocation__state__posted
+msgid "Posted"
+msgstr "مرحّلة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__date
+msgid "Posting Date"
+msgstr "تاريخ الترحيل"
+
+#. module: pc_construction_overhead
+#: model:res.groups,name:pc_construction_overhead.group_overhead_user
+msgid "Prepare Allocations"
+msgstr "إعداد التوزيعات"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__prepared_uid
+msgid "Prepared by"
+msgstr "أعدّها"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__project_id
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_project_cost_rollup__project_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.rollup_view_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__analytic_account_id
+msgid "Project Account"
+msgstr "حساب المشروع"
+
+#. module: pc_construction_overhead
+#: model:ir.actions.act_window,name:pc_construction_overhead.rollup_action
+#: model:ir.model,name:pc_construction_overhead.model_construction_project_cost_rollup
+#: model:ir.ui.menu,name:pc_construction_overhead.menu_overhead_rollup
+msgid "Project Cost Roll-up"
+msgstr "تجميع تكلفة المشروع"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__project_ids
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: pc_construction_overhead
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.allocation_view_form
+msgid "Reset to Draft"
+msgstr "إرجاع إلى مسوّدة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: pc_construction_overhead
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.allocation_view_form
+msgid "Review & Approve"
+msgstr "مراجعة واعتماد"
+
+#. module: pc_construction_overhead
+#: model:res.groups,name:pc_construction_overhead.group_overhead_manager
+msgid "Review and Post Allocations"
+msgstr "مراجعة التوزيعات وترحيلها"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__approved_uid
+msgid "Reviewed by"
+msgstr "راجعها"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_pool__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__share_percent
+msgid "Share %"
+msgstr "النسبة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields.selection,name:pc_construction_overhead.selection__construction_overhead_pool__driver__direct_cost
+msgid "Share of direct cost"
+msgstr "نسبة من التكلفة المباشرة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields.selection,name:pc_construction_overhead.selection__construction_overhead_pool__driver__revenue
+msgid "Share of revenue"
+msgstr "نسبة من الإيراد"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_pool__allocation_percent
+msgid "Share of the pool to spread. Below 100 leaves the rest at head office, which is normal when part of the cost is genuinely corporate."
+msgstr "نسبة المجمع التي تُوزّع. وما دون ١٠٠ يترك الباقي في المركز الرئيسي، وهو طبيعي عندما يكون جزء من التكلفة مركزياً فعلاً."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation__state
+#: model:ir.model.fields,field_description:pc_construction_overhead.field_construction_overhead_allocation_line__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_allocation__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مضى\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_pool__account_ids
+msgid "The expense accounts whose balance in the period makes up this pool."
+msgstr "حسابات المصروف التي يشكّل رصيدها في الفترة هذا المجمع."
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "The headcount driver needs timesheets installed."
+msgstr "محرّك عدد العاملين يحتاج الجداول الزمنية مثبّتة."
+
+#. module: pc_construction_overhead
+#. odoo-python
+#: code:addons/pc_construction_overhead/models/overhead_allocation.py:0
+msgid "The period starts after it ends."
+msgstr "الفترة تبدأ بعد انتهائها."
+
+#. module: pc_construction_overhead
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.rollup_view_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_allocation__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي المسجّل."
+
+#. module: pc_construction_overhead
+#: model:ir.model.fields,help:pc_construction_overhead.field_construction_overhead_allocation_line__manual_weight
+msgid "Used when the pool is split by manual weights."
+msgstr "يُستخدم عندما يُقسّم المجمع بأوزان يدوية."
+
+#. module: pc_construction_overhead
+#: model_terms:ir.ui.view,arch_db:pc_construction_overhead.pool_view_form
+msgid "e.g. Head office"
+msgstr "مثل المركز الرئيسي"
+

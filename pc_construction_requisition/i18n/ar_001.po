@@ -1,0 +1,992 @@
+# Arabic (ar_001) for pc_construction_requisition.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_requisition
+#: model:ir.module.module,description:base.module_pc_construction_requisition
+msgid ""
+"\n"
+"Material requests\n"
+"=================\n"
+"\n"
+"The route a material request takes from the site to a purchase order:\n"
+"\n"
+"    site engineer  ->  project manager  ->  procurement  ->  RFQ / purchase order\n"
+"\n"
+"Two things it is built to prevent, both observed in operational testing of a\n"
+"comparable implementation:\n"
+"\n"
+"1. **An approved request that goes nowhere.** There, approval ended in a dead\n"
+"   end: no button, no purchase order, no link, and the buyer re-keyed everything\n"
+"   by hand. Here, approval produces a purchase order whose lines are linked back\n"
+"   to the request lines, so requested, ordered and received quantities are\n"
+"   tracked against each other and a partially served request stays visible.\n"
+"\n"
+"2. **One person clearing every level.** There, an ordinary employee raised a\n"
+"   request and approved it through all three levels himself. Here, each level\n"
+"   must be a different person, and none of them may be the requester.\n"
+"\n"
+"Also included: urgency, the requesting site and project, the destination\n"
+"location so goods are received where the request came from, a status board,\n"
+"and a daily check that chases requests past their required date.\n"
+""
+msgstr ""
+"\n"
+"طلبات المواد\n"
+"============\n"
+"المسار الذي يسلكه طلب المواد من الموقع إلى أمر الشراء:\n"
+"\n"
+"    مهندس الموقع  ←  مدير المشروع  ←  المشتريات  ←  طلب عرض / أمر شراء\n"
+"\n"
+"وشيئان بُنيت لتمنعهما، وكلاهما مرصود في الاختبار التشغيلي لتطبيق مماثل:\n"
+"\n"
+"١. **طلب معتمد لا يصل إلى شيء.** هناك انتهى الاعتماد إلى طريق مسدود: لا\n"
+"   زر، ولا أمر شراء، ولا رابط، فأعاد المشتري إدخال كل شيء بيده. وهنا\n"
+"   يُنتج الاعتماد أمر شراء سطوره مرتبطة بسطور الطلب، فتُتتبّع الكميات\n"
+"   المرغوبة والمطلوبة والمستلمة ضد بعضها، ويبقى الطلب الملبّى جزئياً\n"
+"   ظاهراً.\n"
+"\n"
+"٢. **شخص واحد يمرّر كل المستويات.** هناك رفع موظف عادي طلباً واعتمده\n"
+"   بالمستويات الثلاثة بنفسه. وهنا كل مستوى شخص مختلف، ولا يكون أي منهم\n"
+"   مقدّم الطلب.\n"
+"\n"
+"ومعها: الاستعجال، والموقع والمشروع الطالبان، وموقع التسليم فتُستلم المواد\n"
+"حيث جاء الطلب، ولوحة حالة، وفحص يومي يتابع الطلبات التي تجاوزت تاريخها\n"
+"المطلوب.\n"
+""
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "%(name)s is already on a confirmed purchase order (%(orders)s). Cancel the order first."
+msgstr "%(name)s على أمر شراء مؤكد بالفعل (%(orders)s). ألغِ الأمر أولاً."
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "%(name)s is not waiting for %(stage)s approval."
+msgstr "%(name)s لا ينتظر اعتماد %(stage)s."
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "%(name)s is required on %(req)s, before it was raised on %(raised)s."
+msgstr "%(name)s مطلوب في %(req)s، قبل رفعه في %(raised)s."
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "%(name)s was required by %(date)s and is still %(status)s."
+msgstr "%(name)s كان مطلوباً بتاريخ %(date)s وما زال %(status)s."
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "%(user)s already approved %(name)s at the %(level)s level. Each level must be a different person."
+msgstr "%(user)s اعتمد %(name)s على مستوى %(level)s. كل مستوى يجب أن يكون شخصاً مختلفاً."
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "%(user)s raised %(name)s and cannot approve it. Approval must come from someone else."
+msgstr "%(user)s رفع %(name)s فلا يمكن أن يعتمده. الاعتماد يأتي من شخص آخر."
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "%s can no longer be rejected."
+msgstr "%s لم يبق قابلاً للرفض."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "Add at least one material line."
+msgstr "أضف سطر مواد واحداً على الأقل."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__analytic_account_id
+msgid "Analytic Account"
+msgstr "الحساب التحليلي"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Approvals"
+msgstr "الاعتمادات"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Approve (Engineer)"
+msgstr "اعتماد (المهندس)"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Approve (Procurement)"
+msgstr "اعتماد (المشتريات)"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Approve (Project Manager)"
+msgstr "اعتماد (مدير المشروع)"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__state__approved
+msgid "Approved"
+msgstr "معتمدة"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_search
+msgid "Approved, Not Ordered"
+msgstr "معتمد وغير مطلوب"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_search
+msgid "Awaiting Approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_rfq_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__state__cancel
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__company_id
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__company_id
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__analytic_account_id
+msgid "Costs of what is ordered land here."
+msgstr "تكاليف ما يُطلب تسقط هنا."
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_rfq_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Create RFQ"
+msgstr "إنشاء طلب عرض سعر"
+
+#. module: pc_construction_requisition
+#: model:ir.model,name:pc_construction_requisition.model_material_request_rfq
+msgid "Create RFQ from Material Request"
+msgstr "طلب عرض سعر من طلب المواد"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "Create Request for Quotation"
+msgstr "إنشاء طلب عرض سعر"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__create_uid
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__create_uid
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq__create_uid
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__create_date
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__create_date
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq__create_date
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__urgency__critical
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_search
+msgid "Critical"
+msgstr "حرج"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__date_request
+msgid "Date Request"
+msgstr "تاريخ الطلب"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__date_required
+msgid "Date Required"
+msgstr "التاريخ المطلوب"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq__partner_id
+msgid "Default Vendor"
+msgstr "المورّد الافتراضي"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__location_dest_id
+msgid "Deliver To"
+msgstr "التسليم إلى"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__name
+msgid "Description"
+msgstr "الوصف"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__display_name
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq__display_name
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_purchase_order_line__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__state__draft
+msgid "Draft"
+msgstr "مسوّدة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__engineer_uid
+msgid "Engineer"
+msgstr "المهندس"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__state__engineer
+#: model:res.groups,name:pc_construction_requisition.group_material_request_engineer
+msgid "Engineer Approval"
+msgstr "اعتماد المهندس"
+
+#. module: pc_construction_requisition
+#: model:res.groups,comment:pc_construction_requisition.group_material_request_procurement
+msgid "Final approval, and turns the request into an RFQ."
+msgstr "الاعتماد النهائي، ويحوّل الطلب إلى طلب عرض سعر."
+
+#. module: pc_construction_requisition
+#: model:res.groups,comment:pc_construction_requisition.group_material_request_engineer
+msgid "First approval level."
+msgstr "أول مستوى اعتماد."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_search
+msgid "Fulfilment"
+msgstr "التلبية"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__fulfilment_status
+msgid "Fulfilment Status"
+msgstr "حالة التلبية"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__fulfilment_status__ordered
+msgid "Fully Ordered"
+msgstr "مطلوب بالكامل"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__fulfilment_status__received
+msgid "Fully Received"
+msgstr "مستلم بالكامل"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__location_dest_id
+msgid "Goods ordered from this request are received here, so they arrive at the site that asked for them."
+msgstr "المواد المطلوبة من هذا الطلب تُستلم هنا، فتصل إلى الموقع الذي طلبها."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__id
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__id
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq__id
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__id
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_purchase_order__id
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_purchase_order_line__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__message_has_error
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__write_uid
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__write_uid
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq__write_uid
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__write_date
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__write_date
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq__write_date
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__line_ids
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq__line_ids
+msgid "Line"
+msgstr "السطر"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_purchase_order_line__material_request_line_id
+msgid "Links what was ordered back to what the site asked for, so requested, ordered and received quantities stay comparable."
+msgstr "يربط ما طُلب شراؤه بما طلبه الموقع، فتبقى الكميات المرغوبة والمطلوبة والمستلمة قابلة للمقارنة."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__product_id
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__product_id
+msgid "Material"
+msgstr "المادة"
+
+#. module: pc_construction_requisition
+#: model:ir.model,name:pc_construction_requisition.model_material_request
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_purchase_order__material_request_id
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_purchase_order_line__material_request_id
+msgid "Material Request"
+msgstr "طلب مواد"
+
+#. module: pc_construction_requisition
+#: model:ir.model,name:pc_construction_requisition.model_material_request_line
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_purchase_order_line__material_request_line_id
+msgid "Material Request Line"
+msgstr "سطر طلب مواد"
+
+#. module: pc_construction_requisition
+#: model:ir.actions.act_window,name:pc_construction_requisition.material_request_action
+#: model:ir.ui.menu,name:pc_construction_requisition.menu_material_request_root
+#: model:res.groups.privilege,name:pc_construction_requisition.res_groups_privilege_material_request
+msgid "Material Requests"
+msgstr "طلبات المواد"
+
+#. module: pc_construction_requisition
+#: model:ir.module.module,shortdesc:base.module_pc_construction_requisition
+msgid "Material Requests (مسار طلب المواد قبل أمر الشراء)"
+msgstr "طلبات المواد - المسار قبل أمر الشراء"
+
+#. module: pc_construction_requisition
+#: model:ir.actions.server,name:pc_construction_requisition.cron_material_request_late_ir_actions_server
+msgid "Material Requests: chase overdue requests"
+msgstr "طلبات المواد: متابعة الطلبات المتأخرة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Materials"
+msgstr "المواد"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_search
+msgid "My Requests"
+msgstr "طلباتي"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط التالي"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: pc_construction_requisition
+#: model:res.groups.privilege,placeholder:pc_construction_requisition.res_groups_privilege_material_request
+msgid "No"
+msgstr "لا"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/wizard/material_request_rfq.py:0
+msgid "No vendor for: %s. Set a vendor on the line or a default above."
+msgstr "لا مورّد لـ%s. حدّد مورّداً على السطر أو افتراضياً أعلاه."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__urgency__normal
+msgid "Normal"
+msgstr "عادي"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__fulfilment_status__pending
+msgid "Not Ordered"
+msgstr "غير مطلوب"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__notes
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/wizard/material_request_rfq.py:0
+msgid "Nothing left to order on %s."
+msgstr "لا شيء بقي ليُطلب على %s."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "Only a draft request can be submitted."
+msgstr "الطلب المسوّد فقط يمكن رفعه."
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "Only an approved request can be turned into an RFQ."
+msgstr "الطلب المعتمد فقط يمكن تحويله إلى طلب عرض سعر."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__product_qty
+msgid "Order Now"
+msgstr "اطلب الآن"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__qty_ordered
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__qty_ordered
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_list
+msgid "Ordered"
+msgstr "مطلوب"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__qty_outstanding
+msgid "Outstanding"
+msgstr "المتبقي"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__is_late
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_search
+msgid "Overdue"
+msgstr "متأخر"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__fulfilment_status__partial
+msgid "Partially Ordered"
+msgstr "مطلوب جزئياً"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__fulfilment_status__receiving
+msgid "Partially Received"
+msgstr "مستلم جزئياً"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_search
+msgid "Partially Served"
+msgstr "ملبّى جزئياً"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__phase
+msgid "Phase"
+msgstr "المرحلة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__priority
+msgid "Priority"
+msgstr "الأولوية"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__procurement_uid
+msgid "Procurement"
+msgstr "المشتريات"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__state__procurement
+#: model:res.groups,name:pc_construction_requisition.group_material_request_procurement
+msgid "Procurement Approval"
+msgstr "اعتماد المشتريات"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__project_id
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__project_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__manager_uid
+msgid "Project Manager"
+msgstr "مدير المشروع"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__state__manager
+#: model:res.groups,name:pc_construction_requisition.group_material_request_manager
+msgid "Project Manager Approval"
+msgstr "اعتماد مدير المشروع"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__purchase_line_ids
+msgid "Purchase Lines"
+msgstr "سطور الشراء"
+
+#. module: pc_construction_requisition
+#: model:ir.model,name:pc_construction_requisition.model_purchase_order
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__purchase_order_count
+msgid "Purchase Order Count"
+msgstr "عدد أوامر الشراء"
+
+#. module: pc_construction_requisition
+#: model:ir.model,name:pc_construction_requisition.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "سطر أمر شراء"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__purchase_order_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Purchase Orders"
+msgstr "أوامر الشراء"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "Purchase Orders for %s"
+msgstr "أوامر الشراء لـ%s"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "Purchase orders are visible to the purchasing team. The ordered and received quantities on this request are shown above."
+msgstr "أوامر الشراء ظاهرة لفريق المشتريات. والكميات المطلوبة والمستلمة على هذا الطلب معروضة أعلاه."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__qty_ordered
+msgid "Qty Ordered"
+msgstr "الكمية المطلوبة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__qty_received
+msgid "Qty Received"
+msgstr "الكمية المستلمة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__qty_requested
+msgid "Qty Requested"
+msgstr "الكمية المرغوبة"
+
+#. module: pc_construction_requisition
+#: model:ir.model,name:pc_construction_requisition.model_material_request_rfq_line
+msgid "RFQ Wizard Line"
+msgstr "سطر معالج طلب العرض"
+
+#. module: pc_construction_requisition
+#: model:res.groups,name:pc_construction_requisition.group_material_request_user
+msgid "Raise Requests"
+msgstr "رفع الطلبات"
+
+#. module: pc_construction_requisition
+#: model:res.groups,comment:pc_construction_requisition.group_material_request_user
+msgid "Raise material requests from site. No approval rights."
+msgstr "رفع طلبات المواد من الموقع. بلا صلاحيات اعتماد."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Reason, required before rejecting"
+msgstr "السبب، مطلوب قبل الرفض"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__qty_received
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_list
+msgid "Received"
+msgstr "مستلم"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "Record why %s is being rejected."
+msgstr "سجّل لماذا يُرفض %s."
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Rejection"
+msgstr "الرفض"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__rejection_reason
+msgid "Rejection Reason"
+msgstr "سبب الرفض"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__request_id
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq__request_id
+msgid "Request"
+msgstr "الطلب"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__request_line_id
+msgid "Request Line"
+msgstr "سطر الطلب"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/wizard/material_request_rfq.py:0
+msgid "Request for quotation raised: %s"
+msgstr "رُفع طلب عرض سعر: %s"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__product_qty
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__qty_requested
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_list
+msgid "Requested"
+msgstr "مطلوب"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__requested_by_id
+msgid "Requested by"
+msgstr "طلبها"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "Requested quantity must be positive."
+msgstr "الكمية المطلوبة يجب أن تكون موجبة."
+
+#. module: pc_construction_requisition
+#: model:ir.ui.menu,name:pc_construction_requisition.menu_material_requests
+msgid "Requests"
+msgstr "الطلبات"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/wizard/material_request_rfq.py:0
+msgid "Requests for Quotation"
+msgstr "طلبات عروض الأسعار"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__date_required
+msgid "Required By"
+msgstr "مطلوب بتاريخ"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Reset to Draft"
+msgstr "إرجاع إلى مسوّدة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: pc_construction_requisition
+#: model:res.groups,comment:pc_construction_requisition.group_material_request_manager
+msgid "Second approval level."
+msgstr "ثاني مستوى اعتماد."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__site_name
+msgid "Site / Area"
+msgstr "الموقع / المنطقة"
+
+#. module: pc_construction_requisition
+#: model:ir.module.module,summary:base.module_pc_construction_requisition
+msgid "Site material requests with engineer, project manager and procurement approval, converted into linked purchase orders with quantity tracking"
+msgstr "طلبات مواد الموقع باعتماد المهندس ومدير المشروع والمشتريات، تُحوّل إلى أوامر شراء مرتبطة بتتبّع الكميات"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__state
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: pc_construction_requisition
+#: model:ir.actions.act_window,name:pc_construction_requisition.material_request_action_board
+#: model:ir.ui.menu,name:pc_construction_requisition.menu_material_request_board
+msgid "Status Board"
+msgstr "لوحة الحالة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مضى\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Submit"
+msgstr "رفع"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_purchase_order__material_request_id
+msgid "The site request this order answers."
+msgstr "طلب الموقع الذي يجيبه هذا الأمر."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي المسجّل."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_line__uom_id
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__price_unit
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "Unsupported search on Overdue."
+msgstr "بحث غير مدعوم على المتأخر."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__urgency
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_search
+msgid "Urgency"
+msgstr "الاستعجال"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields.selection,name:pc_construction_requisition.selection__material_request__urgency__urgent
+msgid "Urgent"
+msgstr "عاجل"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request_rfq__partner_id
+msgid "Used for any line with no vendor of its own."
+msgstr "يُستخدم لأي سطر بلا مورّد خاص به."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__partner_id
+msgid "Vendor"
+msgstr "المورّد"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "When"
+msgstr "متى"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "Where"
+msgstr "أين"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__site_name
+msgid "Where on the project the materials are needed."
+msgstr "أين تُطلب المواد في المشروع."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request_rfq_line__wizard_id
+msgid "Wizard"
+msgstr "المعالج"
+
+#. module: pc_construction_requisition
+#. odoo-python
+#: code:addons/pc_construction_requisition/models/material_request.py:0
+msgid "You are not allowed to approve at the %s level."
+msgstr "لا يحق لك الاعتماد على مستوى %s."
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "e.g. Block B, level 3"
+msgstr "مثل بلوك B، الدور الثالث"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "e.g. Blockwork"
+msgstr "مثل أعمال البلوك"
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid ""
+"أمر شراء مؤكَّد، فلا يُلغى ولا يُعاد إلى مسوّدة.\n"
+"                        ألغِ الأمر أولاً."
+msgstr ""
+"أمر شراء مؤكَّد، فلا يُلغى ولا يُعاد إلى مسوّدة.\n"
+"                        ألغِ الأمر أولاً."
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,field_description:pc_construction_requisition.field_material_request__confirmed_order_count
+msgid "أوامر شراء مؤكَّدة"
+msgstr "أوامر شراء مؤكَّدة"
+
+#. module: pc_construction_requisition
+#: model:ir.model.fields,help:pc_construction_requisition.field_material_request__confirmed_order_count
+msgid "الأوامر المؤكَّدة وحدها هي ما يمنع إلغاء الطلب. عدد الأوامر الكلي يضمّ طلبات عروض لم تُؤكَّد بعد ولا تمنع شيئاً."
+msgstr "الأوامر المؤكَّدة وحدها هي ما يمنع إلغاء الطلب. عدد الأوامر الكلي يضمّ طلبات عروض لم تُؤكَّد بعد ولا تمنع شيئاً."
+
+#. module: pc_construction_requisition
+#: model_terms:ir.ui.view,arch_db:pc_construction_requisition.material_request_view_form
+msgid "هذا الطلب على"
+msgstr "هذا الطلب على"
+

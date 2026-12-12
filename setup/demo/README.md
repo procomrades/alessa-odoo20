@@ -35,7 +35,7 @@ seed_stage7_fill.py  brings the running villa up to a job somebody is
 walkthrough.py       drives one new villa end to end as the six roles and
                      reports PASS / FRICTION / FAIL per step. Rolled back:
                      it is a survey, not a seed. Run it after any change.
-build_templates.py   regenerates alessa_kw_villa_templates from the
+build_templates.py   regenerates pc_kw_villa_templates from the
                      workbook in source/. Run offline, not in Odoo.
 ```
 

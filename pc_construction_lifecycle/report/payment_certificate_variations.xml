@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================================================================
+         The original value, on the certificate.
+
+         Once a contract has taken a variation, "Contract Value" alone no
+         longer tells a consultant anything: he cannot see whether the
+         figure he is certifying against is the one that was signed or
+         one that has moved three times since. The original agreed value
+         and the approved variations live in this module, so the rows
+         that show them are added here rather than written into the
+         billing module, which has to print the same certificate on a
+         company that does not carry variations at all.
+         ================================================================ -->
+    <template id="report_payment_certificate_variations"
+              inherit_id="pc_construction_billing.report_payment_certificate">
+        <xpath expr="//table[@name='contract_position']/tr[1]"
+               position="before">
+            <tr t-if="doc.contract_id.original_value">
+                <td>Original contract value</td>
+                <td class="text-end">
+                    <span t-field="doc.contract_id.original_value"/>
+                </td>
+            </tr>
+            <tr t-if="doc.contract_id.variations_value">
+                <td>Approved variations</td>
+                <td class="text-end">
+                    <span t-field="doc.contract_id.variations_value"/>
+                </td>
+            </tr>
+        </xpath>
+    </template>
+</odoo>

@@ -23,11 +23,11 @@ def run(env):
     # four approvals, which is the control working: so the demo gives each
     # stage to the person whose job it is.
     for xid, who in (
-        ('alessa_subcontractor_ipc.group_subcontract_user', 'estimator'),
-        ('alessa_subcontractor_ipc.group_subcontract_qs', 'surveyor'),
-        ('alessa_subcontractor_ipc.group_subcontract_pm', 'pm'),
-        ('alessa_subcontractor_ipc.group_subcontract_finance', 'accountant'),
-        ('alessa_subcontractor_ipc.group_subcontract_user', 'director'),
+        ('pc_construction_subcontract.group_subcontract_user', 'estimator'),
+        ('pc_construction_subcontract.group_subcontract_qs', 'surveyor'),
+        ('pc_construction_subcontract.group_subcontract_pm', 'pm'),
+        ('pc_construction_subcontract.group_subcontract_finance', 'accountant'),
+        ('pc_construction_subcontract.group_subcontract_user', 'director'),
     ):
         grp = env.ref(xid, raise_if_not_found=False)
         if grp:

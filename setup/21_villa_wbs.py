@@ -33,7 +33,7 @@ from odoo.modules.module import get_module_path
 # does not exist when a script is piped into odoo shell.
 NAME = 'Odoo_Kuwait_Villa_WBS_Budget.xlsx'
 DOWNLOADED = Path.home() / 'Downloads' / NAME
-REPO = Path(get_module_path('alessa_kw_base')).parent / 'setup' / 'data' / NAME
+REPO = Path(get_module_path('pc_kw_base')).parent / 'setup' / 'data' / NAME
 BOOK = DOWNLOADED if DOWNLOADED.exists() else REPO
 SHEET = 'Odoo Tasks Import'
 START = datetime.date(2026, 1, 11)   # the villa starts after the demo's others

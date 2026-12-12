@@ -1,0 +1,82 @@
+# Arabic (ar_001) for pc_construction_bonds_closure.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_bonds_closure
+#: model:ir.module.module,description:base.module_pc_construction_bonds_closure
+msgid ""
+"\n"
+"The join between the bonds register and project closure\n"
+"=======================================================\n"
+"A closed project that still owes money is a report that lies - which is\n"
+"why pc_construction_lifecycle refuses to close over held retention, an\n"
+"unposted certificate or a purchase order with goods to come. An issued\n"
+"letter of guarantee is the same kind of debt and worse: the bank is still\n"
+"committed on the company's behalf, a cash margin is still blocked, and the\n"
+"employer can still call it.\n"
+"\n"
+"The rule needs two facts - that a guarantee is outstanding, and that a\n"
+"closure is being attempted - and neither module holds both.\n"
+"pc_construction_bonds depends on the billing module and does not know that\n"
+"a closure exists; pc_construction_lifecycle does not know about banks. So\n"
+"bonds publishes `_bond_closure_blockers()` on the contract and this module,\n"
+"which depends on both, adds it to the closure's own list.\n"
+"\n"
+"auto_install: wherever both are present the rule applies. A rule like this\n"
+"one that has to be remembered is a rule that gets forgotten.\n"
+""
+msgstr ""
+"\n"
+"حلقة الوصل بين سجل الكفالات وإقفال المشروع\n"
+"==========================================\n"
+"المشروع المقفل وعليه مال هو تقرير يكذب، ولهذا ترفض وحدة دورة حياة\n"
+"المشروع الإقفال على محجوز ضمان لم يُفرَج عنه، أو شهادة لم تُرحَّل، أو\n"
+"أمر شراء له بضاعة قادمة. وخطاب الضمان الصادر دَينٌ من الجنس نفسه وأشدّ:\n"
+"البنك ما زال ملتزماً عن الشركة، والهامش النقدي ما زال محجوزاً، وصاحب\n"
+"العمل ما زال قادراً على المطالبة.\n"
+"\n"
+"والقاعدة تحتاج حقيقتين — أن الكفالة قائمة، وأن إقفالاً يُحاوَل — ولا\n"
+"وحدة تحمل الاثنتين. فسجل الكفالات ينشر `_bond_closure_blockers()` على\n"
+"العقد، وهذه الوحدة، وهي تتبع الاثنتين، تضيفه إلى قائمة الإقفال نفسها.\n"
+"\n"
+"وتُثبَّت تلقائياً: حيث وُجدت الوحدتان سرت القاعدة. والقاعدة التي\n"
+"تحتاج أن تُتذكَّر هي قاعدة تُنسى.\n"
+""
+
+#. module: pc_construction_bonds_closure
+#: model:ir.module.module,summary:base.module_pc_construction_bonds_closure
+msgid "A project's books do not close over a bank guarantee still in force"
+msgstr "دفاتر المشروع لا تُقفل على كفالة بنكية ما زالت سارية"
+
+#. module: pc_construction_bonds_closure
+#: model:ir.module.module,shortdesc:base.module_pc_construction_bonds_closure
+msgid "Construction - Guarantees Block Project Closure"
+msgstr "أليسا - الكفالات تمنع إقفال المشروع"
+
+#. module: pc_construction_bonds_closure
+#: model:ir.model.fields,field_description:pc_construction_bonds_closure.field_construction_project_closure__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_bonds_closure
+#: model:ir.model.fields,field_description:pc_construction_bonds_closure.field_construction_project_closure__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_bonds_closure
+#: model:ir.model,name:pc_construction_bonds_closure.model_construction_project_closure
+msgid "Project Closure"
+msgstr "الإغلاق المالي للمشروع"
+

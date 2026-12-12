@@ -1,0 +1,337 @@
+# Arabic (ar_001) for pc_construction_drawing_cycle.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.module.module,description:base.module_pc_construction_drawing_cycle
+msgid ""
+"\n"
+"Drawings, joined to the work they release\n"
+"=========================================\n"
+"\n"
+"The drawing register listed ten drawings and the task board listed\n"
+"thirty-seven items, and nothing connected them. On site they are the same\n"
+"question asked twice: the columns are not poured until the column\n"
+"reinforcement drawing comes back approved, and a register that records the\n"
+"approval while the board records the pour, with no link, lets a crew close\n"
+"work that was never released to be built.\n"
+"\n"
+"So a drawing says which delivery stage it serves, and whether it is\n"
+"mandatory for that stage. A task in that stage will not finish while a\n"
+"mandatory drawing of its own is still awaiting approval or has been\n"
+"rejected - and the outstanding ones are named.\n"
+"\n"
+"Approved with comments counts as approved, because that is what it is on\n"
+"site: the work proceeds and the comments are carried into the next\n"
+"revision.\n"
+""
+msgstr ""
+"\n"
+"المخططات، موصولة بالأعمال التي تفرج عنها\n"
+"========================================\n"
+"المرحلة تنتظر المخططات التي تسمح بتنفيذها. وتأكيد عرض سعر على الدورة يرفع\n"
+"المخططات المطلوبة مسوّدات على الوظيفة، فيحجز كل إلزامي منها أعمال مرحلته\n"
+"حتى يعود معتمداً.\n"
+"\n"
+"لأن المخطط الذي لم يتذكّر أحد رفعه مخطط لم يحجز شيئاً أبداً.\n"
+""
+
+#. module: pc_construction_drawing_cycle
+#. odoo-python
+#: code:addons/pc_construction_drawing_cycle/models/drawing_cycle.py:0
+msgid ""
+"%(task)s is in %(stage)s, and %(count)s drawing(s) for that stage are not approved yet:\n"
+"\n"
+"%(detail)s\n"
+"\n"
+"The work was never released to be built."
+msgstr ""
+"%(task)s في %(stage)s، و%(count)s مخطط لهذه المرحلة غير معتمد بعد:\n"
+"\n"
+"%(detail)s\n"
+"\n"
+"الأعمال لم تُفرج للتنفيذ."
+
+#. module: pc_construction_drawing_cycle
+#. odoo-python
+#: code:addons/pc_construction_drawing_cycle/models/drawing_requirement.py:0
+msgid "<p>%(count)s drawing(s) raised as drafts, from what a job on %(cycle)s is required to produce. Each one holds its stage's work until it comes back approved.</p>"
+msgstr "<p>رُفع %(count)s مخطط كمسوّدات، من المطلوب إنتاجه في وظيفة على %(cycle)s. وكل واحد يحجز أعمال مرحلته حتى يعود معتمداً.</p>"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,help:pc_construction_drawing_cycle.field_construction_drawing__is_mandatory
+msgid "A mandatory drawing holds its stage until it comes back approved. An information drawing does not."
+msgstr "المخطط الإلزامي يحجز مرحلته حتى يعود معتمداً. ومخطط العلم لا يحجز."
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,help:pc_construction_drawing_cycle.field_construction_drawing_requirement__is_mandatory
+msgid "A mandatory drawing holds its stage's work until it comes back approved."
+msgstr "المخطط الإلزامي يحجز أعمال مرحلته حتى يعود معتمداً."
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.module.module,summary:base.module_pc_construction_drawing_cycle
+msgid "A stage waits for the drawings that let it be built"
+msgstr "المرحلة تنتظر المخططات التي تسمح بتنفيذها"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields.selection,name:pc_construction_drawing_cycle.selection__construction_drawing_requirement__drawing_type__asbuilt
+msgid "As-Built"
+msgstr "كما نُفّذ"
+
+#. module: pc_construction_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawing_cycle.cycle_stage_view_form_drawings
+msgid ""
+"Confirming a quotation on this cycle raises these as\n"
+"                    drafts on the job. Each mandatory one holds this stage's\n"
+"                    work until it comes back approved - a drawing nobody\n"
+"                    remembered to raise is a drawing that never blocked\n"
+"                    anything."
+msgstr ""
+"تأكيد عرض سعر على هذه الدورة يرفع هذه\n"
+"                    مسوّدات على الوظيفة. وكل إلزامي منها يحجز أعمال هذه\n"
+"                    المرحلة حتى يعود معتمداً - والمخطط الذي لم يتذكره\n"
+"                    أحد مخطط لم يحجز\n"
+"                    شيئاً أبداً."
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.module.module,shortdesc:base.module_pc_construction_drawing_cycle
+msgid "Construction - Drawing Cycle Gate"
+msgstr "بوابة مخططات المرحلة"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__cycle_id
+msgid "Cycle"
+msgstr "الدورة"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,help:pc_construction_drawing_cycle.field_construction_drawing_requirement__lead_days
+msgid "Days from the job starting by which this should be with the consultant. It sets the planned submission date, which is what the register measures lateness against."
+msgstr "عدد الأيام من بدء الوظيفة التي يجب أن يكون فيها هذا عند الاستشاري. وهو يحدّد تاريخ الإرسال المخطط، وعليه يقيس السجل التأخير."
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model,name:pc_construction_drawing_cycle.model_construction_cycle_stage
+msgid "Delivery Cycle Stage"
+msgstr "مرحلة دورة التنفيذ"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__discipline_id
+msgid "Discipline"
+msgstr "التخصص"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_cycle_stage__display_name
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing__display_name
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__display_name
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_revision__display_name
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_project_task__display_name
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_sale_order__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__code
+msgid "Drawing No."
+msgstr "رقم المخطط"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model,name:pc_construction_drawing_cycle.model_construction_drawing
+msgid "Drawing Register Entry"
+msgstr "سجل مخطط"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model,name:pc_construction_drawing_cycle.model_construction_drawing_requirement
+msgid "Drawing Required by a Delivery Stage"
+msgstr "مخطط تطلبه مرحلة تنفيذ"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_cycle_stage__drawing_requirement_count
+msgid "Drawing Requirement Count"
+msgstr "عدد المخططات المطلوبة"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model,name:pc_construction_drawing_cycle.model_construction_drawing_revision
+msgid "Drawing Revision"
+msgstr "إصدار المخطط"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__drawing_type
+msgid "Drawing Type"
+msgstr "نوع المخطط"
+
+#. module: pc_construction_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawing_cycle.cycle_stage_form_drawings
+msgid "Drawings"
+msgstr "المخططات"
+
+#. module: pc_construction_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawing_cycle.project_task_form_drawings
+msgid "Drawings Awaited"
+msgstr "مخططات منتظرة"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_cycle_stage__drawing_requirement_ids
+msgid "Drawings Required"
+msgstr "المخططات المطلوبة"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_project_task__blocking_drawing_ids
+msgid "Drawings awaited"
+msgstr "مخططات منتظرة"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_project_task__blocking_drawing_count
+msgid "Drawings not approved"
+msgstr "مخططات غير معتمدة"
+
+#. module: pc_construction_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawing_cycle.cycle_stage_view_form_drawings
+msgid "Drawings this stage requires"
+msgstr "المخططات التي تطلبها هذه المرحلة"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_cycle_stage__id
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing__id
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__id
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_revision__id
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_project_task__id
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_sale_order__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields.selection,name:pc_construction_drawing_cycle.selection__construction_drawing_requirement__drawing_type__ifc
+msgid "Issued for Construction"
+msgstr "صادر للتنفيذ"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing__is_released
+msgid "Released for construction"
+msgstr "مُفرج للتنفيذ"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing__cycle_stage_id
+msgid "Releases Stage"
+msgstr "يفرج عن المرحلة"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing__is_mandatory
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__is_mandatory
+msgid "Required to build"
+msgstr "مطلوب للتنفيذ"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model,name:pc_construction_drawing_cycle.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields.selection,name:pc_construction_drawing_cycle.selection__construction_drawing_requirement__drawing_type__shop
+msgid "Shop Drawing"
+msgstr "مخطط تصنيعي"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__stage_id
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__lead_days
+msgid "Submit within (days)"
+msgstr "الرفع خلال (أيام)"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model,name:pc_construction_drawing_cycle.model_project_task
+msgid "Task"
+msgstr "المهمة"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,help:pc_construction_drawing_cycle.field_construction_drawing__cycle_stage_id
+msgid "The delivery stage this drawing lets the site build. A stage with no drawing against it is not held by any."
+msgstr "مرحلة التنفيذ التي يفرج هذا المخطط عن تنفيذها. والمرحلة التي لا مخطط عليها لا يحجزها شيء."
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,help:pc_construction_drawing_cycle.field_construction_drawing_requirement__code
+msgid "The reference this drawing carries on every job, such as STR-101. The job's own prefix is not added: a register is read across jobs as well as within one."
+msgstr "المرجع الذي يحمله هذا المخطط في كل وظيفة، مثل STR-101. ولا تُضاف بادئة الوظيفة: السجل يُقرأ عبر الوظائف كما يُقرأ داخل الواحدة."
+
+#. module: pc_construction_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawing_cycle.project_task_form_drawings
+msgid ""
+"This work is not released to be built until these\n"
+"                        come back approved."
+msgstr ""
+"هذه الأعمال غير مُفرج عنها للتنفيذ حتى تعود هذه\n"
+"                        معتمدة."
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,field_description:pc_construction_drawing_cycle.field_construction_drawing_requirement__name
+msgid "Title"
+msgstr "العنوان"
+
+#. module: pc_construction_drawing_cycle
+#: model:ir.model.fields,help:pc_construction_drawing_cycle.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"استخدم هذه الكلمات في العنوان لتحديد المهام الجديدة:\n"
+"\n"
+"        30h تخصيص ٣٠ ساعة للمهمة\n"
+"        #tags وضع وسوم على المهمة\n"
+"        @user تعيين المهمة لمستخدم\n"
+"        ! أولوية متوسطة\n"
+"        !! أولوية عالية\n"
+"        !!! أولوية عاجلة\n"
+"\n"
+"        التزم بالصيغة والترتيب الصحيحين، مثل: تحسين شاشة الإعدادات 5h #feature #v16 @Mitchell !"
+
+#. module: pc_construction_drawing_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawing_cycle.task_card_drawings_awaited
+msgid "رسومات لم تُعتمد بعد، فالعمل غير مُفرَج عنه للتنفيذ"
+msgstr "رسومات لم تُعتمد بعد، فالعمل غير مُفرَج عنه للتنفيذ"
+

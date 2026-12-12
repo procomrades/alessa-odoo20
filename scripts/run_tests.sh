@@ -12,7 +12,7 @@
 # message that does not say why.
 #
 #   scripts/run_tests.sh                  # every installed alessa_* module
-#   scripts/run_tests.sh alessa_tender_management alessa_project_bonds
+#   scripts/run_tests.sh pc_construction_tender pc_construction_bonds
 #   STOP_SERVERS=1 scripts/run_tests.sh   # stop the demo servers first
 #   DB=alessa_aluminium scripts/run_tests.sh
 #
@@ -122,7 +122,7 @@ else
     MODULES=$(psql -d "$DB" -tAc "
         select string_agg(name, ',' order by name)
           from ir_module_module
-         where name like 'alessa\_%' and state = 'installed'" 2>/dev/null)
+         where name like 'pc\_%' and state = 'installed'" 2>/dev/null)
 fi
 
 if [ -z "${MODULES:-}" ]; then

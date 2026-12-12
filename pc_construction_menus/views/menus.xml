@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================================================================
+         The two labels were swapped against their models: "Projects"
+         opened the site model and "Sub Projects" opened the project
+         model. Anybody opening either one found the other thing.
+         ================================================================ -->
+    <record id="tk_construction_management.menu_construction_site"
+            model="ir.ui.menu">
+        <field name="name">Sites</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="tk_construction_management.menu_advance_con_project"
+            model="ir.ui.menu">
+        <field name="name">Projects</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <!-- ================================================================
+         Budgets: the app's menu opens the governed versions. Its own
+         boq.budget is a per-sub-project figure that nothing approves or
+         supersedes; the version is the one that was agreed.
+         ================================================================ -->
+    <record id="tk_construction_management.menu_sub_project_budget"
+            model="ir.ui.menu">
+        <field name="name">Budgets</field>
+        <field name="action"
+               ref="pc_construction_cost_hierarchy.budget_version_action"/>
+    </record>
+
+    <menuitem id="menu_app_budget_nodes"
+              name="Cost Nodes"
+              parent="tk_construction_management.menu_sub_project_budget"
+              action="pc_construction_cost_hierarchy.cost_node_action"
+              sequence="20"/>
+    <menuitem id="menu_app_budget_by_building"
+              name="Cost by Building"
+              parent="tk_construction_management.menu_sub_project_budget"
+              action="pc_construction_cost_hierarchy.cost_node_report_action"
+              sequence="30"/>
+
+    <!-- ================================================================
+         Quality: a work inspection holds a measured quantity, which is
+         what a certificate is blocked on. The app's own checks sit on
+         resource lines, so they stay beside it rather than under it.
+         ================================================================ -->
+    <menuitem id="menu_app_work_inspections"
+              name="Work Inspections"
+              parent="tk_construction_management.menu_con_qc_check"
+              action="pc_construction_inspection.work_inspection_action"
+              sequence="0"/>
+
+    <!-- ================================================================
+         Contracts: the agreement with the client, and everything billed
+         against it.
+         ================================================================ -->
+    <menuitem id="menu_app_main_contracts"
+              name="Main Contracts"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="pc_construction_billing.construction_contract_action"
+              sequence="0"/>
+    <menuitem id="menu_app_certificates"
+              name="Payment Certificates"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="pc_construction_billing.payment_certificate_action"
+              sequence="1"/>
+    <menuitem id="menu_app_variations"
+              name="Variations"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="pc_construction_lifecycle.change_order_action"
+              sequence="2"/>
+    <menuitem id="menu_app_advances"
+              name="Customer Advances"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="pc_construction_billing.customer_advance_action"
+              sequence="3"/>
+    <menuitem id="menu_app_retentions"
+              name="Retention Releases"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="pc_construction_billing.retention_release_action"
+              sequence="4"/>
+
+    <!-- subcontractors, under the same heading as the rest of the
+         agreements, with their own four-stage certificates -->
+    <menuitem id="menu_app_subcontracts"
+              name="Subcontractor Agreements"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="pc_construction_subcontract.subcontract_action"
+              sequence="5"/>
+    <menuitem id="menu_app_sub_certificates"
+              name="Subcontractor Certificates"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="pc_construction_subcontract.certificate_action"
+              sequence="6"/>
+
+    <menuitem id="menu_app_revenue"
+              name="Revenue Recognition"
+              parent="tk_construction_management.menu_con_sub_contract"
+              action="pc_construction_billing.revenue_recognition_action"
+              sequence="7"/>
+
+    <!-- the module's own resource subcontracts move below ours, so the
+         heading reads client agreement first, then what it is built from -->
+    <record id="tk_construction_management.menu_equipment_subcontract"
+            model="ir.ui.menu">
+        <field name="sequence">30</field>
+        <field name="name">Equipment Subcontracts</field>
+    </record>
+    <record id="tk_construction_management.menu_labour_subcontract"
+            model="ir.ui.menu">
+        <field name="sequence">31</field>
+        <field name="name">Labour Subcontracts</field>
+    </record>
+    <record id="tk_construction_management.menu_overhead_subcontract"
+            model="ir.ui.menu">
+        <field name="sequence">32</field>
+        <field name="name">Overhead Subcontracts</field>
+    </record>
+
+    <!-- the delivery cycles, which decide what every job above is planned
+         from, belong in the app that runs the jobs -->
+    <menuitem id="menu_app_cycles"
+              name="Delivery Cycles"
+              parent="tk_construction_management.configuration_root"
+              action="pc_construction_delivery_cycle.cycle_action"
+              sequence="5"/>
+
+    <!-- ================================================================
+         Handover and closure: the end of the job belongs in the app that
+         runs the job.
+         ================================================================ -->
+    <menuitem id="menu_app_handover_root"
+              name="Handover &amp; Closure"
+              parent="tk_construction_management.menu_advance_construction_root"
+              sequence="11"/>
+    <menuitem id="menu_app_handovers" name="Handovers"
+              parent="menu_app_handover_root"
+              action="pc_construction_lifecycle.handover_action"
+              sequence="1"/>
+    <menuitem id="menu_app_snags" name="Snags"
+              parent="menu_app_handover_root"
+              action="pc_construction_lifecycle.snag_action"
+              sequence="2"/>
+    <menuitem id="menu_app_closure" name="Project Closure"
+              parent="menu_app_handover_root"
+              action="pc_construction_lifecycle.closure_action"
+              sequence="3"/>
+
+    <!-- ================================================================
+         One way in: the separate roots are retired now that everything
+         they held is reachable from the Construction app.
+         ================================================================ -->
+    <record id="pc_construction_billing.menu_contracting_root"
+            model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="pc_construction_subcontract.menu_subcontract_root"
+            model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="pc_construction_cost_hierarchy.menu_cost_hierarchy_root"
+            model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- ================================================================
+         The app in Arabic.
+
+         Every record in this system is written in Arabic - the villa, the
+         bill of quantities, the engineer's name - and the app around them
+         read "Construction / Dashboard / Rate Analysis". Our own modules
+         carry an Arabic catalogue now, but the Construction app is a
+         third-party module we do not translate and do not edit, and a
+         menu it owns cannot be reached from our catalogue. So the names
+         are set here, where we already correct this app's menus, and they
+         are written in Arabic rather than translated: these companies
+         work in one language.
+         ================================================================ -->
+    <record id="tk_construction_management.menu_advance_construction_root"
+            model="ir.ui.menu">
+        <field name="name">المقاولات</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_dashboard"
+            model="ir.ui.menu">
+        <field name="name">اللوحة</field>
+    </record>
+    <record id="tk_construction_management.menu_advance_rate_analysis"
+            model="ir.ui.menu">
+        <field name="name">تحليل الأسعار</field>
+    </record>
+    <record id="tk_construction_management.menu_execution"
+            model="ir.ui.menu">
+        <field name="name">التنفيذ</field>
+    </record>
+    <record id="tk_construction_management.menu_project_phase"
+            model="ir.ui.menu">
+        <field name="name">مراحل المشروع</field>
+    </record>
+    <record id="tk_construction_management.menu_work_orders"
+            model="ir.ui.menu">
+        <field name="name">أوامر العمل</field>
+    </record>
+    <record id="tk_construction_management.menu_material_requisition"
+            model="ir.ui.menu">
+        <field name="name">طلبات المواد</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_project_task"
+            model="ir.ui.menu">
+        <field name="name">المهام</field>
+    </record>
+    <record id="tk_construction_management.menu_con_operations"
+            model="ir.ui.menu">
+        <field name="name">العمليات</field>
+    </record>
+    <record id="tk_construction_management.menu_internal_transfer"
+            model="ir.ui.menu">
+        <field name="name">التحويلات الداخلية</field>
+    </record>
+    <record id="tk_construction_management.menu_scrap_order"
+            model="ir.ui.menu">
+        <field name="name">أوامر الإتلاف</field>
+    </record>
+    <record id="tk_construction_management.menu_delivery_order"
+            model="ir.ui.menu">
+        <field name="name">أوامر التسليم</field>
+    </record>
+    <record id="tk_construction_management.menu_con_sub_contract"
+            model="ir.ui.menu">
+        <field name="name">العقود</field>
+    </record>
+    <record id="tk_construction_management.menu_con_qc_check"
+            model="ir.ui.menu">
+        <field name="name">فحوص الجودة</field>
+    </record>
+    <record id="tk_construction_management.menu_con_equipment_qc_check"
+            model="ir.ui.menu">
+        <field name="name">الآليات</field>
+    </record>
+    <record id="tk_construction_management.menu_con_labour_qc_check"
+            model="ir.ui.menu">
+        <field name="name">العمالة</field>
+    </record>
+    <record id="tk_construction_management.menu_con_overhead_qc_check"
+            model="ir.ui.menu">
+        <field name="name">المصاريف</field>
+    </record>
+    <record id="tk_construction_management.menu_con_material_qc_check"
+            model="ir.ui.menu">
+        <field name="name">المواد</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_team"
+            model="ir.ui.menu">
+        <field name="name">الأقسام</field>
+    </record>
+    <record id="tk_construction_management.menu_product_root"
+            model="ir.ui.menu">
+        <field name="name">الموارد</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_material"
+            model="ir.ui.menu">
+        <field name="name">المواد</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_equipment"
+            model="ir.ui.menu">
+        <field name="name">الآليات</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_labour"
+            model="ir.ui.menu">
+        <field name="name">العمالة</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_overhead"
+            model="ir.ui.menu">
+        <field name="name">المصاريف غير المباشرة</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_expense"
+            model="ir.ui.menu">
+        <field name="name">مصاريف الموقع</field>
+    </record>
+    <record id="tk_construction_management.configuration_root"
+            model="ir.ui.menu">
+        <field name="name">الإعدادات</field>
+    </record>
+    <record id="tk_construction_management.configuration_job_types_root"
+            model="ir.ui.menu">
+        <field name="name">أنواع الأعمال</field>
+    </record>
+    <record id="tk_construction_management.menu_job_type"
+            model="ir.ui.menu">
+        <field name="name">أنواع الأعمال</field>
+    </record>
+    <record id="tk_construction_management.menu_job_category"
+            model="ir.ui.menu">
+        <field name="name">أنواع الأعمال الفرعية</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_employee_root"
+            model="ir.ui.menu">
+        <field name="name">الفريق</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_employee_engineers"
+            model="ir.ui.menu">
+        <field name="name">المهندسون</field>
+    </record>
+    <record id="tk_construction_management.menu_construction_site_stack_holder"
+            model="ir.ui.menu">
+        <field name="name">أصحاب المصلحة</field>
+    </record>
+    <record id="tk_construction_management.configuration_types_root"
+            model="ir.ui.menu">
+        <field name="name">الأنواع</field>
+    </record>
+    <record id="tk_construction_management.menu_document_type"
+            model="ir.ui.menu">
+        <field name="name">أنواع المستندات</field>
+    </record>
+
+    <!-- The six we already renamed, now in the language they are read in. -->
+    <record id="tk_construction_management.menu_construction_site"
+            model="ir.ui.menu">
+        <field name="name">المواقع</field>
+    </record>
+    <record id="tk_construction_management.menu_advance_con_project"
+            model="ir.ui.menu">
+        <field name="name">المشاريع</field>
+    </record>
+    <record id="tk_construction_management.menu_sub_project_budget"
+            model="ir.ui.menu">
+        <field name="name">الميزانيات</field>
+    </record>
+    <record id="tk_construction_management.menu_equipment_subcontract"
+            model="ir.ui.menu">
+        <field name="name">عقود باطن الآليات</field>
+    </record>
+    <record id="tk_construction_management.menu_labour_subcontract"
+            model="ir.ui.menu">
+        <field name="name">عقود باطن العمالة</field>
+    </record>
+    <record id="tk_construction_management.menu_overhead_subcontract"
+            model="ir.ui.menu">
+        <field name="name">عقود باطن المصاريف</field>
+    </record>
+</odoo>

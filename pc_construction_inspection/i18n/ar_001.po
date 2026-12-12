@@ -1,0 +1,559 @@
+# Arabic (ar_001) for pc_construction_inspection.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_inspection
+#: model:ir.module.module,description:base.module_pc_construction_inspection
+msgid ""
+"\n"
+"Quality control on measured work\n"
+"================================\n"
+"\n"
+"An inspection covers a quantity of an item of work, so a rejection holds\n"
+"that quantity and no more: the part that passed is certified while the part\n"
+"that failed is held. Re-inspection and an approved waiver are both recorded,\n"
+"and the original finding stays on file.\n"
+"\n"
+"The rule is enforced on approving and on posting a payment certificate, in\n"
+"the model, so an import or a server action cannot walk past it.\n"
+""
+msgstr ""
+"\n"
+"ضبط الجودة على الأعمال المقيسة\n"
+"==============================\n"
+"الفحص يغطي كمية من بند عمل، فالرفض يحجز تلك الكمية ولا أكثر: الجزء الناجح\n"
+"يُشهد به، والجزء الراسب يُحجز. وتُسجّل إعادة الفحص والتجاوز المعتمد كلاهما،\n"
+"وتبقى الملاحظة الأصلية في الملف.\n"
+"\n"
+"والقاعدة مفروضة عند اعتماد شهادة الدفع وعند ترحيلها، في النموذج نفسه، فلا\n"
+"يتجاوزها استيراد ولا إجراء خادم.\n"
+""
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "%(item)s carries %(contract)s and %(covered)s is already under inspection, so %(qty)s more would cover the same work twice. Re-inspect the existing record instead of raising another."
+msgstr "%(item)s يحمل %(contract)s و%(covered)s تحت الفحص بالفعل، فـ%(qty)s إضافية تغطي العمل نفسه مرتين. أعد فحص السجل القائم بدل رفع غيره."
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "%(item)s carries %(contract)s in the contract, so an inspection cannot cover %(qty)s of it."
+msgstr "%(item)s يحمل %(contract)s في العقد، فلا يغطي الفحص %(qty)s منه."
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/construction_payment_certificate.py:0
+msgid "%(item)s: measured %(qty)s, but only %(ok)s may be certified - %(blocked)s is held by %(reasons)s."
+msgstr "%(item)s: المقيس %(qty)s، والمسموح الشهادة به %(ok)s فقط - %(blocked)s محجوزة بسبب %(reasons)s."
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/construction_payment_certificate.py:0
+msgid ""
+"%(name)s certifies work that inspection is holding:\n"
+"\n"
+"%(problems)s\n"
+"\n"
+"The quantity that passed may be certified; raise a re-inspection, or an approved waiver, for the rest."
+msgstr ""
+"%(name)s تشهد بأعمال يحجزها الفحص:\n"
+"\n"
+"%(problems)s\n"
+"\n"
+"الكمية الناجحة يمكن الشهادة بها؛ ارفع إعادة فحص أو تجاوزاً معتمداً للباقي."
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "%(name)s re-inspects %(orig)s, so it cannot cover %(qty)s. Work that was never inspected is not released by looking again at work that was: raise its own inspection."
+msgstr "%(name)s يعيد فحص %(orig)s، فلا يغطي %(qty)s. العمل الذي لم يُفحص لا يُفرج عنه بإعادة النظر في عمل فُحص: ارفع له فحصاً خاصاً."
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "%(name)s was already recorded as %(state)s. A finding is not edited: raise a re-inspection."
+msgstr "%(name)s سُجّل بالفعل كـ%(state)s. الملاحظة لا تُعدّل: ارفع إعادة فحص."
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/construction_payment_certificate.py:0
+msgid "%(ref)s %(qty)s %(state)s"
+msgstr "%(ref)s %(qty)s %(state)s"
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "%s has not been inspected yet, so there is nothing to re-inspect."
+msgstr "%s لم يُفحص بعد، فلا شيء يُعاد فحصه."
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "<p><b>Rejected work has already been certified.</b></p><p>%(ref)s rejects %(qty)s of %(item)s, and %(certified)s of that item is on a posted certificate. The posted certificate is unchanged and will not be edited.</p><p>Finding: %(finding)s</p><p>This needs a decision: raise a correction certificate to reduce the measure, recover it against the next one, or waive the rejection with a reason.</p>"
+msgstr "<p><b>العمل المرفوض مشهود به بالفعل.</b></p><p>%(ref)s يرفض %(qty)s من %(item)s، و%(certified)s من هذا البند على شهادة مرحّلة. والشهادة المرحّلة لم تتغيّر ولن تُعدّل.</p><p>الملاحظة: %(finding)s</p><p>وهذا يحتاج قراراً: ارفع شهادة تصحيح لتخفيض القياس، أو استرده على التالية، أو تجاوز الرفض بسبب مكتوب.</p>"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__is_superseded
+msgid "A finding answered by a later inspection no longer holds the quantity: the later one does."
+msgstr "الملاحظة التي أجابها فحص لاحق لا تحجز الكمية: اللاحق هو الذي يحجزها."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__is_mandatory
+msgid "A mandatory inspection blocks its quantity until it passes. An optional one records a finding without holding payment."
+msgstr "الفحص الإلزامي يحجز كميته حتى ينجح. والاختياري يسجّل ملاحظة دون حجز الدفع."
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "A rejection says what was wrong: %s has no finding."
+msgstr "الرفض يذكر ما الخطأ: %s بلا ملاحظة."
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "A waiver says why the rejected work is accepted anyway."
+msgstr "التجاوز يذكر لماذا قُبل العمل المرفوض رغم رفضه."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__already_certified_qty
+msgid "Already certified"
+msgstr "مشهود سابقاً"
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "An inspection covers a quantity, so %(name)s needs one greater than zero."
+msgstr "الفحص يغطي كمية، فـ%(name)s يحتاج كمية أكبر من صفر."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields.selection,name:pc_construction_inspection.selection__construction_work_inspection__state__pending
+msgid "Awaiting inspection"
+msgstr "بانتظار الفحص"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__batch_reference
+msgid "Batch or Lot"
+msgstr "الدفعة أو التشغيلة"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: pc_construction_inspection
+#: model:ir.module.module,shortdesc:base.module_pc_construction_inspection
+msgid "Construction - Work Inspection"
+msgstr "فحص الأعمال"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__contract_id
+msgid "Contract"
+msgstr "العقد"
+
+#. module: pc_construction_inspection
+#: model:ir.model,name:pc_construction_inspection.model_construction_contract_boq
+msgid "Contract Bill of Quantities"
+msgstr "جدول كميات العقد"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_contract_boq__display_name
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_payment_certificate__display_name
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_payment_certificate_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__document_reference
+msgid "Document"
+msgstr "المستند"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__finding
+#: model_terms:ir.ui.view,arch_db:pc_construction_inspection.work_inspection_view_form
+msgid "Finding"
+msgstr "الملاحظة"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__quantity
+msgid "How much of the item this inspection covers. A finding applies to this quantity, not to the whole item."
+msgstr "كم يغطي هذا الفحص من البند. الملاحظة تنطبق على هذه الكمية لا على البند كله."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__already_certified_qty
+msgid "How much of this item is already on a posted certificate. Work rejected after it was paid for is a claim to settle, not an edit to make."
+msgstr "كم من هذا البند على شهادة مرحّلة بالفعل. والعمل المرفوض بعد دفعه مطالبة تُسوّى، لا تعديل يُجرى."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_contract_boq__id
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_payment_certificate__id
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_payment_certificate_line__id
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__message_has_error
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__inspector_uid
+msgid "Inspected by"
+msgstr "فحصها"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__inspection_on
+msgid "Inspection On"
+msgstr "تاريخ الفحص"
+
+#. module: pc_construction_inspection
+#: model:ir.module.module,summary:base.module_pc_construction_inspection
+msgid "Inspection holds the quantity it covers, not the whole item"
+msgstr "الفحص يحجز الكمية التي يغطيها، لا البند كله"
+
+#. module: pc_construction_inspection
+#: model:ir.model,name:pc_construction_inspection.model_construction_payment_certificate
+msgid "Interim Payment Certificate"
+msgstr "شهادة دفع مرحلية"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__is_superseded
+msgid "Is Superseded"
+msgstr "مُستبدل"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__boq_line_id
+msgid "Item of Work"
+msgstr "بند عمل"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "Letting rejected work through needs the inspection waiver right. Inspecting and waiving are not the same permission."
+msgstr "تمرير العمل المرفوض يحتاج صلاحية تجاوز الفحص. الفحص والتجاوز ليسا صلاحية واحدة."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__is_mandatory
+msgid "Mandatory"
+msgstr "إلزامي"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: pc_construction_inspection
+#: model:res.groups.privilege,placeholder:pc_construction_inspection.res_groups_privilege_work_inspection
+msgid "No"
+msgstr "لا"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "Only a rejected inspection is waived. %(name)s is %(state)s."
+msgstr "لا يُتجاوز إلا فحص مرفوض. %(name)s في حالة %(state)s."
+
+#. module: pc_construction_inspection
+#: model_terms:ir.ui.view,arch_db:pc_construction_inspection.work_inspection_view_form
+msgid "Pass"
+msgstr "ناجح"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields.selection,name:pc_construction_inspection.selection__construction_work_inspection__state__passed
+msgid "Passed"
+msgstr "ناجح"
+
+#. module: pc_construction_inspection
+#: model:ir.model,name:pc_construction_inspection.model_construction_payment_certificate_line
+msgid "Payment Certificate Line"
+msgstr "سطر شهادة دفع"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__project_id
+msgid "Project"
+msgstr "المشروع"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__quantity
+msgid "Quantity Inspected"
+msgstr "الكمية المفحوصة"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: pc_construction_inspection
+#: model_terms:ir.ui.view,arch_db:pc_construction_inspection.work_inspection_view_form
+msgid "Re-inspect"
+msgstr "إعادة فحص"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__next_inspection_ids
+msgid "Re-inspected by"
+msgstr "أعاد الفحص"
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "Re-inspection %s raised for the same quantity."
+msgstr "رُفعت إعادة الفحص %s للكمية نفسها."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__previous_inspection_id
+msgid "Re-inspection of"
+msgstr "إعادة فحص لـ"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__waiver_reason
+msgid "Reason for the waiver"
+msgstr "سبب التجاوز"
+
+#. module: pc_construction_inspection
+#: model_terms:ir.ui.view,arch_db:pc_construction_inspection.work_inspection_view_form
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: pc_construction_inspection
+#: model_terms:ir.ui.view,arch_db:pc_construction_inspection.work_inspection_view_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields.selection,name:pc_construction_inspection.selection__construction_work_inspection__state__failed
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "Rejected work already certified: %s"
+msgstr "أعمال مرفوضة مشهود بها: %s"
+
+#. module: pc_construction_inspection
+#. odoo-python
+#: code:addons/pc_construction_inspection/models/work_inspection.py:0
+msgid "Rejection waived by %(user)s: %(reason)s"
+msgstr "تجاوز %(user)s الرفض: %(reason)s"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__document_reference
+msgid "The inspection request, test report or consultant's letter this finding came on."
+msgstr "طلب الفحص أو تقرير الاختبار أو خطاب الاستشاري الذي جاءت عليه الملاحظة."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__batch_reference
+msgid "The pour, delivery or batch the quantity belongs to."
+msgstr "الصبّة أو التسليمة أو الدفعة التي تتبعها الكمية."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__task_id
+msgid "The work on site this inspection covers."
+msgstr "الأعمال بالموقع التي يغطيها هذا الفحص."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: pc_construction_inspection
+#: model:res.groups,name:pc_construction_inspection.group_inspection_waiver
+msgid "Waive Work Inspections"
+msgstr "تجاوز فحوص الأعمال"
+
+#. module: pc_construction_inspection
+#: model_terms:ir.ui.view,arch_db:pc_construction_inspection.work_inspection_view_form
+msgid "Waive the Rejection"
+msgstr "تجاوز الرفض"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__waiver_uid
+msgid "Waived by"
+msgstr "تجاوزه"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields.selection,name:pc_construction_inspection.selection__construction_work_inspection__state__waived
+msgid "Waived by approval"
+msgstr "متجاوَز باعتماد"
+
+#. module: pc_construction_inspection
+#: model_terms:ir.ui.view,arch_db:pc_construction_inspection.work_inspection_view_form
+msgid "Waiver"
+msgstr "التجاوز"
+
+#. module: pc_construction_inspection
+#: model_terms:ir.ui.view,arch_db:pc_construction_inspection.work_inspection_view_form
+msgid "What the inspector found"
+msgstr "ما وجده الفاحص"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_work_inspection__finding
+msgid "What the inspector found."
+msgstr "ما وجده الفاحص."
+
+#. module: pc_construction_inspection
+#: model_terms:ir.ui.view,arch_db:pc_construction_inspection.work_inspection_view_form
+msgid "Why the rejected work is accepted anyway"
+msgstr "لماذا يُقبل العمل المرفوض رغم ذلك"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_work_inspection__task_id
+msgid "Work"
+msgstr "العمل"
+
+#. module: pc_construction_inspection
+#: model:ir.model,name:pc_construction_inspection.model_construction_work_inspection
+#: model:res.groups.privilege,name:pc_construction_inspection.res_groups_privilege_work_inspection
+msgid "Work Inspection"
+msgstr "فحص أعمال"
+
+#. module: pc_construction_inspection
+#: model:ir.actions.act_window,name:pc_construction_inspection.work_inspection_action
+#: model:ir.ui.menu,name:pc_construction_inspection.menu_work_inspections
+msgid "Work Inspections"
+msgstr "فحص الأعمال"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_contract_boq__certifiable_qty
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_payment_certificate_line__certifiable_qty
+msgid "القابل للاعتماد"
+msgstr "القابل للاعتماد"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_contract_boq__inspection_held_qty
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_payment_certificate_line__inspection_held_qty
+msgid "الكمية التي لا يجوز اعتمادها بعد: ما هو تحت رفضٍ قائم أو ينتظر فحصاً إلزامياً."
+msgstr "الكمية التي لا يجوز اعتمادها بعد: ما هو تحت رفضٍ قائم أو ينتظر فحصاً إلزامياً."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_contract_boq__inspection_open_count
+msgid "فحوص قائمة"
+msgstr "فحوص قائمة"
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_contract_boq__certifiable_qty
+#: model:ir.model.fields,help:pc_construction_inspection.field_construction_payment_certificate_line__certifiable_qty
+msgid "كمية العقد ناقص المحجوز بالفحص. هذا هو السقف الذي يرفض النظام ما يزيد عليه."
+msgstr "كمية العقد ناقص المحجوز بالفحص. هذا هو السقف الذي يرفض النظام ما يزيد عليه."
+
+#. module: pc_construction_inspection
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_contract_boq__inspection_held_qty
+#: model:ir.model.fields,field_description:pc_construction_inspection.field_construction_payment_certificate_line__inspection_held_qty
+msgid "محجوز بالفحص"
+msgstr "محجوز بالفحص"
+

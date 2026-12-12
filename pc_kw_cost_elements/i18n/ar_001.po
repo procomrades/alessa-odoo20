@@ -1,0 +1,86 @@
+# Arabic (ar_001) for pc_kw_cost_elements.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_kw_cost_elements
+#: model:ir.module.module,description:base.module_pc_kw_cost_elements
+msgid ""
+"\n"
+"The join between the chart and the cost hierarchy\n"
+"=================================================\n"
+"The estimate prices a job in nine elements and pc_kw_base's chart\n"
+"carries one account for each of them - 510201 Project Materials through\n"
+"510209 Project Indirect Costs. A cost node can therefore report its\n"
+"actuals in the same nine, which is the only way \"we budgeted 40,000 of\n"
+"material for this zone and spent 46,500\" is a sentence anyone can say.\n"
+"\n"
+"The mapping needs two facts: which accounts exist, and which elements a\n"
+"node reports. pc_kw_base owns the chart and knows nothing about cost\n"
+"nodes; pc_construction_cost_hierarchy owns the nodes and must not be told that\n"
+"material lives in 510201, because another company's chart numbers its\n"
+"direct costs differently. So the mapping is data, and this module is where\n"
+"the Kuwaiti chart's version of it is written.\n"
+"\n"
+"auto_install: wherever both halves are present the mapping belongs there.\n"
+"Seeded once per company, and left alone afterwards - a company that moves\n"
+"its materials to another account edits the mapping, and the next upgrade\n"
+"does not undo that.\n"
+""
+msgstr ""
+"\n"
+"حلقة الوصل بين الدليل وشجرة التكاليف\n"
+"====================================\n"
+"التقدير يُسعِّر العمل بتسعة عناصر، ودليل الحسابات الكويتي يحمل حساباً\n"
+"لكل عنصر منها: من ٥١٠٢٠١ مواد المشاريع إلى ٥١٠٢٠٩ التكاليف غير\n"
+"المباشرة. فصار بإمكان عقدة التكلفة أن تقرأ فعليها بالعناصر نفسها، وهذا\n"
+"وحده ما يجعل جملة «قدّرنا ٤٠٠٠٠ مواد لهذا الجزء وصرفنا ٤٦٥٠٠» جملةً\n"
+"يستطيع أحد أن يقولها.\n"
+"\n"
+"والربط يحتاج حقيقتين: أي الحسابات موجود، وأي العناصر تُقرأ على العقدة.\n"
+"ووحدة الدليل الكويتي لا تعرف شيئاً عن عقد التكلفة، ووحدة شجرة التكاليف\n"
+"لا يصحّ أن يُقال لها إن المواد في ٥١٠٢٠١، فدليل شركة أخرى يُرقّم\n"
+"تكاليفه المباشرة على غير ذلك. فالربط بيانات، وهذه الوحدة هي حيث تُكتب\n"
+"نسخته الكويتية.\n"
+"\n"
+"وتُزرع مرة واحدة لكل شركة ثم تُترك: الشركة التي نقلت موادها إلى حساب\n"
+"آخر اتّخذت قراراً، والترقية التي تُعيده بهدوء خطأٌ لا يُكتشف إلا بعد\n"
+"أن تُخطئ أرقام شهر كامل.\n"
+""
+
+#. module: pc_kw_cost_elements
+#: model:ir.model,name:pc_kw_cost_elements.model_construction_cost_element
+msgid "Cost Element Account"
+msgstr "حساب عنصر تكلفة"
+
+#. module: pc_kw_cost_elements
+#: model:ir.model.fields,field_description:pc_kw_cost_elements.field_construction_cost_element__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_kw_cost_elements
+#: model:ir.model.fields,field_description:pc_kw_cost_elements.field_construction_cost_element__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_kw_cost_elements
+#: model:ir.module.module,shortdesc:base.module_pc_kw_cost_elements
+msgid "Kuwait - Chart Cost Elements"
+msgstr "أليسا - عناصر التكلفة في الدليل الكويتي"
+
+#. module: pc_kw_cost_elements
+#: model:ir.module.module,summary:base.module_pc_kw_cost_elements
+msgid "Maps the Kuwaiti chart's nine direct-cost accounts to the cost elements a node reports"
+msgstr "يربط حسابات التكلفة المباشرة التسعة في الدليل الكويتي بعناصر التكلفة التي تُقرأ على عقدة التكلفة"
+

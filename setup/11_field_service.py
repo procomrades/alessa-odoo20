@@ -19,7 +19,7 @@ if not project:
         'is_fsm': True,
         'account_id': analytic.id,
         'fsm_worksheet_template_id': env.ref(
-            'alessa_field_service.worksheet_installation').id,
+            'pc_construction_field_service.worksheet_installation').id,
     })
 
 customer = env['res.partner'].search([('customer_rank', '>=', 0)], limit=1)
@@ -39,7 +39,7 @@ material = env['product.product'].search(
     [('type', '=', 'consu')], limit=1)
 
 T = env['project.task']
-SERVICE_TMPL = env.ref('alessa_field_service.worksheet_service')
+SERVICE_TMPL = env.ref('pc_construction_field_service.worksheet_service')
 
 
 def visit(name, vtype, offset_days, stage, template=None):

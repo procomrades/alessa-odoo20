@@ -124,7 +124,7 @@ for code, title, disc, dtype, offset in P['drawings']:
     if D.search([('project_id', '=', project.id), ('code', '=', code)], limit=1):
         continue
     D.create({'code': code, 'name': title, 'project_id': project.id,
-              'discipline_id': ref(f'alessa_drawing_register.{disc}').id,
+              'discipline_id': ref(f'pc_construction_drawings.{disc}').id,
               'drawing_type': dtype,
               'planned_submission_date': today + timedelta(days=offset)})
 
@@ -134,7 +134,7 @@ overdue_code = P['drawings'][0][0].split('-')[0] + '-990'
 if not D.search([('project_id', '=', project.id), ('code', '=', overdue_code)], limit=1):
     D.create({'code': overdue_code, 'name': 'مخطط تنسيق متأخر التسليم',
               'project_id': project.id,
-              'discipline_id': ref('alessa_drawing_register.discipline_arc').id,
+              'discipline_id': ref('pc_construction_drawings.discipline_arc').id,
               'drawing_type': 'shop',
               'planned_submission_date': today - timedelta(days=9)})
 

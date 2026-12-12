@@ -15,13 +15,13 @@ TERMS = {
     # ------------------------------------------------------------------
     # the app, its menus and the six steps of the cycle
     # ------------------------------------------------------------------
-    "Alessa Construction — One App": "العيسي للمقاولات - تطبيق واحد",
-    "Alessa Construction Desk": "منصة العمل - مقاولات العيسي",
-    "Alessa Project Lifecycle": "دورة حياة المشروع",
-    "Alessa Work Inspection": "فحص الأعمال",
-    "Alessa Drawing Cycle Gate": "بوابة مخططات المرحلة",
-    "Alessa - Contracting Delivery Cycle": "دورة تنفيذ المقاولات",
-    "Alessa - Delivery Cycle Billing": "فوترة دورة التنفيذ",
+    "Construction - One App": "المقاولات - تطبيق واحد",
+    "Construction - Project Desk": "المقاولات - منصة العمل",
+    "Construction - Project Lifecycle": "دورة حياة المشروع",
+    "Construction - Work Inspection": "فحص الأعمال",
+    "Construction - Drawing Cycle Gate": "بوابة مخططات المرحلة",
+    "Construction - Delivery Cycle": "دورة تنفيذ المقاولات",
+    "Construction - Delivery Cycle Billing": "فوترة دورة التنفيذ",
     "Contracting Delivery Cycle": "دورة تنفيذ المقاولات",
     "The Construction app's menus open the governed records":
         "قوائم تطبيق المقاولات تفتح السجلات المحكومة",
@@ -514,8 +514,8 @@ TERMS = {
 # ----------------------------------------------------------------------
 MORE = {
     # the records and their models
-    "Alessa - BoQ to Cost Node": "ربط جدول الكميات بعقد التكلفة",
-    "Alessa - Kuwait Payroll (Indemnity, WPS, Overtime)":
+    "Construction - BoQ to Cost Node": "ربط جدول الكميات بعقد التكلفة",
+    "Kuwait - Payroll (Indemnity, WPS, Overtime)":
         "رواتب الكويت (نهاية الخدمة وحماية الأجور والعمل الإضافي)",
     "Kuwait Labour Law end-of-service, wage protection files and overtime "
     "rates":
@@ -528,10 +528,10 @@ MORE = {
     "Kuwait Payroll Officer": "مسؤول رواتب",
     "Kuwait Payroll Manager": "مدير رواتب",
     "Kuwait WPS / Bank Salary File": "ملف حماية الأجور / تحويل الرواتب",
-    "Alessa - Tender and Bid Management": "أليسا - إدارة المناقصات والعطاءات",
+    "Construction - Tender and Bid Management": "أليسا - إدارة المناقصات والعطاءات",
     "Kuwait tenders, bid opening results and submission documents":
         "مناقصات الكويت ومحاضر فتح المظاريف ومستندات التقديم",
-    "Alessa - Tender Bonds": "أليسا - الكفالات الابتدائية",
+    "Construction - Tender Bonds": "أليسا - الكفالات الابتدائية",
     "The tender bond gates the submission and follows the award":
         "الكفالة الابتدائية تحكم التقديم وتتبع الترسية",
     "Construction Tender": "مناقصة إنشاءات",
@@ -547,14 +547,14 @@ MORE = {
         "يقدّم العطاء، ويسجّل الترسية أو الخسارة.",
     "Tenders: chase closing dates and bid validity":
         "المناقصات: متابعة مواعيد الإغلاق وسريان العطاءات",
-    "Alessa - Kuwait Chart Cost Elements":
+    "Kuwait - Chart Cost Elements":
         "أليسا - عناصر التكلفة في الدليل الكويتي",
     "Maps the Kuwaiti chart's nine direct-cost accounts to the cost "
     "elements a node reports":
         "يربط حسابات التكلفة المباشرة التسعة في الدليل الكويتي بعناصر "
         "التكلفة التي تُقرأ على عقدة التكلفة",
     "Cost Element Account": "حساب عنصر تكلفة",
-    "Alessa - Equipment Costing": "أليسا - تكاليف المعدات",
+    "Construction - Equipment Costing": "أليسا - تكاليف المعدات",
     "Fleet and hired plant, costed by the day against a cost node":
         "المعدات المملوكة والمستأجرة، محمَّلةً على عقدة التكلفة",
     "Construction Equipment": "معدات الإنشاء",
@@ -574,13 +574,13 @@ MORE = {
     # A plant code, the same in every language; listed so the coverage line
     # counts it as settled rather than as work left undone.
     "EXC-02": "EXC-02",
-    "Alessa - Bank Guarantees, Bonds and Project Insurance":
+    "Construction - Bank Guarantees, Bonds and Project Insurance":
         "أليسا - خطابات الضمان والكفالات وتأمين المشاريع",
     "Letters of guarantee, cash margins and CAR policies on a Kuwaiti "
     "construction contract":
         "خطابات الضمان والهوامش النقدية ووثائق التأمين الشامل للمقاولين على "
         "عقد مقاولات كويتي",
-    "Alessa - Guarantees Block Project Closure":
+    "Construction - Guarantees Block Project Closure":
         "أليسا - الكفالات تمنع إقفال المشروع",
     "A project's books do not close over a bank guarantee still in force":
         "دفاتر المشروع لا تُقفل على كفالة بنكية ما زالت سارية",
@@ -602,7 +602,7 @@ MORE = {
     "Report Action": "إجراء طباعة",
     "Kuwait Overtime Type": "فئة عمل إضافي",
     "Kuwait Overtime Band": "شريحة عمل إضافي",
-    "Alessa - Site Overtime at the Labour Law Rate":
+    "Construction - Site Overtime at the Labour Law Rate":
         "أليسا - العمل الإضافي بالموقع بسعر قانون العمل",
     "Prices a crew sheet's overtime hours at Article 64's rates":
         "يُسعِّر الساعات الإضافية في كشف العمالة بأسعار المادة 64",
@@ -613,7 +613,7 @@ MORE = {
     "Posts the end-of-service entry, which is what\n                commits "
     "the company to the amount.":
         "يُرحّل قيد نهاية الخدمة، وهو ما يُلزم الشركة بالمبلغ.",
-    "Alessa - Site Labour Costing": "تكلفة عمالة الموقع",
+    "Construction - Site Labour Costing": "تكلفة عمالة الموقع",
     "Site hours reach the cost node they were worked on":
         "ساعات الموقع تصل إلى عقدة التكلفة التي عملت عليها",
     "Site Labour": "عمالة الموقع",
@@ -629,12 +629,12 @@ MORE = {
         "يعتمد الكشف ويلغيه، وهو ما يضع تكلفة العمالة على العمل ويرفعها عنه.",
     "Employee": "العامل",
     "Timesheet Count": "عدد سطور الجدول الزمني",
-    "Alessa - Estimate to Contract Schedule": "من التقدير إلى جدول العقد",
-    "Alessa - Estimate to Subcontract": "من التقدير إلى عقد الباطن",
-    "Alessa Construction Bridge": "جسر تطبيق المقاولات",
-    "Alessa Kuwait Villa Quotation Templates": "قوالب عروض الفلل - الكويت",
-    "Alessa Owner Materials": "مواد المالك",
-    "Alessa Purchase Selection": "اختيار عروض الشراء",
+    "Construction - Estimate to Contract Schedule": "من التقدير إلى جدول العقد",
+    "Construction - Estimate to Subcontract": "من التقدير إلى عقد الباطن",
+    "Construction - Vendor App Bridge": "جسر تطبيق المقاولات",
+    "Kuwait - Villa Quotation Templates": "قوالب عروض الفلل - الكويت",
+    "Construction - Owner Materials": "مواد المالك",
+    "Construction - Purchase Selection": "اختيار عروض الشراء",
     "Kuwait - Contracting Chart of Accounts": "الكويت - دليل حسابات المقاولات",
     "MOCI Audit Pack": "حزمة تدقيق وزارة التجارة",
     "Audit Pack": "حزمة التدقيق",
@@ -1974,7 +1974,7 @@ HELPS = {
         "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم.",
     "Inspection holds the quantity it covers, not the whole item":
         "الفحص يحجز الكمية التي يغطيها، لا البند كله",
-    "Kuwaiti contracting chart of accounts (KWD) for Alessa group demos":
+    "Kuwaiti contracting chart of accounts (KWD) for a contracting group":
         "دليل حسابات المقاولات الكويتية (د.ك) لعروض مجموعة العيسي",
     "Leave empty for work the contract does not carry yet.":
         "اتركه فارغاً لعمل لا يحمله العقد بعد.",
@@ -2867,7 +2867,7 @@ TERMS.update(CERTIFICATE)
 # (أسماء الحقول المحسوبة) واسم الوحدة ووصفها القصير.
 # ----------------------------------------------------------------------
 ESTIMATING = {
-    "Alessa Estimating": "التقدير",
+    "Construction - Estimating": "التقدير",
     "Build the price from the cost, before the contract exists":
         "ابنِ السعر من التكلفة، قبل أن يوجد العقد",
     "Estimate": "التقدير",

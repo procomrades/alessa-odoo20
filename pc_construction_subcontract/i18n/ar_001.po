@@ -1,0 +1,1518 @@
+# Arabic (ar_001) for pc_construction_subcontract.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_subcontract
+#: model:ir.module.module,description:base.module_pc_construction_subcontract
+msgid ""
+"\n"
+"Subcontractor interim payment certificates\n"
+"==========================================\n"
+"\n"
+"The payable mirror of the customer-side certificate:\n"
+"\n"
+"* **Subcontract** with its bill of quantities - item, unit, quantity and rate.\n"
+"* **Monthly certificates** valued on *cumulative* quantities, so each\n"
+"  certificate pays only the difference against everything certified before it.\n"
+"* **Retention** withheld as a liability to the subcontractor, and released\n"
+"  separately. It can never be released twice or beyond what is held.\n"
+"* **Advance recovery** that closes the advance paid to the subcontractor\n"
+"  instead of being lost in the cost.\n"
+"* **Materials on site** valued separately from work done, and carried as an\n"
+"  asset until they are built in.\n"
+"* **Approval by three different people** - quantity surveyor, project manager,\n"
+"  then finance. Nobody may hold two of those roles on the same certificate.\n"
+"* **A vendor bill on certification**, so the amount lands in the payables\n"
+"  ledger and the ageing rather than in a loose journal entry.\n"
+"* **A bilingual PDF certificate.**\n"
+"\n"
+"Amounts on a posted certificate are frozen: they are the document the\n"
+"subcontractor was paid against.\n"
+""
+msgstr ""
+"\n"
+"شهادات الدفع المرحلية لمقاولي الباطن\n"
+"====================================\n"
+"عقد باطن بجدول كميات، وشهادات دفع مرحلية شهرية تمر على أربع مراحل اعتماد،\n"
+"كل مرحلة شخص مختلف.\n"
+"\n"
+"وفيها ما يحمله عقد الباطن فعلاً: المحتبس، واسترداد الدفعة المقدمة، والمواد\n"
+"بالموقع وخارجه، والقيمة التراكمية التي لا تتجاوز قيمة العقد، وفك الاحتباس\n"
+"بعد استحقاقه لا قبله.\n"
+""
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_payments.py:0
+msgid "%(amount)s of advance has already been recovered on certificates. Cancel those first."
+msgstr "%(amount)s من الدفعة المقدمة مُسترد على شهادات. ألغها أولاً."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "%(item)s: measured %(qty)s against a contract quantity of %(max)s. Raise a variation before over-certifying."
+msgstr "%(item)s: المقيس %(qty)s مقابل كمية تعاقدية %(max)s. ارفع أمر تغيير قبل الشهادة بالزيادة."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "%(label)s must be between 0 and 100 (got %(value)s)."
+msgstr "%(label)s يجب أن تكون بين ٠ و١٠٠ (الوارد %(value)s)."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "%(name)s - %(title)s"
+msgstr "%(name)s - %(title)s"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "%(name)s - advance recovered"
+msgstr "%(name)s - استرداد دفعة مقدمة"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_payments.py:0
+msgid "%(name)s - advance to subcontractor"
+msgstr "%(name)s - دفعة مقدمة لمقاول الباطن"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "%(name)s - materials on site"
+msgstr "%(name)s - مواد بالموقع"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_payments.py:0
+msgid "%(name)s - retention released"
+msgstr "%(name)s - فك احتباس"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "%(name)s - retention withheld"
+msgstr "%(name)s - احتباس محتجز"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "%(name)s - work certified"
+msgstr "%(name)s - أعمال مشهودة"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "%(name)s is not awaiting %(stage)s approval."
+msgstr "%(name)s لا ينتظر اعتماد %(stage)s."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "%(user)s already signed %(name)s as %(level)s. Each stage must be a different person."
+msgstr "%(user)s وقّع %(name)s بصفة %(level)s. كل مرحلة يجب أن تكون شخصاً مختلفاً."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "%(user)s prepared %(name)s and cannot also approve it."
+msgstr "%(user)s أعدّ %(name)s فلا يمكن أن يعتمدها أيضاً."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "%s cannot be rejected now."
+msgstr "%s لا يمكن رفضه الآن."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "%s certifies nothing."
+msgstr "%s لا يشهد بشيء."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "%s has no bill of quantities, so nothing can be certified against it."
+msgstr "%s بلا جدول كميات، فلا يمكن الشهادة بشيء عليه."
+
+#. module: pc_construction_subcontract
+#: model:ir.actions.report,print_report_name:pc_construction_subcontract.action_report_subcontract_certificate
+msgid "'Certificate - %s' % object.name"
+msgstr "'شهادة - %s' % object.name"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "<span class=\"o_stat_text\">Vendor Bill</span>"
+msgstr "<span class=\"o_stat_text\">فاتورة المورّد</span>"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "<strong>Certificate No. / رقم الشهادة</strong>"
+msgstr "<strong>رقم الشهادة</strong>"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "<strong>Date / التاريخ</strong>"
+msgstr "<strong>التاريخ</strong>"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "<strong>Finance / المالية</strong>"
+msgstr "<strong>المالية</strong>"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "<strong>Gross / الإجمالي</strong>"
+msgstr "<strong>الإجمالي</strong>"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "<strong>Net payable / صافي المستحق</strong>"
+msgstr "<strong>صافي المستحق</strong>"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "<strong>Period / الفترة</strong>"
+msgstr "<strong>الفترة</strong>"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "<strong>Prepared / أعدّها</strong>"
+msgstr "<strong>أعدّها</strong>"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "<strong>Project / المشروع</strong>"
+msgstr "<strong>المشروع</strong>"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "<strong>Project Manager / مدير المشروع</strong>"
+msgstr "<strong>مدير المشروع</strong>"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "<strong>Quantity Surveyor / مساح الكميات</strong>"
+msgstr "<strong>مساح الكميات</strong>"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "<strong>Subcontract / عقد الباطن</strong>"
+msgstr "<strong>عقد الباطن</strong>"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "<strong>Subcontractor / مقاول الباطن</strong>"
+msgstr "<strong>مقاول الباطن</strong>"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "A bill of quantities line cannot be negative."
+msgstr "سطر جدول الكميات لا يكون سالباً."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "A measured quantity cannot be negative."
+msgstr "الكمية المقيسة لا تكون سالبة."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_payments.py:0
+msgid "A retention release must be positive."
+msgstr "فك الاحتباس يجب أن يكون موجباً."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__message_needaction
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__message_needaction
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__message_needaction
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__activity_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__activity_exception_decoration
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__activity_plans_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__activity_state
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__activity_type_icon
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__advance_ids
+msgid "Advance"
+msgstr "الدفعة المقدمة"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__advance_percent
+msgid "Advance %"
+msgstr "نسبة الدفعة المقدمة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__advance_outstanding
+msgid "Advance Outstanding"
+msgstr "المتبقي من الدفعة المقدمة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__advance_paid
+msgid "Advance Paid"
+msgstr "الدفعة المقدمة المسددة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__advance_recovered
+msgid "Advance Recovered"
+msgstr "المسترد من الدفعة المقدمة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__advance_recovery
+msgid "Advance Recovery"
+msgstr "استرداد الدفعة المقدمة"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__recovery_percent
+msgid "Advance Recovery %"
+msgstr "نسبة استرداد الدفعة المقدمة"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "Advance recovery / استرداد الدفعة المقدمة"
+msgstr "استرداد الدفعة المقدمة"
+
+#. module: pc_construction_subcontract
+#: model:ir.ui.menu,name:pc_construction_subcontract.menu_sub_advances
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
+msgid "Advances"
+msgstr "الدفعات المقدمة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_res_company__subcontract_advance_account_id
+#: model:ir.model.fields,help:pc_construction_subcontract.field_res_config_settings__subcontract_advance_account_id
+msgid "Advances paid out. Recovering one on a certificate credits this account, so the advance is actually extinguished."
+msgstr "الدفعات المقدمة المصروفة. استردادها على شهادة يُقيّد هذا الحساب دائناً، فتُقفل الدفعة فعلاً."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+#: code:addons/pc_construction_subcontract/models/subcontract_payments.py:0
+#: model:ir.actions.act_window,name:pc_construction_subcontract.sub_advance_action
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_res_company__subcontract_advance_account_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_res_config_settings__subcontract_advance_account_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.res_config_settings_subcontract
+msgid "Advances to Subcontractors"
+msgstr "الدفعات المقدمة لمقاولي الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__amount
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__amount
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__amount
+msgid "Amount"
+msgstr "القيمة"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "Amount<br/>القيمة"
+msgstr "القيمة"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_payments.py:0
+msgid "An advance must be positive."
+msgstr "الدفعة المقدمة يجب أن تكون موجبة."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__analytic_account_id
+msgid "Analytic Account"
+msgstr "الحساب التحليلي"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Approve (Finance)"
+msgstr "اعتماد (المالية)"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Approve (Project Manager)"
+msgstr "اعتماد (مدير المشروع)"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Approve (Quantity Surveyor)"
+msgstr "اعتماد (مساح الكميات)"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_certificate__state__approved
+msgid "Approved"
+msgstr "معتمدة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__message_attachment_count
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__message_attachment_count
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__message_attachment_count
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__balance_to_complete
+msgid "Balance To Complete"
+msgstr "المتبقي للإنجاز"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__boq_line_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
+msgid "Bill of Quantities"
+msgstr "جدول الكميات"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_boq__code
+msgid "Bill of quantities item reference."
+msgstr "مرجع بند جدول الكميات."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__boq_line_id
+msgid "BoQ Item"
+msgstr "بند جدول الكميات"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.sub_advance_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.sub_retention_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_advance__state__cancel
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_certificate__state__cancel
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_retention__state__cancel
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_payments.py:0
+msgid "Cannot release %(amt)s: only %(out)s is still held on %(sub)s."
+msgstr "لا يمكن فك %(amt)s: المحتبس المتبقي على %(sub)s هو %(out)s فقط."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__certificate_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__certificate_id
+msgid "Certificate"
+msgstr "الشهادة"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
+msgid "Certificates"
+msgstr "الشهادات"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_certificate__state__posted
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
+msgid "Certified"
+msgstr "مشهود"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__certified_amount
+msgid "Certified Amount"
+msgstr "القيمة المشهودة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__certified_qty
+msgid "Certified Qty"
+msgstr "الكمية المشهودة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__certified_to_date
+msgid "Certified To Date"
+msgstr "المشهود حتى تاريخه"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Certify & Bill"
+msgstr "شهادة وفوترة"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract__state__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: pc_construction_subcontract
+#: model:ir.model,name:pc_construction_subcontract.model_res_company
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__company_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__company_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__company_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__company_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__company_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model,name:pc_construction_subcontract.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__contract_qty
+msgid "Contract Qty"
+msgstr "الكمية التعاقدية"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__contract_value
+msgid "Contract Value"
+msgstr "قيمة العقد"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "Contract<br/>التعاقدية"
+msgstr "التعاقدية"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__create_uid
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__create_uid
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__create_uid
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__create_uid
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__create_uid
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__create_date
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__create_date
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__create_date
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__create_date
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__create_date
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__cumulative_amount
+msgid "Cumulative Amount"
+msgstr "القيمة التراكمية"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__cumulative_qty
+msgid "Cumulative Qty"
+msgstr "الكمية التراكمية"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__cumulative_work
+msgid "Cumulative Work"
+msgstr "الأعمال التراكمية"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "Cumulative certified value (%(cum)s) exceeds the subcontract value (%(val)s)."
+msgstr "القيمة المشهودة التراكمية (%(cum)s) تتجاوز قيمة عقد الباطن (%(val)s)."
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "Cumulative<br/>التراكمية"
+msgstr "التراكمية"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__currency_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__currency_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__currency_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__currency_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__currency_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__date
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__date
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__date_end
+msgid "Date End"
+msgstr "تاريخ الانتهاء"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__date_start
+msgid "Date Start"
+msgstr "تاريخ البدء"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Deductions"
+msgstr "الخصومات"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__name
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__name
+msgid "Description"
+msgstr "الوصف"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "Description<br/>الوصف"
+msgstr "الوصف"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__display_name
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__display_name
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__display_name
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__display_name
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__display_name
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_res_company__display_name
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract__state__draft
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_advance__state__draft
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_certificate__state__draft
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_retention__state__draft
+msgid "Draft"
+msgstr "مسوّدة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__finance_uid
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_certificate__state__finance
+msgid "Finance"
+msgstr "المالية"
+
+#. module: pc_construction_subcontract
+#: model:res.groups,name:pc_construction_subcontract.group_subcontract_finance
+msgid "Finance Certification"
+msgstr "تصديق المالية"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__message_follower_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__message_follower_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__message_follower_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__message_partner_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__message_partner_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__message_partner_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__gross_amount
+msgid "Gross Amount"
+msgstr "القيمة الإجمالية"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__has_message
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__has_message
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__has_message
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
+msgid "Held and Advanced"
+msgstr "المحتبس والمقدَّم"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_res_company__id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_res_config_settings__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__activity_exception_icon
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__activity_exception_icon
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_certificate__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__message_needaction
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_advance__message_needaction
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_certificate__message_needaction
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_retention__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__message_has_error
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__message_has_sms_error
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_advance__message_has_error
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_advance__message_has_sms_error
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_certificate__message_has_error
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_certificate__message_has_sms_error
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_retention__message_has_error
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_retention__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract__state__open
+msgid "In Progress"
+msgstr "جارٍ"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "Interim Payment Certificate"
+msgstr "شهادة دفع مرحلية"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__message_is_follower
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__message_is_follower
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__message_is_follower
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__code
+msgid "Item"
+msgstr "البند"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "Item<br/>البند"
+msgstr "البند"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__write_uid
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__write_uid
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__write_uid
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__write_uid
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__write_uid
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__write_date
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__write_date
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__write_date
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__write_date
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__write_date
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__line_ids
+msgid "Line"
+msgstr "السطر"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Load Bill of Quantities"
+msgstr "تحميل جدول الكميات"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__activity_type_icon
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_certificate__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__materials_off_site
+msgid "Materials Off Site"
+msgstr "مواد خارج الموقع"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__materials_on_site
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__materials_on_site
+msgid "Materials On Site"
+msgstr "مواد بالموقع"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_res_company__subcontract_materials_account_id
+#: model:ir.model.fields,help:pc_construction_subcontract.field_res_config_settings__subcontract_materials_account_id
+msgid "Materials delivered but not yet built in. An asset until consumed."
+msgstr "مواد مسلّمة ولم تُنفَّذ بعد. أصل حتى تُستهلك."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_certificate__materials_on_site
+msgid "Materials delivered to site but not yet built in. An asset until consumed."
+msgstr "مواد وصلت الموقع ولم تُنفَّذ بعد. أصل حتى تُستهلك."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_certificate__materials_off_site
+msgid "Materials held off site. Recorded for information; not valued in this certificate."
+msgstr "مواد محفوظة خارج الموقع. تُسجّل للعلم؛ ولا تُقيَّم في هذه الشهادة."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_res_company__subcontract_materials_account_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_res_config_settings__subcontract_materials_account_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.res_config_settings_subcontract
+msgid "Materials on Site"
+msgstr "مواد بالموقع"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "Materials on site / مواد بالموقع"
+msgstr "مواد بالموقع"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "Materials on site cannot be negative."
+msgstr "المواد بالموقع لا تكون سالبة."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "Measure at least one bill of quantities item."
+msgstr "اقس بنداً واحداً على الأقل من جدول الكميات."
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Measurement"
+msgstr "القياس"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__message_has_error
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__message_has_error
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__message_has_error
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__message_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__message_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__message_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__move_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__move_id
+msgid "Move"
+msgstr "القيد"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__my_activity_date_deadline
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__name
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__name
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__name
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_list
+msgid "Net"
+msgstr "الصافي"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__net_payable
+msgid "Net Payable"
+msgstr "صافي المستحق"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__activity_calendar_event_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__activity_date_deadline
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط التالي"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__activity_summary
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__activity_type_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: pc_construction_subcontract
+#: model:res.groups.privilege,placeholder:pc_construction_subcontract.res_groups_privilege_subcontract
+msgid "No"
+msgstr "لا"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid ""
+"No %(label)s account is configured for %(company)s.\n"
+"\n"
+"Set it in Accounting ‣ Configuration ‣ Settings ‣ Subcontracting."
+msgstr ""
+"لا حساب %(label)s محدّد لـ%(company)s.\n"
+"\n"
+"حدّده في المحاسبة ‣ الإعدادات ‣ التهيئة ‣ التعاقد من الباطن."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_payments.py:0
+msgid "No default account on journal %s."
+msgstr "لا حساب افتراضي على اليومية %s."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "No purchase journal found for %s."
+msgstr "لا يومية مشتريات لـ%s."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__message_needaction_counter
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__message_needaction_counter
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__message_needaction_counter
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__message_has_error_counter
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__message_has_error_counter
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__message_has_error_counter
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__message_needaction_counter
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_advance__message_needaction_counter
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_certificate__message_needaction_counter
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_retention__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__message_has_error_counter
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_advance__message_has_error_counter
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_certificate__message_has_error_counter
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_retention__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "Only a certificate approved by all three stages can be certified."
+msgstr "الشهادة المعتمدة من المراحل الثلاث فقط يمكن تصديقها."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_payments.py:0
+msgid "Only a draft advance can be posted."
+msgstr "الدفعة المقدمة المسوّدة فقط يمكن ترحيلها."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "Only a draft certificate can be re-loaded."
+msgstr "الشهادة المسوّدة فقط يمكن إعادة تحميلها."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "Only a draft certificate can be submitted."
+msgstr "الشهادة المسوّدة فقط يمكن رفعها."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_payments.py:0
+msgid "Only a draft release can be posted."
+msgstr "فك الاحتباس المسوّد فقط يمكن ترحيله."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__journal_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__journal_id
+msgid "Paid From"
+msgstr "مدفوع من"
+
+#. module: pc_construction_subcontract
+#: model:ir.actions.report,name:pc_construction_subcontract.action_report_subcontract_certificate
+msgid "Payment Certificate"
+msgstr "شهادة دفع"
+
+#. module: pc_construction_subcontract
+#: model:ir.actions.act_window,name:pc_construction_subcontract.certificate_action
+#: model:ir.ui.menu,name:pc_construction_subcontract.menu_sub_certificates
+msgid "Payment Certificates"
+msgstr "شهادات الدفع المرحلية"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Period"
+msgstr "الفترة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__period_amount
+msgid "Period Amount"
+msgstr "قيمة الفترة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__period_end
+msgid "Period End"
+msgstr "نهاية الفترة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__period_start
+msgid "Period Start"
+msgstr "بداية الفترة"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.sub_advance_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.sub_retention_view_form
+msgid "Post"
+msgstr "ترحيل"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_advance__state__posted
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_retention__state__posted
+msgid "Posted"
+msgstr "مرحّلة"
+
+#. module: pc_construction_subcontract
+#: model:res.groups,name:pc_construction_subcontract.group_subcontract_user
+msgid "Prepare Certificates"
+msgstr "إعداد الشهادات"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__prepared_uid
+msgid "Prepared by"
+msgstr "أعدّها"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__previous_qty
+msgid "Previous Qty"
+msgstr "الكمية السابقة"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "Previous<br/>السابقة"
+msgstr "السابقة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__previous_work
+msgid "Previously Certified"
+msgstr "المشهود سابقاً"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Print"
+msgstr "طباعة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__project_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__project_id
+msgid "Project"
+msgstr "المشروع"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__pm_uid
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_certificate__state__pm
+msgid "Project Manager"
+msgstr "مدير المشروع"
+
+#. module: pc_construction_subcontract
+#: model:res.groups,name:pc_construction_subcontract.group_subcontract_pm
+msgid "Project Manager Sign-off"
+msgstr "مصادقة مدير المشروع"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__qs_uid
+#: model:ir.model.fields.selection,name:pc_construction_subcontract.selection__construction_subcontract_certificate__state__qs
+#: model:res.groups,name:pc_construction_subcontract.group_subcontract_qs
+msgid "Quantity Surveyor"
+msgstr "مساح الكميات"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__rate
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__rate
+msgid "Rate"
+msgstr "السعر"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "Rate<br/>السعر"
+msgstr "السعر"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__rating_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__rating_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__rating_ids
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Reason, required before rejecting"
+msgstr "السبب، مطلوب قبل الرفض"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "Record why %s is being rejected."
+msgstr "سجّل لماذا يُرفض %s."
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Rejection"
+msgstr "الرفض"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__rejection_reason
+msgid "Rejection Reason"
+msgstr "سبب الرفض"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__remaining_qty
+msgid "Remaining Qty"
+msgstr "الكمية المتبقية"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
+msgid "Reset to Draft"
+msgstr "إرجاع إلى مسوّدة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__activity_user_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__retention_percent
+msgid "Retention %"
+msgstr "نسبة المحتبس"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid ""
+"Retention / المحتجزات\n"
+"                                            ("
+msgstr ""
+"المحتبس\n"
+"                                            ("
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__retention_amount
+msgid "Retention Amount"
+msgstr "قيمة المحتبس"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__retention_held
+msgid "Retention Held"
+msgstr "المحتبس المحتجز"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__retention_outstanding
+msgid "Retention Outstanding"
+msgstr "المحتبس المتبقي"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.res_config_settings_subcontract
+msgid "Retention Payable"
+msgstr "محتبس دائن"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+#: code:addons/pc_construction_subcontract/models/subcontract_payments.py:0
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_res_company__subcontract_retention_account_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_res_config_settings__subcontract_retention_account_id
+msgid "Retention Payable - Subcontractors"
+msgstr "محتبس دائن - مقاولو الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__retention_release_ids
+msgid "Retention Release"
+msgstr "فك احتباس"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__retention_released
+msgid "Retention Released"
+msgstr "المحتبس المفكوك"
+
+#. module: pc_construction_subcontract
+#: model:ir.ui.menu,name:pc_construction_subcontract.menu_sub_retentions
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
+msgid "Retention Releases"
+msgstr "فك الاحتباس"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_res_company__subcontract_retention_account_id
+#: model:ir.model.fields,help:pc_construction_subcontract.field_res_config_settings__subcontract_retention_account_id
+msgid "Retention withheld from subcontractors. A liability: it is still owed to them."
+msgstr "محتبس محتجز من مقاولي الباطن. التزام: ما زال مستحقاً لهم."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__message_has_sms_error
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__message_has_sms_error
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__message_has_sms_error
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
+msgid "Scope of the subcontract"
+msgstr "نطاق عقد الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__sequence
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__recovery_percent
+msgid "Share of each certificate applied against the advance. Left at zero it follows the advance percentage."
+msgstr "نسبة من كل شهادة تُطبّق على الدفعة المقدمة. إن تُركت صفراً تتبع نسبة الدفعة المقدمة."
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Signed Off By"
+msgstr "صادق عليها"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__close_blockers
+msgid "Standing in the way"
+msgstr "ما يمنع الاختيار"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
+msgid "Start"
+msgstr "البدء"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__state
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__state
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__state
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__state
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__activity_state
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_certificate__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مضى\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__retention_outstanding
+msgid "Still Held"
+msgstr "ما زال محتجزاً"
+
+#. module: pc_construction_subcontract
+#: model:ir.model,name:pc_construction_subcontract.model_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__subcontract_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__subcontract_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__subcontract_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__subcontract_id
+msgid "Subcontract"
+msgstr "عقد باطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.model,name:pc_construction_subcontract.model_construction_subcontract_boq
+msgid "Subcontract Bill of Quantities Line"
+msgstr "سطر جدول كميات عقد الباطن"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.res_config_settings_subcontract
+msgid "Subcontracting"
+msgstr "التعاقد من الباطن"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_res_company__subcontract_cost_account_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_res_config_settings__subcontract_cost_account_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.res_config_settings_subcontract
+msgid "Subcontracting Cost"
+msgstr "تكلفة الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__partner_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_advance__partner_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__partner_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_retention__partner_id
+msgid "Subcontractor"
+msgstr "مقاول الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.model,name:pc_construction_subcontract.model_construction_subcontract_advance
+msgid "Subcontractor Advance"
+msgstr "دفعة مقدمة لمقاول الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.model,name:pc_construction_subcontract.model_construction_subcontract_certificate_line
+msgid "Subcontractor Certificate Line"
+msgstr "سطر شهادة مقاول الباطن"
+
+#. module: pc_construction_subcontract
+#: model:res.groups.privilege,name:pc_construction_subcontract.res_groups_privilege_subcontract
+msgid "Subcontractor Certificates"
+msgstr "شهادات مقاولي الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.model,name:pc_construction_subcontract.model_construction_subcontract_certificate
+msgid "Subcontractor Payment Certificate"
+msgstr "شهادة دفع لمقاول الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.module.module,shortdesc:base.module_pc_construction_subcontract
+msgid "Subcontractor Payment Certificates (شهادات الدفع المرحلية لمقاولي الباطن)"
+msgstr "شهادات الدفع المرحلية لمقاولي الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.model,name:pc_construction_subcontract.model_construction_subcontract_retention
+msgid "Subcontractor Retention Release"
+msgstr "فك احتباس مقاول الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.actions.act_window,name:pc_construction_subcontract.sub_retention_action
+msgid "Subcontractor Retention Releases"
+msgstr "فك احتباس مقاولي الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.ui.menu,name:pc_construction_subcontract.menu_subcontract_root
+msgid "Subcontractors"
+msgstr "مقاولو الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.actions.act_window,name:pc_construction_subcontract.subcontract_action
+#: model:ir.ui.menu,name:pc_construction_subcontract.menu_subcontracts
+msgid "Subcontracts"
+msgstr "عقود الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.module.module,summary:base.module_pc_construction_subcontract
+msgid "Subcontracts with a bill of quantities, monthly interim payment certificates, retention, advance recovery and materials on site"
+msgstr "عقود باطن بجدول كميات، وشهادات دفع مرحلية شهرية، ومحتبس، واسترداد دفعة مقدمة، ومواد بالموقع"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Submit"
+msgstr "رفع"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__period_qty
+msgid "This Period"
+msgstr "هذه الفترة"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "This Period<br/>الحالية"
+msgstr "الحالية"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "This certificate certifies nothing. Measure a quantity for this period, or record material delivered to site."
+msgstr "هذه الشهادة لا تشهد بشيء. اقس كمية لهذه الفترة، أو سجّل مواد وصلت الموقع."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "This period's work is negative: cumulative quantities cannot fall below what was already certified."
+msgstr "أعمال هذه الفترة سالبة: الكميات التراكمية لا تنزل تحت ما شُهد به."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract__title
+msgid "Title"
+msgstr "العنوان"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.subcontract_view_form
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__activity_exception_decoration
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_certificate__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي المسجّل."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_boq__uom_id
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate_line__uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "Unit<br/>الوحدة"
+msgstr "الوحدة"
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.certificate_view_form
+msgid "Valuation"
+msgstr "التقييم"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__move_id
+msgid "Vendor Bill"
+msgstr "فاتورة مورّد"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract__title
+msgid "What the subcontractor is engaged to do."
+msgstr "ما تعاقد عليه مقاول الباطن."
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__work_amount
+msgid "Work This Period"
+msgstr "أعمال الفترة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_res_company__subcontract_cost_account_id
+#: model:ir.model.fields,help:pc_construction_subcontract.field_res_config_settings__subcontract_cost_account_id
+msgid "Work certified to subcontractors is charged here."
+msgstr "الأعمال المشهودة لمقاولي الباطن تُحمّل هنا."
+
+#. module: pc_construction_subcontract
+#: model_terms:ir.ui.view,arch_db:pc_construction_subcontract.report_subcontract_certificate
+msgid "Work this period / أعمال الفترة"
+msgstr "أعمال الفترة"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract_certificate.py:0
+msgid "You may not approve at the %s stage."
+msgstr "لا يحق لك الاعتماد في مرحلة %s."
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "advance_percent"
+msgstr "advance_percent"
+
+#. module: pc_construction_subcontract
+#. odoo-python
+#: code:addons/pc_construction_subcontract/models/subcontract.py:0
+msgid "recovery_percent"
+msgstr "recovery_percent"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__advance_outstanding
+msgid "الدفعة المقدمة القائمة"
+msgstr "الدفعة المقدمة القائمة"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__subcontract_balance
+msgid "المتبقي للإكمال"
+msgstr "المتبقي للإكمال"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__retention_outstanding
+msgid "المحتبس القائم"
+msgstr "المحتبس القائم"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__subcontract_certified
+msgid "المعتمد حتى اليوم"
+msgstr "المعتمد حتى اليوم"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,field_description:pc_construction_subcontract.field_construction_subcontract_certificate__subcontract_value
+msgid "قيمة عقد الباطن"
+msgstr "قيمة عقد الباطن"
+
+#. module: pc_construction_subcontract
+#: model:ir.model.fields,help:pc_construction_subcontract.field_construction_subcontract_certificate__advance_outstanding
+msgid "ما لم يُستردّ من الدفعة المقدمة. الاسترداد في هذه الشهادة محسوبٌ منه ومحدودٌ به."
+msgstr "ما لم يُستردّ من الدفعة المقدمة. الاسترداد في هذه الشهادة محسوبٌ منه ومحدودٌ به."
+

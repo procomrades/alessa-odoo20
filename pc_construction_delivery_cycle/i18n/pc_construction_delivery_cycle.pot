@@ -1,0 +1,1196 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pc_construction_delivery_cycle
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 09:12+0000\n"
+"PO-Revision-Date: 2026-12-12 09:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.module.module,description:base.module_pc_construction_delivery_cycle
+msgid ""
+"\n"
+"Confirming a quotation writes the delivery plan by itself: the project's\n"
+"stages, a task per stage carrying that stage's checklist, and the contract.\n"
+"Nobody builds the plan by hand, so no two projects are planned differently.\n"
+"\n"
+"Payment stages are what release billing. Reaching one raises the payment\n"
+"certificate for its percentage of the contract, and only a project manager\n"
+"may mark one reached, because marking it is what bills the customer.\n"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid "%(customer)s - %(ref)s"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid ""
+"%(name)s cannot be replaced: %(what)s. Revising it would cancel work that is"
+" already under way."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid ""
+"%(names)s already carries the customer's recorded acceptance. It is the "
+"evidence and is not edited: if it was recorded wrongly, say so in the "
+"chatter and raise a revision."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid ""
+"%(other)s of this chain is already accepted. A customer accepts one "
+"revision, not two: the accepted one is the agreement."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/project_milestone.py:0
+msgid ""
+"%(stage)s cannot be reached while an earlier stage is unpaid:\n"
+"%(list)s\n"
+"\n"
+"Register the payment, or lift the hold on the cycle."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_line.py:0
+msgid "%(stage)s — %(pct).0f%% of the contract"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/project_task.py:0
+msgid ""
+"%(task)s cannot be finished yet: %(open)s of %(total)s checks are not ticked.\n"
+"\n"
+"%(detail)s"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/project_task.py:0
+msgid ""
+"%(task)s: %(done)s built against %(agreed)s agreed. Extra work goes through "
+"a variation, which raises the item, not through measuring past it."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid ""
+"%s already has a payment schedule. Remove its stage lines to build it again."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/construction_cycle.py:0
+msgid "%s certifies more than the whole contract."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid ""
+"%s has been accepted by the customer. A revision after acceptance is a "
+"change to the contract, not to the quotation."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid "%s has no payment stages, so there is no schedule to build."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/wizard/cycle_chooser.py:0
+msgid "%s has no stages, so confirming a quotation on it would plan nothing."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/construction_cycle.py:0
+msgid ""
+"%s is a payment stage, so it needs a percentage: reaching it would otherwise"
+" certify nothing."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/project_task.py:0
+msgid "%s is already marked reached."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid "%s is no longer a quotation."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/project_task.py:0
+msgid "%s is not a delivery cycle stage."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid "%s was already replaced or cancelled."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.project_task_card_cycle
+msgid ""
+"<i class=\"oi\" data-icon=\"assignment\" title=\"Measured\" data-"
+"tooltip=\"Built to date\"/>"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.project_task_card_cycle
+msgid ""
+"<i class=\"oi\" data-icon=\"check_box_outline_blank\" title=\"Checks\" data-"
+"tooltip=\"Checks not ticked\"/>"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid "<p><b>%(qty)s %(uom)s</b> of %(name)s</p>"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid ""
+"<p>Payment schedule set on the bill of quantities. Nothing was added or "
+"removed: each item now says which stage it is paid on.</p><ul>%s</ul>"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.project_task_card_cycle
+msgid "<span>/</span>"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.project_task_card_cycle
+msgid "<span>unticked</span>"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.constraint,message:pc_construction_delivery_cycle.constraint_construction_cycle_one_default
+msgid "A company can have only one default delivery cycle."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_cycle__payment_hold
+msgid ""
+"A stage cannot be finished while an earlier stage's bill is unpaid, so the "
+"site cannot work ahead of the money."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_cycle__auto_reach
+msgid "A stage reaches itself once every task in it is closed."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__acceptance_date
+msgid "Acceptance Date"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__acceptance_reference
+msgid "Acceptance reference"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__acceptance_mode
+msgid "Accepted by"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields.selection,name:pc_construction_delivery_cycle.selection__sale_order__acceptance_mode__document
+msgid "Accepted in writing"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields.selection,name:pc_construction_delivery_cycle.selection__sale_order__acceptance_mode__verbal
+msgid "Accepted verbally, recorded"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__active
+msgid "Active"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__qty_agreed
+msgid "Agreed quantity"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid ""
+"An acceptance that is not a signature needs its reference - the letter, "
+"email or order number it came on."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.sale_order_form_cycle
+msgid "Approve Internally"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__internal_approval_uid
+msgid "Approved internally by"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__internal_approval_on
+msgid "Approved internally on"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__billing_mode
+msgid "Billing Mode"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.sale_order_form_cycle
+msgid "Build Payment Schedule"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__progress_percent
+msgid "Built %"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.cycle_chooser_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__name
+msgid "Check"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__check_done
+msgid "Check Done"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__check_open
+msgid "Check Open"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__check_total
+msgid "Check Total"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__done_uid
+msgid "Checked by"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__checklist
+msgid "Checklist"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__check_count
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__check_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.project_task_form_cycle
+msgid "Checks"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/project_task.py:0
+msgid "Checks on %s"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.cycle_stage_view_form
+msgid "Checks this stage puts on its work"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid "Choose a delivery cycle first."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model,name:pc_construction_delivery_cycle.model_construction_cycle_chooser
+msgid "Choose the Delivery Cycle"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__company_id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__company_id
+msgid "Company"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.module.module,summary:base.module_pc_construction_delivery_cycle
+msgid "Confirming the contract writes the whole project plan"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_sale_order__cycle_id
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_sale_order_line__cycle_id
+msgid ""
+"Confirming the order writes this cycle's stages, their tasks and the "
+"contract."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.module.module,shortdesc:base.module_pc_construction_delivery_cycle
+msgid "Construction - Delivery Cycle"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__partner_id
+msgid "Contact"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model,name:pc_construction_delivery_cycle.model_construction_cycle
+msgid "Contracting Delivery Cycle"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.cycle_chooser_view_form
+msgid "Create the Quotation"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__create_uid
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__create_uid
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__create_uid
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__create_date
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__create_date
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__create_date
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.sale_order_form_cycle
+msgid "Customer Acceptance"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid "Customer acceptance recorded: %(mode)s, reference %(ref)s."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__cycle_id
+msgid "Cycle"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_milestone__cycle_stage_id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__cycle_stage_id
+msgid "Cycle Stage"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.cycle_view_form
+msgid "Cycle name"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__is_default
+msgid "Default cycle"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__cycle_id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_crm_lead__cycle_id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__cycle_id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order_line__cycle_id
+msgid "Delivery Cycle"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model,name:pc_construction_delivery_cycle.model_construction_cycle_stage
+msgid "Delivery Cycle Stage"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.actions.act_window,name:pc_construction_delivery_cycle.cycle_action
+#: model:ir.ui.menu,name:pc_construction_delivery_cycle.menu_cycles
+msgid "Delivery Cycles"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__delivery_plan_written
+msgid "Delivery Plan Written"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.cycle_stage_view_form
+msgid "Delivery Stage"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid "Delivery plan written from %(cycle)s: %(stages)s stages."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_milestone__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__is_done
+msgid "Done"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__done_on
+msgid "Done On"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__attachment_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.project_task_form_cycle
+msgid "Evidence"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__qty_executed
+msgid "Executed to date"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__payment_hold
+msgid "Hold on unpaid stages"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_cycle_stage__check_count
+msgid "How many checks this stage puts on each of its task cards."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_project_task__qty_executed
+msgid ""
+"How much of the item is built, measured on site. This is what a certificate "
+"measures, so it is recorded once, here."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_cycle__billing_mode
+msgid ""
+"How reaching a payment stage bills the customer. A contractor certifies "
+"value against a contract; a fit-out invoices the order line the stage pays "
+"for."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_crm_lead__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_milestone__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order_line__id
+msgid "ID"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__is_customer_accepted
+msgid "Is Customer Accepted"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order_line__boq_code
+msgid "Item"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__item_count
+msgid "Items on the schedule"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__write_uid
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__write_uid
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__write_uid
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__write_date
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__write_date
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__write_date
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model,name:pc_construction_delivery_cycle.model_crm_lead
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__lead_id
+msgid "Lead"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_cycle_chooser__partner_id
+msgid ""
+"Linked partner (optional). Usually created when converting the lead. You can"
+" find a partner by its Name, TIN, Email or Internal Reference."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.project_task_form_cycle
+msgid "Mark Stage Reached"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/project_task.py:0
+msgid ""
+"Marking %(task)s reached certifies %(pct).2f%% of the contract, so it is a "
+"project manager's to mark."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields.selection,name:pc_construction_delivery_cycle.selection__construction_cycle__billing_mode__invoice
+msgid "Milestone invoice"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__name
+msgid "Name"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.sale_order_form_cycle
+msgid "New Revision"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid ""
+"No item on %s could be matched to a payment stage. Arrange the quotation in "
+"sections, one per stage, and build it again."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__note
+msgid "Note"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.cycle_stage_view_form
+msgid "One check per line"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.cycle_stage_view_form
+msgid ""
+"One per line. Every task card in this stage is raised\n"
+"                        carrying them, and refuses to close while any is\n"
+"                        unticked - so the checklist is a record of what was\n"
+"                        checked, by whom, not a note in a description."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.project_task_list_cycle
+msgid "Open checks"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__payment_percent
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__payment_percent
+msgid "Payment %"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__is_payment_stage
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__is_payment_stage
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order_line__cycle_stage_id
+msgid "Payment Stage"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields.selection,name:pc_construction_delivery_cycle.selection__construction_cycle__billing_mode__certificate
+msgid "Payment certificate"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid ""
+"Payment stage: %(pct).2f%% of the contract is certified when this stage is marked reached.\n"
+"\n"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__payment_percent_total
+msgid "Payment stages total %"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid "Price the work first: the schedule is a share of it."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__sale_order_template_id
+msgid "Priced from"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__project_id
+msgid "Project"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid ""
+"Project %(project)s opened for this job: a cycle plans onto a project, and "
+"this order had none."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model,name:pc_construction_delivery_cycle.model_project_milestone
+msgid "Project Milestone"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__qty_remaining
+msgid "Qty Remaining"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__sale_order_template_id
+msgid "Quotation Template"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__auto_reach
+msgid "Reach when tasks close"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_cycle_stage__is_payment_stage
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_project_task__is_payment_stage
+msgid "Reaching this stage raises a payment certificate."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.sale_order_form_cycle
+msgid "Record Customer Acceptance"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__acceptance_uid
+msgid "Recorded by"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid "Recording a customer's acceptance needs a salesperson's right."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid "Replaced by revision %(number)s, %(name)s."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__next_revision_ids
+msgid "Revised by"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.sale_order_form_cycle
+msgid "Revision"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid "Revision %(number)s of %(name)s."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__revision_count
+msgid "Revision Count"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__revision_number
+msgid "Revision Number"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__revision_reason
+msgid "Revision Reason"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_sale_order__previous_revision_id
+msgid "Revision of"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.sale_order_form_cycle
+msgid "Revisions"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model,name:pc_construction_delivery_cycle.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model,name:pc_construction_delivery_cycle.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid ""
+"Say how the customer accepted: signed, in writing, or verbally and recorded."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__amount_preview
+msgid "Schedule at list prices"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_stage__sequence
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields.selection,name:pc_construction_delivery_cycle.selection__sale_order__acceptance_mode__signature
+msgid "Signed online"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__stage_count
+msgid "Stage Count"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__stage_reached
+msgid "Stage Reached"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle__stage_ids
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_cycle_chooser__stage_count
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.cycle_view_form
+msgid "Stages"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model,name:pc_construction_delivery_cycle.model_project_task
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_construction_task_check__task_id
+msgid "Task"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model,name:pc_construction_delivery_cycle.model_construction_task_check
+msgid "Task Check"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_cycle__sale_order_template_id
+msgid ""
+"The bill of quantities a job of this kind is priced from. A quotation raised"
+" from an opportunity carrying this cycle opens with it already loaded, so "
+"the estimator prices the items instead of typing them."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_sale_order_line__boq_code
+msgid ""
+"The bill of quantities reference the customer sees, such as A1 or 2.3. The "
+"quantity, unit, rate and amount are the order line's own: there is no second"
+" price table to disagree with the total."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_sale_order__is_customer_accepted
+msgid ""
+"The customer accepting is not the same as a colleague pressing Confirm. This"
+" says the customer did."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid "The cycle %s has no stages, so confirming would plan nothing."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_cycle__is_default
+msgid ""
+"The cycle a new opportunity and a new quotation start with. A contractor "
+"builds the same kind of job most of the time, so picking it by hand on every"
+" one is a step that only ever gets forgotten."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_project_milestone__cycle_stage_id
+msgid "The delivery cycle stage this milestone pays for."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_project_task__cycle_stage_id
+msgid "The delivery cycle stage this task carries out."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_sale_order_line__cycle_stage_id
+msgid ""
+"The delivery stage this line is paid on. Reaching that stage bills the line."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_cycle_chooser__cycle_id
+msgid "The kind of job this is."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.sale_order_form_cycle
+msgid "The letter, email or order number"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_sale_order__acceptance_reference
+msgid "The letter, email or order number the customer accepted with."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/construction_cycle.py:0
+msgid ""
+"The payment stages of %(name)s add up to %(total).2f%%. They must add up to "
+"100%%, or the contract is either left part-certified or over-billed."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_task_check__attachment_ids
+msgid "The photo, test result or letter behind the tick."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_crm_lead__cycle_id
+msgid ""
+"The quotation made from this opportunity inherits it, and confirming that "
+"quotation writes the plan."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_cycle_stage__payment_percent
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_project_task__payment_percent
+msgid ""
+"The share of the contract this stage pays for. It is what the payment "
+"schedule is built from on the quotation; from then on the line's own amount "
+"is what is billed, because that is the figure the customer agreed."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_cycle_stage__checklist
+msgid ""
+"The works of this stage, one per line. They are copied onto the stage's task"
+" so the site reads them where the work is logged."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order.py:0
+msgid ""
+"These lines are paid on a stage but are not invoiced on milestones, so reaching the stage would bill nothing:\n"
+"%(lines)s"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.cycle_chooser_view_form
+msgid ""
+"This cycle has no quotation template, so the quotation\n"
+"                    opens empty and its items are entered by hand."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle.field_project_task__boq_uom_id
+msgid "Unit"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/wizard/cycle_chooser.py:0
+msgid "What kind of job is this?"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_project_task__qty_agreed
+msgid ""
+"What the customer agreed to pay for on this item, from the accepted "
+"quotation. Not typed here."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.cycle_chooser_view_form
+msgid "What this cycle brings"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.project_task_form_cycle
+msgid "What was found"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:ir.model.fields,help:pc_construction_delivery_cycle.field_construction_task_check__note
+msgid "What was found, where it differs from the check."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.sale_order_form_cycle
+msgid "Why this revision replaces the one before it"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.project_task_form_cycle
+msgid ""
+"checks are not ticked. The task will not close until\n"
+"                        they are: a task finished with blank checks says a\n"
+"                        supervisor accepted work nobody looked at."
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid "id"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid "it has a contract"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid "it has deliveries"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid "it has invoices"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.project_task_form_cycle
+msgid "of"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid "signature"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle/models/sale_order_revision.py:0
+msgid "the customer has accepted it"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle.stage,checklist:pc_construction_delivery_cycle.stage_villa_design
+msgid ""
+"اعتماد المخططات المعمارية مع العميل بتوقيع\n"
+"اعتماد المخططات الإنشائية وتقرير التصميم\n"
+"اعتماد مخططات الكهرباء والصحي والتكييف\n"
+"تقديم الطلب للبلدية ومتابعة ملاحظاتها\n"
+"إصدار إجازة البناء وتثبيت تاريخها\n"
+"تسليم الموقع للمقاول بمحضر ونقاط إحداثيات\n"
+"اعتماد البرنامج الزمني ومخطط تنظيم الموقع"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle.stage,checklist:pc_construction_delivery_cycle.stage_villa_structure
+msgid ""
+"اعتماد جدول حني الحديد وشهادات المصنع\n"
+"تسليح وصب الأعمدة بعد اعتماد القوالب والرأسية\n"
+"تسليح وصب السقف الأرضي بعد فحص الشدّات والمناسيب\n"
+"تسليح وصب السقف الأول بالأسلوب نفسه\n"
+"معالجة الخرسانة بالماء للمدة المعتمدة\n"
+"فحص المكعبات عند 7 و28 يوماً واعتماد النتائج\n"
+"فحص الهيكل من التعشيش والانحرافات قبل البلوك"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle.stage,checklist:pc_construction_delivery_cycle.stage_villa_finishes
+msgid ""
+"اعتماد عينات الأرضيات والصبغ والأبواب قبل التوريد\n"
+"تركيب الأرضيات والسيراميك وفحص الاستواء والفواصل\n"
+"الدهانات: المعجون وطبقة الأساس وطبقتا التشطيب\n"
+"تركيب الأبواب والنوافذ وضبط الإغلاق\n"
+"تركيب الأدوات الصحية ومفاتيح الكهرباء وتجربتها\n"
+"التنظيف النهائي ومعالجة قائمة الملاحظات وتسليم المفتاح\n"
+"تسليم مخططات ما بعد التنفيذ وملف الضمانات"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle.stage,name:pc_construction_delivery_cycle.stage_villa_services
+msgid "الأعمال الكهربائية والصحية"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle.stage,name:pc_construction_delivery_cycle.stage_villa_block
+msgid "البلوك واللياسة"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle.stage,name:pc_construction_delivery_cycle.stage_villa_finishes
+msgid "التشطيبات والتسليم"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle.stage,name:pc_construction_delivery_cycle.stage_villa_design
+msgid "التصميم واعتماد المخططات"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle.stage,name:pc_construction_delivery_cycle.stage_villa_excavation
+msgid "الحفر والردم والأساسات"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle.stage,name:pc_construction_delivery_cycle.stage_villa_structure
+msgid "الهيكل الخرساني"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle.stage,checklist:pc_construction_delivery_cycle.stage_villa_block
+msgid ""
+"بناء البلوك الداخلي والخارجي وفحص الرأسية\n"
+"تنفيذ الجسور الرابطة وفواصل التمدد\n"
+"تأسيس الكهرباء والصحي داخل الجدران وتصويره\n"
+"اختبار ضغط المواسير قبل إغلاق التكسير\n"
+"طرطشة الجدران وفحص التصاقها\n"
+"اللياسة الداخلية وفحص الاستواء بالمسطرة\n"
+"اللياسة الخارجية ومعالجتها وفحصها من التشققات"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle.stage,checklist:pc_construction_delivery_cycle.stage_villa_excavation
+msgid ""
+"تقرير فحص التربة والمنسوب المعتمد للتأسيس\n"
+"الحفر حتى منسوب التأسيس وفحص أبعاده\n"
+"تدعيم الجوانب وسحب المياه الجوفية\n"
+"فرش الخرسانة العادية وفحص منسوبها\n"
+"تسليح القواعد والرقاب واعتماد الاستشاري قبل الصب\n"
+"صب القواعد وأخذ مكعبات الخرسانة\n"
+"العزل تحت الأرضيات، والردم والدك على طبقات بفحص الكثافة"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle.stage,checklist:pc_construction_delivery_cycle.stage_villa_services
+msgid ""
+"تمديد الكهرباء وتأسيس اللوحات ومطابقة الأحمال\n"
+"تأريض اللوحات وقياس مقاومة الأرضي\n"
+"تمديدات الصرف بالميول المعتمدة واختبار التصريف\n"
+"تمديدات التغذية واختبار الضغط\n"
+"تأسيس التكييف ومسارات الدكتات ونقاط التصريف\n"
+"اختبار الضغط والتسريب واعتماد نتائجه\n"
+"اعتماد الاستشاري على الأعمال المستورة قبل التشطيب"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model:construction.cycle,name:pc_construction_delivery_cycle.cycle_villa
+msgid "دورة تنفيذ فيلا سكنية"
+msgstr ""
+
+#. module: pc_construction_delivery_cycle
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle.task_card_checks_open
+msgid "فحوص لم تُؤشَّر بعد"
+msgstr ""

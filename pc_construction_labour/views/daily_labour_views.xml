@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="daily_labour_view_list" model="ir.ui.view">
+        <field name="name">construction.daily.labour.list</field>
+        <field name="model">construction.daily.labour</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="project_id"/>
+                <field name="cost_node_id"/>
+                <field name="crew_count" sum="العمالة"/>
+                <field name="total_hours" sum="الساعات"/>
+                <field name="total_cost" sum="التكلفة"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'confirmed'"
+                       decoration-danger="state == 'cancel'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="daily_labour_view_form" model="ir.ui.view">
+        <field name="name">construction.daily.labour.form</field>
+        <field name="model">construction.daily.labour</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="اعتماد"
+                            class="btn-primary" invisible="state != 'draft'"
+                            groups="pc_construction_labour.group_labour_manager"/>
+                    <button name="action_cancel" type="object" string="إلغاء"
+                            invisible="state == 'cancel'"
+                            groups="pc_construction_labour.group_labour_manager"/>
+                    <button name="action_draft" type="object"
+                            string="إرجاع إلى مسوّدة"
+                            invisible="state != 'cancel'"
+                            groups="pc_construction_labour.group_labour_manager"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed"/>
+                </header>
+                <!-- the refusal, before the press -->
+                <div class="alert alert-warning" role="status"
+                     invisible="not confirm_blockers">
+                    <field name="confirm_blockers" readonly="1" nolabel="1"/>
+                </div>
+                <!-- what the overtime on this sheet is priced at, said while
+                     the day is still being entered -->
+                <div class="alert alert-info" role="status"
+                     invisible="not overtime_notes">
+                    <field name="overtime_notes" readonly="1" nolabel="1"/>
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_timesheets" type="object"
+                                class="oe_stat_button" icon="fa-clock-o"
+                                invisible="not timesheet_count">
+                            <field name="timesheet_count" widget="statinfo"
+                                   string="سطور الجدول الزمني"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="project_id" readonly="state != 'draft'"/>
+                            <field name="task_id" readonly="state != 'draft'"/>
+                            <field name="cost_node_id" readonly="state != 'draft'"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="crew_count"/>
+                            <field name="total_hours"/>
+                            <field name="total_overtime_hours"/>
+                            <field name="total_cost"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="العمالة" name="crew">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom" limit="200">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="employee_id"/>
+                                    <field name="site_trade"/>
+                                    <field name="hours"/>
+                                    <field name="overtime_hours"/>
+                                    <field name="rate" readonly="1"/>
+                                    <field name="cost" readonly="1" sum="التكلفة"/>
+                                    <field name="cost_node_id"
+                                           optional="hide"
+                                           domain="[('project_id', '=', parent.project_id)]"/>
+                                    <field name="note" optional="hide"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="ملاحظات" name="note">
+                            <field name="note" placeholder="الطقم، الموقع، الطقس"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="daily_labour_action" model="ir.actions.act_window">
+        <field name="name">كشف عمالة الموقع اليومي</field>
+        <field name="res_model">construction.daily.labour</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

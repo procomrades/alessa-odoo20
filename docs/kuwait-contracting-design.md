@@ -20,16 +20,16 @@
 
 | الوحدة | ما تفعله |
 |---|---|
-| `alessa_kw_base` | دليل حسابات مقاولات كويتي، ٩٨ حسابًا بالدينار |
-| `alessa_contracting_billing` | العقود، المستخلصات، المحتجزات، الدفعات المقدمة، إثبات الإيراد بنسبة الإنجاز |
-| `alessa_subcontractor_ipc` | عقود الباطن ومستخلصاتها باعتماد رباعي |
-| `alessa_material_requisition` | طلبات المواد باعتماد متعدد المستويات |
-| `alessa_cost_hierarchy` | شجرة تكلفة (مبنى/منطقة/دور/قسم/مرحلة) بميزانية وفعلي وانحراف |
-| `alessa_overhead_allocation` | توزيع المصاريف غير المباشرة على المشاريع |
-| `alessa_drawing_register` | سجل المخططات والإصدارات والمراسلات |
-| `alessa_site_petty_cash` | عهد النثرية بسقف وتسويات |
-| `alessa_moci_audit_pack` | حزمة تقارير للتدقيق |
-| `alessa_delivery_cycle` (+ `_billing`) | دورة التنفيذ: الفرصة ← العرض ← خطة المشروع ← مراحل الدفع |
+| `pc_kw_base` | دليل حسابات مقاولات كويتي، ٩٨ حسابًا بالدينار |
+| `pc_construction_billing` | العقود، المستخلصات، المحتجزات، الدفعات المقدمة، إثبات الإيراد بنسبة الإنجاز |
+| `pc_construction_subcontract` | عقود الباطن ومستخلصاتها باعتماد رباعي |
+| `pc_construction_requisition` | طلبات المواد باعتماد متعدد المستويات |
+| `pc_construction_cost_hierarchy` | شجرة تكلفة (مبنى/منطقة/دور/قسم/مرحلة) بميزانية وفعلي وانحراف |
+| `pc_construction_overhead` | توزيع المصاريف غير المباشرة على المشاريع |
+| `pc_construction_drawings` | سجل المخططات والإصدارات والمراسلات |
+| `pc_construction_petty_cash` | عهد النثرية بسقف وتسويات |
+| `pc_kw_moci_audit_pack` | حزمة تقارير للتدقيق |
+| `pc_construction_delivery_cycle` (+ `_billing`) | دورة التنفيذ: الفرصة ← العرض ← خطة المشروع ← مراحل الدفع |
 | `tk_construction_management` | وحدة مورّد (OPL-1) للمواقع والمشاريع الفرعية وأوامر العمل |
 
 ### فحص الملف `Odoo_Kuwait_Villa_WBS_Budget.xlsx`

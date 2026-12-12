@@ -5,7 +5,7 @@ Reuses the approach already used for other Arabic deliverables: reportlab for
 the content, arabic_reshaper + bidi for correct Arabic shaping and ordering,
 then each page merged onto the company letterhead.
 
-The chart itself is read from alessa_kw_base, so the document cannot drift from
+The chart itself is read from pc_kw_base, so the document cannot drift from
 the system in use.
 
 Run:  python3 15_chart_document_pdf.py
@@ -31,7 +31,7 @@ from reportlab.platypus import (Paragraph, SimpleDocTemplate,
                                 Spacer, Table, TableStyle)
 
 ROOT = Path(__file__).resolve().parents[1]
-CHART = ROOT / 'alessa_kw_base' / 'data' / 'template' / 'account.account-kw_contracting.csv'
+CHART = ROOT / 'pc_kw_base' / 'data' / 'template' / 'account.account-kw_contracting.csv'
 LETTERHEAD = Path('/Users/loaielbon/Odoo/V19/V19-addons/Empty Letter Head.pdf')
 # the addressee is supplied at run time, so the client is not named in the
 # source: CHART_DOC_CLIENT="<company>" python3 15_chart_document_pdf.py

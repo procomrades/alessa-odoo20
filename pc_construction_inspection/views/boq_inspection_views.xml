@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="contract_form_inspection_position" model="ir.ui.view">
+        <field name="name">construction.contract.form.inspection.position</field>
+        <field name="model">construction.contract</field>
+        <field name="inherit_id"
+               ref="pc_construction_billing.construction_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='boq_line_ids']/list/field[@name='certified_qty']"
+                   position="before">
+                <!-- beside the measured quantity, because the question the
+                     figure answers is "how much of this may I certify" and
+                     it was answerable only by having a certificate refused -->
+                <field name="certifiable_qty" readonly="1"/>
+                <field name="inspection_held_qty" readonly="1"
+                       decoration-danger="inspection_held_qty &gt; 0"/>
+                <field name="inspection_open_count" optional="hide"
+                       readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="certificate_form_inspection_position" model="ir.ui.view">
+        <field name="name">
+            construction.payment.certificate.form.inspection.position
+        </field>
+        <field name="model">construction.payment.certificate</field>
+        <field name="inherit_id"
+               ref="pc_construction_billing.payment_certificate_view_form"/>
+        <field name="arch" type="xml">
+            <!-- and on the document itself, next to the quantity being
+                 typed: this is the number that will refuse it -->
+            <xpath expr="//field[@name='line_ids']/list/field[@name='cumulative_qty']"
+                   position="after">
+                <field name="certifiable_qty" readonly="1"/>
+                <field name="inspection_held_qty" readonly="1" optional="show"
+                       decoration-danger="inspection_held_qty &gt; 0"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

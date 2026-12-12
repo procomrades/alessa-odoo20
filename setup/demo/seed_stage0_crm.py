@@ -12,7 +12,7 @@ from datetime import timedelta
 from odoo import Command, fields
 
 ASSUMPTION = "<p><b>DEMO ASSUMPTION - not approved company policy.</b></p>"
-TEMPLATE = 'alessa_kw_villa_templates.template_with_basement'
+TEMPLATE = 'pc_kw_villa_templates.template_with_basement'
 
 
 VILLA_STAGES = [
@@ -231,7 +231,7 @@ def run(env):
     # a third project, left one click short of confirmation
     # ------------------------------------------------------------------
     print("\n--- a third opportunity, accepted and awaiting confirmation ---")
-    other = env.ref('alessa_kw_villa_templates.template_without_basement')
+    other = env.ref('pc_kw_villa_templates.template_without_basement')
     p3 = env['project.project'].search(
         [('name', '=', "DEMO فيلا الفنطاس - عرض مقبول")], limit=1)
     if not p3:

@@ -32,7 +32,7 @@ def demo_users(env):
             'project.group_project_manager']),
         'pm': ("نوف الدويسان - مدير مشروع", 'demo.pm', [
             'project.group_project_manager',
-            'alessa_cost_hierarchy.group_cost_node_manager']),
+            'pc_construction_cost_hierarchy.group_cost_node_manager']),
         'buyer': ("يوسف العيدان - مشتريات", 'demo.buyer', [
             'purchase.group_purchase_manager', 'stock.group_stock_user']),
         'surveyor': ("مريم الفيلكاوي - مساحة", 'demo.surveyor', [
@@ -43,11 +43,11 @@ def demo_users(env):
             'account.group_account_manager',
             'purchase.group_purchase_manager',
             'project.group_project_manager',
-            'alessa_cost_hierarchy.group_budget_approver',
-            'alessa_work_inspection.group_inspection_waiver',
-            'alessa_project_lifecycle.group_change_order_approver',
-            'alessa_project_lifecycle.group_project_closer',
-            'alessa_owner_materials.group_owner_material_authoriser',
+            'pc_construction_cost_hierarchy.group_budget_approver',
+            'pc_construction_inspection.group_inspection_waiver',
+            'pc_construction_lifecycle.group_change_order_approver',
+            'pc_construction_lifecycle.group_project_closer',
+            'pc_construction_owner_materials.group_owner_material_authoriser',
             'stock.group_tracking_owner', 'stock.group_stock_manager']),
     }
     users = {}

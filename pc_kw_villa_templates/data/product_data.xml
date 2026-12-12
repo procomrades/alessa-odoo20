@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Generated from Odoo20_Kuwait_Villa_Quotation_Templates.xlsx.
+             Quantities and descriptions are the workbook's. The rates
+             are DEMO FIGURES: the workbook carries no prices. -->
+        <record id="product_srv_101" model="product.product">
+            <field name="name">تجهيز الموقع، السور المؤقت، المكتب، وخدمات الماء والكهرباء المؤقتة</field>
+            <field name="default_code">SRV-101</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">3500.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_102" model="product.product">
+            <field name="name">فحص التربة وإصدار التقرير الجيوتقني المعتمد</field>
+            <field name="default_code">SRV-102</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">850.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_103" model="product.product">
+            <field name="name">أعمال تدعيم جوانب الحفر (Shoring) لحماية قسائم الجيران</field>
+            <field name="default_code">SRV-103</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">42.0</field>
+            <field name="uom_id" ref="uom.product_uom_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_104" model="product.product">
+            <field name="name">أعمال نزح المياه الجوفية (Dewatering) خلال مرحلة السرداب</field>
+            <field name="default_code">SRV-104</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">4200.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_105" model="product.product">
+            <field name="name">حفر السرداب والأساسات والترحيل للمقالب المعتمدة</field>
+            <field name="default_code">SRV-105</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">7.5</field>
+            <field name="uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_106" model="product.product">
+            <field name="name">صب خرسانة النظافة (Blinding Concrete) بسمك 10 سم</field>
+            <field name="default_code">SRV-106</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">9.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_107" model="product.product">
+            <field name="name">توريد وتنفيذ العزل المائي الأفقي للبشة (لفائف بيتومين + حماية)</field>
+            <field name="default_code">SRV-107</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">11.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_108" model="product.product">
+            <field name="name">نجارة وحدادة وصب اللبشة المسلحة للسرداب (Raft Foundation)</field>
+            <field name="default_code">SRV-108</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">115.0</field>
+            <field name="uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_109" model="product.product">
+            <field name="name">تأسيس شبكة التأريض (Earthing System) أسفل الأساسات</field>
+            <field name="default_code">SRV-109</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">950.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_201" model="product.product">
+            <field name="name">نجارة وحدادة وصب حوائط السرداب الخرسانية مع مانع التسرب (Waterstop)</field>
+            <field name="default_code">SRV-201</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">125.0</field>
+            <field name="uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_202" model="product.product">
+            <field name="name">عزل حوائط السرداب الخارجية وحمايتها بألواح البورد واختبار الغمر</field>
+            <field name="default_code">SRV-202</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">14.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_203" model="product.product">
+            <field name="name">الدفان حول السرداب على طبقات مع الرش والدمك</field>
+            <field name="default_code">SRV-203</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">6.5</field>
+            <field name="uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_204" model="product.product">
+            <field name="name">نجارة وحدادة وصب أعمدة وجسور وأسقف الأدوار المتكررة والسطح</field>
+            <field name="default_code">SRV-204</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">135.0</field>
+            <field name="uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_205" model="product.product">
+            <field name="name">توريد وبناء الطابوق الأسود العازل للحوائط الخارجية</field>
+            <field name="default_code">SRV-205</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">13.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_206" model="product.product">
+            <field name="name">توريد وبناء القواطع الداخلية (طابوق أبيض عازل أو أسود)</field>
+            <field name="default_code">SRV-206</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">9.5</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_301" model="product.product">
+            <field name="name">تأسيس الصرف الصحي الأرضي بالسرداب وغرفة المضخات (Sump Pit)</field>
+            <field name="default_code">SRV-301</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">3800.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_302" model="product.product">
+            <field name="name">تمديد مواسير التغذية (PPR) والصرف (UPVC) وصناديق السيفونات المعلقة</field>
+            <field name="default_code">SRV-302</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">320.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_303" model="product.product">
+            <field name="name">تمديد بايبات الكهرباء، العلب، لوحات التوزيع، وسحب الأسلاك والتيار الخفيف</field>
+            <field name="default_code">SRV-303</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">14.5</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_304" model="product.product">
+            <field name="name">توريد وتركيب التكييف المركزي (ماكينات، دكت معزول، مواسير نحاس)</field>
+            <field name="default_code">SRV-304</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">185.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_401" model="product.product">
+            <field name="name">عزل أرضيات وجدران الحمامات والمطابخ مع اختبار الماء 48 ساعة</field>
+            <field name="default_code">SRV-401</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">12.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_402" model="product.product">
+            <field name="name">تنفيذ طربال السطح (عزل مائي + فوم حراري + خرسانة ميول + بلاط)</field>
+            <field name="default_code">SRV-402</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">26.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_403" model="product.product">
+            <field name="name">أعمال المساح (اللياسة) الداخلي شامل الطرطشة والشبك والزوايا</field>
+            <field name="default_code">SRV-403</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">5.5</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_404" model="product.product">
+            <field name="name">أعمال المساح (اللياسة) الخارجي للواجهات والأسوار</field>
+            <field name="default_code">SRV-404</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">7.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_501" model="product.product">
+            <field name="name">توريد وتركيب سيراميك وبورسلان أرضيات وحوائط الحمامات والمطابخ</field>
+            <field name="default_code">SRV-501</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">16.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_502" model="product.product">
+            <field name="name">توريد وتركيب بورسلان أو رخام الصالات والغرف والممرات مع النعلات</field>
+            <field name="default_code">SRV-502</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">22.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_503" model="product.product">
+            <field name="name">توريد وتركيب رخام الدرج الداخلي والخارجي</field>
+            <field name="default_code">SRV-503</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">48.0</field>
+            <field name="uom_id" ref="uom.product_uom_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_504" model="product.product">
+            <field name="name">توريد وتركيب أسقف الجبس بورد والديكورات وبيوت الستائر</field>
+            <field name="default_code">SRV-504</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">15.5</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_505" model="product.product">
+            <field name="name">توريد وتركيب شبابيك وأبواب الألمنيوم دبل جلاس عازل</field>
+            <field name="default_code">SRV-505</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">68.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_506" model="product.product">
+            <field name="name">توريد وتركيب شتر كهربائي عازل للنوافذ</field>
+            <field name="default_code">SRV-506</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">55.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_507" model="product.product">
+            <field name="name">أعمال الصبغ الداخلي (تأسيس، معجون، صنفرة، ودهان نهائي)</field>
+            <field name="default_code">SRV-507</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">4.5</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_601" model="product.product">
+            <field name="name">تركيب المفاتيح والبلاكات والإنارة الداخلية والخارجية (Second Fix)</field>
+            <field name="default_code">SRV-601</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">6.5</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_602" model="product.product">
+            <field name="name">تركيب الأطقم الصحية، الخلاطات، السخانات المركزية، الفلاتر والمضخات</field>
+            <field name="default_code">SRV-602</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">420.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_603" model="product.product">
+            <field name="name">توريد وتركيب مصعد كهربائي (4 وقفات: سرداب + 3 أدوار)</field>
+            <field name="default_code">SRV-603</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">14500.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_604" model="product.product">
+            <field name="name">توريد وتركيب الأبواب الخشبية الداخلية والباب الرئيسي</field>
+            <field name="default_code">SRV-604</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">195.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_605" model="product.product">
+            <field name="name">توريد وتركيب درابزين الدرج الداخلي</field>
+            <field name="default_code">SRV-605</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">85.0</field>
+            <field name="uom_id" ref="uom.product_uom_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_606" model="product.product">
+            <field name="name">تشطيب الواجهة الخارجية (سيجما، حجر طبيعي أو ميكانيكي)</field>
+            <field name="default_code">SRV-606</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">32.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_607" model="product.product">
+            <field name="name">بناء وتشطيب السور الخارجي وبلاط الحوش والارتدادات</field>
+            <field name="default_code">SRV-607</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">28.0</field>
+            <field name="uom_id" ref="uom.product_uom_square_meter"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+        <record id="product_srv_608" model="product.product">
+            <field name="name">التنظيف النهائي للموقع وتجهيز ملف التسليم والضمانات</field>
+            <field name="default_code">SRV-608</field>
+            <field name="type">service</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="list_price">1800.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="invoice_policy">delivery</field>
+        </record>
+    </data>
+</odoo>
