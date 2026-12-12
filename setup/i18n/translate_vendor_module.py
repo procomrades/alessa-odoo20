@@ -34,6 +34,7 @@ import sys
 # just did. The repo root is an addons-path entry, and setup/ is its
 # sibling of the modules, so the addons path is where to look.
 from odoo.tools import config                                 # noqa: E402
+from odoo.tools.translate import xml_translate                # noqa: E402
 
 # v20 hands this back as a list; older versions as a comma-separated string.
 _paths = config['addons_path']
@@ -293,6 +294,188 @@ VENDOR_AR = {
     "Other": "أخرى",
     "Today": "اليوم",
     "Waiting Approval": "بانتظار الاعتماد",
+
+    # terms that live in the view arch, action titles and model
+    # descriptions rather than on a field - the dashboard tiles,
+    # tab headings, button labels and column footers a person
+    # actually reads.
+    "Add to Internal Transfer": "إضافة إلى تحويل داخلي",
+    "Are you sure you want to create construction project?":
+        "هل أنت متأكد من إنشاء مشروع الإنشاءات؟",
+    "Area(m²)": "المساحة (م²)",
+    "Authorised Signature": "التوقيع المعتمد",
+    "Avtar": "الصورة الرمزية",
+    "BOQ": "جدول الكميات",
+    "Back Orders": "الطلبات المؤجَّلة",
+    "Boq Budget": "موازنة جدول الكميات",
+    "Budget Analysis": "تحليل الموازنة",
+    "Budget Construction": "موازنة الإنشاءات",
+    "Budget Details": "تفاصيل الموازنة",
+    "Budget Spent": "المنصرف من الموازنة",
+    "Calculation": "الاحتساب",
+    "Construction Budget": "موازنة الإنشاءات",
+    "Construction Dashboard": "لوحة الإنشاءات",
+    "Construction Job Cost Equipment Line": "سطر معدات تكلفة العمل",
+    "Construction Job Cost Material Line": "سطر مواد تكلفة العمل",
+    "Construction Scrap Order": "أمر إتلاف",
+    "Construction Sub Project": "مشروع إنشاءات فرعي",
+    "Construction Work Order Equipment Line": "سطر معدات أمر العمل",
+    "Construction department": "قسم الإنشاءات",
+    "Consume Orders": "أوامر الصرف",
+    "Contact Details": "بيانات الاتصال",
+    "Contact image": "صورة جهة الاتصال",
+    "Cost Labour Line": "سطر تكلفة العمالة",
+    "Cost Overhead Line": "سطر التكلفة غير المباشرة",
+    "Create Back Order": "إنشاء طلب مؤجَّل",
+    "Create Bill": "إنشاء فاتورة",
+    "Create Bill/PO": "إنشاء فاتورة أو أمر شراء",
+    "Create Budget": "إنشاء موازنة",
+    "Create Consume Order": "إنشاء أمر صرف",
+    "Create Entries": "إنشاء القيود",
+    "Create Forward Transfer": "إنشاء تحويل إلى الأمام",
+    "Create Internal Transfer": "إنشاء تحويل داخلي",
+    "Create PO": "إنشاء أمر شراء",
+    "Create Phase (WBS)": "إنشاء مرحلة",
+    "Create Phase(WBS) Entries": "إنشاء قيود المرحلة",
+    "Create Project Phase (WBS)": "إنشاء مرحلة مشروع",
+    "Create Sub Project": "إنشاء مشروع فرعي",
+    "Create Subcontract": "إنشاء عقد من الباطن",
+    "Create Work Order": "إنشاء أمر عمل",
+    "Customer Comment": "ملاحظة العميل",
+    "Delivery Orders": "أوامر التسليم",
+    "Department Details": "تفاصيل القسم",
+    "Department Name": "اسم القسم",
+    "Description / Justification": "الوصف / المبرر",
+    "Documents Types": "أنواع المستندات",
+    "Driver Details": "تفاصيل السائق",
+    "Email :": "البريد الإلكتروني:",
+    "Engineers": "المهندسون",
+    "Equip Contract Line": "سطر عقد المعدات",
+    "Equipment Details": "تفاصيل المعدات",
+    "Equipment Quality Check": "فحص جودة المعدات",
+    "Equipment Subcontract": "معدات من الباطن",
+    "Equipments": "المعدات",
+    "Extra Expense": "مصروف إضافي",
+    "Geographic Location": "الموقع الجغرافي",
+    "Import Material Line": "استيراد سطر مواد",
+    "Import Material for Material Requisition": "استيراد مواد لطلب المواد",
+    "Import Material from Sheet": "استيراد المواد من ملف",
+    "Inspection Tasks": "مهام الفحص",
+    "Insurance Risk": "مخاطر التأمين",
+    "Internal Transfer": "تحويل داخلي",
+    "Internal transfer material requisition": "طلب مواد بتحويل داخلي",
+    "Job order material line": "سطر مواد أمر العمل",
+    "Labour Contract Line": "سطر عقد العمالة",
+    "Labour Details": "تفاصيل العمالة",
+    "Labour Quality Check": "فحص جودة العمالة",
+    "Labour Sub Contract": "عمالة من الباطن",
+    "Labours": "العمالة",
+    "MREQ": "طلب مواد",
+    "MREQ PO": "أمر شراء طلب المواد",
+    "MRQ PO": "أمر شراء طلب المواد",
+    "Managers": "المدراء",
+    "Map Location": "الموقع على الخريطة",
+    "Material Consume Line": "سطر صرف المواد",
+    "Material Consume Order": "أمر صرف مواد",
+    "Material Purchase Line": "سطر شراء المواد",
+    "Material Quality Check": "فحص جودة المواد",
+    "Material Requisition Line": "سطر طلب المواد",
+    "Material Template": "قالب المواد",
+    "Material Transfer Line": "سطر تحويل المواد",
+    "Other Details": "تفاصيل أخرى",
+    "Overhead Contract Line": "سطر عقد التكاليف غير المباشرة",
+    "Overhead Details": "تفاصيل التكاليف غير المباشرة",
+    "Overhead Quality Check": "فحص جودة التكاليف غير المباشرة",
+    "Overheads": "التكاليف غير المباشرة",
+    "Permits & Approvals": "التصاريح والاعتمادات",
+    "Policy Risk": "مخاطر الوثيقة",
+    "Print Budget Excel Report": "طباعة تقرير الموازنة (إكسل)",
+    "Product Template Line": "سطر قالب المنتج",
+    "Project / Sub Project": "المشروع / المشروع الفرعي",
+    "Project Budget": "موازنة المشروع",
+    "Project Details": "تفاصيل المشروع",
+    "Project Dimension": "أبعاد المشروع",
+    "Project Document Type": "نوع مستند المشروع",
+    "Project Documents": "مستندات المشروع",
+    "Project Images": "صور المشروع",
+    "Project Insurance": "تأمين المشروع",
+    "Project Measurement": "قياسات المشروع",
+    "Project Phase(WBS) Entries": "قيود مراحل المشروع",
+    "Project Phases": "مراحل المشروع",
+    "Project Warehouse": "مستودع المشروع",
+    "QC Request": "طلب ضبط جودة",
+    "Rate Analysis Equipment Line": "سطر تحليل أسعار المعدات",
+    "Rate Analysis Labour Line": "سطر تحليل أسعار العمالة",
+    "Rate Analysis Material Line": "سطر تحليل أسعار المواد",
+    "Rate Analysis Overhead Line": "سطر تحليل أسعار التكاليف غير المباشرة",
+    "Ready for Transfer": "جاهز للتحويل",
+    "Reject Requisition": "رفض الطلب",
+    "Required Equipments": "المعدات المطلوبة",
+    "Required Labours": "العمالة المطلوبة",
+    "Required Materials": "المواد المطلوبة",
+    "Required Overheads": "التكاليف غير المباشرة المطلوبة",
+    "Requisition Reject Reason": "سبب رفض الطلب",
+    "Set Sequence prefix for Project Phase(WBS)":
+        "تحديد بادئة ترقيم مراحل المشروع",
+    "Signature": "التوقيع",
+    "Site Project": "مشروع الموقع",
+    "Spent": "المنصرف",
+    "Stack Holder Line": "سطر صاحب المصلحة",
+    "StackHolder": "صاحب المصلحة",
+    "Start Construction": "بدء التنفيذ",
+    "Stockholders": "أصحاب المصلحة",
+    "Sub Activity": "نشاط فرعي",
+    "Sub Project WBS": "هيكل تجزئة المشروع الفرعي",
+    "Sub Projects": "المشاريع الفرعية",
+    "Subcontract Bills/PO": "فواتير وأوامر شراء الباطن",
+    "Task Description": "وصف المهمة",
+    "Task Details": "تفاصيل المهمة",
+    "This is to clearify that": "نفيدكم بأن",
+    "Title.": "العنوان",
+    "To Whom it may concern": "إلى من يهمه الأمر",
+    "Total Area(m²)": "المساحة الإجمالية (م²)",
+    "Validate All": "اعتماد الكل",
+    "Vehicle Details": "تفاصيل المركبة",
+    "View Consume Orders": "عرض أوامر الصرف",
+    "View Contract": "عرض العقد",
+    "View Subcontract": "عرض عقد الباطن",
+    "WBS Entries": "قيود هيكل تجزئة العمل",
+    "Additional Info": "معلومات إضافية",
+    "Are you sure you want to create consume order":
+        "هل أنت متأكد من إنشاء أمر الصرف؟",
+    "Import": "استيراد",
+    "Phone:": "الهاتف:",
+    "Project Name": "اسم المشروع",
+    "Sequences": "التسلسلات",
+    "Set Sequence prefix for Project Phase": "تحديد بادئة ترقيم مراحل المشروع",
+    "Street 2...": "تتمة العنوان...",
+    "Street...": "العنوان...",
+    "Tasks": "المهام",
+    "Validate": "اعتماد",
+    "ZIP": "الرمز البريدي",
+    "hours": "ساعات",
+    "Warehouse Selection": "اختيار المستودع",
+    "Work Completion Certificate": "شهادة إنجاز الأعمال",
+    "Work Order Labour Line": "سطر عمالة أمر العمل",
+    "Work Order Number": "رقم أمر العمل",
+    "Work Order Overhead Line": "سطر التكاليف غير المباشرة لأمر العمل",
+    "Work Order PO": "أمر شراء أمر العمل",
+    "Work Type & Phase": "نوع العمل والمرحلة",
+    "Work Type & Project Phase(WBS)": "نوع العمل ومرحلة المشروع",
+    "amount": "المبلغ",
+    "budget": "الموازنة",
+    "cost": "التكلفة",
+    "equipment_spent": "المنصرف على المعدات",
+    "has successfully completed": "قد أنجز بنجاح",
+    "labour_spent": "المنصرف على العمالة",
+    "material_spent": "المنصرف على المواد",
+    "overhead_spent": "المنصرف على التكاليف غير المباشرة",
+    "percentage": "النسبة",
+    "qty": "الكمية",
+    "remaining_budget": "الموازنة المتبقية",
+    "sub_total": "الإجمالي الفرعي",
+    "total_cost": "إجمالي التكلفة",
+    "total_price": "إجمالي السعر",
 }
 
 
@@ -333,10 +516,15 @@ def lookup(label, harvested):
 
 def run(env):
     harvested = harvest(env)
-    owned_ids = env['ir.model.data'].sudo().search([
-        ('model', '=', 'ir.model.fields'),
-        ('module', '=', 'tk_construction_management'),
-    ]).mapped('res_id')
+
+    def data_ids(model):
+        """The ids of `model` records this module owns."""
+        return env['ir.model.data'].sudo().search([
+            ('model', '=', model),
+            ('module', '=', 'tk_construction_management'),
+        ]).mapped('res_id')
+
+    owned_ids = data_ids('ir.model.fields')
 
     Fields = env['ir.model.fields'].sudo()
     done = skipped = unknown_count = 0
@@ -376,14 +564,71 @@ def run(env):
         Selection.with_context(lang='ar_001').browse(option.id).name = arabic
         done += 1
 
+    # ── views, action titles, model descriptions ────────────────────────
+    # The dashboard tiles, tab headings and button labels live in the view
+    # arch, not on a field - which is why the first pass translated 1,652
+    # labels and a user still opened the Construction dashboard to English.
+    #
+    # xml_translate is Odoo's own walker: it knows which attributes carry
+    # text (string, help, placeholder, confirm, title, sum...) and which
+    # must never be touched (name, domain, context, widget), and it visits
+    # text nodes. A regex over the arch would eventually rewrite a domain.
+    views = env['ir.ui.view'].sudo().browse(
+        data_ids('ir.ui.view')).exists()
+    view_terms = 0
+    for view in views:
+        english = view.with_context(lang='en_US').arch_db
+        if not english:
+            continue
+        hits = []
+
+        def translate(term, _hits=hits):
+            # Markup fragments and sentences split across tags are left
+            # alone: translating half a sentence gives Arabic in English
+            # word order, and rewriting a fragment that carries its own
+            # markup risks the view itself.
+            if '<' in term or '\n' in term or len(term) > 45:
+                return term
+            arabic = lookup(term, harvested)
+            if arabic:
+                _hits.append(1)
+                return arabic
+            if has_latin(term):
+                unknown[term] = unknown.get(term, 0) + 1
+            return term
+
+        new_arch = xml_translate(translate, english)
+        if hits:
+            view.with_context(lang='ar_001').arch_db = new_arch
+            view_terms += len(hits)
+    done += view_terms
+
+    for model_name in ('ir.actions.act_window', 'ir.model',
+                       'ir.actions.report'):
+        records = env[model_name].sudo().browse(
+            data_ids(model_name)).exists()
+        for record in records:
+            english = record.with_context(lang='en_US').name
+            current = record.with_context(lang='ar_001').name
+            if not english or not has_latin(current or english):
+                skipped += 1
+                continue
+            arabic = lookup(english, harvested)
+            if not arabic:
+                unknown[english] = unknown.get(english, 0) + 1
+                unknown_count += 1
+                continue
+            record.with_context(lang='ar_001').name = arabic
+            done += 1
+
     env.cr.commit()
-    print(f"  translated          : {done}")
+    print(f"  translated          : {done}  (of which {view_terms} in views)")
     print(f"  already Arabic      : {skipped}")
-    print(f"  no Arabic yet       : {unknown_count}")
+    print(f"  no Arabic yet       : {len(unknown)} distinct")
     if unknown:
         print("  add these to VENDOR_AR:")
-        for english, count in sorted(unknown.items()):
-            print(f"    {english}  ({count})")
+        for english, count in sorted(unknown.items())[:40]:
+            print(f"    {english!r}  ({count})")
 
 
 run(env)                                                      # noqa: F821
