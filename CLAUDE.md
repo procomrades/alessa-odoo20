@@ -476,6 +476,16 @@ odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_vendor_module.py
   the database. Re-run both after a vendor upgrade: it reloads the
   module's data and replaces its directory.
 
+  **Write a translation with `update_field_translations`, never by
+  assigning the field in a language context.** `record.with_context(
+  lang='ar_001').arch_db = x` looks like it sets one language; for a field
+  whose `translate` is a *callable* (`arch_db` uses `xml_translate`) it
+  resyncs the source too, and the English is destroyed in the same
+  statement that writes the Arabic. The API takes
+  `{lang: {source_term: translation}}` for a callable and `{lang: value}`
+  for a plain one. **Read the other language back after writing**: this
+  bug passed every check that only looked at the Arabic.
+
   **A code catalogue needs its marker comment.** `CodeTranslations`
   filters on `odoo-python` / `odoo-javascript` appearing in an entry's
   comments, so a hand-written `.po` carrying only `#. module:` is found,
