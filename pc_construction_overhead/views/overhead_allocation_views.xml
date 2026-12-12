@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="allocation_view_list" model="ir.ui.view">
+        <field name="name">construction.overhead.allocation.list</field>
+        <field name="model">construction.overhead.allocation</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'posted'"
+                  decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="date_from"/><field name="date_to"/>
+                <field name="pool_ids" widget="many2many_tags"/>
+                <field name="amount_total" sum="Allocated"/>
+                <field name="prepared_uid"/><field name="approved_uid"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="allocation_view_form" model="ir.ui.view">
+        <field name="name">construction.overhead.allocation.form</field>
+        <field name="model">construction.overhead.allocation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" type="object" string="Compute"
+                            class="btn-primary" invisible="state not in ('draft','computed')"/>
+                    <button name="action_approve" type="object" string="Review &amp; Approve"
+                            class="btn-primary" invisible="state != 'computed'"
+                            groups="pc_construction_overhead.group_overhead_manager"/>
+                    <button name="action_post" type="object" string="Post"
+                            class="btn-primary" invisible="state != 'approved'"
+                            groups="pc_construction_overhead.group_overhead_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state == 'cancel'"/>
+                    <button name="action_draft" type="object" string="Reset to Draft"
+                            invisible="state in ('draft','posted')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,computed,approved,posted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="date_from"/><field name="date_to"/>
+                            <field name="date"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="amount_total" readonly="1"/>
+                            <field name="prepared_uid"/>
+                            <field name="approved_uid"/>
+                            <field name="move_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="pool_ids" widget="many2many_tags"
+                               readonly="state not in ('draft','computed')"/>
+                        <field name="project_ids" widget="many2many_tags"
+                               readonly="state not in ('draft','computed')"
+                               placeholder="Leave empty for every project"/>
+                    </group>
+                    <notebook>
+                        <page string="Allocation">
+                            <field name="line_ids" readonly="state not in ('draft','computed')">
+                                <list editable="bottom" create="false" limit="200">
+                                    <field name="pool_id" readonly="1"/>
+                                    <field name="driver" readonly="1"/>
+                                    <field name="project_id" readonly="1"/>
+                                    <field name="base_value" readonly="1"/>
+                                    <field name="share_percent" readonly="1"/>
+                                    <field name="manual_weight"
+                                           column_invisible="parent.state == 'posted'"/>
+                                    <field name="amount" readonly="1" sum="Allocated"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="allocation_action" model="ir.actions.act_window">
+        <field name="name">Overhead Allocations</field>
+        <field name="res_model">construction.overhead.allocation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

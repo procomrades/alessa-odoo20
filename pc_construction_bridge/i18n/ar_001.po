@@ -1,0 +1,182 @@
+# Arabic (ar_001) for pc_construction_bridge.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_bridge
+#: model:ir.module.module,description:base.module_pc_construction_bridge
+msgid ""
+"\n"
+"The Construction app and the delivery cycle, joined\n"
+"===================================================\n"
+"\n"
+"The Construction app has its own Projects, Sub Projects, WBS phases and\n"
+"Work Orders, and its dashboard counts them. Nothing was writing any of\n"
+"them: a villa confirmed from a quotation wrote a project, a task board and\n"
+"a contract, and the Construction dashboard still read one project and two\n"
+"work orders that somebody had typed in by hand months earlier.\n"
+"\n"
+"So confirming an accepted quotation now also writes, from the same data:\n"
+"\n"
+"* a Construction Project against the project.project the plan went on\n"
+"* a Sub Project (site) for it\n"
+"* a WBS phase per delivery stage, which is what those stages already are\n"
+"* a Work Order per phase, with its tasks pointed at it\n"
+"\n"
+"Nothing is typed twice and nothing is duplicated: each record is created\n"
+"once and found again afterwards, so re-confirming or re-running a demo\n"
+"seed does not grow a second set.\n"
+""
+msgstr ""
+"\n"
+"تطبيق المقاولات ودورة التنفيذ، موصولان\n"
+"======================================\n"
+"تطبيق المقاولات يحمل مشاريعه ومشاريعه الفرعية ومراحل العمل وأوامر العمل،\n"
+"ولوحته تعدّها. ولم يكن شيء يكتب أياً منها: فيلا مؤكدة من عرض سعر تكتب\n"
+"مشروعاً ولوح مهام وعقداً، ولوحة المقاولات ما زالت تقرأ مشروعاً واحداً\n"
+"وأمري عمل كتبهما أحدهم بيده قبل أشهر.\n"
+"\n"
+"فتأكيد عرض السعر المقبول يكتب الآن أيضاً، من البيانات نفسها:\n"
+"\n"
+"* مشروع مقاولات مقابل المشروع الذي سقطت عليه الخطة\n"
+"* مشروعاً فرعياً (موقعاً) له\n"
+"* مرحلة عمل وأمر عمل لكل مرحلة من مراحل الدورة\n"
+"* القسم ومدير المشروع والمهندسين وعنوان الموقع\n"
+"* جدول الكميات والميزانية، مقروءين من العقد لا مكتوبين ثانية\n"
+"\n"
+"ومرحلة العمل لا تُؤشَّر مبلوغة من بطاقتها: المرحلة تُبلغ ببنودها التي\n"
+"تحتها، فتُشهد مرة واحدة من المقيس لا مرتين.\n"
+"\n"
+"وشريط التقدّم يقرأ التكلفة من الحساب التحليلي للوظيفة، فلا يُسجّل دينار\n"
+"مرتين.\n"
+""
+
+#. module: pc_construction_bridge
+#. odoo-python
+#: code:addons/pc_construction_bridge/models/project_task.py:0
+msgid "%(task)s is the work order for this phase, not work in it. The phase is reached by the items underneath it: mark those, and the stage is certified once, from what was measured."
+msgstr "%(task)s هو أمر العمل لهذه المرحلة، لا عمل داخلها. المرحلة تُبلغ ببنودها التي تحتها: أشّرها، وتُشهد المرحلة مرة واحدة من المقيس."
+
+#. module: pc_construction_bridge
+#. odoo-python
+#: code:addons/pc_construction_bridge/models/sale_order.py:0
+msgid "%s - against contracted value"
+msgstr "%s - مقابل القيمة التعاقدية"
+
+#. module: pc_construction_bridge
+#. odoo-python
+#: code:addons/pc_construction_bridge/models/sale_order.py:0
+msgid "%s - contracted rate (DEMO)"
+msgstr "%s - السعر التعاقدي (عرض)"
+
+#. module: pc_construction_bridge
+#. odoo-python
+#: code:addons/pc_construction_bridge/models/sale_order.py:0
+msgid "%s - site"
+msgstr "%s - الموقع"
+
+#. module: pc_construction_bridge
+#. odoo-python
+#: code:addons/pc_construction_bridge/models/sale_order.py:0
+msgid "<p>Construction records written: project %(project)s, sub project %(site)s, %(phases)s WBS phase(s) and work order(s).</p>"
+msgstr "<p>كُتبت سجلات تطبيق المقاولات: المشروع %(project)s، المشروع الفرعي %(site)s، و%(phases)s مرحلة وأمر عمل.</p>"
+
+#. module: pc_construction_bridge
+#: model:ir.module.module,shortdesc:base.module_pc_construction_bridge
+msgid "Construction - Vendor App Bridge"
+msgstr "جسر تطبيق المقاولات"
+
+#. module: pc_construction_bridge
+#. odoo-python
+#: code:addons/pc_construction_bridge/models/sale_order.py:0
+msgid "Contracted rate for the item"
+msgstr "السعر التعاقدي للبند"
+
+#. module: pc_construction_bridge
+#. odoo-python
+#: code:addons/pc_construction_bridge/models/sale_order.py:0
+msgid "Contracted rate, not a cost build-up"
+msgstr "سعر تعاقدي، لا تحليل تكلفة"
+
+#. module: pc_construction_bridge
+#: model:ir.model.fields,field_description:pc_construction_bridge.field_project_task__display_name
+#: model:ir.model.fields,field_description:pc_construction_bridge.field_sale_order__display_name
+#: model:ir.model.fields,field_description:pc_construction_bridge.field_sub_project_budget__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_bridge
+#: model:ir.model.fields,field_description:pc_construction_bridge.field_project_task__id
+#: model:ir.model.fields,field_description:pc_construction_bridge.field_sale_order__id
+#: model:ir.model.fields,field_description:pc_construction_bridge.field_sub_project_budget__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_bridge
+#: model:ir.module.module,summary:base.module_pc_construction_bridge
+msgid "One confirmation fills the Construction app too"
+msgstr "تأكيد واحد يملأ تطبيق المقاولات أيضاً"
+
+#. module: pc_construction_bridge
+#: model:ir.model,name:pc_construction_bridge.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: pc_construction_bridge
+#: model:ir.model,name:pc_construction_bridge.model_sub_project_budget
+msgid "Sub Project Budget"
+msgstr "ميزانية المشروع الفرعي"
+
+#. module: pc_construction_bridge
+#: model:ir.model,name:pc_construction_bridge.model_project_task
+msgid "Task"
+msgstr "المهمة"
+
+#. module: pc_construction_bridge
+#. odoo-python
+#: code:addons/pc_construction_bridge/models/sale_order.py:0
+msgid "Unscheduled"
+msgstr "غير مجدول"
+
+#. module: pc_construction_bridge
+#: model:ir.model.fields,help:pc_construction_bridge.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"استخدم هذه الكلمات في العنوان لتحديد المهام الجديدة:\n"
+"\n"
+"        30h تخصيص ٣٠ ساعة للمهمة\n"
+"        #tags وضع وسوم على المهمة\n"
+"        @user تعيين المهمة لمستخدم\n"
+"        ! أولوية متوسطة\n"
+"        !! أولوية عالية\n"
+"        !!! أولوية عاجلة\n"
+"\n"
+"        التزم بالصيغة والترتيب الصحيحين، مثل: تحسين شاشة الإعدادات 5h #feature #v16 @Mitchell !"
+
+#. module: pc_construction_bridge
+#. odoo-python
+#: code:addons/pc_construction_bridge/models/sale_order.py:0
+msgid "Work order - %s"
+msgstr "أمر عمل - %s"
+

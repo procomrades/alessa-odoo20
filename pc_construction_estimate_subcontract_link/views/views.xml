@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="subcontract_form_allowance" model="ir.ui.view">
+        <field name="name">construction.subcontract.form.allowance</field>
+        <field name="model">construction.subcontract</field>
+        <field name="inherit_id"
+               ref="pc_construction_subcontract.subcontract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button name="action_load_from_estimate" type="object"
+                        string="حمّل البنود من التقدير"
+                        invisible="state != 'draft' or not estimate_id"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="estimate_id"
+                       readonly="state != 'draft'"
+                       options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//field[@name='balance_to_complete']" position="after">
+                <field name="allowance_total"
+                       invisible="not allowance_total"/>
+                <field name="allowance_variance"
+                       invisible="not allowance_total"
+                       decoration-danger="allowance_variance &lt; 0"/>
+                <field name="certified_allowance"
+                       invisible="not allowance_total"/>
+            </xpath>
+            <xpath expr="//field[@name='boq_line_ids']/list/field[@name='amount']"
+                   position="after">
+                <field name="estimated_cost" readonly="1" sum="المخصّص"/>
+                <field name="estimated_variance" readonly="1"
+                       sum="الفرق عن المخصّص"
+                       decoration-danger="estimated_variance &lt; 0"/>
+                <field name="estimate_share_percent" optional="hide"/>
+                <field name="estimated_unit_cost" optional="hide" readonly="1"/>
+                <field name="estimated_variance_percent" optional="hide"
+                       readonly="1"/>
+                <field name="is_quantity_renegotiated" optional="hide"
+                       readonly="1"/>
+                <field name="estimate_item_id" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="certificate_form_allowance" model="ir.ui.view">
+        <field name="name">
+            construction.subcontract.certificate.form.allowance
+        </field>
+        <field name="model">construction.subcontract.certificate</field>
+        <field name="inherit_id"
+               ref="pc_construction_subcontract.certificate_view_form"/>
+        <field name="arch" type="xml">
+            <!-- in the valuation group, under the cumulative figure it is
+                 about: the approver is looking at that number when the
+                 question "is this inside what we priced" has to occur to
+                 him, not on another page -->
+            <xpath expr="//field[@name='gross_amount']" position="after">
+                <field name="estimated_cost" readonly="1"
+                       invisible="not estimated_cost"/>
+                <field name="estimated_variance" readonly="1"
+                       invisible="not estimated_cost"
+                       decoration-danger="estimated_variance &lt; 0"/>
+                <field name="estimated_variance_percent" readonly="1"
+                       invisible="not estimated_cost"/>
+                <field name="is_over_allowance" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='period_amount']"
+                   position="after">
+                <field name="estimated_cost" readonly="1" sum="المخصّص"/>
+                <field name="estimated_variance" readonly="1"
+                       sum="الفرق عن المخصّص"
+                       decoration-danger="estimated_variance &lt; 0"/>
+                <field name="estimated_unit_cost" optional="hide"
+                       readonly="1"/>
+                <field name="estimate_item_id" optional="hide" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

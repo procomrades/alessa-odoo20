@@ -1,0 +1,222 @@
+# Arabic (ar_001) for pc_construction_owner_materials.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_owner_materials
+#: model:ir.module.module,description:base.module_pc_construction_owner_materials
+msgid ""
+"\n"
+"Client material, separated properly\n"
+"===================================\n"
+"\n"
+"Verified in Odoo 20's own code and measured on the test database: setting\n"
+"`owner_id` to a partner other than the company's own excludes the quant and\n"
+"the move line from valuation (`stock_account._should_exclude_for_valuation`).\n"
+"40 units owned by a client valued 0.000 beside 10 of ours at 2,500.000.\n"
+"\n"
+"Two things that measurement also showed, which this module answers:\n"
+"\n"
+"* `product.qty_available` does **not** separate ownership - it read 50. So\n"
+"  availability alone will happily hand a client's material to another job.\n"
+"* `owner_id` is one partner, so it cannot tell two of the same client's\n"
+"  projects apart. Separation is by **location per project**, under the\n"
+"  client's ownership.\n"
+"\n"
+"A move that would take one project's client material onto another is\n"
+"refused, and overriding it needs its own right and a reason.\n"
+""
+msgstr ""
+"\n"
+"مواد المالك، مفصولة كما يجب\n"
+"===========================\n"
+"مُتحقَّق منه في كود أودو ٢٠ نفسه ومقيس على قاعدة الاختبار: تحديد `owner_id`\n"
+"لشريك غير الشركة يستثني الكمية وسطر الحركة من التقييم. ٤٠ وحدة يملكها عميل\n"
+"قيمتها ٠٫٠٠٠ بجانب ١٠ من موادنا بـ٢٬٥٠٠٫٠٠٠.\n"
+"\n"
+"وأمران أظهرهما القياس أيضاً، وتجيب عنهما هذه الوحدة:\n"
+"\n"
+"* `product.qty_available` **لا** يفصل الملكية - قرأ ٥٠. فالتوفر وحده يسلّم\n"
+"  مواد عميل إلى وظيفة أخرى بلا تردد.\n"
+"* `owner_id` شريك واحد، فلا يفرّق بين مشروعين للعميل نفسه. فالفصل **بموقع\n"
+"  لكل مشروع**، تحت ملكية العميل.\n"
+"\n"
+"والحركة التي تنقل مواد مالك من مشروع إلى آخر مرفوضة، وتجاوزها يحتاج صلاحية\n"
+"خاصة وسبباً مكتوباً.\n"
+""
+
+#. module: pc_construction_owner_materials
+#. odoo-python
+#: code:addons/pc_construction_owner_materials/models/stock.py:0
+msgid "%(qty)s of %(product)s belongs to %(owner)s and was free-issued to %(source)s. Moving it to %(dest)s needs an authorised transfer: the client gave it for their own job."
+msgstr "%(qty)s من %(product)s تملكها %(owner)s وسُلّمت مجاناً لـ%(source)s. نقلها إلى %(dest)s يحتاج تحويلاً مصرّحاً: العميل أعطاها لوظيفته."
+
+#. module: pc_construction_owner_materials
+#. odoo-python
+#: code:addons/pc_construction_owner_materials/models/stock.py:0
+msgid "<p>%(loc)s created for %(owner)s. Receive the free-issued material into it with the Owner set, and it stays out of the company's valuation.</p>"
+msgstr "<p>أُنشئ %(loc)s لـ%(owner)s. استلم المواد المسلّمة مجاناً فيه مع تحديد المالك، فتبقى خارج تقييم الشركة.</p>"
+
+#. module: pc_construction_owner_materials
+#. odoo-python
+#: code:addons/pc_construction_owner_materials/models/stock.py:0
+msgid "<p>%(loc)s created for %(owner)s.</p><p><b>The Consignment setting is not switched on.</b> Until it is, the Owner field does not appear and the material cannot be marked as the client's - it would be valued as ours. Enable it in Inventory settings.</p>"
+msgstr "<p>أُنشئ %(loc)s لـ%(owner)s.</p><p><b>إعداد الأمانة غير مُفعّل.</b> وحتى يُفعّل، لا يظهر حقل المالك ولا يمكن تأشير المواد كملك للعميل - وستُقيَّم كملكنا. فعّله في إعدادات المخزون.</p>"
+
+#. module: pc_construction_owner_materials
+#. odoo-python
+#: code:addons/pc_construction_owner_materials/models/stock.py:0
+msgid "An authorised transfer of client material says why."
+msgstr "تحويل مواد المالك المصرّح يذكر السبب."
+
+#. module: pc_construction_owner_materials
+#: model:res.groups,name:pc_construction_owner_materials.group_owner_material_authoriser
+msgid "Authorise Client Material Transfers"
+msgstr "تصريح تحويل مواد المالك"
+
+#. module: pc_construction_owner_materials
+#: model_terms:ir.ui.view,arch_db:pc_construction_owner_materials.project_view_form_owner_material
+msgid "Client Material"
+msgstr "مواد المالك"
+
+#. module: pc_construction_owner_materials
+#: model:ir.model.fields,field_description:pc_construction_owner_materials.field_project_project__owner_material_location_id
+msgid "Client Material Store"
+msgstr "مخزن مواد المالك"
+
+#. module: pc_construction_owner_materials
+#: model:res.groups.privilege,name:pc_construction_owner_materials.res_groups_privilege_owner_material
+msgid "Client Materials"
+msgstr "مواد المالك"
+
+#. module: pc_construction_owner_materials
+#: model:ir.model.fields,field_description:pc_construction_owner_materials.field_stock_picking__is_owner_material
+#: model_terms:ir.ui.view,arch_db:pc_construction_owner_materials.stock_picking_view_list_owner
+msgid "Client material"
+msgstr "مواد المالك"
+
+#. module: pc_construction_owner_materials
+#. odoo-python
+#: code:addons/pc_construction_owner_materials/models/stock.py:0
+msgid "Client material - %s"
+msgstr "مواد المالك - %s"
+
+#. module: pc_construction_owner_materials
+#: model:ir.module.module,shortdesc:base.module_pc_construction_owner_materials
+msgid "Construction - Owner Materials"
+msgstr "مواد المالك"
+
+#. module: pc_construction_owner_materials
+#: model_terms:ir.ui.view,arch_db:pc_construction_owner_materials.project_view_form_owner_material
+msgid "Create the Client Material Store"
+msgstr "إنشاء مخزن مواد المالك"
+
+#. module: pc_construction_owner_materials
+#: model:ir.model.fields,field_description:pc_construction_owner_materials.field_project_project__display_name
+#: model:ir.model.fields,field_description:pc_construction_owner_materials.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_owner_materials.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_owner_materials
+#: model:ir.module.module,summary:base.module_pc_construction_owner_materials
+msgid "Free-issued client material, kept out of our books and off other jobs"
+msgstr "مواد المالك المسلّمة مجاناً، خارج دفاترنا وبعيدة عن وظائف أخرى"
+
+#. module: pc_construction_owner_materials
+#: model:ir.model.fields,field_description:pc_construction_owner_materials.field_project_project__id
+#: model:ir.model.fields,field_description:pc_construction_owner_materials.field_stock_move_line__id
+#: model:ir.model.fields,field_description:pc_construction_owner_materials.field_stock_picking__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_owner_materials
+#: model:ir.model.fields,field_description:pc_construction_owner_materials.field_project_project__owner_partner_id
+msgid "Material Owner"
+msgstr "مالك المواد"
+
+#. module: pc_construction_owner_materials
+#: model_terms:ir.ui.view,arch_db:pc_construction_owner_materials.project_view_form_owner_material
+msgid ""
+"Material the client free-issues is held here under\n"
+"                        their ownership: it stays out of the company's stock\n"
+"                        valuation, and it cannot be moved onto another job\n"
+"                        without an authorised transfer. Creating the store\n"
+"                        moves nothing and changes nobody's ownership."
+msgstr ""
+"المواد التي يسلّمها العميل مجاناً تُحفظ هنا\n"
+"                        تحت ملكيته: تبقى خارج تقييم مخزون الشركة،\n"
+"                        ولا يمكن نقلها إلى وظيفة أخرى\n"
+"                        دون تحويل مصرّح. وإنشاء المخزن\n"
+"                        لا ينقل شيئاً ولا يغيّر ملكية أحد."
+
+#. module: pc_construction_owner_materials
+#. odoo-python
+#: code:addons/pc_construction_owner_materials/models/stock.py:0
+msgid "Moving a client's material between jobs needs the client material authoriser right."
+msgstr "نقل مواد المالك بين الوظائف يحتاج صلاحية مصرّح مواد المالك."
+
+#. module: pc_construction_owner_materials
+#: model:res.groups.privilege,placeholder:pc_construction_owner_materials.res_groups_privilege_owner_material
+msgid "No"
+msgstr "لا"
+
+#. module: pc_construction_owner_materials
+#: model:ir.model,name:pc_construction_owner_materials.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "حركات المواد"
+
+#. module: pc_construction_owner_materials
+#: model:ir.model,name:pc_construction_owner_materials.model_project_project
+msgid "Project"
+msgstr "المشروع"
+
+#. module: pc_construction_owner_materials
+#. odoo-python
+#: code:addons/pc_construction_owner_materials/models/stock.py:0
+msgid "Say which client owns the material before making the store: stock with no owner is the company's own."
+msgstr "حدّد مالك المواد قبل إنشاء المخزن: المخزون بلا مالك هو ملك الشركة."
+
+#. module: pc_construction_owner_materials
+#: model:ir.model.fields,help:pc_construction_owner_materials.field_project_project__owner_partner_id
+msgid "The client who owns the free-issued material. Stock carrying an owner is excluded from the company's valuation."
+msgstr "العميل المالك للمواد المسلّمة مجاناً. المخزون الذي يحمل مالكاً مستثنى من تقييم الشركة."
+
+#. module: pc_construction_owner_materials
+#. odoo-python
+#: code:addons/pc_construction_owner_materials/models/stock.py:0
+msgid "This company has no warehouse to put it in."
+msgstr "هذه الشركة بلا مستودع يُوضع فيه."
+
+#. module: pc_construction_owner_materials
+#: model:ir.model.fields,help:pc_construction_owner_materials.field_stock_picking__is_owner_material
+msgid "This transfer touches a project's free-issued client material, so it carries no cost into the company's books."
+msgstr "هذا التحويل يمس مواد مالك مسلّمة مجاناً لمشروع، فلا يحمل تكلفة إلى دفاتر الشركة."
+
+#. module: pc_construction_owner_materials
+#: model:ir.model,name:pc_construction_owner_materials.model_stock_picking
+msgid "Transfer"
+msgstr "تحويل"
+
+#. module: pc_construction_owner_materials
+#: model:ir.model.fields,help:pc_construction_owner_materials.field_project_project__owner_material_location_id
+msgid "Where this project's free-issued client material is held. One per project, because ownership alone cannot tell two of the same client's jobs apart."
+msgstr "أين تُحفظ مواد المالك المسلّمة مجاناً لهذا المشروع. واحد لكل مشروع، لأن الملكية وحدها لا تفرّق بين وظيفتين للعميل نفسه."
+
+#. module: pc_construction_owner_materials
+#. odoo-python
+#: code:addons/pc_construction_owner_materials/models/stock.py:0
+msgid "the client"
+msgstr "العميل"
+

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_desk_view_form" model="ir.ui.view">
+        <field name="name">project.project.form.desk</field>
+        <field name="model">project.project</field>
+        <field name="priority">8</field>
+        <field name="arch" type="xml">
+            <form string="Job" create="false" edit="false">
+                <sheet>
+                    <div class="oe_button_box" name="desk_buttons">
+                        <button name="action_desk_contract" type="object"
+                                class="oe_stat_button" icon="fa-file-text-o">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Contract</span>
+                            </div>
+                        </button>
+                        <button name="action_desk_board" type="object"
+                                class="oe_stat_button" icon="fa-tasks">
+                            <div class="o_stat_info">
+                                <field name="task_count" class="o_stat_value"/>
+                                <span class="o_stat_text">Work items</span>
+                            </div>
+                        </button>
+                        <button name="action_desk_measure" type="object"
+                                class="oe_stat_button" icon="fa-pencil-square-o">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Measure</span>
+                                <span class="o_stat_text">work</span>
+                            </div>
+                        </button>
+                        <button name="action_desk_purchases" type="object"
+                                class="oe_stat_button" icon="fa-shopping-cart">
+                            <div class="o_stat_info">
+                                <field name="commitment_remaining"
+                                       widget="monetary" class="o_stat_value"/>
+                                <span class="o_stat_text">On order</span>
+                            </div>
+                        </button>
+                        <button name="action_desk_subcontracts" type="object"
+                                class="oe_stat_button" icon="fa-users">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Subcontracts</span>
+                            </div>
+                        </button>
+                        <button name="action_desk_certificates" type="object"
+                                class="oe_stat_button" icon="fa-money">
+                            <div class="o_stat_info">
+                                <field name="certificate_count"
+                                       class="o_stat_value"/>
+                                <span class="o_stat_text">Certificates</span>
+                            </div>
+                        </button>
+                        <button name="action_desk_drawings" type="object"
+                                class="oe_stat_button" icon="fa-map-o">
+                            <div class="o_stat_info">
+                                <field name="drawing_pending"
+                                       class="o_stat_value"/>
+                                <span class="o_stat_text">Drawings awaited</span>
+                            </div>
+                        </button>
+                        <button name="action_desk_inspections" type="object"
+                                class="oe_stat_button" icon="fa-search">
+                            <div class="o_stat_info">
+                                <field name="inspection_open"
+                                       class="o_stat_value"/>
+                                <span class="o_stat_text">Open inspections</span>
+                            </div>
+                        </button>
+                        <button name="action_desk_variations" type="object"
+                                class="oe_stat_button" icon="fa-exchange">
+                            <div class="o_stat_info">
+                                <field name="variation_pending"
+                                       class="o_stat_value"/>
+                                <span class="o_stat_text">Variations pending</span>
+                            </div>
+                        </button>
+                        <button name="action_desk_handovers" type="object"
+                                class="oe_stat_button" icon="fa-handshake-o">
+                            <div class="o_stat_info">
+                                <field name="handover_count"
+                                       class="o_stat_value"/>
+                                <span class="o_stat_text">Handovers</span>
+                            </div>
+                        </button>
+                        <button name="action_desk_closure" type="object"
+                                class="oe_stat_button"
+                                icon="fa-flag-checkered">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Closure</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <h3><field name="partner_id" readonly="1"/></h3>
+                    </div>
+
+                    <group>
+                        <group string="The money" name="money">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="contract_id" readonly="1"/>
+                            <field name="recognised_revenue" readonly="1"/>
+                            <field name="recognised_cost" readonly="1"/>
+                            <field name="commitment_remaining" readonly="1"/>
+                            <field name="received_not_invoiced" readonly="1"/>
+                        </group>
+                        <group string="The site" name="site">
+                            <field name="owner_partner_id" readonly="1"
+                                   invisible="not owner_partner_id"/>
+                            <field name="owner_material_location_id"
+                                   readonly="1"
+                                   invisible="not owner_material_location_id"/>
+                            <field name="user_id" readonly="1"/>
+                            <field name="date_start" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="What is waiting" name="waiting">
+                        <field name="waiting_count" invisible="1"/>
+                        <field name="next_actions" nolabel="1" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="project_task_measure_list" model="ir.ui.view">
+        <field name="name">project.task.list.measure</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <!-- one pass through the site is one pass through this list:
+                 type the month's figure against every item and save once -->
+            <list editable="bottom" create="false" delete="false"
+                  default_order="stage_id, sequence">
+                <field name="stage_id" readonly="1" optional="show"/>
+                <field name="name" readonly="1"/>
+                <field name="boq_uom_id" readonly="1" string="Unit"/>
+                <field name="qty_agreed" readonly="1"/>
+                <field name="qty_executed"/>
+                <field name="qty_remaining" readonly="1"/>
+                <field name="progress_percent"
+                       readonly="1"/>
+                <!-- not optional: both of these refuse the measure being
+                     typed, and an optional column added after the screen
+                     was first used starts hidden for everybody who used it -->
+                <field name="check_open" readonly="1" string="Checks open"/>
+                <field name="blocking_drawing_count" readonly="1"
+                       string="Drawings awaited"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="project_desk_view_list" model="ir.ui.view">
+        <field name="name">project.project.list.desk</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <list create="false"
+                  decoration-warning="waiting_count &gt; 0">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="contract_id"/>
+                <field name="waiting_count" string="Waiting"/>
+                <field name="drawing_pending" string="Drawings"/>
+                <field name="inspection_open" string="Inspections"/>
+                <field name="variation_pending" string="Variations"/>
+                <field name="recognised_cost"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="project_desk_action" model="ir.actions.act_window">
+        <field name="name">Jobs</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('contract_id', '!=', False)]</field>
+        <field name="context">{'form_view_ref':
+            'pc_construction_desk.project_desk_view_form',
+            'list_view_ref':
+            'pc_construction_desk.project_desk_view_list'}</field>
+    </record>
+</odoo>

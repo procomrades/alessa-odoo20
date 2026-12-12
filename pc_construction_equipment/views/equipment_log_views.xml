@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equipment_log_view_list" model="ir.ui.view">
+        <field name="name">construction.equipment.log.list</field>
+        <field name="model">construction.equipment.log</field>
+        <field name="arch" type="xml">
+            <list string="كشوف تشغيل المعدات">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="project_id"/>
+                <field name="cost_node_id" optional="show"/>
+                <field name="machine_count"/>
+                <field name="total_hours" sum="الساعات"/>
+                <field name="total_days" sum="الأيام"/>
+                <field name="rented_cost" sum="الإيجار" optional="show"/>
+                <field name="total_cost" sum="التكلفة"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'confirmed'"
+                       decoration-danger="state == 'cancel'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipment_log_view_form" model="ir.ui.view">
+        <field name="name">construction.equipment.log.form</field>
+        <field name="model">construction.equipment.log</field>
+        <field name="arch" type="xml">
+            <form string="كشف تشغيل المعدات">
+                <header>
+                    <button name="action_confirm" type="object" string="اعتماد"
+                            class="btn-primary" invisible="state != 'draft'"
+                            groups="pc_construction_equipment.group_equipment_manager"/>
+                    <button name="action_cancel" type="object" string="إلغاء"
+                            invisible="state == 'cancel'"
+                            groups="pc_construction_equipment.group_equipment_manager"/>
+                    <button name="action_draft" type="object"
+                            string="إعادة إلى مسوّدة"
+                            invisible="state != 'cancel'"
+                            groups="pc_construction_equipment.group_equipment_manager"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed"/>
+                </header>
+                <!-- the refusal, before the press -->
+                <div class="alert alert-warning" role="status"
+                     invisible="not confirm_blockers">
+                    <field name="confirm_blockers" readonly="1" nolabel="1"/>
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_analytic_lines" type="object"
+                                class="oe_stat_button" icon="fa-list"
+                                invisible="not analytic_line_count">
+                            <div class="o_stat_info">
+                                <field name="analytic_line_count"
+                                       class="o_stat_value"/>
+                                <span class="o_stat_text">سطر تحليلي</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date"
+                                   readonly="state != 'draft'"/>
+                            <field name="project_id"
+                                   readonly="state != 'draft'"/>
+                            <field name="cost_node_id"
+                                   readonly="state != 'draft'"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="machine_count"/>
+                            <field name="total_hours"/>
+                            <field name="total_days"/>
+                            <field name="owned_cost"/>
+                            <field name="rented_cost"/>
+                            <field name="total_cost"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="المعدات" name="machines">
+                            <field name="line_ids" limit="200"
+                                   readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="equipment_id"/>
+                                    <field name="ownership" readonly="1"/>
+                                    <field name="billing_basis" readonly="1"/>
+                                    <field name="supplier_id" readonly="1"
+                                           optional="hide"/>
+                                    <field name="operator_id" optional="show"/>
+                                    <field name="quantity_used"/>
+                                    <field name="rate_applied" readonly="1"/>
+                                    <field name="total_cost" readonly="1"
+                                           sum="التكلفة"/>
+                                    <field name="cost_node_id"
+                                           optional="hide"
+                                           domain="[('project_id', '=', parent.project_id)]"/>
+                                    <field name="notes" optional="hide"/>
+                                    <field name="currency_id"
+                                           column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="ملاحظات" name="note">
+                            <field name="note" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="equipment_log_view_search" model="ir.ui.view">
+        <field name="name">construction.equipment.log.search</field>
+        <field name="model">construction.equipment.log</field>
+        <field name="arch" type="xml">
+            <search string="كشوف تشغيل المعدات">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="cost_node_id"/>
+                <filter name="draft" string="مسوّدة"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="مُعتمد"
+                        domain="[('state', '=', 'confirmed')]"/>
+                <separator/>
+                <filter name="this_month" string="هذا الشهر"
+                        domain="[('date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_project" string="المشروع"
+                            context="{'group_by': 'project_id'}"/>
+                    <filter name="group_node" string="عقدة التكلفة"
+                            context="{'group_by': 'cost_node_id'}"/>
+                    <filter name="group_date" string="التاريخ"
+                            context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="equipment_log_action" model="ir.actions.act_window">
+        <field name="name">كشوف تشغيل المعدات</field>
+        <field name="res_model">construction.equipment.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiley_face">
+                لا كشوف تشغيل.
+            </p>
+            <p>
+                كشف واحد لكل يوم ولكل جزء من المشروع. اعتماده يكتب السطور
+                التحليلية، فتظهر تكلفة المعدات على العقدة بجوار المواد
+                والعمالة والمقاولين.
+            </p>
+        </field>
+    </record>
+</odoo>

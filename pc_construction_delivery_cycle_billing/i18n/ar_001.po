@@ -1,0 +1,216 @@
+# Arabic (ar_001) for pc_construction_delivery_cycle_billing.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.module.module,description:base.module_pc_construction_delivery_cycle_billing
+msgid ""
+"\n"
+"The bridge between the delivery cycle and contracting billing.\n"
+"\n"
+"A delivery cycle plans the work the same way for every company. How the work\n"
+"is billed is not the same: a contractor certifies value against a contract, a\n"
+"kitchen fit-out invoices from the order. This module is what makes a payment\n"
+"stage raise a payment certificate, and it installs by itself wherever both\n"
+"sides are present.\n"
+""
+msgstr ""
+"\n"
+"مراحل الدفع ترفع شهادات دفع\n"
+"===========================\n"
+"الجسر بين دورة التنفيذ وفوترة المقاولات.\n"
+"\n"
+"دورة التنفيذ تخطّط العمل بالطريقة نفسها في كل شركة. أما طريقة الفوترة فلا:\n"
+"المقاول يشهد بقيمة على عقد، وشركة التجهيز الداخلي تفوتر من الأمر. هذه\n"
+"الوحدة هي التي تجعل مرحلة الدفع ترفع شهادة دفع، وتُثبّت نفسها حيث يوجد\n"
+"الطرفان.\n"
+""
+
+#. module: pc_construction_delivery_cycle_billing
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle_billing/models/sale_order.py:0
+msgid "%(order)s already has the contract %(contract)s. A second contract from one accepted quotation would bill the customer twice for the same work."
+msgstr "%(order)s له العقد %(contract)s بالفعل. عقد ثانٍ من عرض سعر مقبول واحد يفاتر العميل مرتين على العمل نفسه."
+
+#. module: pc_construction_delivery_cycle_billing
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle_billing/models/sale_order.py:0
+msgid "%(order)s has no record of the customer accepting it. Confirming an order is something we do; accepting it is something they do. Record the signature, or the letter or email they accepted on, before opening a contract."
+msgstr "%(order)s لا يحمل سجلاً بقبول العميل له. تأكيد الأمر شيء نفعله نحن، وقبوله شيء يفعلونه هم. سجّل التوقيع أو الخطاب أو البريد الذي قبلوا عليه قبل فتح عقد."
+
+#. module: pc_construction_delivery_cycle_billing
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle_billing/models/certificate_from_board.py:0
+msgid "%s has no project, so there is no board to measure from."
+msgstr "%s بلا مشروع، فلا لوح يُقاس منه."
+
+#. module: pc_construction_delivery_cycle_billing
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle_billing/models/certificate_from_board.py:0
+msgid "%s is no longer a draft, so its measure is fixed."
+msgstr "%s لم يبق مسوّدة، فقياسه ثابت."
+
+#. module: pc_construction_delivery_cycle_billing
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle_billing/models/certificate_from_board.py:0
+msgid "<p>Left alone, because the board has no figure for them yet: %s</p>"
+msgstr "<p>تُركت كما هي، لأن اللوح لا يحمل لها رقماً بعد: %s</p>"
+
+#. module: pc_construction_delivery_cycle_billing
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle_billing/models/certificate_from_board.py:0
+msgid "<p>Measured from the board: %(count)s item(s).</p><p>%(detail)s</p>%(skipped)s"
+msgstr "<p>مقيسة من اللوح: %(count)s بند.</p><p>%(detail)s</p>%(skipped)s"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_project_milestone__certificate_id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_project_task__certificate_id
+msgid "Certificate"
+msgstr "الشهادة"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.module.module,shortdesc:base.module_pc_construction_delivery_cycle_billing
+msgid "Construction - Delivery Cycle Billing"
+msgstr "فوترة دورة التنفيذ"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model,name:pc_construction_delivery_cycle_billing.model_construction_contract
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_sale_order__construction_contract_id
+msgid "Construction Contract"
+msgstr "عقد مقاولة"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_construction_contract__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_construction_payment_certificate__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_construction_payment_certificate_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_project_milestone__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_project_task__display_name
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_sale_order__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_construction_contract__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_construction_payment_certificate__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_construction_payment_certificate_line__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_project_milestone__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_project_task__id
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_sale_order__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model,name:pc_construction_delivery_cycle_billing.model_construction_payment_certificate
+msgid "Interim Payment Certificate"
+msgstr "شهادة دفع مرحلية"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle_billing.payment_certificate_form_board
+msgid "Measure from the Board"
+msgstr "قياس من اللوح"
+
+#. module: pc_construction_delivery_cycle_billing
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle_billing/models/project_task.py:0
+msgid "No open contract on %s, so the stage cannot be certified."
+msgstr "لا عقد مفتوح على %s، فلا يمكن الشهادة بالمرحلة."
+
+#. module: pc_construction_delivery_cycle_billing
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle_billing/models/certificate_from_board.py:0
+msgid "No task on %(project)s carries an item reference and an agreed quantity, so there is nothing to measure. A board planned from an accepted quotation does."
+msgstr "لا مهمة على %(project)s تحمل مرجع بند وكمية متفق عليها، فلا شيء يُقاس. واللوح المخطط من عرض سعر مقبول يحملهما."
+
+#. module: pc_construction_delivery_cycle_billing
+#. odoo-python
+#: code:addons/pc_construction_delivery_cycle_billing/models/certificate_from_board.py:0
+msgid "Nothing on the board is measured yet. Record what is built on the tasks, and the certificate follows."
+msgstr "لا شيء على اللوح مقيس بعد. سجّل المنفَّذ على المهام، والشهادة تتبع."
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_construction_payment_certificate_line__task_id
+msgid "On the board"
+msgstr "على اللوح"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model,name:pc_construction_delivery_cycle_billing.model_construction_payment_certificate_line
+msgid "Payment Certificate Line"
+msgstr "سطر شهادة دفع"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.module.module,summary:base.module_pc_construction_delivery_cycle_billing
+msgid "Payment stages raise payment certificates"
+msgstr "مراحل الدفع ترفع شهادات دفع"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model,name:pc_construction_delivery_cycle_billing.model_project_milestone
+msgid "Project Milestone"
+msgstr "مرحلة المشروع"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model.fields,field_description:pc_construction_delivery_cycle_billing.field_construction_contract__sale_order_id
+msgid "Sale Order"
+msgstr "أمر البيع"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model,name:pc_construction_delivery_cycle_billing.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_delivery_cycle_billing.payment_certificate_form_board
+msgid "Take each item's quantity from the task the site                               updates, instead of typing the same measurement                               a second time."
+msgstr "خذ كمية كل بند من المهمة التي يحدّثها                               الموقع، بدل كتابة القياس نفسه                               مرة ثانية."
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model,name:pc_construction_delivery_cycle_billing.model_project_task
+msgid "Task"
+msgstr "المهمة"
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model.fields,help:pc_construction_delivery_cycle_billing.field_construction_contract__sale_order_id
+msgid "The order whose confirmation wrote this contract and its plan."
+msgstr "الأمر الذي كتب تأكيده هذا العقد وخطته."
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model.fields,help:pc_construction_delivery_cycle_billing.field_construction_payment_certificate_line__task_id
+msgid "The task this item is built under. Opening it shows who measured the quantity and what was checked."
+msgstr "المهمة التي يُنفَّذ هذا البند تحتها. فتحها يُظهر من قاس الكمية وما فُحص."
+
+#. module: pc_construction_delivery_cycle_billing
+#: model:ir.model.fields,help:pc_construction_delivery_cycle_billing.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"استخدم هذه الكلمات في العنوان لتحديد المهام الجديدة:\n"
+"\n"
+"        30h تخصيص ٣٠ ساعة للمهمة\n"
+"        #tags وضع وسوم على المهمة\n"
+"        @user تعيين المهمة لمستخدم\n"
+"        ! أولوية متوسطة\n"
+"        !! أولوية عالية\n"
+"        !!! أولوية عاجلة\n"
+"\n"
+"        التزم بالصيغة والترتيب الصحيحين، مثل: تحسين شاشة الإعدادات 5h #feature #v16 @Mitchell !"
+

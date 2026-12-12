@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="drawing_view_form_cycle" model="ir.ui.view">
+        <field name="name">construction.drawing.form.cycle</field>
+        <field name="model">construction.drawing</field>
+        <field name="inherit_id" ref="pc_construction_drawings.drawing_view_form"/>
+        <field name="arch" type="xml">
+            <field name="drawing_type" position="after">
+                <field name="cycle_stage_id" options="{'no_create': True}"/>
+                <field name="is_mandatory"
+                       invisible="not cycle_stage_id"/>
+                <field name="is_released" readonly="1"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="drawing_view_list_cycle" model="ir.ui.view">
+        <field name="name">construction.drawing.list.cycle</field>
+        <field name="model">construction.drawing</field>
+        <field name="inherit_id" ref="pc_construction_drawings.drawing_view_list"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="cycle_stage_id" optional="show"/>
+                <field name="is_mandatory" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="project_task_form_drawings" model="ir.ui.view">
+        <field name="name">project.task.form.drawings</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="pc_construction_delivery_cycle.project_task_form_cycle"/>
+        <field name="arch" type="xml">
+            <field name="stage_reached" position="after">
+                <field name="blocking_drawing_count" readonly="1"
+                       invisible="not cycle_stage_id"/>
+            </field>
+            <xpath expr="//page[@name='cycle_checks']" position="after">
+                <page string="Drawings Awaited" name="cycle_drawings"
+                      invisible="not blocking_drawing_count">
+                    <div class="alert alert-warning" role="status">
+                        This work is not released to be built until these
+                        come back approved.
+                    </div>
+                    <field name="blocking_drawing_ids" readonly="1">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="discipline_id"/>
+                            <field name="current_revision"/>
+                            <field name="planned_submission_date"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="cycle_stage_form_drawings" model="ir.ui.view">
+        <field name="name">construction.cycle.form.drawings</field>
+        <field name="model">construction.cycle</field>
+        <field name="inherit_id" ref="pc_construction_delivery_cycle.cycle_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_ids']/list" position="inside">
+                <field name="drawing_requirement_count" string="Drawings"
+                       optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="cycle_stage_view_form_drawings" model="ir.ui.view">
+        <field name="name">construction.cycle.stage.form.drawings</field>
+        <field name="model">construction.cycle.stage</field>
+        <field name="inherit_id"
+               ref="pc_construction_delivery_cycle.cycle_stage_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='checklist']" position="after">
+                <separator string="Drawings this stage requires"/>
+                <div class="text-muted">
+                    Confirming a quotation on this cycle raises these as
+                    drafts on the job. Each mandatory one holds this stage's
+                    work until it comes back approved - a drawing nobody
+                    remembered to raise is a drawing that never blocked
+                    anything.
+                </div>
+                <field name="drawing_requirement_ids">
+                    <list editable="bottom">
+                        <field name="sequence" widget="handle"/>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="discipline_id"/>
+                        <field name="drawing_type"/>
+                        <field name="is_mandatory"/>
+                        <field name="lead_days"/>
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="task_card_drawings_awaited" model="ir.ui.view">
+        <field name="name">project.task.card.drawings.awaited</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_card"/>
+        <field name="arch" type="xml">
+            <!-- On the card, because the card is where the work is closed.
+                 Dragging it to a finished column is refused when a mandatory
+                 drawing for that stage is not approved - and the count that
+                 refuses it lived on the task form and on an optional column
+                 of the measure list, so the crew met it only as an error
+                 after the drag. -->
+            <xpath expr="//field[@name='name']" position="after">
+                <span t-if="record.blocking_drawing_count.raw_value"
+                      class="badge text-bg-warning ms-1"
+                      title="رسومات لم تُعتمد بعد، فالعمل غير مُفرَج عنه للتنفيذ">
+                    <i class="fa fa-file-o me-1" role="img"/>
+                    <field name="blocking_drawing_count"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
+</odoo>

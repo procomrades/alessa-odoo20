@@ -1,4 +1,4 @@
-# تصميم: مرحلة التقدير — `alessa_estimating`
+# تصميم: مرحلة التقدير — `pc_construction_estimating`
 
 مقيس على ملف حقيقي: تسعير فيلا مفتاح كامل، أوشن هوم للمقاولات
 (التفصيل في `docs/estimating-gap.md`).

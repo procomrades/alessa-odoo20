@@ -31,43 +31,43 @@ whose name joins two others is the join and depends on both.
 
 | Module | What it carries |
 |---|---|
-| `alessa_kw_base` | 98-account KWD chart, `KUWAIT_BANKS`, report fixes |
-| `alessa_cost_hierarchy` | `construction.cost.node`, budgets and versions, `cost_node_id` on `account.analytic.line`, the `construction.cost.node.mixin` for document lines, and `_cost_element()` — the one classification the whole breakdown reads |
-| `alessa_delivery_cycle` | `construction.cycle` and its stages — the spine a job advances along |
+| `pc_kw_base` | 98-account KWD chart, `KUWAIT_BANKS`, report fixes |
+| `pc_construction_cost_hierarchy` | `construction.cost.node`, budgets and versions, `cost_node_id` on `account.analytic.line`, the `construction.cost.node.mixin` for document lines, and `_cost_element()` — the one classification the whole breakdown reads |
+| `pc_construction_delivery_cycle` | `construction.cycle` and its stages — the spine a job advances along |
 
 **Commercial** — what was sold, what is owed.
 
 | Module | What it carries |
 |---|---|
-| `alessa_tender_management` | tenders, bid opening ladder, submission checklist |
-| `alessa_estimating` | `construction.estimate`, drivers, items, nine cost elements |
-| `alessa_kw_villa_templates` | two villa quotation templates |
-| `alessa_contracting_billing` | `construction.contract`, BoQ, payment certificates, retention, advances, revenue recognition |
-| `alessa_subcontractor_ipc` | subcontracts, their BoQ and certificates, advances, retention |
-| `alessa_purchase_selection` | quotation comparison and the choice between them |
+| `pc_construction_tender` | tenders, bid opening ladder, submission checklist |
+| `pc_construction_estimating` | `construction.estimate`, drivers, items, nine cost elements |
+| `pc_kw_villa_templates` | two villa quotation templates |
+| `pc_construction_billing` | `construction.contract`, BoQ, payment certificates, retention, advances, revenue recognition |
+| `pc_construction_subcontract` | subcontracts, their BoQ and certificates, advances, retention |
+| `pc_construction_purchase_selection` | quotation comparison and the choice between them |
 
 **Site and cost** — what it actually took.
 
 | Module | What it carries |
 |---|---|
-| `alessa_labour_costing` | crew sheets → timesheets → cost node; site rate and trade |
-| `alessa_equipment_costing` | fleet register, daily plant sheets, owned vs hired actuals |
-| `alessa_material_requisition` | requisitions and their approval |
-| `alessa_owner_materials` | free-issued client material, off our books |
-| `alessa_site_petty_cash` | per-site custody: float, top-up, vouchers, settlement |
-| `alessa_overhead_allocation` | periodic overhead onto jobs |
-| `alessa_work_inspection` | inspection holding the quantity it covers |
-| `alessa_drawing_register` | drawings, revisions, transmittals, the consultant's answer |
-| `alessa_field_service` | site visits as FSM tasks |
+| `pc_construction_labour` | crew sheets → timesheets → cost node; site rate and trade |
+| `pc_construction_equipment` | fleet register, daily plant sheets, owned vs hired actuals |
+| `pc_construction_requisition` | requisitions and their approval |
+| `pc_construction_owner_materials` | free-issued client material, off our books |
+| `pc_construction_petty_cash` | per-site custody: float, top-up, vouchers, settlement |
+| `pc_construction_overhead` | periodic overhead onto jobs |
+| `pc_construction_inspection` | inspection holding the quantity it covers |
+| `pc_construction_drawings` | drawings, revisions, transmittals, the consultant's answer |
+| `pc_construction_field_service` | site visits as FSM tasks |
 
 **Governance and money held**
 
 | Module | What it carries |
 |---|---|
-| `alessa_project_lifecycle` | variations, handover, snags, financial closure |
-| `alessa_project_bonds` | letters of guarantee, cash margins, CAR insurance |
-| `alessa_kw_payroll` | Labour Law 6/2010: indemnity, WPS files, Article 64 overtime |
-| `alessa_moci_audit_pack` | the ministry audit bundle |
+| `pc_construction_lifecycle` | variations, handover, snags, financial closure |
+| `pc_construction_bonds` | letters of guarantee, cash margins, CAR insurance |
+| `pc_kw_payroll` | Labour Law 6/2010: indemnity, WPS files, Article 64 overtime |
+| `pc_kw_moci_audit_pack` | the ministry audit bundle |
 
 **Joins** — each knows two concerns and is named for the join. Three are
 `auto_install`: wherever both halves are present, the rule applies, because
@@ -75,28 +75,28 @@ a rule that has to be remembered gets forgotten.
 
 | Module | Joins | Auto |
 |---|---|---|
-| `alessa_estimate_boq_link` | estimate → contract BoQ | |
-| `alessa_estimate_subcontract_link` | estimate → subcontract | |
-| `alessa_boq_cost_link` | BoQ → cost node | |
-| `alessa_delivery_cycle_billing` | cycle stage → certificate | |
-| `alessa_drawing_cycle` | released drawings gate a stage | |
-| `alessa_labour_overtime_link` | crew sheet overtime → Article 64 rates | ✓ |
-| `alessa_project_bonds_closure` | outstanding guarantee blocks closure | ✓ |
-| `alessa_tender_bonds_link` | tender bond gates submission, follows award | ✓ |
-| `alessa_kw_cost_elements` | the Kuwaiti chart's nine direct-cost accounts → cost elements | ✓ |
+| `pc_construction_estimate_boq_link` | estimate → contract BoQ | |
+| `pc_construction_estimate_subcontract_link` | estimate → subcontract | |
+| `pc_construction_boq_cost_link` | BoQ → cost node | |
+| `pc_construction_delivery_cycle_billing` | cycle stage → certificate | |
+| `pc_construction_drawing_cycle` | released drawings gate a stage | |
+| `pc_construction_labour_overtime_link` | crew sheet overtime → Article 64 rates | ✓ |
+| `pc_construction_bonds_closure` | outstanding guarantee blocks closure | ✓ |
+| `pc_construction_tender_bonds_link` | tender bond gates submission, follows award | ✓ |
+| `pc_kw_cost_elements` | the Kuwaiti chart's nine direct-cost accounts → cost elements | ✓ |
 
 **Presentation** — the vendor app's screens, governed. All three depend on
 `tk_construction_management`, so they install only where it does.
 
-`alessa_construction_menus`, `alessa_construction_desk`,
-`alessa_construction_bridge`
+`pc_construction_menus`, `pc_construction_desk`,
+`pc_construction_bridge`
 
 ### Which database has what
 
-`alessa_contracting` carries 33 of the 34 (`alessa_field_service` is not
+`alessa_contracting` carries 33 of the 34 (`pc_construction_field_service` is not
 installed there — run its tests against a sibling). `alessa_aluminium` and
 `alessa_kitchens` carry 29 each: the shared Kuwait, payroll, bonds and
-costing spine, the universal site modules, plus `alessa_field_service`,
+costing spine, the universal site modules, plus `pc_construction_field_service`,
 which they have and contracting does not. That is why the siblings run
 **more** tests than contracting, not fewer.
 
@@ -104,9 +104,9 @@ Deliberately **not** on the siblings, and why:
 
 | Absent | Because |
 |---|---|
-| `alessa_construction_menus`, `_desk`, `_bridge` | all three depend on `tk_construction_management`, which is uninstalled there; installing them pulls the whole vendor app in |
-| `alessa_kw_villa_templates` | villa quotation templates — a contracting product, not a fabrication one |
-| `alessa_owner_materials` | free-issued client material is a main-contract arrangement |
+| `pc_construction_menus`, `_desk`, `_bridge` | all three depend on `tk_construction_management`, which is uninstalled there; installing them pulls the whole vendor app in |
+| `pc_kw_villa_templates` | villa quotation templates — a contracting product, not a fabrication one |
+| `pc_construction_owner_materials` | free-issued client material is a main-contract arrangement |
 
 ## Module naming and layering
 
@@ -123,24 +123,25 @@ The models already obey this. Every one is `construction.*` or `hr.kw.*`,
 and no field carries the name — a country is a market and is fine and
 useful (`hr.kw.wps.export`, the Kuwaiti chart); a customer is not.
 
-**The 34 module directories do not yet obey it.** They carry the `alessa_`
-prefix, written in before the build and followed throughout. Renaming them
-is a migration, not a find-and-replace — `ir_module_module.name`,
-`ir_model_data.module` and field module ownership all have to move in each
-of the three databases — and it is outstanding work, not settled practice.
-Until it is done, **do not add a new module under the old prefix**: name it
-for its concern.
+**Done, 2026-12-12.** All 34 modules were renamed off the client prefix:
+`pc_construction_*` for the construction domain and `pc_kw_*` for the
+Kuwait localisation. The migration — directories, ~19,000 identifier
+references, and `ir_module_module.name`, `ir_module_module_dependency.name`
+and `ir_model_data.module` in each of the three databases — is recorded in
+`docs/rename-plan.md`, which keeps the old names in its map on purpose.
 
-One concern per module, named `<domain>_<concern>`. A module that joins two
-others is named for the join and depends on both — `estimate_boq_link`,
-`boq_cost_link`, `drawing_cycle`, currently carrying the prefix.
+One concern per module, named `pc_<domain>_<concern>`: `pc_` is the vendor
+namespace, so a module of ours cannot collide with another author's of the
+same name. A module that joins two others is named for the join and depends
+on both — `pc_construction_estimate_boq_link`,
+`pc_construction_boq_cost_link`, `pc_construction_drawing_cycle`.
 
 Keep the dependency direction honest. A module must not learn about a concern
-that lives above it: `alessa_drawing_register` knows a revision and the
+that lives above it: `pc_construction_drawings` knows a revision and the
 consultant's answer, and publishes `_reset_blockers()`;
-`alessa_drawing_cycle`, which alone knows that site work was closed on that
+`pc_construction_drawing_cycle`, which alone knows that site work was closed on that
 approval, adds its rule through the hook. Same shape for
-`_lost_blockers()` between `alessa_estimating` and `alessa_estimate_boq_link`.
+`_lost_blockers()` between `pc_construction_estimating` and `pc_construction_estimate_boq_link`.
 
 Bump the manifest version on **every** module edit, i18n included.
 
@@ -235,7 +236,7 @@ Never compare money with `==`; use `float_compare`/`float_is_zero` with
 
 Quantities use `digits='Product Unit'`, not the currency precision.
 
-`alessa_kw_base` carries the chart of accounts: 98 accounts, five levels,
+`pc_kw_base` carries the chart of accounts: 98 accounts, five levels,
 six-digit hierarchical numbering, KWD, tax-free with tax accounts ready, and
 the nine cost elements that estimating prices against.
 
@@ -288,8 +289,8 @@ because the reader lacks access is worse than no guard.
 ## Running tests
 
 ```
-scripts/run_tests.sh                      # every installed alessa_* module
-scripts/run_tests.sh alessa_tender_management alessa_project_bonds
+scripts/run_tests.sh                      # every installed pc_* module
+scripts/run_tests.sh pc_construction_tender pc_construction_bonds
 STOP_SERVERS=1 scripts/run_tests.sh       # stop the demo servers first
 DB=alessa_aluminium scripts/run_tests.sh  # a sibling
 ```
@@ -325,7 +326,7 @@ of your own — and it does the same thing; `run_tests.sh` names both. Kill by
 pid from `lsof`, not by command line: `pkill` misses a server that took its
 port from the conf rather than from an argument.
 
-`alessa_field_service` is **not installed** on `alessa_contracting` — run its
+`pc_construction_field_service` is **not installed** on `alessa_contracting` — run its
 tests against a sibling. Eight further modules are absent from both siblings
 (see the table above), so a module's tests may report `0 of 0 tests` on the
 wrong database: always read the test count, not just the exit code.
@@ -422,8 +423,33 @@ export the template first:
     -c conf/odoo-alessa.conf -d alessa_contracting <module>
 ```
 
-Current coverage: 3,686 of 3,699 strings across all 34 modules. The two
-remaining are deliberate: `New`, and the `KW...` IBAN placeholder hint.
+Current coverage: 3,776 of 3,791 strings across all 34 modules.
+
+The denominator grew when the rename re-exported every `.pot` at once: the
+old templates were stale, module by module, and the fresh export surfaced
+**49 English source strings that had never been exported at all** — almost
+all of them the `_close_blockers` / `_withdraw_blockers` / `_reset_blockers`
+refusal messages. Those are the sentences the whole blocker pattern exists
+to put in front of a person before they press, and on an `ar_001` system
+they were being read in English. All 49 translated.
+
+Four remain, all deliberate: `New` and the `KW...` IBAN placeholder hint,
+plus `manager_uid` and `procurement_uid` — export artifacts, where Odoo's
+Python scanner picks up a tuple key sitting beside a `_()` call. No code
+path shows either to anyone, so translating them would be writing Arabic
+nobody reads.
+
+The lesson is in the method, not the strings: **export every module's
+`.pot` together, not just the one you touched.** A per-module export leaves
+every other template frozen at whatever date it was last written, and the
+coverage line then reports on a snapshot rather than on the code. A msgid
+containing a real newline is printed escaped by `--missing`, so keying a
+term off that output gives a literal backslash-n that never matches.
+
+The lesson is in the method, not the strings: **export every module's
+`.pot` together, not the one you just touched.** A per-module export leaves
+every other template frozen at whatever date it was last written, and the
+coverage line then reports on a snapshot rather than on the code.
 
 **No ruling-family names in demo data.** Al-Sabah is restricted; use
 given-name surnames.

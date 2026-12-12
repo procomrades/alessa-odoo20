@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="template_with_basement" model="sale.order.template">
+            <field name="name">قالب بناء فيلا سكنية - سرداب و 3 أدوار (الكويت)</field>
+            <field name="number_of_days">30</field>
+        </record>
+        <record id="line_with_basement_000" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">10</field>
+            <field name="display_type">line_section</field>
+            <field name="name">المرحلة 1: التجهيز والحفر والأساسات</field>
+        </record>
+        <record id="line_with_basement_001" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">20</field>
+            <field name="product_id" ref="product_srv_101"/>
+            <field name="name">تجهيز الموقع، السور المؤقت، المكتب، وخدمات الماء والكهرباء المؤقتة</field>
+            <field name="product_uom_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_with_basement_002" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">30</field>
+            <field name="product_id" ref="product_srv_102"/>
+            <field name="name">فحص التربة وإصدار التقرير الجيوتقني المعتمد</field>
+            <field name="product_uom_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_with_basement_003" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">40</field>
+            <field name="product_id" ref="product_srv_103"/>
+            <field name="name">أعمال تدعيم جوانب الحفر (Shoring) لحماية قسائم الجيران</field>
+            <field name="product_uom_qty">80.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_meter"/>
+        </record>
+        <record id="line_with_basement_004" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">50</field>
+            <field name="product_id" ref="product_srv_104"/>
+            <field name="name">أعمال نزح المياه الجوفية (Dewatering) خلال مرحلة السرداب</field>
+            <field name="product_uom_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_with_basement_005" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">60</field>
+            <field name="product_id" ref="product_srv_105"/>
+            <field name="name">حفر السرداب والأساسات والترحيل للمقالب المعتمدة</field>
+            <field name="product_uom_qty">1800.0</field>
+            <field name="product_uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+        </record>
+        <record id="line_with_basement_006" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">70</field>
+            <field name="product_id" ref="product_srv_106"/>
+            <field name="name">صب خرسانة النظافة (Blinding Concrete) بسمك 10 سم</field>
+            <field name="product_uom_qty">400.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_007" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">80</field>
+            <field name="product_id" ref="product_srv_107"/>
+            <field name="name">توريد وتنفيذ العزل المائي الأفقي للبشة (لفائف بيتومين + حماية)</field>
+            <field name="product_uom_qty">420.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_008" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">90</field>
+            <field name="product_id" ref="product_srv_108"/>
+            <field name="name">نجارة وحدادة وصب اللبشة المسلحة للسرداب (Raft Foundation)</field>
+            <field name="product_uom_qty">240.0</field>
+            <field name="product_uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+        </record>
+        <record id="line_with_basement_009" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">100</field>
+            <field name="product_id" ref="product_srv_109"/>
+            <field name="name">تأسيس شبكة التأريض (Earthing System) أسفل الأساسات</field>
+            <field name="product_uom_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_with_basement_010" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">110</field>
+            <field name="display_type">line_section</field>
+            <field name="name">المرحلة 2: الهيكل الإنشائي - الهيكل الأسود</field>
+        </record>
+        <record id="line_with_basement_011" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">120</field>
+            <field name="product_id" ref="product_srv_201"/>
+            <field name="name">نجارة وحدادة وصب حوائط السرداب الخرسانية مع مانع التسرب (Waterstop)</field>
+            <field name="product_uom_qty">160.0</field>
+            <field name="product_uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+        </record>
+        <record id="line_with_basement_012" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">130</field>
+            <field name="product_id" ref="product_srv_202"/>
+            <field name="name">عزل حوائط السرداب الخارجية وحمايتها بألواح البورد واختبار الغمر</field>
+            <field name="product_uom_qty">380.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_013" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">140</field>
+            <field name="product_id" ref="product_srv_203"/>
+            <field name="name">الدفان حول السرداب على طبقات مع الرش والدمك</field>
+            <field name="product_uom_qty">450.0</field>
+            <field name="product_uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+        </record>
+        <record id="line_with_basement_014" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">150</field>
+            <field name="product_id" ref="product_srv_204"/>
+            <field name="name">نجارة وحدادة وصب أعمدة وجسور وأسقف الأدوار المتكررة والسطح</field>
+            <field name="product_uom_qty">680.0</field>
+            <field name="product_uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+        </record>
+        <record id="line_with_basement_015" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">160</field>
+            <field name="product_id" ref="product_srv_205"/>
+            <field name="name">توريد وبناء الطابوق الأسود العازل للحوائط الخارجية</field>
+            <field name="product_uom_qty">1100.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_016" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">170</field>
+            <field name="product_id" ref="product_srv_206"/>
+            <field name="name">توريد وبناء القواطع الداخلية (طابوق أبيض عازل أو أسود)</field>
+            <field name="product_uom_qty">1350.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_017" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">180</field>
+            <field name="display_type">line_section</field>
+            <field name="name">المرحلة 3: التأسيسات الكهروميكانيكية والصحية (MEP)</field>
+        </record>
+        <record id="line_with_basement_018" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">190</field>
+            <field name="product_id" ref="product_srv_301"/>
+            <field name="name">تأسيس الصرف الصحي الأرضي بالسرداب وغرفة المضخات (Sump Pit)</field>
+            <field name="product_uom_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_with_basement_019" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">200</field>
+            <field name="product_id" ref="product_srv_302"/>
+            <field name="name">تمديد مواسير التغذية (PPR) والصرف (UPVC) وصناديق السيفونات المعلقة</field>
+            <field name="product_uom_qty">14.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_with_basement_020" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">210</field>
+            <field name="product_id" ref="product_srv_303"/>
+            <field name="name">تمديد بايبات الكهرباء، العلب، لوحات التوزيع، وسحب الأسلاك والتيار الخفيف</field>
+            <field name="product_uom_qty">1360.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_021" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">220</field>
+            <field name="product_id" ref="product_srv_304"/>
+            <field name="name">توريد وتركيب التكييف المركزي (ماكينات، دكت معزول، مواسير نحاس)</field>
+            <field name="product_uom_qty">65.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_with_basement_022" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">230</field>
+            <field name="display_type">line_section</field>
+            <field name="name">المرحلة 4: العزل واللياسة (المساح)</field>
+        </record>
+        <record id="line_with_basement_023" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">240</field>
+            <field name="product_id" ref="product_srv_401"/>
+            <field name="name">عزل أرضيات وجدران الحمامات والمطابخ مع اختبار الماء 48 ساعة</field>
+            <field name="product_uom_qty">220.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_024" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">250</field>
+            <field name="product_id" ref="product_srv_402"/>
+            <field name="name">تنفيذ طربال السطح (عزل مائي + فوم حراري + خرسانة ميول + بلاط)</field>
+            <field name="product_uom_qty">320.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_025" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">260</field>
+            <field name="product_id" ref="product_srv_403"/>
+            <field name="name">أعمال المساح (اللياسة) الداخلي شامل الطرطشة والشبك والزوايا</field>
+            <field name="product_uom_qty">3400.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_026" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">270</field>
+            <field name="product_id" ref="product_srv_404"/>
+            <field name="name">أعمال المساح (اللياسة) الخارجي للواجهات والأسوار</field>
+            <field name="product_uom_qty">1150.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_027" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">280</field>
+            <field name="display_type">line_section</field>
+            <field name="name">المرحلة 5: التشطيبات المعمارية</field>
+        </record>
+        <record id="line_with_basement_028" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">290</field>
+            <field name="product_id" ref="product_srv_501"/>
+            <field name="name">توريد وتركيب سيراميك وبورسلان أرضيات وحوائط الحمامات والمطابخ</field>
+            <field name="product_uom_qty">750.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_029" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">300</field>
+            <field name="product_id" ref="product_srv_502"/>
+            <field name="name">توريد وتركيب بورسلان أو رخام الصالات والغرف والممرات مع النعلات</field>
+            <field name="product_uom_qty">950.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_030" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">310</field>
+            <field name="product_id" ref="product_srv_503"/>
+            <field name="name">توريد وتركيب رخام الدرج الداخلي والخارجي</field>
+            <field name="product_uom_qty">85.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_meter"/>
+        </record>
+        <record id="line_with_basement_031" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">320</field>
+            <field name="product_id" ref="product_srv_504"/>
+            <field name="name">توريد وتركيب أسقف الجبس بورد والديكورات وبيوت الستائر</field>
+            <field name="product_uom_qty">1100.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_032" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">330</field>
+            <field name="product_id" ref="product_srv_505"/>
+            <field name="name">توريد وتركيب شبابيك وأبواب الألمنيوم دبل جلاس عازل</field>
+            <field name="product_uom_qty">145.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_033" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">340</field>
+            <field name="product_id" ref="product_srv_506"/>
+            <field name="name">توريد وتركيب شتر كهربائي عازل للنوافذ</field>
+            <field name="product_uom_qty">110.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_034" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">350</field>
+            <field name="product_id" ref="product_srv_507"/>
+            <field name="name">أعمال الصبغ الداخلي (تأسيس، معجون، صنفرة، ودهان نهائي)</field>
+            <field name="product_uom_qty">3400.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_035" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">360</field>
+            <field name="display_type">line_section</field>
+            <field name="name">المرحلة 6: التشطيبات النهائية والتسليم</field>
+        </record>
+        <record id="line_with_basement_036" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">370</field>
+            <field name="product_id" ref="product_srv_601"/>
+            <field name="name">تركيب المفاتيح والبلاكات والإنارة الداخلية والخارجية (Second Fix)</field>
+            <field name="product_uom_qty">1360.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_037" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">380</field>
+            <field name="product_id" ref="product_srv_602"/>
+            <field name="name">تركيب الأطقم الصحية، الخلاطات، السخانات المركزية، الفلاتر والمضخات</field>
+            <field name="product_uom_qty">14.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_with_basement_038" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">390</field>
+            <field name="product_id" ref="product_srv_603"/>
+            <field name="name">توريد وتركيب مصعد كهربائي (4 وقفات: سرداب + 3 أدوار)</field>
+            <field name="product_uom_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_with_basement_039" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">400</field>
+            <field name="product_id" ref="product_srv_604"/>
+            <field name="name">توريد وتركيب الأبواب الخشبية الداخلية والباب الرئيسي</field>
+            <field name="product_uom_qty">28.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_with_basement_040" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">410</field>
+            <field name="product_id" ref="product_srv_605"/>
+            <field name="name">توريد وتركيب درابزين الدرج الداخلي</field>
+            <field name="product_uom_qty">36.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_meter"/>
+        </record>
+        <record id="line_with_basement_041" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">420</field>
+            <field name="product_id" ref="product_srv_606"/>
+            <field name="name">تشطيب الواجهة الخارجية (سيجما، حجر طبيعي أو ميكانيكي)</field>
+            <field name="product_uom_qty">950.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_042" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">430</field>
+            <field name="product_id" ref="product_srv_607"/>
+            <field name="name">بناء وتشطيب السور الخارجي وبلاط الحوش والارتدادات</field>
+            <field name="product_uom_qty">180.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_with_basement_043" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_with_basement"/>
+            <field name="sequence">440</field>
+            <field name="product_id" ref="product_srv_608"/>
+            <field name="name">التنظيف النهائي للموقع وتجهيز ملف التسليم والضمانات</field>
+            <field name="product_uom_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="template_without_basement" model="sale.order.template">
+            <field name="name">قالب بناء فيلا سكنية - 3 أدوار بدون سرداب (الكويت)</field>
+            <field name="number_of_days">30</field>
+        </record>
+        <record id="line_without_basement_000" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">10</field>
+            <field name="display_type">line_section</field>
+            <field name="name">المرحلة 1: التجهيز والحفر والأساسات</field>
+        </record>
+        <record id="line_without_basement_001" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">20</field>
+            <field name="product_id" ref="product_srv_101"/>
+            <field name="name">تجهيز الموقع، السور المؤقت، المكتب، وخدمات الماء والكهرباء المؤقتة</field>
+            <field name="product_uom_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_without_basement_002" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">30</field>
+            <field name="product_id" ref="product_srv_102"/>
+            <field name="name">فحص التربة وإصدار التقرير الجيوتقني المعتمد</field>
+            <field name="product_uom_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_without_basement_003" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">40</field>
+            <field name="product_id" ref="product_srv_105"/>
+            <field name="name">حفر القواعد والأساسات والترحيل للمقالب المعتمدة</field>
+            <field name="product_uom_qty">650.0</field>
+            <field name="product_uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+        </record>
+        <record id="line_without_basement_004" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">50</field>
+            <field name="product_id" ref="product_srv_106"/>
+            <field name="name">صب خرسانة النظافة (Blinding Concrete) بسمك 10 سم</field>
+            <field name="product_uom_qty">340.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_005" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">60</field>
+            <field name="product_id" ref="product_srv_107"/>
+            <field name="name">توريد وتنفيذ العزل المائي للقواعد والرقاب والشناجات (بيتومين)</field>
+            <field name="product_uom_qty">480.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_006" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">70</field>
+            <field name="product_id" ref="product_srv_108"/>
+            <field name="name">نجارة وحدادة وصب القواعد المسلحة والرقاب والشناجات (الميدات) وفرشة الأرضي</field>
+            <field name="product_uom_qty">220.0</field>
+            <field name="product_uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+        </record>
+        <record id="line_without_basement_007" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">80</field>
+            <field name="product_id" ref="product_srv_109"/>
+            <field name="name">تأسيس شبكة التأريض (Earthing System) أسفل الأساسات</field>
+            <field name="product_uom_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_without_basement_008" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">90</field>
+            <field name="display_type">line_section</field>
+            <field name="name">المرحلة 2: الهيكل الإنشائي - الهيكل الأسود</field>
+        </record>
+        <record id="line_without_basement_009" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">100</field>
+            <field name="product_id" ref="product_srv_203"/>
+            <field name="name">الدفان على طبقات داخل القواعد وفرشة الأرضي مع الرش والدمك</field>
+            <field name="product_uom_qty">550.0</field>
+            <field name="product_uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+        </record>
+        <record id="line_without_basement_010" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">110</field>
+            <field name="product_id" ref="product_srv_204"/>
+            <field name="name">نجارة وحدادة وصب أعمدة وجسور وأسقف الأدوار (الأرضي، الأول، الثاني، السطح)</field>
+            <field name="product_uom_qty">650.0</field>
+            <field name="product_uom_id" ref="pc_kw_villa_templates.product_uom_cubic_meter"/>
+        </record>
+        <record id="line_without_basement_011" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">120</field>
+            <field name="product_id" ref="product_srv_205"/>
+            <field name="name">توريد وبناء الطابوق الأسود العازل للحوائط الخارجية</field>
+            <field name="product_uom_qty">1050.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_012" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">130</field>
+            <field name="product_id" ref="product_srv_206"/>
+            <field name="name">توريد وبناء القواطع الداخلية (طابوق أبيض عازل أو أسود)</field>
+            <field name="product_uom_qty">1050.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_013" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">140</field>
+            <field name="display_type">line_section</field>
+            <field name="name">المرحلة 3: التأسيسات الكهروميكانيكية والصحية (MEP)</field>
+        </record>
+        <record id="line_without_basement_014" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">150</field>
+            <field name="product_id" ref="product_srv_302"/>
+            <field name="name">تمديد مواسير التغذية (PPR) والصرف (UPVC) وصناديق السيفونات المعلقة</field>
+            <field name="product_uom_qty">11.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_without_basement_015" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">160</field>
+            <field name="product_id" ref="product_srv_303"/>
+            <field name="name">تمديد بايبات الكهرباء، العلب، لوحات التوزيع، وسحب الأسلاك والتيار الخفيف</field>
+            <field name="product_uom_qty">1020.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_016" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">170</field>
+            <field name="product_id" ref="product_srv_304"/>
+            <field name="name">توريد وتركيب التكييف المركزي (ماكينات، دكت معزول، مواسير نحاس)</field>
+            <field name="product_uom_qty">50.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_without_basement_017" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">180</field>
+            <field name="display_type">line_section</field>
+            <field name="name">المرحلة 4: العزل واللياسة (المساح)</field>
+        </record>
+        <record id="line_without_basement_018" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">190</field>
+            <field name="product_id" ref="product_srv_401"/>
+            <field name="name">عزل أرضيات وجدران الحمامات والمطابخ مع اختبار الماء 48 ساعة</field>
+            <field name="product_uom_qty">180.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_019" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">200</field>
+            <field name="product_id" ref="product_srv_402"/>
+            <field name="name">تنفيذ طربال السطح (عزل مائي + فوم حراري + خرسانة ميول + بلاط)</field>
+            <field name="product_uom_qty">320.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_020" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">210</field>
+            <field name="product_id" ref="product_srv_403"/>
+            <field name="name">أعمال المساح (اللياسة) الداخلي شامل الطرطشة والشبك والزوايا</field>
+            <field name="product_uom_qty">2650.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_021" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">220</field>
+            <field name="product_id" ref="product_srv_404"/>
+            <field name="name">أعمال المساح (اللياسة) الخارجي للواجهات والأسوار</field>
+            <field name="product_uom_qty">1100.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_022" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">230</field>
+            <field name="display_type">line_section</field>
+            <field name="name">المرحلة 5: التشطيبات المعمارية</field>
+        </record>
+        <record id="line_without_basement_023" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">240</field>
+            <field name="product_id" ref="product_srv_501"/>
+            <field name="name">توريد وتركيب سيراميك وبورسلان أرضيات وحوائط الحمامات والمطابخ</field>
+            <field name="product_uom_qty">600.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_024" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">250</field>
+            <field name="product_id" ref="product_srv_502"/>
+            <field name="name">توريد وتركيب بورسلان أو رخام الصالات والغرف والممرات مع النعلات</field>
+            <field name="product_uom_qty">720.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_025" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">260</field>
+            <field name="product_id" ref="product_srv_503"/>
+            <field name="name">توريد وتركيب رخام الدرج الداخلي والخارجي</field>
+            <field name="product_uom_qty">65.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_meter"/>
+        </record>
+        <record id="line_without_basement_026" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">270</field>
+            <field name="product_id" ref="product_srv_504"/>
+            <field name="name">توريد وتركيب أسقف الجبس بورد والديكورات وبيوت الستائر</field>
+            <field name="product_uom_qty">850.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_027" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">280</field>
+            <field name="product_id" ref="product_srv_505"/>
+            <field name="name">توريد وتركيب شبابيك وأبواب الألمنيوم دبل جلاس عازل</field>
+            <field name="product_uom_qty">130.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_028" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">290</field>
+            <field name="product_id" ref="product_srv_506"/>
+            <field name="name">توريد وتركيب شتر كهربائي عازل للنوافذ</field>
+            <field name="product_uom_qty">100.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_029" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">300</field>
+            <field name="product_id" ref="product_srv_507"/>
+            <field name="name">أعمال الصبغ الداخلي (تأسيس، معجون، صنفرة، ودهان نهائي)</field>
+            <field name="product_uom_qty">2650.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_030" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">310</field>
+            <field name="display_type">line_section</field>
+            <field name="name">المرحلة 6: التشطيبات النهائية والتسليم</field>
+        </record>
+        <record id="line_without_basement_031" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">320</field>
+            <field name="product_id" ref="product_srv_601"/>
+            <field name="name">تركيب المفاتيح والبلاكات والإنارة الداخلية والخارجية (Second Fix)</field>
+            <field name="product_uom_qty">1020.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_032" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">330</field>
+            <field name="product_id" ref="product_srv_602"/>
+            <field name="name">تركيب الأطقم الصحية، الخلاطات، السخانات المركزية، الفلاتر والمضخات</field>
+            <field name="product_uom_qty">11.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_without_basement_033" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">340</field>
+            <field name="product_id" ref="product_srv_603"/>
+            <field name="name">توريد وتركيب مصعد كهربائي (3 وقفات: أرضي + أول + ثاني)</field>
+            <field name="product_uom_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_without_basement_034" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">350</field>
+            <field name="product_id" ref="product_srv_604"/>
+            <field name="name">توريد وتركيب الأبواب الخشبية الداخلية والباب الرئيسي</field>
+            <field name="product_uom_qty">22.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="line_without_basement_035" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">360</field>
+            <field name="product_id" ref="product_srv_605"/>
+            <field name="name">توريد وتركيب درابزين الدرج الداخلي</field>
+            <field name="product_uom_qty">28.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_meter"/>
+        </record>
+        <record id="line_without_basement_036" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">370</field>
+            <field name="product_id" ref="product_srv_606"/>
+            <field name="name">تشطيب الواجهة الخارجية (سيجما، حجر طبيعي أو ميكانيكي)</field>
+            <field name="product_uom_qty">900.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_037" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">380</field>
+            <field name="product_id" ref="product_srv_607"/>
+            <field name="name">بناء وتشطيب السور الخارجي وبلاط الحوش والارتدادات</field>
+            <field name="product_uom_qty">180.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_square_meter"/>
+        </record>
+        <record id="line_without_basement_038" model="sale.order.template.line">
+            <field name="sale_order_template_id" ref="template_without_basement"/>
+            <field name="sequence">390</field>
+            <field name="product_id" ref="product_srv_608"/>
+            <field name="name">التنظيف النهائي للموقع وتجهيز ملف التسليم والضمانات</field>
+            <field name="product_uom_qty">1.0</field>
+            <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        </record>
+    </data>
+</odoo>

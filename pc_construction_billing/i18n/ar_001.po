@@ -1,0 +1,1790 @@
+# Arabic (ar_001) for pc_construction_billing.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_billing
+#: model:ir.module.module,description:base.module_pc_construction_billing
+msgid ""
+"\n"
+"Contracting billing and revenue recognition\n"
+"===========================================\n"
+"\n"
+"Built so that the three accounting defects proven by operational testing of a\n"
+"comparable Kuwaiti contracting implementation cannot occur:\n"
+"\n"
+"1. **Revenue is never recognised twice.** Progress billing does not touch the\n"
+"   revenue account at all. A payment certificate credits the *contract\n"
+"   liability* account; revenue is recognised only by the percentage-of-completion\n"
+"   entry. The revenue balance therefore always equals\n"
+"   ``percentage complete x contract value``.\n"
+"\n"
+"2. **Retention is an asset, not a deduction from revenue.** Amounts withheld by\n"
+"   the customer are debited to *retention receivable*, because the customer\n"
+"   still owes them.\n"
+"\n"
+"3. **Advance recovery closes the advance liability.** Recovering an advance on a\n"
+"   certificate debits *customer advances*, so the liability is extinguished\n"
+"   rather than left open forever.\n"
+"\n"
+"It also caps what the earlier system left uncapped: retention cannot be\n"
+"collected twice, an advance cannot be recovered beyond what was received, and\n"
+"cumulative certified value cannot exceed the contract value.\n"
+""
+msgstr ""
+"\n"
+"فوترة المقاولات والاعتراف بالإيراد\n"
+"==================================\n"
+"مبنية بحيث لا تقع العيوب المحاسبية الثلاثة التي أثبتها الاختبار التشغيلي\n"
+"لتطبيق مقاولات كويتي مماثل:\n"
+"\n"
+"١. **لا يُعترف بالإيراد مرتين.** فوترة التقدّم لا تمس حساب الإيراد إطلاقاً.\n"
+"   شهادة الدفع تُقيّد *التزام العقد* دائناً؛ والإيراد لا يُعترف به إلا بقيد\n"
+"   نسبة الإنجاز. فيبقى رصيد الإيراد مساوياً دائماً لـ«نسبة الإنجاز × قيمة\n"
+"   العقد».\n"
+"\n"
+"٢. **المحتبس أصل، لا خصم من الإيراد.** ما يحتبسه العميل يُقيّد مديناً في\n"
+"   *المحتبس المدين*، لأن العميل ما زال مديناً به.\n"
+"\n"
+"٣. **استرداد الدفعة المقدمة يُقفل التزامها.** استرداد الدفعة على شهادة\n"
+"   يُقيّد *دفعات العملاء المقدمة* مديناً، فيُقفل الالتزام بدل أن يبقى\n"
+"   مفتوحاً للأبد.\n"
+"\n"
+"وتضع سقوفاً حيث تركها النظام السابق مفتوحة: المحتبس لا يُحصّل مرتين،\n"
+"والدفعة المقدمة لا تُسترد بأكثر مما استُلم، والقيمة المشهودة التراكمية لا\n"
+"تتجاوز قيمة العقد.\n"
+""
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "%(amount)s of retention is still held by the customer."
+msgstr "ما زال العميل محتجزاً %(amount)s من محجوز الضمان."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "%(amount)s of the advance is still unrecovered."
+msgstr "ما زال %(amount)s من الدفعة المقدمة غير مُسترد."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "%(count)s certificate(s) are still awaiting approval: %(names)s. Post or cancel them first - closing would leave a measure waiting for an approval nobody is looking for."
+msgstr "%(count)s شهادة ما زالت تنتظر الاعتماد: %(names)s. رحّلها أو ألغِها أولاً — الإقفال يترك مقايسة تنتظر اعتماداً لا أحد ينظر إليه."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "%(count)s certificate(s) have been certified to the customer (%(names)s), and invoiced. Draft would make the schedule of values editable again, behind money already billed."
+msgstr "%(count)s شهادة شُهد بها للعميل (%(names)s) وفُوترت. إعادته مسوّدة تجعل جدول القيم قابلاً للتعديل، وخلفه مالٌ فُوتر."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_certificate_line.py:0
+msgid "%(item)s: %(qty)s is less than the %(prev)s already certified. An ordinary certificate cannot go backwards: raise a correction certificate, which credits the difference and leaves the posted one untouched."
+msgstr "%(item)s: %(qty)s أقل من %(prev)s المشهود سابقاً. الشهادة العادية لا ترجع للخلف: ارفع شهادة تصحيح، تُقيّد الفرق دائناً وتترك المرحّلة كما هي."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_certificate_line.py:0
+msgid "%(item)s: measured %(qty)s against a contract quantity of %(contract)s. Raise a variation rather than certifying beyond the contract."
+msgstr "%(item)s: المقيس %(qty)s مقابل كمية تعاقدية %(contract)s. ارفع أمر تغيير بدل الشهادة بما يتجاوز العقد."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract_boq.py:0
+msgid "%(item)s: the contract quantity cannot be cut to %(qty)s when %(certified)s has already been certified to the customer. Raise a variation instead."
+msgstr "%(item)s: لا تُخفَّض كمية العقد إلى %(qty)s وقد شُهد للعميل بـ%(certified)s. أصدر أمر تغيير بدلاً من ذلك."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract_boq.py:0
+msgid "%(item)s: the rate cannot be changed once %(certified)s has been certified to the customer. Raise a variation, which keeps what was billed at the rate it was billed at."
+msgstr "%(item)s: لا يُغيَّر السعر بعد أن شُهد للعميل بـ%(certified)s. أصدر أمر تغيير، فهو يُبقي ما فُوتر على السعر الذي فُوتر به."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "%(label)s (%(code)s) is of receivable type. Odoo allows only the payment-term line to be receivable on a customer invoice, so this account must be another current asset."
+msgstr "%(label)s (%(code)s) من نوع مدين. وأودو لا يسمح إلا لسطر شرط الدفع أن يكون مديناً على فاتورة العميل، فيجب أن يكون هذا الحساب أصلاً متداولاً آخر."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "%(label)s must be between 0 and 100 (got %(value)s)."
+msgstr "%(label)s يجب أن تكون بين ٠ و١٠٠ (الوارد %(value)s)."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_retention.py:0
+msgid "%(name)s - advance received"
+msgstr "%(name)s - دفعة مقدمة مستلمة"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_retention.py:0
+msgid "%(name)s - retention released"
+msgstr "%(name)s - فك احتباس"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_revenue_recognition.py:0
+msgid "%(name)s - revenue at %(pct).2f%% completion"
+msgstr "%(name)s - إيراد عند إنجاز %(pct).2f%%"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "%(name)s cannot be cancelled: %(later)s %(verb)s posted after it and %(pronoun)s measure includes it. Cancel %(those)s first, or raise a correction certificate instead."
+msgstr "%(name)s لا يمكن إلغاؤها: %(later)s رُحّلت بعدها وقياسها يشملها. ألغِ %(those)s أولاً، أو ارفع شهادة تصحيح بدلاً من ذلك."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid ""
+"%(name)s cannot be closed yet:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يُقفل بعد:\n"
+"\n"
+"%(blockers)s"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid ""
+"%(name)s cannot go back to draft:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يعود مسوّدة:\n"
+"\n"
+"%(blockers)s"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "%(name)s now certifies %(gross)s: the work it measures has been certified by another certificate since it was prepared. Re-measure it, or raise a correction."
+msgstr "%(name)s تشهد الآن بـ%(gross)s: الأعمال التي تقيسها شهدت بها شهادة أخرى بعد إعدادها. أعد قياسها أو ارفع تصحيحاً."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "%(user)s submitted this certificate and cannot also approve it. Approval must come from someone else."
+msgstr "%(user)s رفع هذه الشهادة فلا يمكن أن يعتمدها أيضاً. الاعتماد يأتي من شخص آخر."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "%s - advance recovered"
+msgstr "%s - استرداد دفعة مقدمة"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "%s - certified value"
+msgstr "%s - القيمة المشهودة"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "%s - retention withheld"
+msgstr "%s - احتباس محتجز"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "%s belongs to another contract."
+msgstr "%s يتبع عقداً آخر."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract_boq.py:0
+msgid "%s cannot carry a negative quantity."
+msgstr "%s لا يحمل كمية سالبة."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "%s is already agreed, so its terms cannot be changed here. A change to an agreed contract needs its own approved route."
+msgstr "%s متفق عليه، فلا تُغيّر شروطه هنا. تغيير عقد متفق عليه يحتاج مساره المعتمد."
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid ""
+".\n"
+"                            <span>Retention is held against the contract and\n"
+"                                  released when the defects period\n"
+"                                  ends.</span>"
+msgstr ""
+".\n"
+"                            <span>المحتبس محتجز على العقد ويُفك\n"
+"                                  عند انتهاء فترة الضمان.</span>"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "<p>Closed with money still open:</p><ul>%s</ul>"
+msgstr "<p>أُقفل ومالٌ ما زال مفتوحاً:</p><ul>%s</ul>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
+msgid ""
+"<span class=\"o_stat_text\">Customer</span>\n"
+"                                <span class=\"o_stat_text\">Invoice</span>"
+msgstr ""
+"<span class=\"o_stat_text\">فاتورة</span>\n"
+"                                <span class=\"o_stat_text\">العميل</span>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "<span>Amounts are in </span>"
+msgstr "<span>القيم بـ</span>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "<strong>Approved by</strong>"
+msgstr "<strong>اعتمدها</strong>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "<strong>Certificate No.</strong>"
+msgstr "<strong>رقم الشهادة</strong>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "<strong>Contract Value</strong>"
+msgstr "<strong>قيمة العقد</strong>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid ""
+"<strong>Correction Certificate</strong>\n"
+"                            <span>— corrects </span>"
+msgstr ""
+"<strong>شهادة تصحيح</strong>\n"
+"                            <span>— تصحّح </span>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "<strong>Date</strong>"
+msgstr "<strong>التاريخ</strong>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "<strong>Employer</strong>"
+msgstr "<strong>صاحب العمل</strong>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "<strong>Net Payable</strong>"
+msgstr "<strong>صافي المستحق</strong>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "<strong>Period</strong>"
+msgstr "<strong>الفترة</strong>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "<strong>Prepared by</strong>"
+msgstr "<strong>أعدّها</strong>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "<strong>Project</strong>"
+msgstr "<strong>المشروع</strong>"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "<strong>This Period</strong>"
+msgstr "<strong>هذه الفترة</strong>"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_payment_certificate__is_correction
+msgid "A certificate that corrects an over-measure on an earlier one. It may reduce the cumulative figure, and it is billed as a credit note. The certificate it corrects is left untouched."
+msgstr "شهادة تصحّح قياساً زائداً على شهادة سابقة. يمكنها أن تخفّض الرقم التراكمي، وتُفوتر كإشعار دائن. والشهادة التي تصحّحها تُترك كما هي."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "A correction must record why the earlier measure was wrong."
+msgstr "التصحيح يجب أن يسجّل سبب خطأ القياس السابق."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "A correction must say which certificate it corrects."
+msgstr "التصحيح يجب أن يحدد أي شهادة يصحّح."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "A posted certificate cannot be reset to draft; cancel it instead, so its journal entry is reversed rather than left behind."
+msgstr "الشهادة المرحّلة لا تُعاد إلى مسوّدة؛ ألغها بدلاً من ذلك، فيُعكس قيدها ولا يُترك خلفها."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_retention.py:0
+msgid "A retention release must be positive."
+msgstr "فك الاحتباس يجب أن يكون موجباً."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__message_needaction
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__message_needaction
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__message_needaction
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__message_needaction
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__activity_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__activity_exception_decoration
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__activity_plans_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__activity_state
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__activity_type_icon
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__actual_cost
+msgid "Actual Cost"
+msgstr "التكلفة الفعلية"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__advance_ids
+msgid "Advance"
+msgstr "الدفعة المقدمة"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__advance_percent
+msgid "Advance %"
+msgstr "نسبة الدفعة المقدمة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__advance_outstanding
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Advance Outstanding"
+msgstr "المتبقي من الدفعة المقدمة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__advance_received
+msgid "Advance Received"
+msgstr "الدفعة المقدمة المستلمة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__advance_recovered
+msgid "Advance Recovered"
+msgstr "المسترد من الدفعة المقدمة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__advance_recovery
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Advance Recovery"
+msgstr "استرداد الدفعة المقدمة"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__recovery_percent
+msgid "Advance Recovery %"
+msgstr "نسبة استرداد الدفعة المقدمة"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Advances"
+msgstr "الدفعات المقدمة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_res_company__contract_advance_liability_account_id
+#: model:ir.model.fields,help:pc_construction_billing.field_res_config_settings__contract_advance_liability_account_id
+msgid "Advances received from customers. Recovering an advance on a payment certificate debits this account, closing the liability."
+msgstr "الدفعات المقدمة المستلمة من العملاء. استرداد الدفعة على شهادة دفع يُقيّد هذا الحساب مديناً، فيُقفل الالتزام."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__amount
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__amount
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__amount
+msgid "Amount"
+msgstr "القيمة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_res_company__contract_retention_receivable_account_id
+#: model:ir.model.fields,help:pc_construction_billing.field_res_config_settings__contract_retention_receivable_account_id
+msgid "Amounts withheld by the customer. An asset: the customer still owes them. Never a deduction from revenue."
+msgstr "مبالغ يحتبسها العميل. وهي أصل: العميل ما زال مديناً بها. وليست خصماً من الإيراد أبداً."
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.res_config_settings_view_form_contracting
+msgid "Amounts withheld by the customer; an asset, never a deduction from revenue."
+msgstr "مبالغ يحتبسها العميل؛ وهي أصل، وليست خصماً من الإيراد."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_retention.py:0
+msgid "An advance must be a positive amount."
+msgstr "الدفعة المقدمة يجب أن تكون قيمة موجبة."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__analytic_account_id
+msgid "Analytic Account"
+msgstr "الحساب التحليلي"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
+msgid "Approval"
+msgstr "الاعتماد"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_payment_certificate__state__approved
+msgid "Approved"
+msgstr "معتمدة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__approved_uid
+msgid "Approved by"
+msgstr "اعتمدها"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__message_attachment_count
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__message_attachment_count
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__message_attachment_count
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__message_attachment_count
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Balance To Complete"
+msgstr "المتبقي للإنجاز"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__boq_line_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Bill of Quantities"
+msgstr "جدول الكميات"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract_boq__code
+msgid "Bill of quantities item reference."
+msgstr "مرجع بند جدول الكميات."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__boq_line_id
+msgid "BoQ Item"
+msgstr "بند جدول الكميات"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__boq_total
+msgid "BoQ Total"
+msgstr "إجمالي جدول الكميات"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__estimated_cost
+msgid "Budgeted cost at completion. Drives cost-to-cost completion."
+msgstr "التكلفة المقدّرة عند الإنجاز. عليها يُحسب الإنجاز تكلفةً إلى تكلفة."
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.customer_advance_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.retention_release_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.revenue_recognition_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_customer_advance__state__cancel
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_payment_certificate__state__cancel
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_retention_release__state__cancel
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_revenue_recognition__state__cancel
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_retention.py:0
+msgid "Cannot release %(amt)s: only %(out)s of retention is still held on %(contract)s."
+msgstr "لا يمكن فك %(amt)s: المحتبس المتبقي على %(contract)s هو %(out)s فقط."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__certificate_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__certificate_id
+msgid "Certificate"
+msgstr "الشهادة"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
+msgid "Certificate number"
+msgstr "رقم الشهادة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__certified_count
+msgid "Certificates certified"
+msgstr "شهادات مشهود بها"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__in_flight_count
+msgid "Certificates in approval"
+msgstr "شهادات تحت الاعتماد"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Certified"
+msgstr "مشهود"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__certified_percent
+msgid "Certified %"
+msgstr "نسبة الشهادة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__certified_amount
+msgid "Certified Amount"
+msgstr "القيمة المشهودة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__certified_qty
+msgid "Certified Qty"
+msgstr "الكمية المشهودة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__certified_to_date
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Certified To Date"
+msgstr "المشهود حتى تاريخه"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_contract__state__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "Closing is refused:"
+msgstr "الإقفال مرفوض:"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "Closing would leave this behind:"
+msgstr "الإقفال يترك خلفه:"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Commercial Terms"
+msgstr "الشروط التجارية"
+
+#. module: pc_construction_billing
+#: model:ir.model,name:pc_construction_billing.model_res_company
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__company_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__company_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__company_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__company_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__company_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__company_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Completion"
+msgstr "الإنجاز"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__progress_percent
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__progress_percent
+msgid "Completion %"
+msgstr "نسبة الإنجاز"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__revenue_earned
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_revenue_recognition__revenue_earned
+msgid "Completion % x contract value."
+msgstr "نسبة الإنجاز × قيمة العقد."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__poc_method
+msgid "Completion Method"
+msgstr "طريقة حساب الإنجاز"
+
+#. module: pc_construction_billing
+#: model:ir.model,name:pc_construction_billing.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: pc_construction_billing
+#: model:ir.model,name:pc_construction_billing.model_construction_contract
+msgid "Construction Contract"
+msgstr "عقد مقاولة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__contract_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__contract_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__contract_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__contract_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__contract_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Contract"
+msgstr "العقد"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_revenue_recognition.py:0
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.res_config_settings_view_form_contracting
+msgid "Contract Asset"
+msgstr "أصل عقد"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_company__contract_asset_account_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_config_settings__contract_asset_account_id
+msgid "Contract Asset (Unbilled Revenue)"
+msgstr "أصل عقد (إيراد غير مفوتر)"
+
+#. module: pc_construction_billing
+#: model:ir.model,name:pc_construction_billing.model_construction_contract_boq
+msgid "Contract Bill of Quantities"
+msgstr "جدول كميات العقد"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.res_config_settings_view_form_contracting
+msgid "Contract Liability"
+msgstr "التزام عقد"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_company__contract_liability_account_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_config_settings__contract_liability_account_id
+msgid "Contract Liability (Billings)"
+msgstr "التزام عقد (المفوتر)"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__contract_position
+msgid "Contract Position"
+msgstr "موقف العقد"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__contract_qty
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Contract Qty"
+msgstr "الكمية التعاقدية"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_revenue_recognition.py:0
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_company__contract_revenue_account_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_config_settings__contract_revenue_account_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.res_config_settings_view_form_contracting
+msgid "Contract Revenue"
+msgstr "إيراد العقد"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__terms
+msgid "Contract Terms"
+msgstr "شروط العقد"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__contract_value
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Contract Value"
+msgstr "قيمة العقد"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Contract reference"
+msgstr "مرجع العقد"
+
+#. module: pc_construction_billing
+#: model:ir.ui.menu,name:pc_construction_billing.menu_contracting_root
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.res_config_settings_view_form_contracting
+msgid "Contracting"
+msgstr "المقاولات"
+
+#. module: pc_construction_billing
+#: model:ir.module.module,shortdesc:base.module_pc_construction_billing
+msgid "Contracting - Retention, Payment Certificates & Revenue Recognition"
+msgstr "المقاولات - المحتبس وشهادات الدفع والاعتراف بالإيراد"
+
+#. module: pc_construction_billing
+#: model:ir.actions.act_window,name:pc_construction_billing.construction_contract_action
+#: model:ir.ui.menu,name:pc_construction_billing.menu_contracts
+msgid "Contracts"
+msgstr "العقود"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__is_correction
+msgid "Correction"
+msgstr "تصحيح"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__correction_reason
+msgid "Correction Reason"
+msgstr "سبب التصحيح"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__corrected_certificate_id
+msgid "Corrects"
+msgstr "يصحّح"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_contract__poc_method__cost
+msgid "Cost to cost"
+msgstr "تكلفة إلى تكلفة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__actual_cost
+msgid "Costs booked to the contract's analytic account."
+msgstr "التكاليف المسجّلة على الحساب التحليلي للعقد."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__analytic_account_id
+msgid "Costs carrying this analytic account count towards completion."
+msgstr "التكاليف التي تحمل هذا الحساب التحليلي تُحسب في الإنجاز."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__create_uid
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__create_uid
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__create_uid
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__create_uid
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__create_uid
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__create_uid
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__create_date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__create_date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__create_date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__create_date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__create_date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__create_date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_res_company__contract_revenue_account_id
+#: model:ir.model.fields,help:pc_construction_billing.field_res_config_settings__contract_revenue_account_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.res_config_settings_view_form_contracting
+msgid "Credited only by the percentage-of-completion entry."
+msgstr "لا يُقيّد دائناً إلا بقيد نسبة الإنجاز."
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
+msgid "Cumulative"
+msgstr "تراكمي"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__cumulative_amount
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Cumulative Amount"
+msgstr "القيمة التراكمية"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__cumulative_qty
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Cumulative Qty"
+msgstr "الكمية التراكمية"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__cumulative_amount
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Cumulative Value"
+msgstr "القيمة التراكمية"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "Cumulative certified value (%(cum)s) exceeds the contract value (%(val)s) on %(contract)s."
+msgstr "القيمة المشهودة التراكمية (%(cum)s) تتجاوز قيمة العقد (%(val)s) على %(contract)s."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__currency_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__currency_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__currency_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__currency_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__currency_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__currency_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__partner_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__partner_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__partner_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__partner_id
+msgid "Customer"
+msgstr "العميل"
+
+#. module: pc_construction_billing
+#: model:ir.model,name:pc_construction_billing.model_construction_customer_advance
+msgid "Customer Advance"
+msgstr "دفعة مقدمة من العميل"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+#: code:addons/pc_construction_billing/models/construction_retention.py:0
+#: model:ir.actions.act_window,name:pc_construction_billing.customer_advance_action
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_company__contract_advance_liability_account_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_config_settings__contract_advance_liability_account_id
+#: model:ir.ui.menu,name:pc_construction_billing.menu_customer_advances
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.res_config_settings_view_form_contracting
+msgid "Customer Advances"
+msgstr "الدفعات المقدمة من العميل"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__move_id
+msgid "Customer Invoice"
+msgstr "فاتورة العميل"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__date_end
+msgid "Date End"
+msgstr "تاريخ الانتهاء"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__date_start
+msgid "Date Start"
+msgstr "تاريخ البدء"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__name
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Description"
+msgstr "الوصف"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__display_name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__display_name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__display_name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__display_name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__display_name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__display_name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_company__display_name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_contract__state__draft
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_customer_advance__state__draft
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_payment_certificate__state__draft
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_retention_release__state__draft
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_revenue_recognition__state__draft
+msgid "Draft"
+msgstr "مسوّدة"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.revenue_recognition_view_form
+msgid "Entry reference"
+msgstr "مرجع القيد"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__estimated_cost
+msgid "Estimated Cost"
+msgstr "التكلفة المقدّرة"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.res_config_settings_view_form_contracting
+msgid "Everything certified is credited here. Billing never touches revenue."
+msgstr "كل ما يُشهد به يُقيّد هنا دائناً. والفوترة لا تمس الإيراد."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_res_company__contract_liability_account_id
+#: model:ir.model.fields,help:pc_construction_billing.field_res_config_settings__contract_liability_account_id
+msgid "Everything certified to the customer is credited here. Billing never touches revenue, which is what prevents revenue being recognised twice."
+msgstr "كل ما يُشهد به للعميل يُقيّد هنا دائناً. والفوترة لا تمس الإيراد أبداً، وهذا ما يمنع الاعتراف بالإيراد مرتين."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__message_follower_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__message_follower_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__message_follower_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__message_follower_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__message_partner_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__message_partner_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__message_partner_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__message_partner_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__has_message
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__has_message
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__has_message
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__has_message
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_company__id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_config_settings__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_billing
+#: model:ir.module.module,summary:base.module_pc_construction_billing
+msgid "IFRS 15 percentage-of-completion, interim payment certificates, retention and customer advances for Kuwaiti contracting"
+msgstr "نسبة الإنجاز وفق المعيار ١٥، وشهادات الدفع المرحلية، والمحتبس، ودفعات العملاء المقدمة، للمقاولات الكويتية"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__activity_exception_icon
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__activity_exception_icon
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_payment_certificate__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__message_needaction
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_customer_advance__message_needaction
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_payment_certificate__message_needaction
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_retention_release__message_needaction
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_revenue_recognition__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__message_has_error
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__message_has_sms_error
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_customer_advance__message_has_error
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_customer_advance__message_has_sms_error
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_payment_certificate__message_has_error
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_payment_certificate__message_has_sms_error
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_retention_release__message_has_error
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_retention_release__message_has_sms_error
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_revenue_recognition__message_has_error
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_revenue_recognition__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_contract__state__open
+msgid "In Progress"
+msgstr "جارٍ"
+
+#. module: pc_construction_billing
+#: model:ir.model,name:pc_construction_billing.model_construction_payment_certificate
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Interim Payment Certificate"
+msgstr "شهادة دفع مرحلية"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__message_is_follower
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__message_is_follower
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__message_is_follower
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__message_is_follower
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__code
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Item"
+msgstr "البند"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__move_id
+msgid "Journal Entry"
+msgstr "قيد يومية"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__write_uid
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__write_uid
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__write_uid
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__write_uid
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__write_uid
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__write_uid
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__write_date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__write_date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__write_date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__write_date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__write_date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__write_date
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__manual_progress
+msgid "Manual Progress %"
+msgstr "نسبة الإنجاز اليدوية"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__activity_type_icon
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_payment_certificate__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__line_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
+msgid "Measured Items"
+msgstr "البنود المقيسة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__message_has_error
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__message_has_error
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__message_has_error
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__message_has_error
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__message_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__message_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__message_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__message_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_contract__poc_method__milestone
+msgid "Milestones"
+msgstr "المراحل"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__move_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__move_id
+msgid "Move"
+msgstr "القيد"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__my_activity_date_deadline
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__name
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__net_payable
+msgid "Net Payable"
+msgstr "صافي المستحق"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__activity_calendar_event_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__activity_date_deadline
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط التالي"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__activity_summary
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__activity_type_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid ""
+"No %(label)s account is configured for %(company)s.\n"
+"\n"
+"Set it in Accounting ‣ Configuration ‣ Settings ‣ Contracting."
+msgstr ""
+"لا حساب %(label)s محدّد لـ%(company)s.\n"
+"\n"
+"حدّده في المحاسبة ‣ الإعدادات ‣ التهيئة ‣ المقاولات."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_retention.py:0
+msgid "No default account on journal %s."
+msgstr "لا حساب افتراضي على اليومية %s."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_revenue_recognition.py:0
+msgid "No miscellaneous journal found for %s."
+msgstr "لا يومية متنوعة لـ%s."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "No receivable account is set on %s."
+msgstr "لا حساب مدين محدّد على %s."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "No sales journal found for %s."
+msgstr "لا يومية مبيعات لـ%s."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__message_needaction_counter
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__message_needaction_counter
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__message_needaction_counter
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__message_needaction_counter
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__message_has_error_counter
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__message_has_error_counter
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__message_has_error_counter
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__message_has_error_counter
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__message_needaction_counter
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_customer_advance__message_needaction_counter
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_payment_certificate__message_needaction_counter
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_retention_release__message_needaction_counter
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_revenue_recognition__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__message_has_error_counter
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_customer_advance__message_has_error_counter
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_payment_certificate__message_has_error_counter
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_retention_release__message_has_error_counter
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_revenue_recognition__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_retention.py:0
+msgid "Only a draft advance can be posted."
+msgstr "الدفعة المقدمة المسوّدة فقط يمكن ترحيلها."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "Only a draft certificate can be submitted."
+msgstr "الشهادة المسوّدة فقط يمكن رفعها."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_revenue_recognition.py:0
+msgid "Only a draft recognition entry can be posted."
+msgstr "قيد الاعتراف المسوّد فقط يمكن ترحيله."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_retention.py:0
+msgid "Only a draft retention release can be posted."
+msgstr "فك الاحتباس المسوّد فقط يمكن ترحيله."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "Only a submitted certificate can be approved."
+msgstr "الشهادة المرفوعة فقط يمكن اعتمادها."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "Only an approved certificate can be posted."
+msgstr "الشهادة المعتمدة فقط يمكن ترحيلها."
+
+#. module: pc_construction_billing
+#: model:ir.actions.report,name:pc_construction_billing.action_report_payment_certificate
+msgid "Payment Certificate"
+msgstr "شهادة دفع"
+
+#. module: pc_construction_billing
+#: model:ir.model,name:pc_construction_billing.model_construction_payment_certificate_line
+msgid "Payment Certificate Line"
+msgstr "سطر شهادة دفع"
+
+#. module: pc_construction_billing
+#: model:ir.actions.act_window,name:pc_construction_billing.payment_certificate_action
+#: model:ir.ui.menu,name:pc_construction_billing.menu_payment_certificates
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Payment Certificates"
+msgstr "شهادات الدفع المرحلية"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "Payment certificate %(name)s - %(project)s"
+msgstr "شهادة دفع %(name)s - %(project)s"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.revenue_recognition_view_form
+msgid "Percentage of Completion"
+msgstr "نسبة الإنجاز"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__period_amount
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Period Amount"
+msgstr "قيمة الفترة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__period_end
+msgid "Period End"
+msgstr "نهاية الفترة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__period_start
+msgid "Period Start"
+msgstr "بداية الفترة"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.customer_advance_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.retention_release_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.revenue_recognition_view_form
+msgid "Post"
+msgstr "ترحيل"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_customer_advance__state__posted
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_payment_certificate__state__posted
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_retention_release__state__posted
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_revenue_recognition__state__posted
+msgid "Posted"
+msgstr "مرحّلة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__previous_qty
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Previous Qty"
+msgstr "الكمية السابقة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__previous_amount
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Previously Certified"
+msgstr "المشهود سابقاً"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__previously_recognised
+msgid "Previously Recognised"
+msgstr "المعترف به سابقاً"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__project_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__project_id
+msgid "Project"
+msgstr "المشروع"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__rate
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__rate
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Rate"
+msgstr "السعر"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__rating_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__rating_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__rating_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__rating_ids
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__journal_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__journal_id
+msgid "Received In"
+msgstr "مستلم في"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__amount
+msgid "Recognised This Period"
+msgstr "المعترف به هذه الفترة"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_revenue_recognition.py:0
+msgid "Recognising %(amt)s would take total revenue above the contract value of %(val)s."
+msgstr "الاعتراف بـ%(amt)s يرفع إجمالي الإيراد فوق قيمة العقد %(val)s."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__recognition_ids
+msgid "Recognition"
+msgstr "الاعتراف"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.revenue_recognition_view_form
+msgid "Recompute"
+msgstr "إعادة الحساب"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.res_config_settings_view_form_contracting
+msgid "Recovering an advance on a certificate debits this account, closing the liability."
+msgstr "استرداد الدفعة المقدمة على شهادة يُقيّد هذا الحساب مديناً، فيُقفل الالتزام."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__remaining_amount
+msgid "Remaining Amount"
+msgstr "القيمة المتبقية"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "Reopening is refused:"
+msgstr "إعادة الفتح مرفوضة:"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Reset to Draft"
+msgstr "إرجاع إلى مسوّدة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__activity_user_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid ""
+"Retention\n"
+"                                            ("
+msgstr ""
+"المحتبس\n"
+"                                            ("
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__retention_percent
+msgid "Retention %"
+msgstr "نسبة المحتبس"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__retention_amount
+msgid "Retention Amount"
+msgstr "قيمة المحتبس"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__retention_held
+msgid "Retention Held"
+msgstr "المحتبس المحتجز"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__retention_outstanding
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Retention Outstanding"
+msgstr "المحتبس المتبقي"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+#: code:addons/pc_construction_billing/models/construction_retention.py:0
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_company__contract_retention_receivable_account_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_res_config_settings__contract_retention_receivable_account_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.res_config_settings_view_form_contracting
+msgid "Retention Receivable"
+msgstr "محتبس مدين"
+
+#. module: pc_construction_billing
+#: model:ir.model,name:pc_construction_billing.model_construction_retention_release
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__retention_release_ids
+msgid "Retention Release"
+msgstr "فك احتباس"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__retention_released
+msgid "Retention Released"
+msgstr "المحتبس المفكوك"
+
+#. module: pc_construction_billing
+#: model:ir.actions.act_window,name:pc_construction_billing.retention_release_action
+#: model:ir.ui.menu,name:pc_construction_billing.menu_retention_releases
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Retention Releases"
+msgstr "فك الاحتباس"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "Returned to draft from %(state)s. The schedule of values is editable again."
+msgstr "أُعيد مسوّدة من %(state)s. وجدول القيم قابل للتعديل من جديد."
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Revenue (IFRS 15)"
+msgstr "الإيراد (المعيار ١٥)"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__revenue_earned
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__revenue_earned
+msgid "Revenue Earned"
+msgstr "الإيراد المستحق"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__revenue_recognised
+msgid "Revenue Recognised"
+msgstr "الإيراد المعترف به"
+
+#. module: pc_construction_billing
+#: model:ir.actions.act_window,name:pc_construction_billing.revenue_recognition_action
+#: model:ir.model,name:pc_construction_billing.model_construction_revenue_recognition
+#: model:ir.ui.menu,name:pc_construction_billing.menu_revenue_recognition
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Revenue Recognition"
+msgstr "الاعتراف بالإيراد"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__revenue_to_recognise
+msgid "Revenue To Recognise"
+msgstr "الإيراد الواجب الاعتراف به"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_revenue_recognition__amount
+msgid "Revenue earned to date less revenue already recognised."
+msgstr "الإيراد المستحق حتى تاريخه ناقص المعترف به."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_res_company__contract_asset_account_id
+#: model:ir.model.fields,help:pc_construction_billing.field_res_config_settings__contract_asset_account_id
+msgid "Revenue recognised but not yet certified to the customer."
+msgstr "إيراد معترف به ولم يُشهد به للعميل بعد."
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.res_config_settings_view_form_contracting
+msgid "Revenue recognised but not yet certified."
+msgstr "إيراد معترف به ولم يُشهد به بعد."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__contract_position
+msgid "Revenue recognised less value certified. Positive is a contract asset (work done but not yet billed); negative is a contract liability (billed ahead of the work)."
+msgstr "الإيراد المعترف به ناقص القيمة المشهودة. الموجب أصل عقد (عمل أُنجز ولم يُفوتر)؛ والسالب التزام عقد (فوترة سبقت العمل)."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__message_has_sms_error
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__message_has_sms_error
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__message_has_sms_error
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__message_has_sms_error
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__sequence
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__recovery_percent
+msgid "Share of each certificate's gross value applied against the advance. Left at zero it defaults to the advance percentage."
+msgstr "نسبة من إجمالي كل شهادة تُطبّق على الدفعة المقدمة. إن تُركت صفراً فالافتراضي نسبة الدفعة المقدمة."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__close_blockers
+msgid "Standing in the way"
+msgstr "ما يمنع الاختيار"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Start"
+msgstr "البدء"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract__state
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_customer_advance__state
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__state
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__state
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__state
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_revenue_recognition__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__activity_state
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_payment_certificate__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مضى\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_retention_release__retention_outstanding
+msgid "Still Held"
+msgstr "ما زال محتجزاً"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
+msgid "Submit"
+msgstr "رفع"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields.selection,name:pc_construction_billing.selection__construction_payment_certificate__state__submitted
+msgid "Submitted"
+msgstr "مرفوعة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__submitted_uid
+msgid "Submitted by"
+msgstr "رفعها"
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Terms"
+msgstr "الشروط"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "The bill of quantities of %(name)s totals %(boq)s against a contract value of %(value)s. On a lump sum contract the schedule of values must equal the contract."
+msgstr "جدول كميات %(name)s مجموعه %(boq)s مقابل قيمة عقد %(value)s. وفي العقد المقطوع يجب أن يساوي جدول القيم العقد."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "The contract value must be positive."
+msgstr "قيمة العقد يجب أن تكون موجبة."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_payment_certificate__corrected_certificate_id
+msgid "The posted certificate whose measure was wrong."
+msgstr "الشهادة المرحّلة التي كان قياسها خطأً."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__terms
+msgid "The terms this contract was agreed on, copied from the accepted quotation. Changing the company's terms template afterwards does not change an agreement already made."
+msgstr "الشروط التي اتُّفق عليها هذا العقد، منسوخة من عرض السعر المقبول. وتغيير قالب شروط الشركة بعدها لا يغيّر اتفاقاً عُقد."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_revenue_recognition.py:0
+msgid "There is nothing to recognise: revenue already recognised equals revenue earned at %(pct).2f%% completion."
+msgstr "لا شيء للاعتراف به: الإيراد المعترف به يساوي المستحق عند إنجاز %(pct).2f%%."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate__gross_amount
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__period_qty
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "This Period"
+msgstr "هذه الفترة"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "This period's value is negative. An ordinary certificate cannot reduce what was certified: raise a correction, which credits the difference and leaves the posted certificate untouched."
+msgstr "قيمة هذه الفترة سالبة. والشهادة العادية لا تخفّض ما شُهد به: ارفع تصحيحاً، يُقيّد الفرق دائناً ويترك الشهادة المرحّلة كما هي."
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.construction_contract_view_form
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__contract_value
+msgid "Total certified value of the contract, excluding variations."
+msgstr "إجمالي القيمة المشهودة للعقد، دون أوامر التغيير."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_payment_certificate__cumulative_amount
+msgid "Total value of work executed from the start of the contract to the end of this period. Measured from the bill of quantities where the contract has one; typed where it has not."
+msgstr "إجمالي قيمة الأعمال المنفَّذة من بداية العقد إلى نهاية هذه الفترة. تُقاس من جدول الكميات حيث يملك العقد جدولاً؛ وتُكتب حيث لا يملك."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__activity_exception_decoration
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_payment_certificate__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي المسجّل."
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_contract_boq__uom_id
+#: model:ir.model.fields,field_description:pc_construction_billing.field_construction_payment_certificate_line__uom_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.report_payment_certificate
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__manual_progress
+msgid "Used when the completion method is Milestones."
+msgstr "يُستخدم عندما تكون طريقة الإنجاز بالمراحل."
+
+#. module: pc_construction_billing
+#: model_terms:ir.ui.view,arch_db:pc_construction_billing.payment_certificate_view_form
+msgid "Valuation"
+msgstr "التقييم"
+
+#. module: pc_construction_billing
+#: model:ir.model.fields,help:pc_construction_billing.field_construction_contract__close_blockers
+msgid "What closing or reopening this contract will refuse, and what it would leave behind."
+msgstr "ما يرفضه إقفال هذا العقد أو إعادة فتحه، وما يتركه خلفه."
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "advance_percent"
+msgstr "advance_percent"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "it"
+msgstr "هو"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "its"
+msgstr "ـه"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "manual_progress"
+msgstr "manual_progress"
+
+#. module: pc_construction_billing
+#: model:ir.actions.report,print_report_name:pc_construction_billing.action_report_payment_certificate
+msgid "object.name"
+msgstr "object.name"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_contract.py:0
+msgid "recovery_percent"
+msgstr "recovery_percent"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "their"
+msgstr "ـها"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "them"
+msgstr "ـها"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "was"
+msgstr "كان"
+
+#. module: pc_construction_billing
+#. odoo-python
+#: code:addons/pc_construction_billing/models/construction_payment_certificate.py:0
+msgid "were"
+msgstr "كانت"
+

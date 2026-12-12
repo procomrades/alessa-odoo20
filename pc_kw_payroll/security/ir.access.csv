@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+acc_settlement_officer,EOS settlement prepare,construction.indemnity.settlement,pc_kw_payroll.group_kw_payroll_officer,cru,
+acc_settlement_manager,EOS settlement manage,construction.indemnity.settlement,pc_kw_payroll.group_kw_payroll_manager,crud,
+acc_wps_officer,WPS export,hr.kw.wps.export,pc_kw_payroll.group_kw_payroll_officer,crud,
+acc_overtime_type_read,Overtime rates read,hr.kw.overtime.type,hr.group_hr_user,r,
+acc_overtime_type_manage,Overtime rates manage,hr.kw.overtime.type,pc_kw_payroll.group_kw_payroll_manager,crud,
+acc_overtime_rule_read,Overtime bands read,hr.kw.overtime.type.rule,hr.group_hr_user,r,
+acc_overtime_rule_manage,Overtime bands manage,hr.kw.overtime.type.rule,pc_kw_payroll.group_kw_payroll_manager,crud,
+access_company_construction_indemnity_settlement,عزل الشركات: End of Service Settlement,construction.indemnity.settlement,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

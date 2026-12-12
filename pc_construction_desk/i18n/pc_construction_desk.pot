@@ -1,0 +1,531 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pc_construction_desk
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 09:12+0000\n"
+"PO-Revision-Date: 2026-12-12 09:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pc_construction_desk
+#: model:ir.module.module,description:base.module_pc_construction_desk
+msgid ""
+"\n"
+"The job is the screen\n"
+"=====================\n"
+"\n"
+"Fourteen menus organised by record type meant that following one villa took\n"
+"six of them and a filter each time, and nothing anywhere answered the only\n"
+"question a manager actually asks: what is waiting for me.\n"
+"\n"
+"This module adds the job screen - contract, board, certificates, drawings,\n"
+"inspections, variations, handover and closure for one project, with its\n"
+"figures above them - and a \"what is waiting\" panel written as sentences\n"
+"rather than counters. \"3 certificates\" tells nobody anything; \"IPC/2026/1277\n"
+"is approved and not posted, so the customer has not been billed\" tells them\n"
+"where to go.\n"
+"\n"
+"The menus are also regrouped to read as the job runs: tendering, contract,\n"
+"planning, execution, billing, handover. And the module's own features that\n"
+"nothing connects - rate analysis, job costing, the operations group - are\n"
+"hidden rather than left to look like part of the cycle.\n"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "%(amount)s is billed ahead of receipt, which is an adjustment owed."
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid ""
+"%(amount)s of goods are received and not invoiced: the vendor's bill is "
+"outstanding."
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid ""
+"%(count)s drawing(s) are not approved, so the work they release cannot "
+"close: %(codes)s"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid ""
+"%(count)s item(s) are measured and no certificate has been raised: measure "
+"one from the board."
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "%(count)s snag(s) are open, so the handover cannot be accepted"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "%(count)s subcontractor certificate(s) are not posted."
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "%(name)s awaits approval"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "%(name)s awaits approval: %(amount)s"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "%(name)s is a draft worth %(amount)s: submit it"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid ""
+"%(name)s is approved and not posted, so the customer has not been billed"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid ""
+"%(name)s rejects %(qty)s of %(item)s: re-inspect it or waive it with a "
+"reason"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_tender
+msgid "1 · Tendering"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_contract
+msgid "2 · Contract & Budget"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_plan
+msgid "3 · Planning"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_build
+msgid "4 · Execution"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_bill
+msgid "5 · Billing"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_close
+msgid "6 · Handover & Closure"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "<p class='text-muted'>Nothing is waiting on a decision.</p>"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Certificates</span>"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Closure</span>"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Contract</span>"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Drawings awaited</span>"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Handovers</span>"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid ""
+"<span class=\"o_stat_text\">Measure</span>\n"
+"                                <span class=\"o_stat_text\">work</span>"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">On order</span>"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Open inspections</span>"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Subcontracts</span>"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Variations pending</span>"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "<span class=\"o_stat_text\">Work items</span>"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid ""
+"A material owner is named but no client material store exists: create it "
+"before anything is received."
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_contract_budget
+msgid "Budget Versions"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.model.fields,field_description:pc_construction_desk.field_project_project__certificate_count
+msgid "Certificate Count"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_task_measure_list
+msgid "Checks open"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.module.module,shortdesc:base.module_pc_construction_desk
+msgid "Construction - Project Desk"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_plan_projects
+msgid "Construction Projects"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "Contract"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_contract_main
+msgid "Contracts"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_contract_advance
+msgid "Customer Advances"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.model.fields,field_description:pc_construction_desk.field_project_project__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.model.fields,field_description:pc_construction_desk.field_project_project__drawing_count
+msgid "Drawing Count"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.model.fields,field_description:pc_construction_desk.field_project_project__drawing_pending
+msgid "Drawing Pending"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_build_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_list
+msgid "Drawings"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_task_measure_list
+msgid "Drawings awaited"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "Everything is certified and no handover has been raised."
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "Everything is settled: the project can be closed"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.model.fields,field_description:pc_construction_desk.field_project_project__handover_count
+msgid "Handover Count"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_close_ho
+msgid "Handovers"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.model.fields,field_description:pc_construction_desk.field_project_project__id
+msgid "ID"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.model.fields,field_description:pc_construction_desk.field_project_project__inspection_open
+msgid "Inspection Open"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_list
+msgid "Inspections"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "Job"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.actions.act_window,name:pc_construction_desk.project_desk_action
+#: model:ir.ui.menu,name:pc_construction_desk.menu_desk_jobs
+msgid "Jobs"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_build_requests
+msgid "Material Requests"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "Measure work on %s"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "No contract yet: the accepted quotation has not been confirmed."
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid ""
+"No drawings are on the register yet: the work cannot be released to be built"
+" until they are approved."
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "No subcontractor is engaged on this job yet."
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid ""
+"Nothing has been bought against this job yet: compare vendors and raise the "
+"first order."
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "Nothing is measured on the board yet, so there is nothing to certify."
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.module.module,summary:base.module_pc_construction_desk
+msgid "One screen per job, and menus that follow the cycle"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_tender_leads
+msgid "Opportunities"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_bill_certs
+msgid "Payment Certificates"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.model,name:pc_construction_desk.model_project_project
+msgid "Project"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_close_closure
+msgid "Project Closure"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "Purchases for %s"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_tender_quotes
+msgid "Quotations"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_bill_retention
+msgid "Retention Releases"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_bill_revenue
+msgid "Revenue Recognition"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_close_snags
+msgid "Snags"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_bill_subs
+msgid "Subcontractor Certificates"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "Subcontracts"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid ""
+"The defects period ended on %(date)s and %(amount)s of retention is still "
+"held"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "The money"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "The site"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_task_measure_list
+msgid "Unit"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.model.fields,field_description:pc_construction_desk.field_project_project__variation_pending
+msgid "Variation Pending"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_bill_variations
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_list
+msgid "Variations"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_list
+msgid "Waiting"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.model.fields,field_description:pc_construction_desk.field_project_project__waiting_count
+msgid "Waiting Count"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.model.fields,field_description:pc_construction_desk.field_project_project__next_actions
+#: model_terms:ir.ui.view,arch_db:pc_construction_desk.project_desk_view_form
+msgid "What is waiting"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_build_tasks
+msgid "Work Board"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_build_inspections
+msgid "Work Inspections"
+msgstr ""
+
+#. module: pc_construction_desk
+#: model:ir.ui.menu,name:pc_construction_desk.menu_phase_plan_orders
+msgid "Work Orders"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "Work on %s"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "contract_id"
+msgstr ""
+
+#. module: pc_construction_desk
+#. odoo-python
+#: code:addons/pc_construction_desk/models/project_desk.py:0
+msgid "project_id"
+msgstr ""

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_change_orders" name="Variations"
+              parent="pc_construction_billing.menu_contracting_root"
+              action="change_order_action" sequence="30"/>
+    <menuitem id="menu_handovers" name="Handovers"
+              parent="pc_construction_billing.menu_contracting_root"
+              action="handover_action" sequence="40"/>
+    <menuitem id="menu_snags" name="Snags"
+              parent="pc_construction_billing.menu_contracting_root"
+              action="snag_action" sequence="41"/>
+    <menuitem id="menu_closure" name="Project Closure"
+              parent="pc_construction_billing.menu_contracting_root"
+              action="closure_action" sequence="50"/>
+</odoo>

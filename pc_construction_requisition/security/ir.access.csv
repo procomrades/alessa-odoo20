@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_material_request_user,Material request own,material.request,pc_construction_requisition.group_material_request_user,cru,
+access_material_request_eng,Material request engineer,material.request,pc_construction_requisition.group_material_request_engineer,crud,
+access_material_request_mgr,Material request manager,material.request,pc_construction_requisition.group_material_request_manager,crud,
+access_material_request_proc,Material request procurement,material.request,pc_construction_requisition.group_material_request_procurement,crud,
+access_material_request_line_user,Material request line,material.request.line,pc_construction_requisition.group_material_request_user,crud,
+access_material_request_rfq,RFQ wizard,material.request.rfq,pc_construction_requisition.group_material_request_procurement,crud,
+access_material_request_rfq_line,RFQ wizard line,material.request.rfq.line,pc_construction_requisition.group_material_request_procurement,crud,
+access_company_material_request,عزل الشركات: طلب مواد,material.request,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_material_request_line,عزل الشركات: سطر طلب مواد,material.request.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

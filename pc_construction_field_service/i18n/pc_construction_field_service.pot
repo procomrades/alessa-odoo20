@@ -1,0 +1,908 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pc_construction_field_service
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 06:40+0000\n"
+"PO-Revision-Date: 2026-12-08 06:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pc_construction_field_service
+#: model:ir.module.module,description:base.module_pc_construction_field_service
+msgid ""
+"\n"
+"Field service on Project and Maintenance\n"
+"========================================\n"
+"\n"
+"Odoo's Field Service app is not part of this installation. Rather than leave the\n"
+"capability out, this builds the same working parts on **Project** and\n"
+"**Maintenance**, which are:\n"
+"\n"
+"* **Scheduling and dispatch** - a service task has a scheduled start, a duration\n"
+"  and assigned technicians, and appears on the calendar and the Gantt view that\n"
+"  Project already provides. Dispatching stamps who sent it and when.\n"
+"* **Worksheet templates** - a checklist per kind of visit, copied onto the task\n"
+"  when it is scheduled. A visit cannot be completed with checks outstanding.\n"
+"* **Materials used on site**, costed to the project's analytic account.\n"
+"* **Time on site** - from timesheets where they are installed, otherwise from\n"
+"  the recorded start and end of the visit.\n"
+"* **Customer signature** captured on the task, with the signatory's name and the\n"
+"  time it was given. A visit cannot be completed unsigned.\n"
+"* **A bilingual service report** to leave with the customer.\n"
+"* **Maintenance** - a visit can raise a maintenance request against the\n"
+"  equipment it touched, so recurring faults are visible.\n"
+"* **Sales** - a confirmed order can raise its service visits in one step.\n"
+"\n"
+"What this does **not** do, and should not be presented as doing: route\n"
+"optimisation. A task links through to the site on a map, which is a navigation\n"
+"aid, not GPS dispatching.\n"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/fsm_material.py:0
+msgid "%(task)s - %(material)s"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/project_task.py:0
+msgid "%(task)s still has %(count)s worksheet check(s) outstanding: %(items)s"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/project_task.py:0
+msgid "%s has no scheduled start, so it cannot be scheduled."
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/project_task.py:0
+msgid "%s has not been dispatched."
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/project_task.py:0
+msgid ""
+"%s has not been signed by the customer. The signature is the evidence the "
+"visit happened."
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/project_task.py:0
+msgid "%s is not in progress."
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/project_task.py:0
+msgid "%s is not waiting to be dispatched."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.actions.report,print_report_name:pc_construction_field_service.action_report_fsm_service
+msgid "'Service Report - %s' % object.name"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "<strong>Arrived / الوصول</strong>"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "<strong>Customer / العميل</strong>"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "<strong>Left / المغادرة</strong>"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "<strong>Reference / المرجع</strong>"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "<strong>Site / الموقع</strong>"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "<strong>Technician / الفني</strong>"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "<strong>Technicians / الفنيون</strong>"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "<strong>Time on site / مدة الزيارة</strong>"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "<strong>Type / النوع</strong>"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/fsm_material.py:0
+msgid "A material quantity must be positive."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,help:pc_construction_field_service.field_fsm_worksheet_template_line__required
+msgid "A visit cannot be completed while this is blank."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:fsm.worksheet.template.line,name:pc_construction_field_service.wl_srv_3
+msgid "Action taken — الإجراء المتخذ"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template__active
+msgid "Active"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__analytic_line_id
+msgid "Analytic Line"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__answer_check
+msgid "Answer Check"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__answer_done
+msgid "Answer Done"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__answer_measure
+msgid "Answer Measure"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__answer_text
+msgid "Answer Text"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__answer_type
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template_line__answer_type
+msgid "Answer Type"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_started_on
+msgid "Arrived"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Arrived on Site"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/project_task.py:0
+msgid "Assign a technician to %s before dispatching it."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Cancel Visit"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__project_task__fsm_state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/project_task.py:0
+msgid "Capture the customer's signature first."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__name
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template_line__name
+msgid "Check"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "Check / البند"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Complete Visit"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:fsm.worksheet.template,note:pc_construction_field_service.worksheet_installation
+msgid "Complete every check before asking the customer to sign."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__project_task__fsm_state__done
+msgid "Completed"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.ui.menu,name:pc_construction_field_service.menu_fsm_config
+msgid "Configuration"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/sale_order.py:0
+msgid "Confirm %s before raising a service visit."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,help:pc_construction_field_service.field_project_project__fsm_worksheet_template_id
+msgid ""
+"Copied onto a visit when it is scheduled, unless the visit names its own."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__create_uid
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__create_uid
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template__create_uid
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__create_date
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__create_date
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template__create_date
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__currency_id
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__company_currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_signature
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Customer Signature"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_project__fsm_worksheet_template_id
+msgid "Default Worksheet"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__name
+msgid "Description"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Dispatch"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__project_task__fsm_state__dispatched
+msgid "Dispatched"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_dispatched_uid
+msgid "Dispatched by"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template__display_name
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template_line__display_name
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_project__display_name
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__display_name
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_sale_order__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_equipment_id
+msgid "Equipment"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,help:pc_construction_field_service.field_project_task__fsm_equipment_id
+msgid ""
+"Equipment this visit touches. A fault can be escalated to a maintenance "
+"request from here."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__fsm_worksheet_line__answer_check__fail
+msgid "Fail"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:fsm.worksheet.template.line,name:pc_construction_field_service.wl_srv_2
+msgid "Fault confirmed on site — تأكيد العطل بالموقع"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:fsm.worksheet.template.line,name:pc_construction_field_service.wl_srv_1
+msgid "Fault reported by customer — العطل كما وصفه العميل"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_project__is_fsm
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__is_fsm
+#: model:ir.ui.menu,name:pc_construction_field_service.menu_fsm_root
+msgid "Field Service"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model,name:pc_construction_field_service.model_fsm_material_line
+msgid "Field Service Material"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model,name:pc_construction_field_service.model_fsm_worksheet_line
+msgid "Field Service Worksheet Line"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model,name:pc_construction_field_service.model_fsm_worksheet_template
+msgid "Field Service Worksheet Template"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.module.module,shortdesc:base.module_pc_construction_field_service
+msgid "Field Service on Project & Maintenance (الخدمة الميدانية)"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:fsm.worksheet.template.line,name:pc_construction_field_service.wl_inst_3
+msgid "Fixings and anchors torqued — ربط المثبتات والمراسي"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/project_task.py:0
+msgid "From visit %s"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_dispatched_on
+msgid "Fsm Dispatched On"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_material_ids
+msgid "Fsm Material"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_material_cost
+msgid "Fsm Material Cost"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_signed_on
+msgid "Fsm Signed On"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_sale_order__fsm_task_count
+msgid "Fsm Task Count"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_worksheet_done
+msgid "Fsm Worksheet Done"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_worksheet_line_ids
+msgid "Fsm Worksheet Line"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__id
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__id
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template__id
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template_line__id
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_project__id
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__id
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_sale_order__id
+msgid "ID"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__project_task__fsm_type__inspection
+msgid "Inspection"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__project_task__fsm_type__installation
+msgid "Installation"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:fsm.worksheet.template,name:pc_construction_field_service.worksheet_installation
+msgid "Installation — التركيب"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template__note
+msgid "Instructions"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__write_uid
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__write_uid
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template__write_uid
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__write_date
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__write_date
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template__write_date
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_ended_on
+msgid "Left"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__product_id
+msgid "Material"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "Material / المادة"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Materials Used"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "Materials used — المواد المستخدمة"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__fsm_worksheet_line__answer_type__measure
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__fsm_worksheet_template_line__answer_type__measure
+msgid "Measurement"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:fsm.worksheet.template.line,name:pc_construction_field_service.wl_inst_2
+msgid ""
+"Measurements verified against drawing — التحقق من المقاسات مقابل المخطط"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_search
+msgid "My Visits"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template__name
+msgid "Name"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/project_task.py:0
+msgid "Name the equipment on %s before raising a maintenance request."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__project_task__fsm_state__draft
+msgid "New"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/project_task.py:0
+msgid "No address on the site contact, so there is nothing to map."
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/sale_order.py:0
+msgid ""
+"No field service project is set up. Tick Field Service on the project the "
+"visits should live in."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__note
+msgid "Note"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "Notes / ملاحظات"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__project_task__fsm_state__progress
+msgid "On Site"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_search
+msgid "Open"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__fsm_worksheet_line__answer_check__pass
+msgid "Pass"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__fsm_worksheet_line__answer_type__check
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__fsm_worksheet_template_line__answer_type__check
+msgid "Pass / fail"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_duration
+msgid "Planned Duration (h)"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__project_task__fsm_type__maintenance
+msgid "Preventive Maintenance"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model,name:pc_construction_field_service.model_project_project
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__project_id
+msgid "Project"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "Qty / الكمية"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Raise Maintenance Request"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.sale_order_form_fsm
+msgid "Raise Service Visit"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Record Signature"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/project_task.py:0
+msgid "Record the name of the person signing."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__project_task__fsm_type__repair
+msgid "Repair"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__required
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template_line__required
+msgid "Required"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "Result / النتيجة"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_map_url
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Route"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model,name:pc_construction_field_service.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Schedule"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__project_task__fsm_state__scheduled
+msgid "Scheduled"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_scheduled_start
+msgid "Scheduled Start"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_search
+msgid "Scheduled Today"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:fsm.worksheet.template.line,name:pc_construction_field_service.wl_inst_4
+msgid "Sealant and finishing complete — إتمام العزل والتشطيب"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__sequence
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template__sequence
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.actions.report,name:pc_construction_field_service.action_report_fsm_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "Service Report"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/sale_order.py:0
+#: model:ir.actions.act_window,name:pc_construction_field_service.fsm_task_action
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_sale_order__fsm_task_ids
+#: model:ir.ui.menu,name:pc_construction_field_service.menu_fsm_visits
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_calendar
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.sale_order_form_fsm
+msgid "Service Visits"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:fsm.worksheet.template,name:pc_construction_field_service.worksheet_service
+msgid "Service call — زيارة صيانة"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_signed_by
+msgid "Signed by"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_site_partner_id
+msgid "Site Address"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:fsm.worksheet.template.line,name:pc_construction_field_service.wl_inst_5
+msgid "Site cleared and handed over — تنظيف الموقع والتسليم"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:fsm.worksheet.template.line,name:pc_construction_field_service.wl_inst_1
+msgid "Site ready and access granted — الموقع جاهز والدخول متاح"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.module.module,summary:base.module_pc_construction_field_service
+msgid ""
+"Site visits run as project tasks: scheduling and dispatch, worksheets, "
+"materials, time, customer signature and a service report"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_sale_order_id
+msgid "Source Order"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_search
+msgid "Status"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__subtotal
+msgid "Subtotal"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model,name:pc_construction_field_service.model_project_task
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__task_id
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_line__task_id
+msgid "Task"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,help:pc_construction_field_service.field_project_project__is_fsm
+#: model:ir.model.fields,help:pc_construction_field_service.field_project_task__is_fsm
+msgid "Tasks in this project are site visits."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_search
+msgid "Technician"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_worksheet_template_line__template_id
+msgid "Template"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:fsm.worksheet.template.line,name:pc_construction_field_service.wl_srv_4
+msgid "Tested and working — الاختبار والتشغيل"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__fsm_worksheet_line__answer_type__text
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__fsm_worksheet_template_line__answer_type__text
+msgid "Text"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,help:pc_construction_field_service.field_project_task__fsm_sale_order_id
+msgid ""
+"The order this visit was raised from. Kept separately because "
+"project.task.sale_order_id only fills in on billable projects."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_time_on_site
+msgid "Time on Site (h)"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Total"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__uom_id
+msgid "Unit"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "Unit / الوحدة"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_fsm_material_line__unit_cost
+msgid "Unit Cost"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,help:pc_construction_field_service.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Visit"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_state
+msgid "Visit Status"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_type
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_search
+msgid "Visit Type"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/sale_order.py:0
+msgid "Visit for %s"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields.selection,name:pc_construction_field_service.selection__project_task__fsm_type__warranty
+msgid "Warranty Call"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,help:pc_construction_field_service.field_project_task__fsm_site_partner_id
+msgid "Where the technician goes. Defaults to the customer."
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model.fields,field_description:pc_construction_field_service.field_project_task__fsm_worksheet_template_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.fsm_task_view_form
+msgid "Worksheet"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.model,name:pc_construction_field_service.model_fsm_worksheet_template_line
+msgid "Worksheet Template Line"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model:ir.actions.act_window,name:pc_construction_field_service.worksheet_template_action
+#: model:ir.ui.menu,name:pc_construction_field_service.menu_fsm_worksheets
+msgid "Worksheet Templates"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "Worksheet — ورقة العمل"
+msgstr ""
+
+#. module: pc_construction_field_service
+#. odoo-python
+#: code:addons/pc_construction_field_service/models/sale_order.py:0
+msgid "id"
+msgstr ""
+
+#. module: pc_construction_field_service
+#: model_terms:ir.ui.view,arch_db:pc_construction_field_service.report_fsm_service
+msgid "تقرير خدمة ميدانية"
+msgstr ""

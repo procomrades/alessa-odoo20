@@ -6,7 +6,7 @@ they share â€” the intro, the change row, the effects, the mapping, the notes â€
 is imported from 15_chart_document_pdf.py rather than copied. Only the English
 column, which the Arabic-only PDF does not carry, lives here.
 
-The chart itself is read from alessa_kw_base, which is what the running
+The chart itself is read from pc_kw_base, which is what the running
 systems use, so the document cannot drift from the system.
 
 Run:  python3 14_chart_document.py

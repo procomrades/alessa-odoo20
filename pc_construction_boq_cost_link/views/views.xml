@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="contract_form_cost_node" model="ir.ui.view">
+        <field name="name">construction.contract.form.cost.node</field>
+        <field name="model">construction.contract</field>
+        <field name="inherit_id"
+               ref="pc_construction_billing.construction_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='boq_line_ids']/list/field[@name='amount']"
+                   position="after">
+                <field name="cost_node_id" optional="show"
+                       domain="[('project_id', '=', parent.project_id)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

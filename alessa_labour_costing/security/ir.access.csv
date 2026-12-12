@@ -1,9 +1,0 @@
-id,name,model_id,group_id/id,operation,domain
-acc_daily_labour_timekeeper,Daily labour sheet record,construction.daily.labour,alessa_labour_costing.group_labour_timekeeper,cru,
-acc_daily_labour_manager,Daily labour sheet manage,construction.daily.labour,alessa_labour_costing.group_labour_manager,crud,
-acc_daily_labour_line_timekeeper,Daily labour line record,construction.daily.labour.line,alessa_labour_costing.group_labour_timekeeper,crud,
-acc_daily_labour_line_manager,Daily labour line manage,construction.daily.labour.line,alessa_labour_costing.group_labour_manager,crud,
-acc_daily_labour_read,Daily labour sheet read,construction.daily.labour,base.group_user,r,
-acc_daily_labour_line_read,Daily labour line read,construction.daily.labour.line,base.group_user,r,
-access_company_construction_daily_labour,عزل الشركات: Daily Site Labour Sheet,construction.daily.labour,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
-access_company_construction_daily_labour_line,عزل الشركات: Daily Site Labour Line,construction.daily.labour.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

@@ -1,0 +1,1258 @@
+# Arabic (ar_001) for pc_construction_tender.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_tender
+#: model:ir.module.module,description:base.module_pc_construction_tender
+msgid ""
+"\n"
+"Everything before there is a contract\n"
+"=====================================\n"
+"A Kuwaiti contractor buys documents for a tender he may not bid, bids a\n"
+"figure he may not win, and stays bound to that figure for ninety days\n"
+"while his costs move and his bond sits with the bank. None of that was\n"
+"recorded anywhere: the estimate began when somebody decided to price, and\n"
+"the first thing the system knew about a job was its contract.\n"
+"\n"
+"So this is the register of the part before. It answers four questions\n"
+"while there is still a decision to make - what closes when, what we put\n"
+"in, what the others put in, and what it cost us to find out - and it keeps\n"
+"the losses, because a tender register that only remembers the wins cannot\n"
+"tell you why you lose.\n"
+"\n"
+"Three shapes chosen on purpose:\n"
+"\n"
+"* The bid amount is typed, not computed from the estimate. What went into\n"
+"  the envelope is a fact, and it is routinely not the estimate's figure: a\n"
+"  discount is decided in the last hour by people looking at the\n"
+"  competition. So the estimate is where the figure came from, the bid is\n"
+"  what was submitted, and when they differ the register says so.\n"
+"* The rank is computed from the amounts, and our own bid is in the ladder\n"
+"  rather than beside it. A typed rank disagrees with the figures the\n"
+"  moment one is corrected, and a rank that counts only the others cannot\n"
+"  answer the question the opening is attended for.\n"
+"* A loss needs a reason before it can be recorded. A lost tender with no\n"
+"  reason teaches nothing, and this register is read to learn.\n"
+""
+msgstr ""
+"\n"
+"كل ما يسبق وجود العقد\n"
+"=====================\n"
+"المقاول الكويتي يشتري وثائق مناقصة قد لا يتقدّم لها، ويتقدّم برقم قد لا\n"
+"يفوز به، ويبقى ملزَماً بذلك الرقم تسعين يوماً تتحرّك فيها تكاليفه وتبقى\n"
+"كفالته عند البنك. ولم يكن ذلك مسجَّلاً في مكان: التقدير يبدأ حين يقرّر\n"
+"أحدٌ أن يُسعِّر، وأول ما يعرفه النظام عن العمل هو عقده.\n"
+"\n"
+"فهذا سجل ما قبل. يجيب عن أربعة أسئلة والقرار ما زال ممكناً: ما الذي\n"
+"يُغلق ومتى، وبكم تقدّمنا، وبكم تقدّم غيرنا، وكم كلّفنا أن نعرف. ويحفظ\n"
+"الخسارات، فسجلُ مناقصات لا يتذكّر إلا الفوز لا يستطيع أن يقول لك لماذا\n"
+"تخسر.\n"
+"\n"
+"وثلاثة أشكال مقصودة:\n"
+"\n"
+"* قيمة العطاء تُكتب ولا تُحسب من التقدير. ما كُتب في المظروف حقيقة،\n"
+"  وهو عادةً لا يساوي رقم التقدير: الخصم يُقرَّر في الساعة الأخيرة بناءً\n"
+"  على المنافسة لا على كشف التكلفة. فالتقدير هو من أين جاء الرقم،\n"
+"  والعطاء هو ما قُدِّم، وإن اختلفا قال السجل ذلك.\n"
+"* الترتيب يُحسب من القيم، وعطاؤنا داخل السلّم لا بجانبه. الترتيب\n"
+"  المكتوب يخالف الأرقام أول ما تُصحَّح قيمة، والترتيب الذي يعدّ غيرنا\n"
+"  وحدهم لا يجيب عن السؤال الذي حُضر فتح المظاريف من أجله.\n"
+"* الخسارة لا تُسجَّل بلا سبب. والمناقصة الخاسرة بلا سبب لا يُتعلَّم\n"
+"  منها شيء، وهذا السجل يُقرأ ليُتعلَّم منه.\n"
+""
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%(count)s من المستندات الإلزامية غير جاهزة أو منتهية: %(names)s."
+msgstr "%(count)s من المستندات الإلزامية غير جاهزة أو منتهية: %(names)s."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%(estimate)s تقدير تابع لـ%(owner)s، والمناقصة على %(company)s."
+msgstr "%(estimate)s تقدير تابع لـ%(owner)s، والمناقصة على %(company)s."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%(name)s - %(title)s تُغلق في %(date)s. والناقص اليوم: %(missing)s."
+msgstr "%(name)s - %(title)s تُغلق في %(date)s. والناقص اليوم: %(missing)s."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%(name)s - سريان عطائنا بـ%(amount)s ينتهي في %(date)s. بعده لا نكون ملزَمين، وتمديده قرار يُتخذ لا يُترك."
+msgstr "%(name)s - سريان عطائنا بـ%(amount)s ينتهي في %(date)s. بعده لا نكون ملزَمين، وتمديده قرار يُتخذ لا يُترك."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender_checklist.py:0
+msgid "%(name)s انتهت في %(date)s، فلا تُعلَّم جاهزة. المنتهية كالمفقودة عند فتح المظاريف."
+msgstr "%(name)s انتهت في %(date)s، فلا تُعلَّم جاهزة. المنتهية كالمفقودة عند فتح المظاريف."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid ""
+"%(name)s:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s:\n"
+"\n"
+"%(blockers)s"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%s أُرسيت علينا، فلا تُلغى. سجّل الإلغاء على العقد."
+msgstr "%s أُرسيت علينا، فلا تُلغى. سجّل الإلغاء على العقد."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%s أُرسيت علينا، ولا تُعاد. العقد قائم عليها."
+msgstr "%s أُرسيت علينا، ولا تُعاد. العقد قائم عليها."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%s بلا تقدير، فلا يُنقل منه سعر."
+msgstr "%s بلا تقدير، فلا يُنقل منه سعر."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%s تجاوزت مرحلة التسعير."
+msgstr "%s تجاوزت مرحلة التسعير."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%s تُغلق قبل أن تُعلن."
+msgstr "%s تُغلق قبل أن تُعلن."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%s غير مُقدَّمة."
+msgstr "%s غير مُقدَّمة."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%s لا تكون سالبة."
+msgstr "%s لا تكون سالبة."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%s لم تُقدَّم، فلا تُرسى علينا."
+msgstr "%s لم تُقدَّم، فلا تُرسى علينا."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "%s ليست مرصودة."
+msgstr "%s ليست مرصودة."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "<p>أُرسيت علينا بـ%(amount)s.</p>"
+msgstr "<p>أُرسيت علينا بـ%(amount)s.</p>"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "<p>خسرناها: %(reason)s. الفائز %(winner)s بـ%(amount)s، وعطاؤنا كان %(ours)s.</p>"
+msgstr "<p>خسرناها: %(reason)s. الفائز %(winner)s بـ%(amount)s، وعطاؤنا كان %(ours)s.</p>"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "<p>شُتريت الوثائق بـ%(fee)s.</p>"
+msgstr "<p>شُتريت الوثائق بـ%(fee)s.</p>"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "<p>قُدِّم العطاء بـ%(amount)s، وسريانه حتى %(date)s.</p>"
+msgstr "<p>قُدِّم العطاء بـ%(amount)s، وسريانه حتى %(date)s.</p>"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "<p>نُقلت قيمة العطاء من %(estimate)s: %(amount)s.</p>"
+msgstr "<p>نُقلت قيمة العطاء من %(estimate)s: %(amount)s.</p>"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid ""
+"<span class=\"o_stat_text\" invisible=\"estimate_id\">إنشاء تقدير</span>\n"
+"                                <span class=\"o_stat_text\" invisible=\"not estimate_id\">سعر التقدير</span>"
+msgstr ""
+"<span class=\"o_stat_text\" invisible=\"estimate_id\">إنشاء تقدير</span>\n"
+"                                <span class=\"o_stat_text\" invisible=\"not estimate_id\">سعر التقدير</span>"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: pc_construction_tender
+#: model:ir.module.module,shortdesc:base.module_pc_construction_tender
+msgid "Construction - Tender and Bid Management"
+msgstr "أليسا - إدارة المناقصات والعطاءات"
+
+#. module: pc_construction_tender
+#: model:ir.model,name:pc_construction_tender.model_construction_tender
+msgid "Construction Tender"
+msgstr "مناقصة إنشاءات"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__create_uid
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__create_uid
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__create_date
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__create_date
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__currency_id
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__display_name
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__display_name
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__id
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__id
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__message_has_error
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: pc_construction_tender
+#: model:res.groups,name:pc_construction_tender.group_tender_coordinator
+msgid "Keep the Tender Register"
+msgstr "حفظ سجل المناقصات"
+
+#. module: pc_construction_tender
+#: model:ir.module.module,summary:base.module_pc_construction_tender
+msgid "Kuwait tenders, bid opening results and submission documents"
+msgstr "مناقصات الكويت ومحاضر فتح المظاريف ومستندات التقديم"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__write_uid
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__write_uid
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__write_date
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__write_date
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط التالي"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: pc_construction_tender
+#: model:res.groups.privilege,placeholder:pc_construction_tender.res_groups_privilege_tender
+msgid "No"
+msgstr "لا"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: pc_construction_tender
+#: model:res.groups,comment:pc_construction_tender.group_tender_coordinator
+msgid ""
+"Records tenders, chases the submission\n"
+"                documents, and writes down the bid opening."
+msgstr "يسجّل المناقصات، ويتابع مستندات التقديم، ويكتب محضر فتح المظاريف."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مضى\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: pc_construction_tender
+#: model:res.groups,name:pc_construction_tender.group_tender_manager
+msgid "Submit and Decide Tenders"
+msgstr "تقديم المناقصات والبتّ فيها"
+
+#. module: pc_construction_tender
+#: model:res.groups,comment:pc_construction_tender.group_tender_manager
+msgid ""
+"Submits the bid, and records the award or\n"
+"                the loss."
+msgstr "يقدّم العطاء، ويسجّل الترسية أو الخسارة."
+
+#. module: pc_construction_tender
+#: model:ir.model,name:pc_construction_tender.model_construction_tender_competitor
+msgid "Tender Bid Opening Result"
+msgstr "نتيجة فتح مظروف"
+
+#. module: pc_construction_tender
+#: model:ir.model,name:pc_construction_tender.model_construction_tender_checklist
+msgid "Tender Submission Document"
+msgstr "مستند تقديم مناقصة"
+
+#. module: pc_construction_tender
+#: model:res.groups.privilege,name:pc_construction_tender.res_groups_privilege_tender
+msgid "Tenders"
+msgstr "المناقصات"
+
+#. module: pc_construction_tender
+#: model:ir.actions.server,name:pc_construction_tender.cron_tender_deadlines_ir_actions_server
+msgid "Tenders: chase closing dates and bid validity"
+msgstr "المناقصات: متابعة مواعيد الإغلاق وسريان العطاءات"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي المسجّل."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__clarification_deadline
+msgid "آخر موعد للاستفسارات"
+msgstr "آخر موعد للاستفسارات"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "آخر موعد للاستفسارات بعد إغلاق المظاريف. الاستفسار يُسأل قبل التسعير لا بعد التقديم."
+msgstr "آخر موعد للاستفسارات بعد إغلاق المظاريف. الاستفسار يُسأل قبل التسعير لا بعد التقديم."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__lowest_bid_amount
+msgid "أقل عطاء"
+msgstr "أقل عطاء"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__lowest_bid_amount
+msgid "أقل عطاء في محضر الفتح، عطاؤنا محسوباً معه."
+msgstr "أقل عطاء في محضر الفتح، عطاؤنا محسوباً معه."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__loss_reason__cancelled_by_client
+msgid "ألغى صاحب العمل المناقصة"
+msgstr "ألغى صاحب العمل المناقصة"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "إضافة القائمة الإلزامية"
+msgstr "إضافة القائمة الإلزامية"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "إعادة إلى مرصودة"
+msgstr "إعادة إلى مرصودة"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "إغلاق مظاريف مناقصة قارب"
+msgstr "إغلاق مظاريف مناقصة قارب"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__is_mandatory
+msgid "إلزامي"
+msgstr "إلزامي"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "إلغاء"
+msgstr "إلغاء"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__title
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "اسم المشروع"
+msgstr "اسم المشروع"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__is_lowest
+msgid "الأقل"
+msgstr "الأقل"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__days_to_submission
+msgid "الأيام حتى الإغلاق"
+msgstr "الأيام حتى الإغلاق"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__days_to_validity_expiry
+msgid "الأيام حتى انتهاء السريان"
+msgstr "الأيام حتى انتهاء السريان"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__consultant_id
+msgid "الاستشاري"
+msgstr "الاستشاري"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__name
+msgid "الاسم"
+msgstr "الاسم"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__rank
+msgid "الترتيب"
+msgstr "الترتيب"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__estimate_id
+msgid "التقدير"
+msgstr "التقدير"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__estimate_id
+msgid "التقدير الذي سُعِّر منه العطاء. العطاء المقدَّم قد يخالفه، وذلك ما يُقال لا ما يُخفى."
+msgstr "التقدير الذي سُعِّر منه العطاء. العطاء المقدَّم قد يخالفه، وذلك ما يُقال لا ما يُخفى."
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "الجهة"
+msgstr "الجهة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__state
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_search
+msgid "الحالة"
+msgstr "الحالة"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "الخسارة"
+msgstr "الخسارة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender_checklist__document_type__company_license
+msgid "الرخصة التجارية"
+msgstr "الرخصة التجارية"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__reference
+msgid "الرقم المرجعي"
+msgstr "الرقم المرجعي"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "السريان"
+msgstr "السريان"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__loss_reason__price
+msgid "السعر أعلى من الفائز"
+msgstr "السعر أعلى من الفائز"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__company_id
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__company_id
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__company_id
+msgid "الشركة"
+msgstr "الشركة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender_checklist__is_expired
+msgid "الشهادة المنتهية كالمفقودة عند الفتح، فتُقرأ كذلك."
+msgstr "الشهادة المنتهية كالمفقودة عند الفتح، فتُقرأ كذلك."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "العطاء يخالف التقدير بـ%(amount)s. وهذا مقصود عادةً - الخصم يُقرَّر في الساعة الأخيرة - لكنه يُقال."
+msgstr "العطاء يخالف التقدير بـ%(amount)s. وهذا مقصود عادةً - الخصم يُقرَّر في الساعة الأخيرة - لكنه يُقال."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__lead_id
+msgid "الفرصة"
+msgstr "الفرصة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__lead_id
+msgid "الفرصة التي جاءت منها المناقصة، إن وُجدت."
+msgstr "الفرصة التي جاءت منها المناقصة، إن وُجدت."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__gap_to_lowest
+msgid "الفرق عن أقل عطاء"
+msgstr "الفرق عن أقل عطاء"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__gap_to_ours
+msgid "الفرق عن عطائنا"
+msgstr "الفرق عن عطائنا"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender_checklist__document_type__tender_bond
+msgid "الكفالة الابتدائية"
+msgstr "الكفالة الابتدائية"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "المال"
+msgstr "المال"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__validity_days
+msgid "المدة التي يبقى العطاء ملزِماً لنا بعد الإغلاق. تسعون يوماً هي المعتاد في مناقصات الجهاز المركزي."
+msgstr "المدة التي يبقى العطاء ملزِماً لنا بعد الإغلاق. تسعون يوماً هي المعتاد في مناقصات الجهاز المركزي."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__document_type
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_checklist_view_search
+msgid "المستند"
+msgstr "المستند"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender_checklist__is_ready
+msgid "المستند بيدنا وصالح للتقديم."
+msgstr "المستند بيدنا وصالح للتقديم."
+
+#. module: pc_construction_tender
+#: model:ir.model.constraint,message:pc_construction_tender.constraint_construction_tender_checklist_type_once_per_tender
+msgid "المستند مُسجَّل مرتين في المناقصة نفسها."
+msgstr "المستند مُسجَّل مرتين في المناقصة نفسها."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__documents_ready
+msgid "المستندات جاهزة"
+msgstr "المستندات جاهزة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__partner_id
+msgid "المقاول"
+msgstr "المقاول"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__winner_name
+msgid "المقاول الفائز"
+msgstr "المقاول الفائز"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender_competitor__partner_id
+msgid "المنافس إن كان مسجَّلاً عندنا. وإلا فالاسم يكفي."
+msgstr "المنافس إن كان مسجَّلاً عندنا. وإلا فالاسم يكفي."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__competitor_ids
+msgid "المنافسون"
+msgstr "المنافسون"
+
+#. module: pc_construction_tender
+#: model:ir.ui.menu,name:pc_construction_tender.menu_tender_root
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_search
+msgid "المناقصات"
+msgstr "المناقصات"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__tender_id
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__tender_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_checklist_view_search
+msgid "المناقصة"
+msgstr "المناقصة"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "المناقصة ليست في مرحلة تسبق التقديم."
+msgstr "المناقصة ليست في مرحلة تسبق التقديم."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "المناقصة مُقفلة بالفعل."
+msgstr "المناقصة مُقفلة بالفعل."
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "المواعيد"
+msgstr "المواعيد"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__state__docs_purchased
+msgid "الوثائق مُشتراة"
+msgstr "الوثائق مُشتراة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__validity_expiry_date
+msgid "انتهاء سريان العطاء"
+msgstr "انتهاء سريان العطاء"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__loss_reason__withdrew
+msgid "انسحبنا"
+msgstr "انسحبنا"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "بدء التسعير"
+msgstr "بدء التسعير"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender_checklist__document_type__zakat_tax_cert
+msgid "براءة ذمة - الزكاة والضريبة"
+msgstr "براءة ذمة - الزكاة والضريبة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__clarification_deadline
+msgid "بعده لا يُقبل استفسار، فما لم يُسأل عنه يُسعَّر على المسؤولية."
+msgstr "بعده لا يُقبل استفسار، فما لم يُسأل عنه يُسعَّر على المسؤولية."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__announcement_date
+msgid "تاريخ الإعلان"
+msgstr "تاريخ الإعلان"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__expiry_date
+msgid "تاريخ الانتهاء"
+msgstr "تاريخ الانتهاء"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender_checklist__expiry_date
+msgid "تاريخ انتهاء الشهادة. يُترك فارغاً لما لا ينتهي."
+msgstr "تاريخ انتهاء الشهادة. يُترك فارغاً لما لا ينتهي."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__state__estimating
+msgid "تحت التسعير"
+msgstr "تحت التسعير"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__state__under_evaluation
+msgid "تحت التقييم"
+msgstr "تحت التقييم"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__our_rank
+msgid "ترتيب عطائنا بين العطاءات المفتوحة تصاعدياً. صفرٌ قبل الفتح."
+msgstr "ترتيب عطائنا بين العطاءات المفتوحة تصاعدياً. صفرٌ قبل الفتح."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__our_rank
+msgid "ترتيبنا"
+msgstr "ترتيبنا"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__loss_note
+msgid "تفصيل الخسارة"
+msgstr "تفصيل الخسارة"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "تقدير %s"
+msgstr "تقدير %s"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "تقديم العطاء"
+msgstr "تقديم العطاء"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__loss_reason__late
+msgid "تقديم متأخر عن موعد الإغلاق"
+msgstr "تقديم متأخر عن موعد الإغلاق"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_search
+msgid "تُغلق خلال ٥ أيام"
+msgstr "تُغلق خلال ٥ أيام"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__is_ready
+msgid "جاهز"
+msgstr "جاهز"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender_checklist__document_type__priced_boq
+msgid "جدول الكميات المسعر"
+msgstr "جدول الكميات المسعر"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "جديد"
+msgstr "جديد"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__state__lost
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_search
+msgid "خسرناها"
+msgstr "خسرناها"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__document_fee
+msgid "رسوم وثائق المناقصة"
+msgstr "رسوم وثائق المناقصة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__loss_reason__technical
+msgid "رفض فني للعرض"
+msgstr "رفض فني للعرض"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__name
+msgid "رقم المناقصة"
+msgstr "رقم المناقصة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__name
+msgid "رقم المناقصة كما أعلنته الجهة. وهو المرجع الذي تُراجَع به، فلا يُخترع ولا يتكرّر."
+msgstr "رقم المناقصة كما أعلنته الجهة. وهو المرجع الذي تُراجَع به، فلا يُخترع ولا يتكرّر."
+
+#. module: pc_construction_tender
+#: model:ir.model.constraint,message:pc_construction_tender.constraint_construction_tender_name_unique
+msgid "رقم المناقصة مُسجَّل مرتين في الشركة نفسها."
+msgstr "رقم المناقصة مُسجَّل مرتين في الشركة نفسها."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__submission_deadline
+msgid "ساعة إغلاق المظاريف. دقيقة بعدها ترفض المظروف كاملاً."
+msgstr "ساعة إغلاق المظاريف. دقيقة بعدها ترفض المظروف كاملاً."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__loss_reason
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_search
+msgid "سبب الخسارة"
+msgstr "سبب الخسارة"
+
+#. module: pc_construction_tender
+#: model:ir.actions.act_window,name:pc_construction_tender.tender_action
+#: model:ir.ui.menu,name:pc_construction_tender.menu_tenders
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_list
+msgid "سجل المناقصات والعطاءات"
+msgstr "سجل المناقصات والعطاءات"
+
+#. module: pc_construction_tender
+#: model_terms:ir.actions.act_window,help:pc_construction_tender.tender_action
+msgid ""
+"سجّل المناقصة من إعلانها، فيُنبّه النظام قبل الإغلاق بخمسة\n"
+"                أيام وقبل انتهاء سريان العطاء بأربعة عشر يوماً. واكتب محضر\n"
+"                الفتح: ثلاثة محاضر تُعلّمك عن سوقك أكثر من سنة من كشوف\n"
+"                تكاليفك."
+msgstr ""
+"سجّل المناقصة من إعلانها، فيُنبّه النظام قبل الإغلاق بخمسة\n"
+"                أيام وقبل انتهاء سريان العطاء بأربعة عشر يوماً. واكتب محضر\n"
+"                الفتح: ثلاثة محاضر تُعلّمك عن سوقك أكثر من سنة من كشوف\n"
+"                تكاليفك."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "سريان العطاء ينتهي بعد %(days)s يوماً، في %(date)s."
+msgstr "سريان العطاء ينتهي بعد %(days)s يوماً، في %(date)s."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "سريان عطاء قارب الانتهاء"
+msgstr "سريان عطاء قارب الانتهاء"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__estimate_sell_total
+msgid "سعر التقدير"
+msgstr "سعر التقدير"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "شراء الوثائق"
+msgstr "شراء الوثائق"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender_checklist__document_type__chamber_cert
+msgid "شهادة غرفة التجارة"
+msgstr "شهادة غرفة التجارة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender_checklist__document_type__manpower_cert
+msgid "شهادة نسبة العمالة الوطنية"
+msgstr "شهادة نسبة العمالة الوطنية"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__client_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_search
+msgid "صاحب العمل"
+msgstr "صاحب العمل"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__bid_count
+msgid "عدد العطاءات"
+msgstr "عدد العطاءات"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender_competitor.py:0
+msgid "عطاء %s بلا قيمة. محضر الفتح يقرأ أرقاماً."
+msgstr "عطاء %s بلا قيمة. محضر الفتح يقرأ أرقاماً."
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_list
+msgid "عطاءاتنا"
+msgstr "عطاءاتنا"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_checklist_view_search
+msgid "غير جاهزة"
+msgstr "غير جاهزة"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "غير معروف"
+msgstr "غير معروف"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__bid_vs_estimate
+msgid "فرق العطاء عن التقدير"
+msgstr "فرق العطاء عن التقدير"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "فُتحت المظاريف"
+msgstr "فُتحت المظاريف"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__state__awarded
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_search
+msgid "فُزنا بها"
+msgstr "فُزنا بها"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_search
+msgid "قائمة"
+msgstr "قائمة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__tender_type__private
+msgid "قطاع خاص / قسائم"
+msgstr "قطاع خاص / قسائم"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__amount
+msgid "قيمة العطاء"
+msgstr "قيمة العطاء"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__winning_bid_amount
+msgid "قيمة العطاء الفائز"
+msgstr "قيمة العطاء الفائز"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__our_bid_amount
+msgid "قيمة عطائنا"
+msgstr "قيمة عطائنا"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__gap_to_lowest
+msgid "كم كان عطاؤنا أعلى من أقل عطاء. الرقم الذي يُتعلَّم منه."
+msgstr "كم كان عطاؤنا أعلى من أقل عطاء. الرقم الذي يُتعلَّم منه."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender_competitor__gap_to_ours
+msgid "كم كان هذا العطاء أقل من عطائنا. موجَبٌ إن كان أقل."
+msgstr "كم كان هذا العطاء أقل من عطائنا. موجَبٌ إن كان أقل."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "لا سبب للخسارة. المناقصة الخاسرة بلا سبب لا يُتعلَّم منها شيء، وهذا السجل يُقرأ لهذا."
+msgstr "لا سبب للخسارة. المناقصة الخاسرة بلا سبب لا يُتعلَّم منها شيء، وهذا السجل يُقرأ لهذا."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "لا شيء"
+msgstr "لا شيء"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "لا قائمة مستندات. أضف القائمة الإلزامية قبل التقديم."
+msgstr "لا قائمة مستندات. أضف القائمة الإلزامية قبل التقديم."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "لا قيمة للعطاء. المظروف بلا سعر يُرفض عند الفتح."
+msgstr "لا قيمة للعطاء. المظروف بلا سعر يُرفض عند الفتح."
+
+#. module: pc_construction_tender
+#: model_terms:ir.actions.act_window,help:pc_construction_tender.tender_action
+msgid "لا مناقصات مسجَّلة."
+msgstr "لا مناقصات مسجَّلة."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "لا موعد إغلاق مسجَّل."
+msgstr "لا موعد إغلاق مسجَّل."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "لا يمكن البحث بهذه الطريقة في الأيام المتبقية."
+msgstr "لا يمكن البحث بهذه الطريقة في الأيام المتبقية."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__loss_reason__prequalification
+msgid "لم نجتز التأهيل"
+msgstr "لم نجتز التأهيل"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__document_fee
+msgid "ما دُفع لشراء الوثائق. مصروف لا يُسترد، ويُحسب في تكلفة المناقصات الخاسرة."
+msgstr "ما دُفع لشراء الوثائق. مصروف لا يُسترد، ويُحسب في تكلفة المناقصات الخاسرة."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__our_bid_amount
+msgid "ما كُتب في المظروف."
+msgstr "ما كُتب في المظروف."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__submit_blockers
+msgid "ما يرفضه التقديم، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+msgstr "ما يرفضه التقديم، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__submit_blockers
+msgid "ما يمنع التقديم"
+msgstr "ما يمنع التقديم"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender__validity_expiry_date
+msgid "محسوب من الإغلاق زائداً مدة السريان، فلا يُكتب رقمان لحقيقة واحدة."
+msgstr "محسوب من الإغلاق زائداً مدة السريان، فلا يُكتب رقمان لحقيقة واحدة."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender_competitor__rank
+msgid "محسوب من القيم تصاعدياً، عطاؤنا محسوباً معها. ولا يُكتب باليد: ترتيبٌ مكتوب يخالف القيم أول ما تُصحَّح قيمة."
+msgstr "محسوب من القيم تصاعدياً، عطاؤنا محسوباً معها. ولا يُكتب باليد: ترتيبٌ مكتوب يخالف القيم أول ما تُصحَّح قيمة."
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "محضر فتح المظاريف"
+msgstr "محضر فتح المظاريف"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__validity_days
+msgid "مدة سريان العطاء"
+msgstr "مدة سريان العطاء"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "مدة سريان العطاء تكون أياماً موجبة، لا %(days)s."
+msgstr "مدة سريان العطاء تكون أياماً موجبة، لا %(days)s."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__state__identified
+msgid "مرصودة"
+msgstr "مرصودة"
+
+#. module: pc_construction_tender
+#: model:ir.actions.act_window,name:pc_construction_tender.tender_checklist_action
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__checklist_ids
+#: model:ir.ui.menu,name:pc_construction_tender.menu_tender_checklist
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_checklist_view_list
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_checklist_view_search
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "مستندات التقديم"
+msgstr "مستندات التقديم"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__documents_outstanding
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_search
+msgid "مستندات ناقصة"
+msgstr "مستندات ناقصة"
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "مضى موعد الإغلاق منذ %(days)s يوماً."
+msgstr "مضى موعد الإغلاق منذ %(days)s يوماً."
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_competitor__remarks
+msgid "ملاحظات"
+msgstr "ملاحظات"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__note
+msgid "ملاحظة"
+msgstr "ملاحظة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__state__cancelled
+msgid "ملغاة"
+msgstr "ملغاة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__tender_type__direct
+msgid "ممارسة / أمر مباشر"
+msgstr "ممارسة / أمر مباشر"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "مناقصة"
+msgstr "مناقصة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__tender_type__public_capt
+msgid "مناقصة عامة - الجهاز المركزي للمناقصات"
+msgstr "مناقصة عامة - الجهاز المركزي للمناقصات"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__tender_type__limited
+msgid "مناقصة محدودة"
+msgstr "مناقصة محدودة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender_checklist__is_expired
+msgid "منتهي"
+msgstr "منتهي"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_checklist_view_search
+msgid "منتهية"
+msgstr "منتهية"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__submission_deadline
+msgid "موعد إغلاق المظاريف"
+msgstr "موعد إغلاق المظاريف"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__site_visit_date
+msgid "موعد زيارة الموقع"
+msgstr "موعد زيارة الموقع"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__state__submitted
+msgid "مُقدَّمة"
+msgstr "مُقدَّمة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields.selection,name:pc_construction_tender.selection__construction_tender__loss_reason__documents
+msgid "نقص في مستندات التقديم"
+msgstr "نقص في مستندات التقديم"
+
+#. module: pc_construction_tender
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_form
+msgid "نقل سعر التقدير"
+msgstr "نقل سعر التقدير"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__tender_type
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender.tender_view_search
+msgid "نوع المناقصة"
+msgstr "نوع المناقصة"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,field_description:pc_construction_tender.field_construction_tender__submitted_on
+msgid "وقت التقديم"
+msgstr "وقت التقديم"
+
+#. module: pc_construction_tender
+#: model:ir.model.fields,help:pc_construction_tender.field_construction_tender_checklist__is_mandatory
+msgid "يُرفع عن مستند لا تطلبه هذه المناقصة بعينها. والافتراضي إلزامي، فنسيان الإشارة يُبقيه مطلوباً لا يُسقطه."
+msgstr "يُرفع عن مستند لا تطلبه هذه المناقصة بعينها. والافتراضي إلزامي، فنسيان الإشارة يُبقيه مطلوباً لا يُسقطه."
+
+#. module: pc_construction_tender
+#. odoo-python
+#: code:addons/pc_construction_tender/models/tender.py:0
+msgid "يُغلق المظروف بعد %(days)s يوماً."
+msgstr "يُغلق المظروف بعد %(days)s يوماً."
+

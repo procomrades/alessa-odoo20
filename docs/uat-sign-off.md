@@ -30,8 +30,8 @@ written in advance.
 
 ## ١ — المناقصات والكفالة الابتدائية / Tendering and the Tender Bond
 **القسم / Department: المناقصات — Tendering**
-الوحدات / Modules: `alessa_tender_management`, `alessa_project_bonds`,
-`alessa_tender_bonds_link`
+الوحدات / Modules: `pc_construction_tender`, `pc_construction_bonds`,
+`pc_construction_tender_bonds_link`
 
 | # | الخطوة / Step | المتوقَّع / Expected | ✔ |
 |---|---|---|---|
@@ -59,8 +59,8 @@ written in advance.
 
 ## ٢ — جدول الكميات وشجرة التكاليف والفعلي / BoQ, Cost Hierarchy, Site Actuals
 **القسم / Department: هندسة الموقع والمشتريات — Site Engineering & Procurement**
-الوحدات / Modules: `alessa_estimating`, `alessa_cost_hierarchy`,
-`alessa_labour_costing`, `alessa_equipment_costing`, `alessa_kw_cost_elements`
+الوحدات / Modules: `pc_construction_estimating`, `pc_construction_cost_hierarchy`,
+`pc_construction_labour`, `pc_construction_equipment`, `pc_kw_cost_elements`
 
 > **تصحيحان قبل البدء / Two corrections first.**
 > **(أ)** عقد التكلفة **مكانية** لا تخصّصية: مبنى، محور، دور، قسم، مرحلة.
@@ -92,8 +92,8 @@ written in advance.
 
 ## ٣ — المستخلصات والمحجوز وإقفال المشروع / Certificates, Retention, Closure
 **القسم / Department: المالية — Finance**
-الوحدات / Modules: `alessa_contracting_billing`, `alessa_subcontractor_ipc`,
-`alessa_project_lifecycle`, `alessa_project_bonds_closure`
+الوحدات / Modules: `pc_construction_billing`, `pc_construction_subcontract`,
+`pc_construction_lifecycle`, `pc_construction_bonds_closure`
 
 | # | الخطوة / Step | المتوقَّع / Expected | ✔ |
 |---|---|---|---|
@@ -110,7 +110,7 @@ written in advance.
 
 ## ٤ — الرواتب ونهاية الخدمة وحماية الأجور / Payroll, Indemnity, WPS
 **القسم / Department: الموارد البشرية — Human Resources**
-الوحدة / Module: `alessa_kw_payroll`
+الوحدة / Module: `pc_kw_payroll`
 
 | # | الخطوة / Step | المتوقَّع / Expected | ✔ |
 |---|---|---|---|

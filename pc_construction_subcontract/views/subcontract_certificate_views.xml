@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="certificate_view_list" model="ir.ui.view">
+        <field name="name">construction.subcontract.certificate.list</field>
+        <field name="model">construction.subcontract.certificate</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'posted'"
+                  decoration-muted="state == 'cancel'">
+                <field name="name"/><field name="date"/>
+                <field name="subcontract_id"/><field name="partner_id"/>
+                <field name="project_id" optional="show"/>
+                <field name="work_amount"/>
+                <field name="materials_on_site" optional="show"/>
+                <field name="gross_amount"/>
+                <field name="retention_amount"/>
+                <field name="advance_recovery"/>
+                <field name="net_payable" sum="Net"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="certificate_view_form" model="ir.ui.view">
+        <field name="name">construction.subcontract.certificate.form</field>
+        <field name="model">construction.subcontract.certificate</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_load_boq" type="object"
+                            string="Load Bill of Quantities"
+                            invisible="state != 'draft'"/>
+                    <button name="action_submit" type="object" string="Submit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve_qs" type="object"
+                            string="Approve (Quantity Surveyor)" class="btn-primary"
+                            invisible="state != 'qs'"
+                            groups="pc_construction_subcontract.group_subcontract_qs"/>
+                    <button name="action_approve_pm" type="object"
+                            string="Approve (Project Manager)" class="btn-primary"
+                            invisible="state != 'pm'"
+                            groups="pc_construction_subcontract.group_subcontract_pm"/>
+                    <button name="action_approve_finance" type="object"
+                            string="Approve (Finance)" class="btn-primary"
+                            invisible="state != 'finance'"
+                            groups="pc_construction_subcontract.group_subcontract_finance"/>
+                    <button name="action_post" type="object" string="Certify &amp; Bill"
+                            class="btn-primary" invisible="state != 'approved'"
+                            groups="pc_construction_subcontract.group_subcontract_finance"/>
+                    <button name="%(action_report_subcontract_certificate)d" type="action"
+                            string="Print" invisible="state in ('draft',)"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state in ('draft','posted','cancel')"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state == 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,qs,pm,finance,posted"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_bill" type="object"
+                                class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not move_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Vendor Bill</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="subcontract_id"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="project_id" readonly="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="period_start"/>
+                            <field name="period_end"/>
+                            <field name="move_id" readonly="1"/>
+                        </group>
+                        <group string="Valuation">
+                            <field name="cumulative_work" readonly="1"/>
+                            <field name="previous_work" readonly="1"/>
+                            <field name="work_amount" readonly="1"/>
+                            <field name="materials_on_site"
+                                   readonly="state in ('posted','cancel')"/>
+                            <field name="materials_off_site"
+                                   readonly="state in ('posted','cancel')"/>
+                            <field name="gross_amount" readonly="1"/>
+                            <!-- the ceiling this certificate is measured
+                                 against, beside the cumulative figure it
+                                 limits: it was enforced and never shown -->
+                            <field name="subcontract_value" readonly="1"/>
+                            <field name="subcontract_balance" readonly="1"/>
+                        </group>
+                        <group string="Deductions">
+                            <field name="retention_amount" readonly="1"/>
+                            <field name="retention_outstanding" readonly="1"/>
+                            <field name="advance_recovery" readonly="1"/>
+                            <!-- the balance the recovery is taken from and
+                                 capped by: a deduction shown without the
+                                 balance behind it cannot be checked -->
+                            <field name="advance_outstanding" readonly="1"/>
+                            <field name="net_payable" readonly="1"
+                                   class="oe_subtotal_footer_separator"/>
+                        </group>
+                        <group string="Signed Off By">
+                            <field name="prepared_uid"/>
+                            <field name="qs_uid"/>
+                            <field name="pm_uid"/>
+                            <field name="finance_uid"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Measurement">
+                            <field name="line_ids"
+                                   readonly="state in ('posted','cancel')">
+                                <list editable="bottom" limit="200">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="boq_line_id"
+                                           domain="[('subcontract_id','=',parent.subcontract_id)]"/>
+                                    <field name="name" readonly="1"/>
+                                    <field name="uom_id" readonly="1"/>
+                                    <field name="contract_qty" readonly="1"/>
+                                    <field name="previous_qty" readonly="1"/>
+                                    <field name="cumulative_qty"/>
+                                    <field name="period_qty" readonly="1"/>
+                                    <field name="rate" readonly="1"/>
+                                    <field name="period_amount" readonly="1" sum="Period"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Rejection" invisible="not rejection_reason">
+                            <field name="rejection_reason" nolabel="1"/>
+                        </page>
+                    </notebook>
+                    <group invisible="state in ('draft','posted','cancel')">
+                        <field name="rejection_reason"
+                               placeholder="Reason, required before rejecting"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="certificate_action" model="ir.actions.act_window">
+        <field name="name">Payment Certificates</field>
+        <field name="res_model">construction.subcontract.certificate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

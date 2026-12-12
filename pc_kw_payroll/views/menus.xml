@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_indemnity_settlement"
+              name="تسويات نهاية الخدمة"
+              action="indemnity_settlement_action"
+              parent="hr_payroll.menu_hr_payroll_root"
+              sequence="60"
+              groups="pc_kw_payroll.group_kw_payroll_officer"/>
+
+    <menuitem id="menu_kw_overtime_type"
+              name="فئات العمل الإضافي"
+              action="kw_overtime_type_action"
+              parent="hr_payroll.menu_hr_payroll_configuration"
+              sequence="80"
+              groups="pc_kw_payroll.group_kw_payroll_manager"/>
+</odoo>

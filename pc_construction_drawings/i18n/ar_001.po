@@ -1,0 +1,1387 @@
+# Arabic (ar_001) for pc_construction_drawings.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_drawings
+#: model:ir.module.module,description:base.module_pc_construction_drawings
+msgid ""
+"\n"
+"Drawing register and transmittals\n"
+"=================================\n"
+"\n"
+"A register of every drawing on a project, through its whole life:\n"
+"\n"
+"* **Drawing types** - shop drawings, issued for construction, and as-built.\n"
+"* **Per project**: code, title, discipline, current revision and status.\n"
+"* **Revision log** - each revision carries its own attachment, submission date,\n"
+"  review outcome and the consultant's comments. Nothing is overwritten.\n"
+"* **Submittal outcomes** - submitted, approved, approved with comments, rejected.\n"
+"  A rejection or an approval with comments asks for the next revision.\n"
+"* **Transmittals** (محضر التسليم) - the formal note handing a set of revisions to\n"
+"  the consultant or client, with acknowledgement.\n"
+"* **Overdue alerts** - a daily check raises an activity on drawings that have\n"
+"  missed their planned submission, and on revisions the consultant has sat on\n"
+"  past the agreed review period.\n"
+"* **Register report** - PDF and Excel.\n"
+""
+msgstr ""
+"\n"
+"سجل المخططات ومحاضر التسليم\n"
+"===========================\n"
+"سجل لكل مخطط في المشروع، على مدى حياته كاملة:\n"
+"\n"
+"* **أنواع المخططات** - تصنيعية، ومُفرج عنها للتنفيذ، وكما نُفّذت.\n"
+"* **لكل مشروع**: الرمز، والعنوان، والتخصص، والإصدار الحالي، والحالة.\n"
+"* **سجل الإصدارات** - كل إصدار يحمل مرفقه وتاريخ إرساله ونتيجة مراجعته\n"
+"  وملاحظات الاستشاري. ولا يُكتب فوق شيء.\n"
+"* **نتائج الإرسال** - مرفوع، معتمد، معتمد مع ملاحظات، مرفوض. والرفض أو\n"
+"  الاعتماد مع ملاحظات يطلب الإصدار التالي.\n"
+"* **محاضر التسليم** - المحضر الرسمي الذي يسلّم مجموعة إصدارات للاستشاري أو\n"
+"  العميل، بإقرار استلام.\n"
+"* **تنبيهات التأخير** وتقارير السجل بصيغتي PDF وإكسل.\n"
+""
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing.py:0
+msgid "%(code)s was due on %(due)s and has not been submitted (%(days)s days late)."
+msgstr "%(code)s كان مستحقاً في %(due)s ولم يُرفع (متأخر %(days)s يوماً)."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "%(count)s revision(s) on this note have been answered by %(partner)s: %(names)s. The answer is the proof they were issued, so the note cannot be withdrawn."
+msgstr "%(count)s مراجعة في هذا الخطاب أجاب عنها %(partner)s: %(names)s. والإجابة هي الدليل على أنها صدرت، فلا يُسحب الخطاب."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "%(count)s revision(s) remain submitted: %(names)s."
+msgstr "%(count)s مراجعة ما زالت مُقدَّمة: %(names)s."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid ""
+"%(name)s cannot be withdrawn:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يُسحب:\n"
+"\n"
+"%(blockers)s"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+msgid ""
+"%(name)s cannot go back to draft:\n"
+"\n"
+"%(blockers)s"
+msgstr ""
+"%(name)s لا يعود مسوّدة:\n"
+"\n"
+"%(blockers)s"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+msgid "%(rev)s came back on %(back)s, before it was submitted on %(sent)s."
+msgstr "%(rev)s عاد في %(back)s، قبل إرساله في %(sent)s."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+msgid "%(rev)s was due back on %(due)s (%(days)s days late)."
+msgstr "%(rev)s كان مستحق العودة في %(due)s (متأخر %(days)s يوماً)."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+msgid "%s has not been submitted, so there is nothing to answer."
+msgstr "%s لم يُرفع، فلا شيء يُجاب عليه."
+
+#. module: pc_construction_drawings
+#: model:ir.actions.report,print_report_name:pc_construction_drawings.action_report_drawing_register
+msgid "'Drawing Register'"
+msgstr "'سجل المخططات'"
+
+#. module: pc_construction_drawings
+#: model:ir.actions.report,print_report_name:pc_construction_drawings.action_report_transmittal
+msgid "'Transmittal - %s' % object.name"
+msgstr "'إحالة - %s' % object.name"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_drawing_register
+msgid "(overdue)"
+msgstr "(متأخر)"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "<strong>Date</strong>"
+msgstr "<strong>التاريخ</strong>"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "<strong>Issued To</strong>"
+msgstr "<strong>صادرة إلى</strong>"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "<strong>Issued by</strong>"
+msgstr "<strong>أصدرها</strong>"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "<strong>Notes:</strong><br/>"
+msgstr "<strong>ملاحظات:</strong><br/>"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "<strong>Project</strong>"
+msgstr "<strong>المشروع</strong>"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "<strong>Purpose</strong>"
+msgstr "<strong>الغرض</strong>"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "<strong>Received by</strong>"
+msgstr "<strong>استلمها</strong>"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "<strong>Transmittal No.</strong>"
+msgstr "<strong>رقم الإحالة</strong>"
+
+#. module: pc_construction_drawings
+#: model:ir.model.constraint,message:pc_construction_drawings.constraint_construction_drawing_discipline_unique_code
+msgid "A discipline code must be unique."
+msgstr "رمز التخصص يجب أن يكون فريداً."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_transmittal__state__acknowledged
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.transmittal_view_form
+msgid "Acknowledged"
+msgstr "مُستلَم"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__acknowledged_by
+msgid "Acknowledged By"
+msgstr "استلمها"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__acknowledged_date
+msgid "Acknowledged Date"
+msgstr "تاريخ الاستلام"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__message_needaction
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__message_needaction
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__active
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_discipline__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__activity_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__activity_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__activity_exception_decoration
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__activity_exception_decoration
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__activity_plans_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__activity_plans_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__activity_state
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__activity_state
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__activity_type_icon
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__activity_type_icon
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "Add at least one drawing revision before sending."
+msgstr "أضف إصداراً واحداً على الأقل للمخطط قبل الإرسال."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__review_days
+msgid "Agreed turnaround for the consultant's review."
+msgstr "المدة المتفق عليها لمراجعة الاستشاري."
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
+msgid "Approve with Comments"
+msgstr "اعتماد مع ملاحظات"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing__state__approved
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing_revision__state__approved
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_drawing_register
+msgid "Approved"
+msgstr "معتمدة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__approved_date
+msgid "Approved Date"
+msgstr "تاريخ الاعتماد"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing__state__approved_comments
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing_revision__state__approved_comments
+msgid "Approved with Comments"
+msgstr "معتمدة مع ملاحظات"
+
+#. module: pc_construction_drawings
+#: model:construction.drawing.discipline,name:pc_construction_drawings.discipline_arc
+msgid "Architectural"
+msgstr "معماري"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing__drawing_type__asbuilt
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing_register_xlsx__drawing_type__asbuilt
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_search
+msgid "As-Built"
+msgstr "كما نُفّذ"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+msgid "Attach the drawing file to %s before submitting it."
+msgstr "أرفق ملف المخطط بـ%s قبل رفعه."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__message_attachment_count
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__message_attachment_count
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_search
+msgid "Awaiting Answer"
+msgstr "بانتظار الرد"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_register_xlsx_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.transmittal_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_transmittal__state__cancel
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "Cancelled from %(state)s. %(count)s revision(s) remain submitted and are not withdrawn by this: %(names)s."
+msgstr "أُلغي من %(state)s. و%(count)s مراجعة ما زالت مُقدَّمة ولا يسحبها هذا: %(names)s."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "Cancelled from %s."
+msgstr "أُلغي من %s."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+msgid "Change"
+msgstr "التغيير"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__description
+msgid "Change Description"
+msgstr "وصف التغيير"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_discipline__code
+msgid "Code"
+msgstr "الرمز"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+msgid "Comments"
+msgstr "ملاحظات"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
+msgid "Comments returned with the review"
+msgstr "الملاحظات العائدة مع المراجعة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__company_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__company_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: pc_construction_drawings
+#: model:ir.ui.menu,name:pc_construction_drawings.menu_drawing_config
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__comments
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
+msgid "Consultant's Comments"
+msgstr "ملاحظات الاستشاري"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__copies
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "Copies"
+msgstr "النسخ"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__create_uid
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_discipline__create_uid
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_register_xlsx__create_uid
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__create_uid
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__create_uid
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__create_date
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_discipline__create_date
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_register_xlsx__create_date
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__create_date
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__create_date
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__current_revision_id
+msgid "Current Revision"
+msgstr "الإصدار الحالي"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "Date: ______________________"
+msgstr "التاريخ: ______________________"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__discipline_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_register_xlsx__discipline_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__discipline_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__discipline_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_search
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_drawing_register
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "Discipline"
+msgstr "التخصص"
+
+#. module: pc_construction_drawings
+#: model:ir.actions.act_window,name:pc_construction_drawings.discipline_action
+#: model:ir.ui.menu,name:pc_construction_drawings.menu_drawing_disciplines
+msgid "Disciplines"
+msgstr "التخصصات"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__display_name
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_discipline__display_name
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_register_xlsx__display_name
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__display_name
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__display_name
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing__state__draft
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing_revision__state__draft
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_transmittal__state__draft
+msgid "Draft"
+msgstr "مسوّدة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__drawing_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__drawing_id
+msgid "Drawing"
+msgstr "المخطط"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__drawing_count
+msgid "Drawing Count"
+msgstr "عدد المخططات"
+
+#. module: pc_construction_drawings
+#: model:ir.model,name:pc_construction_drawings.model_construction_drawing_discipline
+msgid "Drawing Discipline"
+msgstr "تخصص المخطط"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__attachment_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
+msgid "Drawing File"
+msgstr "ملف المخطط"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__code
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__drawing_code
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_drawing_register
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "Drawing No."
+msgstr "رقم المخطط"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+#: model:ir.actions.act_window,name:pc_construction_drawings.drawing_action
+#: model:ir.actions.report,name:pc_construction_drawings.action_report_drawing_register
+#: model:ir.ui.menu,name:pc_construction_drawings.menu_drawing_register
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_drawing_register
+msgid "Drawing Register"
+msgstr "سجل المخططات"
+
+#. module: pc_construction_drawings
+#: model:ir.module.module,shortdesc:base.module_pc_construction_drawings
+msgid "Drawing Register & Transmittals (سجل المخططات ومحضر التسليم)"
+msgstr "سجل المخططات ومحاضر التسليم"
+
+#. module: pc_construction_drawings
+#: model:ir.model,name:pc_construction_drawings.model_construction_drawing
+msgid "Drawing Register Entry"
+msgstr "سجل مخطط"
+
+#. module: pc_construction_drawings
+#: model:ir.model,name:pc_construction_drawings.model_construction_drawing_register_xlsx
+msgid "Drawing Register Export"
+msgstr "تصدير سجل المخططات"
+
+#. module: pc_construction_drawings
+#: model:ir.actions.server,name:pc_construction_drawings.cron_drawing_review_overdue_ir_actions_server
+msgid "Drawing Register: chase overdue reviews"
+msgstr "سجل المخططات: متابعة المراجعات المتأخرة"
+
+#. module: pc_construction_drawings
+#: model:ir.actions.server,name:pc_construction_drawings.cron_drawing_submission_overdue_ir_actions_server
+msgid "Drawing Register: chase overdue submissions"
+msgstr "سجل المخططات: متابعة الإرسالات المتأخرة"
+
+#. module: pc_construction_drawings
+#: model:ir.model,name:pc_construction_drawings.model_construction_drawing_revision
+msgid "Drawing Revision"
+msgstr "إصدار المخطط"
+
+#. module: pc_construction_drawings
+#: model:ir.actions.report,name:pc_construction_drawings.action_report_transmittal
+#: model:ir.model,name:pc_construction_drawings.model_construction_transmittal
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "Drawing Transmittal"
+msgstr "إحالة مخططات"
+
+#. module: pc_construction_drawings
+#: model:ir.model,name:pc_construction_drawings.model_construction_transmittal_line
+msgid "Drawing Transmittal Line"
+msgstr "سطر إحالة مخططات"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__drawing_type
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__drawing_type
+msgid "Drawing Type"
+msgstr "نوع المخطط"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_form
+msgid "Drawing title"
+msgstr "عنوان المخطط"
+
+#. module: pc_construction_drawings
+#: model:ir.ui.menu,name:pc_construction_drawings.menu_drawing_root
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.transmittal_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.transmittal_view_list
+msgid "Drawings"
+msgstr "المخططات"
+
+#. module: pc_construction_drawings
+#: model:construction.drawing.discipline,name:pc_construction_drawings.discipline_ele
+msgid "Electrical"
+msgstr "كهربائي"
+
+#. module: pc_construction_drawings
+#: model:ir.actions.act_window,name:pc_construction_drawings.drawing_register_xlsx_action
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_register_xlsx_view_form
+msgid "Export Drawing Register"
+msgstr "تصدير سجل المخططات"
+
+#. module: pc_construction_drawings
+#: model:ir.ui.menu,name:pc_construction_drawings.menu_drawing_export
+msgid "Export Register (Excel)"
+msgstr "تصدير السجل (إكسل)"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_register_xlsx_view_form
+msgid "Export to Excel"
+msgstr "تصدير إلى إكسل"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_register_xlsx__file_data
+msgid "File Data"
+msgstr "بيانات الملف"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_register_xlsx__file_name
+msgid "File Name"
+msgstr "اسم الملف"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+msgid "First Submitted"
+msgstr "أول إرسال"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__first_submitted_date
+msgid "First Submitted Date"
+msgstr "تاريخ أول إرسال"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__message_follower_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__message_follower_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__message_partner_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__message_partner_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_transmittal__purpose__approval
+msgid "For Approval"
+msgstr "للاعتماد"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_transmittal__purpose__construction
+msgid "For Construction"
+msgstr "للتنفيذ"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_transmittal__purpose__information
+msgid "For Information"
+msgstr "للعلم"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_transmittal__purpose__record
+msgid "For Record"
+msgstr "للحفظ"
+
+#. module: pc_construction_drawings
+#: model:construction.drawing.discipline,name:pc_construction_drawings.discipline_hvc
+msgid "HVAC"
+msgstr "تكييف وتهوية"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__has_message
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__has_message
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_discipline__id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_register_xlsx__id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__activity_exception_icon
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__activity_exception_icon
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing__activity_exception_icon
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__activity_exception_icon
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للدلالة على نشاط استثنائي."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing__message_needaction
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__message_needaction
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing__message_has_error
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing__message_has_sms_error
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__message_has_error
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__message_has_sms_error
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__message_has_error
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
+
+#. module: pc_construction_drawings
+#: model:construction.drawing.discipline,name:pc_construction_drawings.discipline_inf
+msgid "Infrastructure"
+msgstr "البنية التحتية"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_form
+msgid "Internal notes"
+msgstr "ملاحظات داخلية"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__message_is_follower
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__message_is_follower
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__partner_id
+msgid "Issued To"
+msgstr "صادر إلى"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing__drawing_type__ifc
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing_register_xlsx__drawing_type__ifc
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_search
+msgid "Issued for Construction"
+msgstr "صادر للتنفيذ"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__write_uid
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_discipline__write_uid
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_register_xlsx__write_uid
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__write_uid
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__write_uid
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__write_date
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_discipline__write_date
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_register_xlsx__write_date
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__write_date
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__write_date
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__line_ids
+msgid "Line"
+msgstr "السطر"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing__activity_type_icon
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__activity_type_icon
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: pc_construction_drawings
+#: model:construction.drawing.discipline,name:pc_construction_drawings.discipline_mec
+msgid "Mechanical"
+msgstr "ميكانيكي"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__message_has_error
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__message_has_error
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__message_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__message_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__my_activity_date_deadline
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__my_activity_date_deadline
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_discipline__name
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "Name: ______________________"
+msgstr "الاسم: ______________________"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing.py:0
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_form
+msgid "New Revision"
+msgstr "إصدار جديد"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__activity_calendar_event_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__activity_calendar_event_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__activity_date_deadline
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__activity_date_deadline
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط التالي"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__activity_summary
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__activity_summary
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__activity_type_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__activity_type_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+msgid "Next Revision"
+msgstr "الإصدار التالي"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+msgid "No drawings match those criteria."
+msgstr "لا مخططات تطابق هذه المعايير."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__notes
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__notes
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.transmittal_view_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__message_needaction_counter
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__message_needaction_counter
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__message_has_error_counter
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__message_has_error_counter
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing__message_needaction_counter
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__message_needaction_counter
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing__message_has_error_counter
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__message_has_error_counter
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+msgid "Only a draft revision can be submitted."
+msgstr "الإصدار المسوّد فقط يمكن رفعه."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "Only a draft transmittal can be sent."
+msgstr "الإحالة المسوّدة فقط يمكن إرسالها."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "Only a sent transmittal can be acknowledged."
+msgstr "الإحالة المرسلة فقط يمكن إقرار استلامها."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__sequence
+msgid "Order of revisions. The highest is the current one."
+msgstr "ترتيب الإصدارات. الأعلى هو الحالي."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+msgid "Outcome"
+msgstr "النتيجة"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_form
+msgid "Overdue"
+msgstr "متأخر"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_search
+msgid "Overdue Submission"
+msgstr "إرسال متأخر"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_register_xlsx__only_overdue
+msgid "Overdue submissions only"
+msgstr "المتأخرة فقط"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_drawing_register
+msgid "Planned"
+msgstr "مخطط"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+msgid "Planned Submission"
+msgstr "الإرسال المخطط"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__planned_submission_date
+msgid "Planned Submission Date"
+msgstr "تاريخ الإرسال المخطط"
+
+#. module: pc_construction_drawings
+#: model:construction.drawing.discipline,name:pc_construction_drawings.discipline_plb
+msgid "Plumbing"
+msgstr "صحي"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.transmittal_view_form
+msgid "Print"
+msgstr "طباعة"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+msgid "Produced: %s"
+msgstr "أُنتجت: %s"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__project_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_register_xlsx__project_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__project_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__project_id
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+msgid "Project: %s"
+msgstr "المشروع: %s"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__purpose
+msgid "Purpose"
+msgstr "الغرض"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
+msgid "R0"
+msgstr "ص٠"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
+msgid "Raise Next Revision"
+msgstr "رفع الإصدار التالي"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__rating_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__rating_ids
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+msgid "Record the consultant's comments on %s before approving with comments."
+msgstr "سجّل ملاحظات الاستشاري على %s قبل الاعتماد مع ملاحظات."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+msgid "Record the reason for rejecting %s."
+msgstr "سجّل سبب رفض %s."
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing__state__rejected
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing_revision__state__rejected
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_search
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+msgid "Reopened from %(state)s. The answer recorded on %(date)s is cleared."
+msgstr "أُعيد فتحه من %(state)s. والإجابة المسجَّلة في %(date)s أُلغيت."
+
+#. module: pc_construction_drawings
+#: model:ir.ui.menu,name:pc_construction_drawings.menu_drawing_reporting
+msgid "Reporting"
+msgstr "التقارير"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.transmittal_view_form
+msgid "Reset to Draft"
+msgstr "إرجاع إلى مسوّدة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__activity_user_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__activity_user_id
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__returned_date
+msgid "Returned"
+msgstr "مُرجع"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "Returned to draft from %s."
+msgstr "أُعيد مسوّدة من %s."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__revision_name
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_drawing_register
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "Rev."
+msgstr "إصدار"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+msgid "Review Due"
+msgstr "المراجعة مستحقة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__review_due_date
+msgid "Review Due Date"
+msgstr "تاريخ استحقاق المراجعة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__is_review_overdue
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
+msgid "Review Overdue"
+msgstr "المراجعة متأخرة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__review_days
+msgid "Review Period (days)"
+msgstr "مدة المراجعة (أيام)"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+msgid "Reviewed By"
+msgstr "راجعها"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__reviewer_id
+msgid "Reviewed by"
+msgstr "راجعها"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__current_revision
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__name
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__revision_id
+msgid "Revision"
+msgstr "الإصدار"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__revision_count
+msgid "Revision Count"
+msgstr "عدد الإصدارات"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__revision_ids
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_form
+msgid "Revisions"
+msgstr "الإصدارات"
+
+#. module: pc_construction_drawings
+#: model:ir.actions.act_window,name:pc_construction_drawings.revision_action
+#: model:ir.ui.menu,name:pc_construction_drawings.menu_drawing_revisions
+msgid "Revisions & Submittals"
+msgstr "الإصدارات والإرسالات"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing.py:0
+msgid "Revisions of %s"
+msgstr "إصدارات %s"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_list
+msgid "Revs"
+msgstr "الإصدارات"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__message_has_sms_error
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__message_has_sms_error
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__scale
+msgid "Scale"
+msgstr "المقياس"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.transmittal_view_form
+msgid "Send"
+msgstr "إرسال"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_transmittal__state__sent
+msgid "Sent"
+msgstr "مرسلة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_discipline__sequence
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_form
+msgid "Sheet"
+msgstr "الورقة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__sheet_size
+msgid "Sheet Size"
+msgstr "مقاس الورقة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing__drawing_type__shop
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing_register_xlsx__drawing_type__shop
+msgid "Shop Drawing"
+msgstr "مخطط تصنيعي"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_search
+msgid "Shop Drawings"
+msgstr "المخططات التصنيعية"
+
+#. module: pc_construction_drawings
+#: model:ir.module.module,summary:base.module_pc_construction_drawings
+msgid "Shop, issued-for-construction and as-built drawings with revisions, submittal approval, transmittals, overdue alerts and register reports"
+msgstr "المخططات التصنيعية والمُفرج عنها للتنفيذ وكما نُفّذت، بإصداراتها، واعتماد الإرسالات، ومحاضر التسليم، وتنبيهات التأخير، وتقارير السجل"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_discipline__code
+msgid "Short code used in drawing numbers, e.g. ARC."
+msgstr "رمز قصير يُستخدم في أرقام المخططات، مثل ARC."
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "Signature: _________________"
+msgstr "التوقيع: _________________"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__reset_blockers
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__withdraw_blockers
+msgid "Standing in the way"
+msgstr "ما يمنع الاختيار"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__state
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__state
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal__state
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__revision_state
+msgid "State"
+msgstr "الحالة"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_search
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_drawing_register
+msgid "Status"
+msgstr "الحالة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing__activity_state
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__activity_state
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق مضى\n"
+"اليوم: تاريخ النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: pc_construction_drawings
+#: model:construction.drawing.discipline,name:pc_construction_drawings.discipline_str
+msgid "Structural"
+msgstr "إنشائي"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__is_overdue
+msgid "Submission Overdue"
+msgstr "الإرسال متأخر"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
+msgid "Submit"
+msgstr "رفع"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing__state__submitted
+#: model:ir.model.fields.selection,name:pc_construction_drawings.selection__construction_drawing_revision__state__submitted
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_drawing_register
+msgid "Submitted"
+msgstr "مرفوعة"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__submitted_date
+msgid "Submitted Date"
+msgstr "تاريخ الرفع"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__submitted_by_id
+msgid "Submitted by"
+msgstr "رفعها"
+
+#. module: pc_construction_drawings
+#: model:ir.model.constraint,message:pc_construction_drawings.constraint_construction_drawing_unique_code_per_project
+msgid "That drawing number is already used on this project."
+msgstr "رقم المخطط مستخدم على هذا المشروع."
+
+#. module: pc_construction_drawings
+#: model:ir.model.constraint,message:pc_construction_drawings.constraint_construction_drawing_revision_unique_revision
+msgid "That revision already exists for this drawing."
+msgstr "هذا الإصدار موجود لهذا المخطط."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "The acknowledgement by %(who)s on %(when)s is cleared: a draft note has not been received."
+msgstr "إقرار الاستلام من %(who)s في %(when)s أُلغي: الخطاب المسوّدة لم يُستلم."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__partner_id
+msgid "The consultant or client receiving the drawings."
+msgstr "الاستشاري أو العميل المستلم للمخططات."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__reviewer_id
+msgid "The consultant or client who answered."
+msgstr "الاستشاري أو العميل الذي أجاب."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing__code
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal_line__drawing_code
+msgid "The drawing number as it appears on the sheet."
+msgstr "رقم المخطط كما يظهر على الورقة."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+msgid "The xlsxwriter library is not available on this server, so the Excel register cannot be produced. The PDF register still works."
+msgstr "مكتبة xlsxwriter غير متاحة على هذا الخادم، فلا يمكن إنتاج سجل الإكسل. وسجل PDF ما زال يعمل."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__name
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__drawing_name
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_drawing_register
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_transmittal
+msgid "Title"
+msgstr "العنوان"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__transmittal_id
+msgid "Transmittal"
+msgstr "إحالة مخططات"
+
+#. module: pc_construction_drawings
+#: model:ir.actions.act_window,name:pc_construction_drawings.transmittal_action
+#: model:ir.ui.menu,name:pc_construction_drawings.menu_transmittals
+msgid "Transmittals"
+msgstr "الإحالات"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+#: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_register_xlsx__drawing_type
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_search
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.report_drawing_register
+msgid "Type"
+msgstr "النوع"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing__activity_exception_decoration
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__activity_exception_decoration
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي المسجّل."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing.py:0
+msgid "Unsupported search on Submission Overdue."
+msgstr "بحث غير مدعوم على تأخر الإرسال."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_transmittal__withdraw_blockers
+msgid "What cancelling or redrafting this note will refuse, read from the same helper the refusal raises from."
+msgstr "ما يرفضه إلغاء هذا الخطاب أو إعادته مسوّدة، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.revision_view_form
+msgid "What changed"
+msgstr "ما تغيّر"
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__description
+msgid "What changed in this revision."
+msgstr "ما تغيّر في هذا الإصدار."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing_revision__reset_blockers
+msgid "What reopening this revision will refuse, read from the same helper the refusal raises from."
+msgstr "ما ترفضه إعادة فتح هذه المراجعة، مقروءاً من المصدر نفسه الذي يرفع منه الرفض."
+
+#. module: pc_construction_drawings
+#: model:ir.model.fields,help:pc_construction_drawings.field_construction_drawing__planned_submission_date
+msgid "When this drawing is due to be submitted."
+msgstr "متى يُستحق رفع هذا المخطط."
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/wizard/drawing_register_xlsx.py:0
+msgid "Yes"
+msgstr "نعم"
+
+#. module: pc_construction_drawings
+#: model_terms:ir.ui.view,arch_db:pc_construction_drawings.drawing_view_form
+msgid "e.g. ARC-101"
+msgstr "مثل ARC-101"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/drawing_revision.py:0
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "no date"
+msgstr "بلا تاريخ"
+
+#. module: pc_construction_drawings
+#. odoo-python
+#: code:addons/pc_construction_drawings/models/transmittal.py:0
+msgid "the recipient"
+msgstr "المستلم"
+

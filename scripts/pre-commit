@@ -125,8 +125,12 @@ if [ -n "$py" ] || [ -n "$xml" ]; then
         case "$coverage" in
             *"still English"*)
                 missing=$(echo "$coverage" | sed -E 's/.* ([0-9]+) still English.*/\1/')
-                # Two are deliberate: "New" and the KW IBAN placeholder hint.
-                if [ "${missing:-0}" -gt 2 ]; then
+                # Four are deliberate and will never be translated:
+                # "New", the KW... IBAN placeholder hint, and the
+                # manager_uid / procurement_uid export artifacts. A warning
+                # that fires on every commit is one people stop reading, so
+                # the floor is the real floor.
+                if [ "${missing:-0}" -gt 4 ]; then
                     warn "⚠ Arabic: $coverage"
                     warn "  Add terms to setup/i18n/ar_terms.py, then:"
                     warn "    python3 setup/i18n/build_ar.py"

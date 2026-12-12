@@ -13,7 +13,7 @@ ASSUMPTION = (
     "<p><b>DEMO ASSUMPTION - not approved company policy.</b> "
     "Retention 10%, advance 10% recovered at 10%, a 12-month defects "
     "liability period. Real values come from each contract.</p>")
-TEMPLATE = 'alessa_kw_villa_templates.template_without_basement'
+TEMPLATE = 'pc_kw_villa_templates.template_without_basement'
 
 
 def log(m):

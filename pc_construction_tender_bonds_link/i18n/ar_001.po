@@ -1,0 +1,220 @@
+# Arabic (ar_001) for pc_construction_tender_bonds_link.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.module.module,description:base.module_pc_construction_tender_bonds_link
+msgid ""
+"\n"
+"The bond that exists before the contract does\n"
+"=============================================\n"
+"A Kuwaiti tender is submitted with a كفالة ابتدائية - a tender bond, two\n"
+"to five per cent of the bid, issued by a bank before any contract exists.\n"
+"An envelope without it comes back unopened, and a bond that expired before\n"
+"the award is called is a bond that was paid for twice.\n"
+"\n"
+"The rule needs two facts - that a tender is being submitted, and that a\n"
+"bond is in force - and neither module holds both. pc_construction_bonds\n"
+"knows what a guarantee is and does not know that tenders exist;\n"
+"pc_construction_tender knows the submission and does not know banks. So\n"
+"the tender publishes `_submit_blockers()` and the bonds register publishes\n"
+"`_guarantee_owners()`, and this module, which depends on both, joins them.\n"
+"\n"
+"It does three things:\n"
+"\n"
+"* `tender_bond_id` on the tender, restricted to a tender-type guarantee.\n"
+"* The submission is refused while a bond is required and missing, in\n"
+"  draft, expired, or expiring before the bid validity does. The last is\n"
+"  the one that costs money quietly: a bond that lapses while the tender is\n"
+"  still under evaluation has to be re-issued, with a second commission, to\n"
+"  stay in the running.\n"
+"* On award, the bond is pointed at the contract, so the obligation stops\n"
+"  hanging off a tender nobody will look at again and starts showing in the\n"
+"  contract's outstanding guarantees - where the closure gate reads it.\n"
+"\n"
+"auto_install: wherever both are present the rule applies. A rule that has\n"
+"to be remembered is a rule that gets forgotten.\n"
+""
+msgstr ""
+"\n"
+"الكفالة التي تسبق العقد\n"
+"=======================\n"
+"المناقصة الكويتية تُقدَّم بكفالة ابتدائية، من ٢٪ إلى ٥٪ من العطاء،\n"
+"يُصدرها البنك قبل أن يوجد عقد. والمظروف بلا كفالة يُرَد مغلقاً، والكفالة\n"
+"التي تنتهي قبل أن تُعلن الترسية كفالةٌ دُفعت عمولتها مرتين.\n"
+"\n"
+"والقاعدة تحتاج حقيقتين — أن مناقصةً تُقدَّم، وأن كفالةً سارية — ولا\n"
+"وحدة تحمل الاثنتين. فالمناقصة تنشر قائمة ما يمنع التقديم، وسجل الكفالات\n"
+"ينشر «لمن تتبع الكفالة»، وهذه الوحدة تجمعهما.\n"
+"\n"
+"وتفعل ثلاثاً: تضيف الكفالة الابتدائية على المناقصة مقصورةً على نوعها،\n"
+"وترفض التقديم ما دامت الكفالة مطلوبةً ومفقودةً أو مسوّدةً أو منتهيةً أو\n"
+"تنتهي قبل انتهاء سريان العطاء — وهذه الأخيرة هي التي تُكلِّف بهدوء —\n"
+"وتنقل الكفالة إلى العقد عند الترسية، فيتوقّف الالتزام عن التعلّق\n"
+"بمناقصة لن يُنظر إليها، ويظهر في كفالات العقد القائمة حيث يقرأه مانع\n"
+"الإقفال.\n"
+""
+
+#. module: pc_construction_tender_bonds_link
+#. odoo-python
+#: code:addons/pc_construction_tender_bonds_link/models/tender.py:0
+msgid "%(amount)s محجوزة نقداً مقابل الكفالة الابتدائية، ولا تعود إلى السيولة إلا بالإفراج عنها."
+msgstr "%(amount)s محجوزة نقداً مقابل الكفالة الابتدائية، ولا تعود إلى السيولة إلا بالإفراج عنها."
+
+#. module: pc_construction_tender_bonds_link
+#. odoo-python
+#: code:addons/pc_construction_tender_bonds_link/models/tender.py:0
+msgid "%(name)s تنتهي في %(bond)s وسريان العطاء حتى %(bid)s. الكفالة التي تسبق العطاء انتهاءً تُعاد بعمولة ثانية لنبقى في المنافسة."
+msgstr "%(name)s تنتهي في %(bond)s وسريان العطاء حتى %(bid)s. الكفالة التي تسبق العطاء انتهاءً تُعاد بعمولة ثانية لنبقى في المنافسة."
+
+#. module: pc_construction_tender_bonds_link
+#. odoo-python
+#: code:addons/pc_construction_tender_bonds_link/models/tender.py:0
+msgid "%(name)s ليست سارية - حالتها %(state)s. الكفالة المسوّدة ليست كفالة عند البنك."
+msgstr "%(name)s ليست سارية - حالتها %(state)s. الكفالة المسوّدة ليست كفالة عند البنك."
+
+#. module: pc_construction_tender_bonds_link
+#. odoo-python
+#: code:addons/pc_construction_tender_bonds_link/models/tender.py:0
+msgid "%(name)s نوعها %(type)s. المظروف لا يُقبل إلا بكفالة ابتدائية."
+msgstr "%(name)s نوعها %(type)s. المظروف لا يُقبل إلا بكفالة ابتدائية."
+
+#. module: pc_construction_tender_bonds_link
+#. odoo-python
+#: code:addons/pc_construction_tender_bonds_link/models/tender.py:0
+msgid "<p>الكفالة الابتدائية %(name)s ما زالت على المناقصة: لا عقد بعد. تُنقل إليه عند إنشائه.</p>"
+msgstr "<p>الكفالة الابتدائية %(name)s ما زالت على المناقصة: لا عقد بعد. تُنقل إليه عند إنشائه.</p>"
+
+#. module: pc_construction_tender_bonds_link
+#. odoo-python
+#: code:addons/pc_construction_tender_bonds_link/models/tender.py:0
+msgid "<p>نُقلت الكفالة الابتدائية %(name)s إلى %(contract)s، فتظهر في كفالاته القائمة.</p>"
+msgstr "<p>نُقلت الكفالة الابتدائية %(name)s إلى %(contract)s، فتظهر في كفالاته القائمة.</p>"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model,name:pc_construction_tender_bonds_link.model_construction_bank_guarantee
+msgid "Bank Guarantee / Letter of Guarantee"
+msgstr "كفالة بنكية / خطاب ضمان"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.module.module,shortdesc:base.module_pc_construction_tender_bonds_link
+msgid "Construction - Tender Bonds"
+msgstr "أليسا - الكفالات الابتدائية"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model,name:pc_construction_tender_bonds_link.model_construction_contract
+msgid "Construction Contract"
+msgstr "عقد مقاولة"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model,name:pc_construction_tender_bonds_link.model_construction_tender
+msgid "Construction Tender"
+msgstr "مناقصة إنشاءات"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_bank_guarantee__display_name
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_contract__display_name
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_tender__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_bank_guarantee__id
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_contract__id
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_tender__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.module.module,summary:base.module_pc_construction_tender_bonds_link
+msgid "The tender bond gates the submission and follows the award"
+msgstr "الكفالة الابتدائية تحكم التقديم وتتبع الترسية"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,help:pc_construction_tender_bonds_link.field_construction_tender__tender_bond_expiry
+msgid "التمديد إن وُجد، وإلا تاريخ الخطاب. وهذا هو التاريخ الذي يقرأه الجميع، فلا يختلف التاريخ عن الحالة."
+msgstr "التمديد إن وُجد، وإلا تاريخ الخطاب. وهذا هو التاريخ الذي يقرأه الجميع، فلا يختلف التاريخ عن الحالة."
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_tender__tender_bond_id
+msgid "الكفالة الابتدائية"
+msgstr "الكفالة الابتدائية"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_tender__tender_bond_required
+msgid "الكفالة الابتدائية مطلوبة"
+msgstr "الكفالة الابتدائية مطلوبة"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,help:pc_construction_tender_bonds_link.field_construction_tender__tender_bond_amount
+msgid "المبلغ المكتوب في خطاب الضمان. هو الحقيقة، والنسبة تُقرأ منه."
+msgstr "المبلغ المكتوب في خطاب الضمان. هو الحقيقة، والنسبة تُقرأ منه."
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_bank_guarantee__tender_ids
+msgid "المناقصات"
+msgstr "المناقصات"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_contract__tender_id
+msgid "المناقصة"
+msgstr "المناقصة"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,help:pc_construction_tender_bonds_link.field_construction_contract__tender_id
+msgid "المناقصة التي جاء منها هذا العقد. تحديدها ينقل الكفالة الابتدائية إلى العقد."
+msgstr "المناقصة التي جاء منها هذا العقد. تحديدها ينقل الكفالة الابتدائية إلى العقد."
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,help:pc_construction_tender_bonds_link.field_construction_bank_guarantee__tender_ids
+msgid "المناقصة التي قُدِّمت بهذه الكفالة. واحدة في العادة."
+msgstr "المناقصة التي قُدِّمت بهذه الكفالة. واحدة في العادة."
+
+#. module: pc_construction_tender_bonds_link
+#. odoo-python
+#: code:addons/pc_construction_tender_bonds_link/models/tender.py:0
+msgid "المناقصة تطلب كفالة ابتدائية ولا كفالة مرفقة. المظروف بلا كفالة يُرَد مغلقاً."
+msgstr "المناقصة تطلب كفالة ابتدائية ولا كفالة مرفقة. المظروف بلا كفالة يُرَد مغلقاً."
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_tender__tender_bond_expiry
+msgid "انتهاء الكفالة"
+msgstr "انتهاء الكفالة"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,help:pc_construction_tender_bonds_link.field_construction_tender__tender_bond_required
+msgid "تُقرأ من قائمة المستندات: الكفالة الابتدائية إلزامية فيها، فهي مطلوبة. وتُعدَّل باليد لمناقصة تخالف ذلك."
+msgstr "تُقرأ من قائمة المستندات: الكفالة الابتدائية إلزامية فيها، فهي مطلوبة. وتُعدَّل باليد لمناقصة تخالف ذلك."
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_tender__tender_bond_state
+msgid "حالة الكفالة"
+msgstr "حالة الكفالة"
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,help:pc_construction_tender_bonds_link.field_construction_tender__tender_bond_id
+msgid "خطاب الضمان الابتدائي المرافق للمظروف. يُترك فارغاً إن لم تطلبه هذه المناقصة."
+msgstr "خطاب الضمان الابتدائي المرافق للمظروف. يُترك فارغاً إن لم تطلبه هذه المناقصة."
+
+#. module: pc_construction_tender_bonds_link
+#: model:ir.model.fields,field_description:pc_construction_tender_bonds_link.field_construction_tender__tender_bond_amount
+msgid "قيمة الكفالة"
+msgstr "قيمة الكفالة"
+
+#. module: pc_construction_tender_bonds_link
+#: model_terms:ir.ui.view,arch_db:pc_construction_tender_bonds_link.tender_view_form_bonds
+msgid "نقل الكفالة إلى العقد"
+msgstr "نقل الكفالة إلى العقد"
+
