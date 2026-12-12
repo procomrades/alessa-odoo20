@@ -4,11 +4,11 @@ Three files, none of them live:
 
 | File | What it is |
 |---|---|
-| `nginx-alessa.conf` | reverse proxy template, `CHANGE_ME` for the hostname and certificate paths |
-| `com.alessa.odoo-prod.plist` | launchd job for the production Odoo process, **not** copied into `~/Library/LaunchAgents/` |
+| `nginx-odoo.conf` | reverse proxy template, `CHANGE_ME` for the hostname and certificate paths |
+| `com.procomrades.odoo-prod.plist` | launchd job for the production Odoo process, **not** copied into `~/Library/LaunchAgents/` |
 | `../scripts/serve_prod.sh` | what the plist runs: pre-flight checks, then `exec odoo-bin` |
 
-The production conf itself is `conf/odoo-alessa-prod.conf`, outside this
+The production conf itself is `conf/odoo-prod.conf`, outside this
 repository with the rest of the confs, because they carry credentials.
 
 ## Ports
@@ -24,11 +24,11 @@ refuses to start while anything holds those three.
    software is wrong.
 2. **The bank signs off the WPS format.** `docs/wps-specimens/`. This one
    gates live payroll specifically, not the rollout.
-3. **Copy the master password hash** out of `conf/odoo-alessa.conf` into
-   `conf/odoo-alessa-prod.conf`, replacing `COPY_THE_HASH_FROM_…`. It is
+3. **Copy the master password hash** out of `conf/odoo-dev.conf` into
+   `conf/odoo-prod.conf`, replacing `COPY_THE_HASH_FROM_…`. It is
    the same credential; `serve_prod.sh` refuses to start on the placeholder.
 4. **Decide the hostname and get a certificate.** Fill every `CHANGE_ME` in
-   `nginx-alessa.conf`.
+   `nginx-odoo.conf`.
 5. **`scripts/serve_prod.sh --check`** — runs every pre-flight check and
    starts nothing. Expect it to refuse until 3 is done and the demo servers
    are stopped.
@@ -42,19 +42,19 @@ refuses to start while anything holds those three.
    here, Odoo binds IPv4, and PDF rendering then hangs until it times out
    with nothing in the log to say why.
 9. **Only then** the plist, and only with `RunAtLoad` still false:
-   `launchctl load`, then `launchctl start com.alessa.odoo-prod`.
+   `launchctl load`, then `launchctl start com.procomrades.odoo-prod`.
 10. **Turn HSTS on** in the nginx config after a clean week, not before.
     Once a browser has seen it, a wrong certificate locks everybody out
     with no way to click past it.
 
 ## Three companies, three processes
 
-`conf/odoo-alessa-prod.conf` carries `dbfilter = ^alessa_contracting$` and
+`conf/odoo-prod.conf` carries `dbfilter = ^alessa_contracting$` and
 serves one database. With `list_db` off and no filter a process answers
 with whichever database it finds first, which is not something to leave to
 chance across three companies' accounts. Aluminium and kitchens each get a
 copy of the conf with four lines changed and a server block of their own —
-the numbers are at the foot of `nginx-alessa.conf`.
+the numbers are at the foot of `nginx-odoo.conf`.
 
 ## What has and has not been checked
 

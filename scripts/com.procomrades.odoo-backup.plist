@@ -5,13 +5,13 @@
   Daily backup at 02:15.
 
   Install:
-      cp scripts/com.alessa.backup.plist ~/Library/LaunchAgents/
-      launchctl load  ~/Library/LaunchAgents/com.alessa.backup.plist
+      cp scripts/com.procomrades.odoo-backup.plist ~/Library/LaunchAgents/
+      launchctl load  ~/Library/LaunchAgents/com.procomrades.odoo-backup.plist
   Remove:
-      launchctl unload ~/Library/LaunchAgents/com.alessa.backup.plist
-      rm ~/Library/LaunchAgents/com.alessa.backup.plist
+      launchctl unload ~/Library/LaunchAgents/com.procomrades.odoo-backup.plist
+      rm ~/Library/LaunchAgents/com.procomrades.odoo-backup.plist
   Run it now, without waiting for 02:15:
-      launchctl start com.alessa.backup
+      launchctl start com.procomrades.odoo-backup
 
   launchd, not cron: a laptop is asleep at 02:15 most nights, and cron
   simply misses the run. RunAtLoad plus launchd's catch-up behaviour means
@@ -24,12 +24,12 @@
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>com.alessa.backup</string>
+    <string>com.procomrades.odoo-backup</string>
 
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>/Users/loaielbon/Odoo/V20/V20-addons/Alessa/scripts/backup.sh</string>
+        <string>/Users/loaielbon/Odoo/V20/V20-addons/pc-construction/scripts/backup.sh</string>
     </array>
 
     <key>EnvironmentVariables</key>
@@ -52,9 +52,9 @@
     <false/>
 
     <key>StandardOutPath</key>
-    <string>/Users/loaielbon/Backups/alessa/backup.log</string>
+    <string>/Users/loaielbon/Backups/odoo-kw/backup.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/loaielbon/Backups/alessa/backup.log</string>
+    <string>/Users/loaielbon/Backups/odoo-kw/backup.log</string>
 
     <key>Nice</key>
     <integer>5</integer>

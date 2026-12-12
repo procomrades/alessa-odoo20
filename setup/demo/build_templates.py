@@ -16,7 +16,7 @@ import openpyxl
 SRC = Path('/private/tmp/claude-501/-Users-loaielbon-Odoo-V20/'
            'd225adac-f395-442e-be8d-ec39bee3389c/scratchpad/wb/'
            'Odoo20_Kuwait_Villa_Quotation_Templates.xlsx')
-OUT = Path('/Users/loaielbon/Odoo/V20/V20-addons/Alessa/pc_kw_villa_templates')
+OUT = Path('/Users/loaielbon/Odoo/V20/V20-addons/pc-construction/pc_kw_villa_templates')
 
 # demo rates in KWD, by item code. Chosen to put a 400 m2 plot villa with a
 # basement near 300,000 KWD, which is the order of magnitude such a job runs
